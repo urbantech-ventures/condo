@@ -1,0 +1,1065 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 12:15+0900\n"
+"PO-Revision-Date: 2026-04-14 12:00+0900\n"
+"Last-Translator: \n"
+"Language-Team: fr\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../users.md:2
+msgid "User Management"
+msgstr "Gestion des utilisateurs"
+
+#: ../../users.md:4
+msgid ""
+".condo includes a local user system backed by SQLite (`users.db`). It "
+"provides authentication, sessions, role-based access control, per-user "
+"profiles (interests + email digest), saved comparisons with snapshots, "
+"notifications, invite codes, and feature gates. Optional WorkOS SSO is wired "
+"in but disabled unless `WORKOS_API_KEY`/`WORKOS_CLIENT_ID` are present."
+msgstr ""
+".condo inclut un système d'utilisateurs local basé sur SQLite (`users.db`). "
+"Il fournit l'authentification, les sessions, le contrôle d'accès basé sur "
+"les rôles, les profils par utilisateur (centres d'intérêt + résumé e-mail), "
+"les comparaisons enregistrées avec instantanés, les notifications, les "
+"codes d'invitation et les feature gates. Le SSO optionnel WorkOS est "
+"intégré mais désactivé sauf si `WORKOS_API_KEY`/`WORKOS_CLIENT_ID` sont "
+"définis."
+
+#: ../../users.md:10
+msgid "The implementation lives in `users.py`; routes live in `server.py`."
+msgstr "L'implémentation réside dans `users.py` ; les routes résident dans `server.py`."
+
+#: ../../users.md:12
+msgid "Database Schema"
+msgstr "Schéma de base de données"
+
+#: ../../users.md:14
+msgid "`users.db` contains the following tables:"
+msgstr "`users.db` contient les tables suivantes :"
+
+#: ../../users.md:16
+msgid "`users`"
+msgstr "`users`"
+
+#: ../../users.md:0
+msgid "Column"
+msgstr "Colonne"
+
+#: ../../users.md:0
+msgid "Type"
+msgstr "Type"
+
+#: ../../users.md:0 ../../users.md:142
+msgid "Description"
+msgstr "Description"
+
+#: ../../users.md:0
+msgid "`id`"
+msgstr "`id`"
+
+#: ../../users.md:0
+msgid "INTEGER"
+msgstr "INTEGER"
+
+#: ../../users.md:0
+msgid "Primary key (auto-increment)"
+msgstr "Clé primaire (auto-incrément)"
+
+#: ../../users.md:0
+msgid "`username`"
+msgstr "`username`"
+
+#: ../../users.md:0
+msgid "TEXT"
+msgstr "TEXT"
+
+#: ../../users.md:0
+msgid "Unique username"
+msgstr "Nom d'utilisateur unique"
+
+#: ../../users.md:0
+msgid "`password_hash`"
+msgstr "`password_hash`"
+
+#: ../../users.md:0
+msgid "SHA-256 hex digest of `salt + password`"
+msgstr "Condensé hexadécimal SHA-256 de `salt + password`"
+
+#: ../../users.md:0
+msgid "`salt`"
+msgstr "`salt`"
+
+#: ../../users.md:0
+msgid "16-byte random hex (per user)"
+msgstr "Hexadécimal aléatoire de 16 octets (par utilisateur)"
+
+#: ../../users.md:0
+msgid "`role`"
+msgstr "`role`"
+
+#: ../../users.md:0
+msgid "`admin` or `user`"
+msgstr "`admin` ou `user`"
+
+#: ../../users.md:0
+msgid "`created_at`"
+msgstr "`created_at`"
+
+#: ../../users.md:0
+msgid "ISO 8601 UTC timestamp"
+msgstr "Horodatage ISO 8601 UTC"
+
+#: ../../users.md:27
+msgid "`sessions`"
+msgstr "`sessions`"
+
+#: ../../users.md:0
+msgid "`token`"
+msgstr "`token`"
+
+#: ../../users.md:0
+msgid "Primary key --- 64-char random hex"
+msgstr "Clé primaire --- hexadécimal aléatoire de 64 caractères"
+
+#: ../../users.md:0
+msgid "`user_id`"
+msgstr "`user_id`"
+
+#: ../../users.md:0
+msgid "FK → `users(id)` (CASCADE)"
+msgstr "FK → `users(id)` (CASCADE)"
+
+#: ../../users.md:0
+msgid "ISO 8601"
+msgstr "ISO 8601"
+
+#: ../../users.md:0
+msgid "`expires_at`"
+msgstr "`expires_at`"
+
+#: ../../users.md:0
+msgid "ISO 8601 (default 7 days; 30 days when \"remember\")"
+msgstr "ISO 8601 (par défaut 7 jours ; 30 jours avec « remember »)"
+
+#: ../../users.md:36
+msgid "`user_profiles`"
+msgstr "`user_profiles`"
+
+#: ../../users.md:0
+msgid "PK + FK → `users(id)` (CASCADE)"
+msgstr "PK + FK → `users(id)` (CASCADE)"
+
+#: ../../users.md:0 ../../users.md:142
+msgid "`email`"
+msgstr "`email`"
+
+#: ../../users.md:0
+msgid "Default `''`"
+msgstr "Par défaut `''`"
+
+#: ../../users.md:0
+msgid "`interests`"
+msgstr "`interests`"
+
+#: ../../users.md:0
+msgid "JSON array of category slugs"
+msgstr "Tableau JSON de slugs de catégorie"
+
+#: ../../users.md:0
+msgid "`email_freq`"
+msgstr "`email_freq`"
+
+#: ../../users.md:0
+msgid "`daily` / `weekly` / `monthly` (default `weekly`)"
+msgstr "`daily` / `weekly` / `monthly` (par défaut `weekly`)"
+
+#: ../../users.md:0
+msgid "`last_email`"
+msgstr "`last_email`"
+
+#: ../../users.md:0
+msgid "Last digest send timestamp"
+msgstr "Horodatage du dernier envoi de résumé"
+
+#: ../../users.md:46
+msgid ""
+"Profile rows are upserted by `user_mgmt.save_profile()`. Used by `/profile` "
+"and the email worker."
+msgstr ""
+"Les lignes de profil sont upsertées par `user_mgmt.save_profile()`. "
+"Utilisées par `/profile` et le worker e-mail."
+
+#: ../../users.md:49
+msgid "`email_config`"
+msgstr "`email_config`"
+
+#: ../../users.md:0
+msgid "`key`"
+msgstr "`key`"
+
+#: ../../users.md:0
+msgid "PK"
+msgstr "PK"
+
+#: ../../users.md:0
+msgid "`value`"
+msgstr "`value`"
+
+#: ../../users.md:0
+msgid "Setting value"
+msgstr "Valeur du paramètre"
+
+#: ../../users.md:56
+msgid ""
+"Keys: `smtp_host`, `smtp_port`, `smtp_user`, `smtp_pass`, `smtp_tls`, "
+"`from_addr`, `enabled`. See [Email & Notifications](email.md)."
+msgstr ""
+"Clés : `smtp_host`, `smtp_port`, `smtp_user`, `smtp_pass`, `smtp_tls`, "
+"`from_addr`, `enabled`. Voir [E-mail et notifications](email.md)."
+
+#: ../../users.md:59
+msgid "`saved_comparisons`"
+msgstr "`saved_comparisons`"
+
+#: ../../users.md:0
+msgid "FK (CASCADE)"
+msgstr "FK (CASCADE)"
+
+#: ../../users.md:0
+msgid "`name`"
+msgstr "`name`"
+
+#: ../../users.md:0
+msgid "User-given name"
+msgstr "Nom donné par l'utilisateur"
+
+#: ../../users.md:0
+msgid "`pinned_hosts`"
+msgstr "`pinned_hosts`"
+
+#: ../../users.md:0
+msgid "JSON array"
+msgstr "Tableau JSON"
+
+#: ../../users.md:69
+msgid "`comparison_snapshots`"
+msgstr "`comparison_snapshots`"
+
+#: ../../users.md:0
+msgid "`comparison_id`"
+msgstr "`comparison_id`"
+
+#: ../../users.md:0
+msgid "`snapshot_at`"
+msgstr "`snapshot_at`"
+
+#: ../../users.md:0
+msgid "`data`"
+msgstr "`data`"
+
+#: ../../users.md:0
+msgid "JSON dump of the directory at snapshot time"
+msgstr "Dump JSON du répertoire au moment de l'instantané"
+
+#: ../../users.md:78
+msgid "`user_categories`"
+msgstr "`user_categories`"
+
+#: ../../users.md:80
+msgid ""
+"Per-user custom categories (separate from the global ones in `sites.json`)."
+msgstr ""
+"Catégories personnalisées par utilisateur (distinctes des catégories "
+"globales dans `sites.json`)."
+
+#: ../../users.md:0
+msgid "---"
+msgstr "---"
+
+#: ../../users.md:0
+msgid "`keywords`"
+msgstr "`keywords`"
+
+#: ../../users.md:90
+msgid "`notifications`"
+msgstr "`notifications`"
+
+#: ../../users.md:0
+msgid "optional FK (CASCADE)"
+msgstr "FK optionnelle (CASCADE)"
+
+#: ../../users.md:0
+msgid "`type`"
+msgstr "`type`"
+
+#: ../../users.md:0
+msgid "event type tag"
+msgstr "tag de type d'événement"
+
+#: ../../users.md:0
+msgid "`message`"
+msgstr "`message`"
+
+#: ../../users.md:0
+msgid "rendered text"
+msgstr "texte rendu"
+
+#: ../../users.md:0
+msgid "JSON payload"
+msgstr "Payload JSON"
+
+#: ../../users.md:0
+msgid "`read`"
+msgstr "`read`"
+
+#: ../../users.md:0
+msgid "0 or 1"
+msgstr "0 ou 1"
+
+#: ../../users.md:103
+msgid "`invite_codes`"
+msgstr "`invite_codes`"
+
+#: ../../users.md:0
+msgid "`code`"
+msgstr "`code`"
+
+#: ../../users.md:0
+msgid "UNIQUE invite token"
+msgstr "Jeton d'invitation UNIQUE"
+
+#: ../../users.md:0
+msgid "`features`"
+msgstr "`features`"
+
+#: ../../users.md:0
+msgid "JSON array of feature names"
+msgstr "Tableau JSON de noms de fonctionnalités"
+
+#: ../../users.md:0
+msgid "`created_by`"
+msgstr "`created_by`"
+
+#: ../../users.md:0
+msgid "admin FK"
+msgstr "FK admin"
+
+#: ../../users.md:0
+msgid "`redeemed_by`"
+msgstr "`redeemed_by`"
+
+#: ../../users.md:0
+msgid "user FK (nullable)"
+msgstr "FK user (nullable)"
+
+#: ../../users.md:0
+msgid "`created_at` / `redeemed_at` / `expires_at`"
+msgstr "`created_at` / `redeemed_at` / `expires_at`"
+
+#: ../../users.md:0
+msgid "`max_uses`"
+msgstr "`max_uses`"
+
+#: ../../users.md:0
+msgid "default 1"
+msgstr "par défaut 1"
+
+#: ../../users.md:0
+msgid "`use_count`"
+msgstr "`use_count`"
+
+#: ../../users.md:0
+msgid "default 0"
+msgstr "par défaut 0"
+
+#: ../../users.md:116
+msgid "`user_features`"
+msgstr "`user_features`"
+
+#: ../../users.md:0
+msgid "`feature`"
+msgstr "`feature`"
+
+#: ../../users.md:0
+msgid "feature name"
+msgstr "nom de la fonctionnalité"
+
+#: ../../users.md:0
+msgid "`granted_at`"
+msgstr "`granted_at`"
+
+#: ../../users.md:0
+msgid "`granted_via`"
+msgstr "`granted_via`"
+
+#: ../../users.md:0
+msgid "optional FK to `invite_codes(id)`"
+msgstr "FK optionnelle vers `invite_codes(id)`"
+
+#: ../../users.md:126
+msgid "`UNIQUE(user_id, feature)`."
+msgstr "`UNIQUE(user_id, feature)`."
+
+#: ../../users.md:128
+msgid "Bootstrap"
+msgstr "Initialisation"
+
+#: ../../users.md:130
+msgid ""
+"`init_db()` runs on every server start. It is safe to call repeatedly "
+"because every `CREATE TABLE` is `IF NOT EXISTS`."
+msgstr ""
+"`init_db()` s'exécute à chaque démarrage du serveur. On peut l'appeler "
+"plusieurs fois sans risque car chaque `CREATE TABLE` est `IF NOT EXISTS`."
+
+#: ../../users.md:133
+msgid ""
+"If the `users` table is empty after creating the schema, a default admin is "
+"seeded:"
+msgstr ""
+"Si la table `users` est vide après la création du schéma, un admin par "
+"défaut est initialisé :"
+
+#: ../../users.md:0
+msgid "Field"
+msgstr "Champ"
+
+#: ../../users.md:0
+msgid "Value"
+msgstr "Valeur"
+
+#: ../../users.md:0
+msgid "Username"
+msgstr "Nom d'utilisateur"
+
+#: ../../users.md:0
+msgid "`admin`"
+msgstr "`admin`"
+
+#: ../../users.md:0
+msgid "Password"
+msgstr "Mot de passe"
+
+#: ../../users.md:0
+msgid "Role"
+msgstr "Rôle"
+
+#: ../../users.md:143
+msgid ""
+"Change the default admin password the first time you log in. The credentials "
+"are seeded only when `users.db` is brand new --- if you delete the file, the "
+"seed runs again on next launch."
+msgstr ""
+"Changez le mot de passe administrateur par défaut dès la première "
+"connexion. Les identifiants ne sont initialisés que lorsque `users.db` est "
+"tout neuf --- si vous supprimez le fichier, l'initialisation se relance au "
+"prochain lancement."
+
+#: ../../users.md:148
+msgid "Authentication Flow"
+msgstr "Flux d'authentification"
+
+#: ../../users.md:150
+msgid "The user navigates to `/admin/login` or `/login`."
+msgstr "L'utilisateur navigue vers `/admin/login` ou `/login`."
+
+#: ../../users.md:151
+msgid "The page calls `POST /api/auth/login` with `{username, password}`."
+msgstr "La page appelle `POST /api/auth/login` avec `{username, password}`."
+
+#: ../../users.md:152
+msgid ""
+"On success the server creates a session token (64 hex chars), stores it with "
+"a 7-day expiry (30-day if `remember: true`), and sets `Set-Cookie: "
+"session=<token>; Path=/; HttpOnly; SameSite=Lax`."
+msgstr ""
+"En cas de succès, le serveur crée un jeton de session (64 caractères "
+"hexadécimaux), le stocke avec une expiration de 7 jours (30 jours si "
+"`remember: true`), et définit `Set-Cookie: session=<token>; Path=/; "
+"HttpOnly; SameSite=Lax`."
+
+#: ../../users.md:155
+msgid ""
+"Subsequent requests carry the cookie. `_get_session_user()` parses it and "
+"`users.get_session()` validates expiry."
+msgstr ""
+"Les requêtes suivantes transportent le cookie. `_get_session_user()` "
+"l'analyse et `users.get_session()` valide l'expiration."
+
+#: ../../users.md:157
+msgid "`POST /api/auth/logout` deletes the row and clears the cookie."
+msgstr "`POST /api/auth/logout` supprime la ligne et efface le cookie."
+
+#: ../../users.md:159
+msgid ""
+"For self-registration the flow is two-step (`send-code` then `register`); "
+"see [Email & Notifications](email.md)."
+msgstr ""
+"Pour l'inscription autonome, le flux est en deux étapes (`send-code` puis "
+"`register`) ; voir [E-mail et notifications](email.md)."
+
+#: ../../users.md:162
+msgid "Role enforcement"
+msgstr "Application des rôles"
+
+#: ../../users.md:164
+msgid ""
+"The helper `_require_admin()` in `server.py` is called at the top of every "
+"admin route:"
+msgstr ""
+"L'utilitaire `_require_admin()` dans `server.py` est appelé en début de "
+"chaque route admin :"
+
+#: ../../users.md:172
+msgid ""
+"It returns the user dict on success, or `None` on failure (and the route is "
+"expected to write the 403 response itself). Non-admin users hit any of these "
+"endpoints and get back `{\"error\": \"admin required\"}` with status `403`."
+msgstr ""
+"Il renvoie le dict de l'utilisateur en cas de succès, ou `None` en cas "
+"d'échec (et la route est censée écrire elle-même la réponse 403). Les "
+"utilisateurs non-admin qui appellent l'un de ces endpoints reçoivent "
+"`{\"error\": \"admin required\"}` avec le statut `403`."
+
+#: ../../users.md:176
+msgid "The full admin-only list:"
+msgstr "La liste complète des endpoints réservés aux administrateurs :"
+
+#: ../../users.md:178
+msgid "All `/api/users/*` (except `/api/auth/me`)"
+msgstr "Tous les `/api/users/*` (sauf `/api/auth/me`)"
+
+#: ../../users.md:179
+msgid "All `/api/discovery/*` and `/api/discover/*`"
+msgstr "Tous les `/api/discovery/*` et `/api/discover/*`"
+
+#: ../../users.md:180
+msgid "All `/api/staging/*`"
+msgstr "Tous les `/api/staging/*`"
+
+#: ../../users.md:181
+msgid "`/api/email/config`, `/api/email/test`"
+msgstr "`/api/email/config`, `/api/email/test`"
+
+#: ../../users.md:182
+msgid "`/api/invites/*` (except `/validate`)"
+msgstr "`/api/invites/*` (sauf `/validate`)"
+
+#: ../../users.md:183
+msgid "`/api/features/user`, `/api/features/set`"
+msgstr "`/api/features/user`, `/api/features/set`"
+
+#: ../../users.md:184
+msgid "`/api/topology`"
+msgstr "`/api/topology`"
+
+#: ../../users.md:185
+msgid ""
+"`/api/categories/realestate-db` is public, but `/api/categories/add|delete` "
+"require any session."
+msgstr ""
+"`/api/categories/realestate-db` est public, mais "
+"`/api/categories/add|delete` requièrent une session quelconque."
+
+#: ../../users.md:188
+msgid "Password Hashing"
+msgstr "Hachage des mots de passe"
+
+#: ../../users.md:195
+msgid ""
+"This is fine for a personal LAN tool but **not** suitable for an internet-"
+"facing deployment --- swap to bcrypt/scrypt/argon2 if you ever expose the "
+"server."
+msgstr ""
+"C'est suffisant pour un outil LAN personnel mais **pas** adapté à un "
+"déploiement exposé sur Internet --- passez à bcrypt/scrypt/argon2 si vous "
+"exposez un jour le serveur."
+
+#: ../../users.md:198
+msgid "Saved Comparisons"
+msgstr "Comparaisons enregistrées"
+
+#: ../../users.md:200
+msgid ""
+"The pin-and-compare workflow on the search page can save its current state "
+"for later review:"
+msgstr ""
+"Le flux d'épinglage-et-comparaison sur la page de recherche peut enregistrer "
+"son état courant pour un examen ultérieur :"
+
+#: ../../users.md:203
+msgid "User pins one or more domains in the search UI."
+msgstr "L'utilisateur épingle un ou plusieurs domaines dans l'interface de recherche."
+
+#: ../../users.md:204
+msgid ""
+"Click \"Save Comparison\" → `POST /api/comparisons/save` with `{name, "
+"pinned_hosts}`."
+msgstr ""
+"Cliquez sur « Save Comparison » → `POST /api/comparisons/save` avec `{name, "
+"pinned_hosts}`."
+
+#: ../../users.md:206
+msgid ""
+"Server takes an immediate snapshot (`add_snapshot`) and returns the new id."
+msgstr ""
+"Le serveur prend un instantané immédiat (`add_snapshot`) et renvoie le "
+"nouvel id."
+
+#: ../../users.md:207
+msgid ""
+"`/api/comparisons` lists comparisons, `/api/comparisons/history?id=N` "
+"returns every snapshot, `/api/comparisons/snapshot` adds a fresh one, `/api/"
+"comparisons/interval` schedules automatic snapshots every N days."
+msgstr ""
+"`/api/comparisons` liste les comparaisons, "
+"`/api/comparisons/history?id=N` renvoie tous les instantanés, "
+"`/api/comparisons/snapshot` en ajoute un nouveau, "
+"`/api/comparisons/interval` planifie des instantanés automatiques tous les N "
+"jours."
+
+#: ../../users.md:211
+msgid ""
+"A background snapshot thread runs hourly and takes a snapshot of any "
+"comparison whose interval is due. New host matches against pinned hosts "
+"generate notifications for the owning user."
+msgstr ""
+"Un thread d'instantanés en arrière-plan s'exécute toutes les heures et prend "
+"un instantané de toute comparaison dont l'intervalle est dû. Les nouvelles "
+"correspondances d'hôtes par rapport aux hôtes épinglés génèrent des "
+"notifications pour l'utilisateur propriétaire."
+
+#: ../../users.md:215
+msgid "Invite Codes & Feature Gates"
+msgstr "Codes d'invitation et feature gates"
+
+#: ../../users.md:217
+msgid ""
+"Every API/UI feature that costs CPU or external calls can be gated by a "
+"feature flag. Available features:"
+msgstr ""
+"Chaque fonctionnalité API/UI qui coûte du CPU ou des appels externes peut "
+"être gérée par un feature flag. Fonctionnalités disponibles :"
+
+#: ../../users.md:142
+msgid "Slug"
+msgstr "Slug"
+
+#: ../../users.md:142
+msgid "`search`"
+msgstr "`search`"
+
+#: ../../users.md:142
+msgid "Search & Pin"
+msgstr "Recherche et épinglage"
+
+#: ../../users.md:142
+msgid "`finance`"
+msgstr "`finance`"
+
+#: ../../users.md:142
+msgid "Financial Data & Terminal"
+msgstr "Données financières et terminal"
+
+#: ../../users.md:142
+msgid "`comparisons`"
+msgstr "`comparisons`"
+
+#: ../../users.md:142
+msgid "Saved Comparisons & Snapshots"
+msgstr "Comparaisons enregistrées et instantanés"
+
+#: ../../users.md:142
+msgid "`discovery`"
+msgstr "`discovery`"
+
+#: ../../users.md:142
+msgid "Site Discovery & AI"
+msgstr "Découverte de sites et IA"
+
+#: ../../users.md:142
+msgid "Email Digest & Notifications"
+msgstr "Résumé e-mail et notifications"
+
+#: ../../users.md:142
+msgid "`categories`"
+msgstr "`categories`"
+
+#: ../../users.md:142
+msgid "Custom Categories"
+msgstr "Catégories personnalisées"
+
+#: ../../users.md:229
+msgid ""
+"Admins generate invite codes (`/api/invites/create`) tied to a feature "
+"subset plus optional `max_uses` and `expires_days`. New users land at `/"
+"register?invite=CODE`; the code is validated (`/api/invites/validate`) and "
+"redeemed (`/api/invites/redeem`) to grant the listed features."
+msgstr ""
+"Les administrateurs génèrent des codes d'invitation "
+"(`/api/invites/create`) liés à un sous-ensemble de fonctionnalités, plus "
+"`max_uses` et `expires_days` optionnels. Les nouveaux utilisateurs "
+"arrivent sur `/register?invite=CODE` ; le code est validé "
+"(`/api/invites/validate`) et utilisé (`/api/invites/redeem`) pour accorder "
+"les fonctionnalités listées."
+
+#: ../../users.md:234
+msgid ""
+"Existing users' features can be edited directly with `POST /api/features/set "
+"{user_id, features}` (admin)."
+msgstr ""
+"Les fonctionnalités des utilisateurs existants peuvent être modifiées "
+"directement avec `POST /api/features/set {user_id, features}` (admin)."
+
+#: ../../users.md:237
+msgid ""
+"The dispatcher `_check_feature(user, feature)` runs before any gated route. "
+"If the user lacks the feature, the request returns 403."
+msgstr ""
+"Le dispatcher `_check_feature(user, feature)` s'exécute avant toute route "
+"protégée. Si l'utilisateur n'a pas la fonctionnalité, la requête renvoie "
+"403."
+
+#: ../../users.md:240
+msgid "Notifications"
+msgstr "Notifications"
+
+#: ../../users.md:242
+msgid "The `notifications` table is filled by:"
+msgstr "La table `notifications` est remplie par :"
+
+#: ../../users.md:244
+msgid ""
+"The hourly snapshot worker, when a comparison gains a new high-match host."
+msgstr ""
+"Le worker d'instantanés horaire, lorsqu'une comparaison acquiert un nouvel "
+"hôte avec une forte correspondance."
+
+#: ../../users.md:245
+msgid ""
+"The discovery worker (planned), when new sites match a user's interests."
+msgstr ""
+"Le worker de découverte (prévu), lorsque de nouveaux sites correspondent "
+"aux centres d'intérêt d'un utilisateur."
+
+#: ../../users.md:247
+msgid ""
+"The badge in the top-right of the navbar polls `/api/notifications/count` "
+"and shows the unread number. The list is shown on `/profile` under the "
+"\"Notifications\" section."
+msgstr ""
+"Le badge en haut à droite de la barre de navigation interroge "
+"`/api/notifications/count` et affiche le nombre de non lus. La liste est "
+"affichée sur `/profile` dans la section « Notifications »."
+
+#: ../../users.md:251
+msgid "SSO (optional)"
+msgstr "SSO (optionnel)"
+
+#: ../../users.md:253
+msgid ""
+"If `WORKOS_API_KEY` and `WORKOS_CLIENT_ID` are set in `.env`, the login page "
+"swaps to a \"Sign in with WorkOS\" button. The OAuth callback is handled by "
+"`users.handle_workos_callback`; on success a local row is created (or "
+"matched by email) and a normal session cookie is issued."
+msgstr ""
+"Si `WORKOS_API_KEY` et `WORKOS_CLIENT_ID` sont définis dans `.env`, la "
+"page de connexion bascule sur un bouton « Sign in with WorkOS ». Le "
+"callback OAuth est géré par `users.handle_workos_callback` ; en cas de "
+"succès, une ligne locale est créée (ou rapprochée par e-mail) et un "
+"cookie de session normal est émis."
+
+#: ../../users.md:258
+msgid ""
+"`get_auth_provider()` returns `'workos'` or `'local'` so the login page can "
+"adjust the UI."
+msgstr ""
+"`get_auth_provider()` renvoie `'workos'` ou `'local'` afin que la page de "
+"connexion puisse adapter l'interface."
+
+#: ../../users.md:261
+msgid "API Endpoints"
+msgstr "Endpoints API"
+
+#: ../../users.md:263
+msgid ""
+"See the [API reference](api.md) for the full list. Key user-related "
+"endpoints:"
+msgstr ""
+"Voir la [Référence API](api.md) pour la liste complète. Endpoints "
+"principaux liés aux utilisateurs :"
+
+#: ../../users.md:142
+msgid "Endpoint"
+msgstr "Endpoint"
+
+#: ../../users.md:142
+msgid "Method"
+msgstr "Méthode"
+
+#: ../../users.md:142
+msgid "Auth"
+msgstr "Auth"
+
+#: ../../users.md:142
+msgid "Purpose"
+msgstr "Rôle"
+
+#: ../../users.md:142
+msgid "`/api/auth/login`"
+msgstr "`/api/auth/login`"
+
+#: ../../users.md:142
+msgid "POST"
+msgstr "POST"
+
+#: ../../users.md:142
+msgid "none"
+msgstr "aucune"
+
+#: ../../users.md:142
+msgid "Sign in (sets cookie)"
+msgstr "Connexion (définit le cookie)"
+
+#: ../../users.md:142
+msgid "`/api/auth/logout`"
+msgstr "`/api/auth/logout`"
+
+#: ../../users.md:142
+msgid "session"
+msgstr "session"
+
+#: ../../users.md:142
+msgid "Sign out"
+msgstr "Déconnexion"
+
+#: ../../users.md:142
+msgid "`/api/auth/me`"
+msgstr "`/api/auth/me`"
+
+#: ../../users.md:142
+msgid "GET"
+msgstr "GET"
+
+#: ../../users.md:142
+msgid "Current user"
+msgstr "Utilisateur courant"
+
+#: ../../users.md:142
+msgid "`/api/auth/send-code`"
+msgstr "`/api/auth/send-code`"
+
+#: ../../users.md:142
+msgid "Step 1 of registration"
+msgstr "Étape 1 de l'inscription"
+
+#: ../../users.md:142
+msgid "`/api/auth/register`"
+msgstr "`/api/auth/register`"
+
+#: ../../users.md:142
+msgid "Step 2 of registration"
+msgstr "Étape 2 de l'inscription"
+
+#: ../../users.md:142
+msgid "`/api/auth/provider`"
+msgstr "`/api/auth/provider`"
+
+#: ../../users.md:142
+msgid "Auth backend in use"
+msgstr "Backend d'authentification utilisé"
+
+#: ../../users.md:142
+msgid "`/api/users`"
+msgstr "`/api/users`"
+
+#: ../../users.md:142
+msgid "admin"
+msgstr "admin"
+
+#: ../../users.md:142
+msgid "List users"
+msgstr "Lister les utilisateurs"
+
+#: ../../users.md:142
+msgid "`/api/users/add|update|password|delete`"
+msgstr "`/api/users/add|update|password|delete`"
+
+#: ../../users.md:142
+msgid "CRUD"
+msgstr "CRUD"
+
+#: ../../users.md:142
+msgid "`/api/profile`"
+msgstr "`/api/profile`"
+
+#: ../../users.md:142
+msgid "GET / POST"
+msgstr "GET / POST"
+
+#: ../../users.md:142
+msgid "Read / save profile"
+msgstr "Lire / enregistrer le profil"
+
+#: ../../users.md:142
+msgid "`/api/comparisons*`"
+msgstr "`/api/comparisons*`"
+
+#: ../../users.md:142
+msgid "various"
+msgstr "divers"
+
+#: ../../users.md:142
+msgid "Saved comparisons"
+msgstr "Comparaisons enregistrées"
+
+#: ../../users.md:142
+msgid "`/api/notifications*`"
+msgstr "`/api/notifications*`"
+
+#: ../../users.md:142
+msgid "Inbox"
+msgstr "Boîte de réception"
+
+#: ../../users.md:142
+msgid "`/api/invites*`"
+msgstr "`/api/invites*`"
+
+#: ../../users.md:142
+msgid "admin (mostly)"
+msgstr "admin (principalement)"
+
+#: ../../users.md:142
+msgid "Invite code lifecycle"
+msgstr "Cycle de vie des codes d'invitation"
+
+#: ../../users.md:142
+msgid "`/api/features|/api/features/user|/api/features/set`"
+msgstr "`/api/features|/api/features/user|/api/features/set`"
+
+#: ../../users.md:142
+msgid "session / admin"
+msgstr "session / admin"
+
+#: ../../users.md:142
+msgid "Feature flags"
+msgstr "Feature flags"
+
+#: ../../users.md:281
+msgid "Implementation Details"
+msgstr "Détails d'implémentation"
+
+#: ../../users.md:283
+msgid "SQLite configuration"
+msgstr "Configuration SQLite"
+
+#: ../../users.md:290
+msgid ""
+"WAL allows concurrent reads while a write is in flight (the server is multi-"
+"threaded). `foreign_keys=ON` ensures `ON DELETE CASCADE` actually fires."
+msgstr ""
+"Le WAL permet des lectures concurrentes pendant qu'une écriture est en "
+"cours (le serveur est multi-threadé). `foreign_keys=ON` garantit que `ON "
+"DELETE CASCADE` se déclenche bien."
+
+#: ../../users.md:294
+msgid "Snapshot storage"
+msgstr "Stockage des instantanés"
+
+#: ../../users.md:296
+msgid ""
+"Each `comparison_snapshots.data` row is the full directory state as JSON. "
+"Append-only; never updated. This makes diffing across snapshots trivial at "
+"the cost of disk space (~MB per snapshot once the directory grows)."
+msgstr ""
+"Chaque ligne `comparison_snapshots.data` est l'état complet du répertoire "
+"en JSON. Append-only ; jamais mis à jour. Cela rend la comparaison entre "
+"instantanés triviale au prix de l'espace disque (~Mo par instantané une "
+"fois que le répertoire grandit)."
+
+#: ../../users.md:300
+msgid "Session cleanup"
+msgstr "Nettoyage des sessions"
+
+#: ../../users.md:302
+msgid ""
+"`get_session(token)` runs `_cleanup_expired(conn)` as a side effect on every "
+"call, deleting any session whose `expires_at` has passed."
+msgstr ""
+"`get_session(token)` exécute `_cleanup_expired(conn)` comme effet de bord à "
+"chaque appel, supprimant toute session dont `expires_at` est dépassé."
+
+#~ msgid "ISO 8601 timestamp (UTC)"
+#~ msgstr "Horodatage ISO 8601 (UTC)"
+
+#~ msgid "ISO 8601 timestamp (7 days after creation)"
+#~ msgstr "Horodatage ISO 8601 (7 jours après la création)"
+
+#~ msgid "Primary key"
+#~ msgstr "Clé primaire"
+
+#~ msgid "Foreign key to `saved_comparisons(id)` (CASCADE delete)"
+#~ msgstr "Clé étrangère vers `saved_comparisons(id)` (suppression CASCADE)"
+
+#~ msgid ""
+#~ "On first startup, `init_db()` creates all tables and seeds a default "
+#~ "admin account:"
+#~ msgstr ""
+#~ "Au premier démarrage, `init_db()` crée toutes les tables et amorce un "
+#~ "compte administrateur par défaut :"
+
+#~ msgid "**Username:** `admin`"
+#~ msgstr "**Nom d'utilisateur :** `admin`"
+
+#~ msgid "**Password:** `admin`"
+#~ msgstr "**Mot de passe :** `admin`"
+
+#~ msgid "Change the default admin password immediately after first login."
+#~ msgstr ""
+#~ "Changez le mot de passe administrateur par défaut immédiatement après la "
+#~ "première connexion."
+
+#~ msgid "Authenticated users can save pin-and-compare configurations:"
+#~ msgstr ""
+#~ "Les utilisateurs authentifiés peuvent sauvegarder des configurations "
+#~ "d'épinglage et de comparaison :"
+
+#~ msgid "Click \"Save Comparison\" and provide a name."
+#~ msgstr "Cliquez sur \"Save Comparison\" et donnez un nom."
+
+#~ msgid "Authenticate and receive session cookie"
+#~ msgstr "S'authentifier et recevoir le cookie de session"
+
+#~ msgid "Invalidate session"
+#~ msgstr "Invalider la session"
+
+#~ msgid "Create user"
+#~ msgstr "Créer un utilisateur"
+
+#~ msgid "Update username/role"
+#~ msgstr "Mettre à jour le nom d'utilisateur/rôle"
+
+#~ msgid "Change password"
+#~ msgstr "Changer le mot de passe"
+
+#~ msgid "Delete user"
+#~ msgstr "Supprimer l'utilisateur"
+
+#~ msgid "List saved comparisons"
+#~ msgstr "Lister les comparaisons sauvegardées"
+
+#~ msgid "Delete comparison"
+#~ msgstr "Supprimer la comparaison"
+
+#~ msgid "Get comparison snapshots"
+#~ msgstr "Obtenir les instantanés de comparaison"
+
+#~ msgid "Password Security Notes"
+#~ msgstr "Notes de sécurité des mots de passe"

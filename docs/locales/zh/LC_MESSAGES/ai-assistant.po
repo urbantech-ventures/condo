@@ -1,0 +1,314 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-03-30 15:49+0900\n"
+"PO-Revision-Date: 2026-03-30 15:49+0900\n"
+"Last-Translator: \n"
+"Language-Team: zh\n"
+"Language: zh\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../ai-assistant.md:2
+msgid "AI Assistant"
+msgstr "AI 助手"
+
+#: ../../ai-assistant.md:4
+msgid ""
+"The search page includes a floating AI assistant that helps users find sites"
+" using natural language.  It appears as a dark circular button in the "
+"bottom-right corner of the search page."
+msgstr ""
+"搜索页面包含一个浮动 AI 助手，可帮助用户使用自然语言查找站点。它显示为搜索"
+"页面右下角的深色圆形按钮。"
+
+#: ../../ai-assistant.md:8
+msgid "How It Works"
+msgstr "工作原理"
+
+#: ../../ai-assistant.md:10
+msgid ""
+"The assistant is **not** a large language model.  It is a rule-based pattern"
+" matcher that parses user questions and queries the local `.condo` directory"
+" API to find relevant results."
+msgstr ""
+"该助手**不是**大型语言模型。它是一个基于规则的模式匹配器，用于解析用户问题"
+"并查询本地 `.condo` 目录 API 以查找相关结果。"
+
+#: ../../ai-assistant.md:18
+msgid "The assistant understands these query types:"
+msgstr "该助手能够理解以下查询类型："
+
+#: ../../ai-assistant.md:0
+msgid "Pattern"
+msgstr "模式"
+
+#: ../../ai-assistant.md:0
+msgid "Example"
+msgstr "示例"
+
+#: ../../ai-assistant.md:0
+msgid "What it does"
+msgstr "作用"
+
+#: ../../ai-assistant.md:0
+msgid "\"similar to X\""
+msgstr "\"similar to X\""
+
+#: ../../ai-assistant.md:0
+msgid "\"similar to guide\""
+msgstr "\"similar to guide\""
+
+#: ../../ai-assistant.md:0
+msgid "Pins the named site and returns top matches"
+msgstr "固定命名的站点并返回顶级匹配"
+
+#: ../../ai-assistant.md:0
+msgid "\"sites in category X\""
+msgstr "\"sites in category X\""
+
+#: ../../ai-assistant.md:0
+msgid "\"sites in tools\""
+msgstr "\"sites in tools\""
+
+#: ../../ai-assistant.md:0
+msgid "Filters by category"
+msgstr "按类别过滤"
+
+#: ../../ai-assistant.md:0
+msgid "\"sites with keyword X\""
+msgstr "\"sites with keyword X\""
+
+#: ../../ai-assistant.md:0
+msgid "\"sites with billing\""
+msgstr "\"sites with billing\""
+
+#: ../../ai-assistant.md:0
+msgid "Searches by keyword"
+msgstr "按关键字搜索"
+
+#: ../../ai-assistant.md:0
+msgid "\"what categories\""
+msgstr "\"what categories\""
+
+#: ../../ai-assistant.md:0
+msgid "\"what categories exist?\""
+msgstr "\"what categories exist?\""
+
+#: ../../ai-assistant.md:0
+msgid "Lists all categories"
+msgstr "列出所有类别"
+
+#: ../../ai-assistant.md:0
+msgid "\"what keywords\""
+msgstr "\"what keywords\""
+
+#: ../../ai-assistant.md:0
+msgid "\"what keywords are there?\""
+msgstr "\"what keywords are there?\""
+
+#: ../../ai-assistant.md:0
+msgid "Lists top keywords"
+msgstr "列出顶级关键字"
+
+#: ../../ai-assistant.md:0
+msgid "free text"
+msgstr "自由文本"
+
+#: ../../ai-assistant.md:0
+msgid "\"documentation\""
+msgstr "\"documentation\""
+
+#: ../../ai-assistant.md:0
+msgid "Keyword search"
+msgstr "关键字搜索"
+
+#: ../../ai-assistant.md:29
+msgid "Implementation"
+msgstr "实现"
+
+#: ../../ai-assistant.md:31
+msgid ""
+"The assistant is implemented entirely in client-side JavaScript, appended to"
+" `yacysearch.html`.  It consists of:"
+msgstr ""
+"该助手完全通过客户端 JavaScript 实现，并附加到 `yacysearch.html`。它由以下部"
+"分组成："
+
+#: ../../ai-assistant.md:34
+msgid ""
+"**Floating action button** (`#ai-fab`) — fixed position, bottom-right, "
+"`.condo` black (`#171717`)"
+msgstr "**浮动操作按钮** (`#ai-fab`) — 固定位置，右下角，`.condo` 黑色 (`#171717`)"
+
+#: ../../ai-assistant.md:36
+msgid ""
+"**Chat popup** (`#ai-popup`) — 380px wide modal with header, message area, "
+"and input"
+msgstr "**聊天弹出窗口** (`#ai-popup`) — 宽 380px 的模态窗口，包含标题、消息区域和输入框"
+
+#: ../../ai-assistant.md:38
+msgid "**Message parsing** — regex-based extraction of intents and parameters"
+msgstr "**消息解析** — 基于正则表达式的意图和参数提取"
+
+#: ../../ai-assistant.md:39
+msgid ""
+"**API calls** — fetches from `http://localhost:8787/api/directory` and "
+"`/api/sites` with appropriate filters"
+msgstr ""
+"**API 调用** — 从 `http://localhost:8787/api/directory` 和 `/api/sites` "
+"获取数据，并应用相应过滤器"
+
+#: ../../ai-assistant.md:41
+msgid ""
+"**Response formatting** — renders site cards with category chips and scores"
+msgstr "**响应格式化** — 渲染站点卡片，带有类别标签和得分"
+
+#: ../../ai-assistant.md:43
+msgid "i18n"
+msgstr "国际化"
+
+#: ../../ai-assistant.md:45
+msgid "The assistant UI supports all three languages (EN/JA/ZH):"
+msgstr "助手 UI 支持三种语言（EN/JA/ZH）："
+
+#: ../../ai-assistant.md:0
+msgid "Element"
+msgstr "元素"
+
+#: ../../ai-assistant.md:0
+msgid "EN"
+msgstr "EN"
+
+#: ../../ai-assistant.md:0
+msgid "JA"
+msgstr "JA"
+
+#: ../../ai-assistant.md:0
+msgid "ZH"
+msgstr "ZH"
+
+#: ../../ai-assistant.md:0
+msgid "Title"
+msgstr "标题"
+
+#: ../../ai-assistant.md:0
+msgid ".condo Assistant"
+msgstr ".condo Assistant"
+
+#: ../../ai-assistant.md:0
+msgid ".コンド アシスタント"
+msgstr ".コンド アシスタント"
+
+#: ../../ai-assistant.md:0
+msgid ".condo 助手"
+msgstr ".condo 助手"
+
+#: ../../ai-assistant.md:0
+msgid "Placeholder"
+msgstr "占位符"
+
+#: ../../ai-assistant.md:0
+msgid "Ask about sites..."
+msgstr "Ask about sites..."
+
+#: ../../ai-assistant.md:0
+msgid "サイトについて質問..."
+msgstr "サイトについて質問..."
+
+#: ../../ai-assistant.md:0
+msgid "询问站点..."
+msgstr "询问站点..."
+
+#: ../../ai-assistant.md:0
+msgid "Send"
+msgstr "Send"
+
+#: ../../ai-assistant.md:0
+msgid "送信"
+msgstr "送信"
+
+#: ../../ai-assistant.md:0
+msgid "发送"
+msgstr "发送"
+
+#: ../../ai-assistant.md:53
+msgid "The language follows the global `condo-lang` setting in localStorage."
+msgstr "语言遵循 localStorage 中的全局 `condo-lang` 设置。"
+
+#: ../../ai-assistant.md:55
+msgid "Styling"
+msgstr "样式"
+
+#: ../../ai-assistant.md:57
+msgid "The assistant uses `.condo`'s monochrome palette:"
+msgstr "助手使用 `.condo` 的单色调色板："
+
+#: ../../ai-assistant.md:59
+msgid "Header: `#171717` (near-black)"
+msgstr "标题：`#171717`（近黑）"
+
+#: ../../ai-assistant.md:60
+msgid "User messages: `#171717` background, white text"
+msgstr "用户消息：`#171717` 背景，白色文本"
+
+#: ../../ai-assistant.md:61
+msgid "Bot messages: `#f0f0f0` background, dark text"
+msgstr "机器人消息：`#f0f0f0` 背景，深色文本"
+
+#: ../../ai-assistant.md:62
+msgid "Category chips: same HSL color mapping as domain cards"
+msgstr "类别标签：与域名卡片相同的 HSL 颜色映射"
+
+#: ../../ai-assistant.md:63
+msgid "Border radius: 10px on popup, 16px on messages"
+msgstr "边框半径：弹出窗口 10px，消息 16px"
+
+#: ../../ai-assistant.md:65
+msgid "Files"
+msgstr "文件"
+
+#: ../../ai-assistant.md:0
+msgid "File"
+msgstr "文件"
+
+#: ../../ai-assistant.md:0
+msgid "Lines"
+msgstr "行数"
+
+#: ../../ai-assistant.md:0
+msgid "What"
+msgstr "内容"
+
+#: ../../ai-assistant.md:0
+msgid "`yacysearch.html`"
+msgstr "`yacysearch.html`"
+
+#: ../../ai-assistant.md:0
+msgid "~600-1065"
+msgstr "~600-1065"
+
+#: ../../ai-assistant.md:0
+msgid "CSS and JS for the popup, appended after the directory script"
+msgstr "弹出窗口的 CSS 和 JS，在目录脚本之后追加"
+
+#: ../../ai-assistant.md:71
+msgid "Adding New Intents"
+msgstr "添加新意图"
+
+#: ../../ai-assistant.md:73
+msgid ""
+"To add a new query pattern, edit the `parseIntent()` function in the AI "
+"script block of `yacysearch.html`.  Each intent returns an object with:"
+msgstr ""
+"要添加新的查询模式，请编辑 `yacysearch.html` 中 AI 脚本块的 `parseIntent()` "
+"函数。每个意图返回一个具有以下结构的对象："
+
+#: ../../ai-assistant.md:84
+msgid ""
+"The `handleIntent()` function then calls the appropriate API endpoint and "
+"formats the response as a chat message."
+msgstr "然后 `handleIntent()` 函数会调用相应的 API 端点，并将响应格式化为聊天消息。"

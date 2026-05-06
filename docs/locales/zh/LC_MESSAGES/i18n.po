@@ -1,0 +1,1820 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 12:15+0900\n"
+"PO-Revision-Date: 2026-03-30 15:49+0900\n"
+"Last-Translator: \n"
+"Language-Team: zh\n"
+"Language: zh\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../i18n.md:2
+msgid "Internationalization (i18n)"
+msgstr "国际化 (i18n)"
+
+#: ../../i18n.md:4
+msgid ""
+".condo provides full trilingual support (English, Japanese, and Chinese) at "
+"two levels: the user interface and search query expansion.  This page "
+"documents every UI string, every file that contains i18n code, and the "
+"procedure for adding a new language."
+msgstr ""
+".condo 在两个层面提供完整的三语支持（英语、日语和中文）：用户界面和搜索查询扩"
+"展。本页文档记录了每个 UI 字符串、每个包含 i18n 代码的文件，以及添加新语言的"
+"步骤。"
+
+#: ../../i18n.md:9
+msgid "UI Localization"
+msgstr "UI 本地化"
+
+#: ../../i18n.md:11
+msgid ""
+"All user-facing strings are stored in `locales.json` at the project root.  "
+"The file has three top-level keys --- `en`, `ja`, and `zh` --- each "
+"containing the same set of string keys."
+msgstr ""
+"所有面向用户的字符串存储在项目根目录的 `locales.json` 中。该文件有三个顶级键 "
+"--- `en`、`ja` 和 `zh` --- 每个包含相同的字符串键集合。"
+
+#: ../../i18n.md:15
+msgid "Locale File Structure"
+msgstr "语言文件结构"
+
+#: ../../i18n.md:40
+msgid "Complete String Reference"
+msgstr "完整字符串参考"
+
+#: ../../i18n.md:42
+msgid ""
+"The following table lists every key in `locales.json` with all three "
+"translations:"
+msgstr "下表列出了 `locales.json` 中的每个键及其三种翻译："
+
+#: ../../i18n.md:0
+msgid "Key"
+msgstr "键"
+
+#: ../../i18n.md:0
+msgid "EN"
+msgstr "EN"
+
+#: ../../i18n.md:0
+msgid "JA"
+msgstr "JA"
+
+#: ../../i18n.md:0
+msgid "ZH"
+msgstr "ZH"
+
+#: ../../i18n.md:0
+msgid "`app_name`"
+msgstr "`app_name`"
+
+#: ../../i18n.md:0
+msgid ".condo"
+msgstr ".condo"
+
+#: ../../i18n.md:0
+msgid ".コンド"
+msgstr ".コンド"
+
+#: ../../i18n.md:0
+msgid "`app_tagline`"
+msgstr "`app_tagline`"
+
+#: ../../i18n.md:0
+msgid "The Internet's Business Directory"
+msgstr "The Internet's Business Directory"
+
+#: ../../i18n.md:0
+msgid "ローカルウェブディレクトリ"
+msgstr "ローカルウェブディレクトリ"
+
+#: ../../i18n.md:0
+msgid "本地网站目录"
+msgstr "本地网站目录"
+
+#: ../../i18n.md:0
+msgid "`sites`"
+msgstr "`sites`"
+
+#: ../../i18n.md:0
+msgid "Sites"
+msgstr "Sites"
+
+#: ../../i18n.md:0
+msgid "サイト"
+msgstr "サイト"
+
+#: ../../i18n.md:0
+msgid "站点"
+msgstr "站点"
+
+#: ../../i18n.md:0
+msgid "`categories`"
+msgstr "`categories`"
+
+#: ../../i18n.md:0
+msgid "Categories"
+msgstr "Categories"
+
+#: ../../i18n.md:0
+msgid "カテゴリ"
+msgstr "カテゴリ"
+
+#: ../../i18n.md:0
+msgid "分类"
+msgstr "分类"
+
+#: ../../i18n.md:0
+msgid "`links`"
+msgstr "`links`"
+
+#: ../../i18n.md:0
+msgid "Links"
+msgstr "Links"
+
+#: ../../i18n.md:0
+msgid "リンク"
+msgstr "リンク"
+
+#: ../../i18n.md:0
+msgid "链接"
+msgstr "链接"
+
+#: ../../i18n.md:0
+msgid "`add_edit_site`"
+msgstr "`add_edit_site`"
+
+#: ../../i18n.md:0
+msgid "Add / Edit Site"
+msgstr "Add / Edit Site"
+
+#: ../../i18n.md:0
+msgid "サイトの追加・編集"
+msgstr "サイトの追加・編集"
+
+#: ../../i18n.md:0
+msgid "添加/编辑站点"
+msgstr "添加/编辑站点"
+
+#: ../../i18n.md:0
+msgid "`url`"
+msgstr "`url`"
+
+#: ../../i18n.md:0
+msgid "URL:"
+msgstr "URL:"
+
+#: ../../i18n.md:0
+msgid "网址:"
+msgstr "网址:"
+
+#: ../../i18n.md:0
+msgid "`title`"
+msgstr "`title`"
+
+#: ../../i18n.md:0
+msgid "Title:"
+msgstr "Title:"
+
+#: ../../i18n.md:0
+msgid "タイトル:"
+msgstr "タイトル:"
+
+#: ../../i18n.md:0
+msgid "标题:"
+msgstr "标题:"
+
+#: ../../i18n.md:0
+msgid "`priority`"
+msgstr "`priority`"
+
+#: ../../i18n.md:0
+msgid "Priority (1-10):"
+msgstr "Priority (1-10):"
+
+#: ../../i18n.md:0
+msgid "優先度 (1-10):"
+msgstr "優先度 (1-10):"
+
+#: ../../i18n.md:0
+msgid "优先级 (1-10):"
+msgstr "优先级 (1-10):"
+
+#: ../../i18n.md:0
+msgid "`keywords_label`"
+msgstr "`keywords_label`"
+
+#: ../../i18n.md:0
+msgid "Keywords (press Enter to add each one):"
+msgstr "Keywords (press Enter to add each one):"
+
+#: ../../i18n.md:0
+msgid "キーワード（Enterキーで追加）:"
+msgstr "キーワード（Enterキーで追加）:"
+
+#: ../../i18n.md:0
+msgid "关键词（按回车添加）:"
+msgstr "关键词（按回车添加）:"
+
+#: ../../i18n.md:0
+msgid "`keywords_head`"
+msgstr "`keywords_head`"
+
+#: ../../i18n.md:0
+msgid "Keywords"
+msgstr "Keywords"
+
+#: ../../i18n.md:0
+msgid "キーワード"
+msgstr "キーワード"
+
+#: ../../i18n.md:0
+msgid "关键词"
+msgstr "关键词"
+
+#: ../../i18n.md:0
+msgid "`save_site`"
+msgstr "`save_site`"
+
+#: ../../i18n.md:0
+msgid "Save Site"
+msgstr "Save Site"
+
+#: ../../i18n.md:0
+msgid "サイトを保存"
+msgstr "サイトを保存"
+
+#: ../../i18n.md:0
+msgid "保存站点"
+msgstr "保存站点"
+
+#: ../../i18n.md:0
+msgid "`clear`"
+msgstr "`clear`"
+
+#: ../../i18n.md:0
+msgid "Clear"
+msgstr "Clear"
+
+#: ../../i18n.md:0
+msgid "クリア"
+msgstr "クリア"
+
+#: ../../i18n.md:0
+msgid "清除"
+msgstr "清除"
+
+#: ../../i18n.md:0
+msgid "`crawl_all`"
+msgstr "`crawl_all`"
+
+#: ../../i18n.md:0
+msgid "Crawl All Sites"
+msgstr "Crawl All Sites"
+
+#: ../../i18n.md:0
+msgid "全サイトをクロール"
+msgstr "全サイトをクロール"
+
+#: ../../i18n.md:0
+msgid "爬取所有站点"
+msgstr "爬取所有站点"
+
+#: ../../i18n.md:0
+msgid "`export_csv`"
+msgstr "`export_csv`"
+
+#: ../../i18n.md:0
+msgid "Export CSV"
+msgstr "Export CSV"
+
+#: ../../i18n.md:0
+msgid "CSVエクスポート"
+msgstr "CSVエクスポート"
+
+#: ../../i18n.md:0
+msgid "导出CSV"
+msgstr "导出CSV"
+
+#: ../../i18n.md:0
+msgid "`import_csv`"
+msgstr "`import_csv`"
+
+#: ../../i18n.md:0
+msgid "Import CSV"
+msgstr "Import CSV"
+
+#: ../../i18n.md:0
+msgid "CSVインポート"
+msgstr "CSVインポート"
+
+#: ../../i18n.md:0
+msgid "导入CSV"
+msgstr "导入CSV"
+
+#: ../../i18n.md:0
+msgid "`all_sites`"
+msgstr "`all_sites`"
+
+#: ../../i18n.md:0
+msgid "All Sites"
+msgstr "All Sites"
+
+#: ../../i18n.md:0
+msgid "全サイト"
+msgstr "全サイト"
+
+#: ../../i18n.md:0
+msgid "所有站点"
+msgstr "所有站点"
+
+#: ../../i18n.md:0
+msgid "`actions`"
+msgstr "`actions`"
+
+#: ../../i18n.md:0
+msgid "Actions"
+msgstr "Actions"
+
+#: ../../i18n.md:0
+msgid "操作"
+msgstr "操作"
+
+#: ../../i18n.md:0
+msgid "`pri`"
+msgstr "`pri`"
+
+#: ../../i18n.md:0
+msgid "Pri"
+msgstr "Pri"
+
+#: ../../i18n.md:0
+msgid "優先"
+msgstr "優先"
+
+#: ../../i18n.md:0
+msgid "优先"
+msgstr "优先"
+
+#: ../../i18n.md:0
+msgid "`edit`"
+msgstr "`edit`"
+
+#: ../../i18n.md:0
+msgid "Edit"
+msgstr "Edit"
+
+#: ../../i18n.md:0
+msgid "編集"
+msgstr "編集"
+
+#: ../../i18n.md:0
+msgid "编辑"
+msgstr "编辑"
+
+#: ../../i18n.md:0
+msgid "`delete`"
+msgstr "`delete`"
+
+#: ../../i18n.md:0
+msgid "Del"
+msgstr "Del"
+
+#: ../../i18n.md:0
+msgid "削除"
+msgstr "削除"
+
+#: ../../i18n.md:0
+msgid "删除"
+msgstr "删除"
+
+#: ../../i18n.md:0
+msgid "`add_category`"
+msgstr "`add_category`"
+
+#: ../../i18n.md:0
+msgid "Add Category"
+msgstr "Add Category"
+
+#: ../../i18n.md:0
+msgid "カテゴリを追加"
+msgstr "カテゴリを追加"
+
+#: ../../i18n.md:0
+msgid "添加分类"
+msgstr "添加分类"
+
+#: ../../i18n.md:0
+msgid "`slug`"
+msgstr "`slug`"
+
+#: ../../i18n.md:0
+msgid "Slug"
+msgstr "Slug"
+
+#: ../../i18n.md:0
+msgid "スラッグ"
+msgstr "スラッグ"
+
+#: ../../i18n.md:0
+msgid "标识"
+msgstr "标识"
+
+#: ../../i18n.md:0
+msgid "`description`"
+msgstr "`description`"
+
+#: ../../i18n.md:0
+msgid "Description"
+msgstr "Description"
+
+#: ../../i18n.md:0
+msgid "説明"
+msgstr "説明"
+
+#: ../../i18n.md:0
+msgid "描述"
+msgstr "描述"
+
+#: ../../i18n.md:0
+msgid "`all_categories`"
+msgstr "`all_categories`"
+
+#: ../../i18n.md:0
+msgid "All Categories"
+msgstr "All Categories"
+
+#: ../../i18n.md:0
+msgid "全カテゴリ"
+msgstr "全カテゴリ"
+
+#: ../../i18n.md:0
+msgid "所有分类"
+msgstr "所有分类"
+
+#: ../../i18n.md:0
+msgid "`search`"
+msgstr "`search`"
+
+#: ../../i18n.md:0
+msgid "Search"
+msgstr "Search"
+
+#: ../../i18n.md:0
+msgid "検索"
+msgstr "検索"
+
+#: ../../i18n.md:0
+msgid "搜索"
+msgstr "搜索"
+
+#: ../../i18n.md:0
+msgid "`search_page`"
+msgstr "`search_page`"
+
+#: ../../i18n.md:0
+msgid "Search Page"
+msgstr "Search Page"
+
+#: ../../i18n.md:0
+msgid "検索ページ"
+msgstr "検索ページ"
+
+#: ../../i18n.md:0
+msgid "搜索页面"
+msgstr "搜索页面"
+
+#: ../../i18n.md:0
+msgid "`search_page_desc`"
+msgstr "`search_page_desc`"
+
+#: ../../i18n.md:0
+msgid "Main search page with domain directory"
+msgstr "Main search page with domain directory"
+
+#: ../../i18n.md:0
+msgid "ドメインディレクトリ付きメイン検索ページ"
+msgstr "ドメインディレクトリ付きメイン検索ページ"
+
+#: ../../i18n.md:0
+msgid "带域名目录的主搜索页面"
+msgstr "带域名目录的主搜索页面"
+
+#: ../../i18n.md:0
+msgid "`home_page`"
+msgstr "`home_page`"
+
+#: ../../i18n.md:0
+msgid "Home Page"
+msgstr "Home Page"
+
+#: ../../i18n.md:0
+msgid "ホームページ"
+msgstr "ホームページ"
+
+#: ../../i18n.md:0
+msgid "首页"
+msgstr "首页"
+
+#: ../../i18n.md:0
+msgid "`home_page_desc`"
+msgstr "`home_page_desc`"
+
+#: ../../i18n.md:0
+msgid "Home page with directory overview"
+msgstr "Home page with directory overview"
+
+#: ../../i18n.md:0
+msgid "ディレクトリ一覧付きホームページ"
+msgstr "ディレクトリ一覧付きホームページ"
+
+#: ../../i18n.md:0
+msgid "带目录概览的首页"
+msgstr "带目录概览的首页"
+
+#: ../../i18n.md:0
+msgid "`yacy_admin`"
+msgstr "`yacy_admin`"
+
+#: ../../i18n.md:0
+msgid "YaCy Admin"
+msgstr "YaCy Admin"
+
+#: ../../i18n.md:0
+msgid "YaCy管理"
+msgstr "YaCy管理"
+
+#: ../../i18n.md:0
+msgid "`link`"
+msgstr "`link`"
+
+#: ../../i18n.md:0
+msgid "Link"
+msgstr "Link"
+
+#: ../../i18n.md:0
+msgid "`crawler`"
+msgstr "`crawler`"
+
+#: ../../i18n.md:0
+msgid "Crawler"
+msgstr "Crawler"
+
+#: ../../i18n.md:0
+msgid "クローラー"
+msgstr "クローラー"
+
+#: ../../i18n.md:0
+msgid "爬虫"
+msgstr "爬虫"
+
+#: ../../i18n.md:0
+msgid "`start_crawl`"
+msgstr "`start_crawl`"
+
+#: ../../i18n.md:0
+msgid "Crawl sites, manage index, export data"
+msgstr "Crawl sites, manage index, export data"
+
+#: ../../i18n.md:0
+msgid "クロール開始、キュー管理"
+msgstr "クロール開始、キュー管理"
+
+#: ../../i18n.md:0
+msgid "爬取站点、管理索引、导出数据"
+msgstr "爬取站点、管理索引、导出数据"
+
+#: ../../i18n.md:0
+msgid "`yacy_status`"
+msgstr "`yacy_status`"
+
+#: ../../i18n.md:0
+msgid "Status"
+msgstr "Status"
+
+#: ../../i18n.md:0
+msgid "ステータス"
+msgstr "ステータス"
+
+#: ../../i18n.md:0
+msgid "状态"
+msgstr "状态"
+
+#: ../../i18n.md:0
+msgid "`server_status`"
+msgstr "`server_status`"
+
+#: ../../i18n.md:0
+msgid "Server status, memory, threads"
+msgstr "Server status, memory, threads"
+
+#: ../../i18n.md:0
+msgid "サーバーステータス、メモリ、スレッド"
+msgstr "サーバーステータス、メモリ、スレッド"
+
+#: ../../i18n.md:0
+msgid "服务器状态、内存、线程"
+msgstr "服务器状态、内存、线程"
+
+#: ../../i18n.md:0
+msgid "`index_browser`"
+msgstr "`index_browser`"
+
+#: ../../i18n.md:0
+msgid "Index Browser"
+msgstr "Index Browser"
+
+#: ../../i18n.md:0
+msgid "インデックスブラウザ"
+msgstr "インデックスブラウザ"
+
+#: ../../i18n.md:0
+msgid "索引浏览器"
+msgstr "索引浏览器"
+
+#: ../../i18n.md:0
+msgid "`browse_index`"
+msgstr "`browse_index`"
+
+#: ../../i18n.md:0
+msgid "Browse and inspect indexed documents"
+msgstr "Browse and inspect indexed documents"
+
+#: ../../i18n.md:0
+msgid "インデックスされたドキュメントの閲覧"
+msgstr "インデックスされたドキュメントの閲覧"
+
+#: ../../i18n.md:0
+msgid "浏览和检查已索引的文档"
+msgstr "浏览和检查已索引的文档"
+
+#: ../../i18n.md:0
+msgid "`performance`"
+msgstr "`performance`"
+
+#: ../../i18n.md:0
+msgid "Performance"
+msgstr "Performance"
+
+#: ../../i18n.md:0
+msgid "パフォーマンス"
+msgstr "パフォーマンス"
+
+#: ../../i18n.md:0
+msgid "性能"
+msgstr "性能"
+
+#: ../../i18n.md:0
+msgid "`thread_pool`"
+msgstr "`thread_pool`"
+
+#: ../../i18n.md:0
+msgid "Thread pool and queue settings"
+msgstr "Thread pool and queue settings"
+
+#: ../../i18n.md:0
+msgid "スレッドプールとキュー設定"
+msgstr "スレッドプールとキュー設定"
+
+#: ../../i18n.md:0
+msgid "线程池和队列设置"
+msgstr "线程池和队列设置"
+
+#: ../../i18n.md:0
+msgid "`docs`"
+msgstr "`docs`"
+
+#: ../../i18n.md:0
+msgid "Documentation"
+msgstr "Documentation"
+
+#: ../../i18n.md:0
+msgid "ドキュメント"
+msgstr "ドキュメント"
+
+#: ../../i18n.md:0
+msgid "文档"
+msgstr "文档"
+
+#: ../../i18n.md:0
+msgid "`local_docs`"
+msgstr "`local_docs`"
+
+#: ../../i18n.md:0
+msgid "Local documentation (scoring, categories, architecture)"
+msgstr "Local documentation (scoring, categories, architecture)"
+
+#: ../../i18n.md:0
+msgid "ローカルドキュメント（スコアリング、カテゴリ、アーキテクチャ）"
+msgstr "ローカルドキュメント（スコアリング、カテゴリ、アーキテクチャ）"
+
+#: ../../i18n.md:0
+msgid "本地文档（评分、分类、架构）"
+msgstr "本地文档（评分、分类、架构）"
+
+#: ../../i18n.md:0
+msgid "`no_results`"
+msgstr "`no_results`"
+
+#: ../../i18n.md:0
+msgid ""
+"No Results. You can also search directly from a keyword or category in the "
+"sidebar."
+msgstr ""
+"No Results. You can also search directly from a keyword or category in the "
+"sidebar."
+
+#: ../../i18n.md:0
+msgid ""
+"結果がありません。サイドバーのキーワードまたはカテゴリから直接検索できます。"
+msgstr ""
+"結果がありません。サイドバーのキーワードまたはカテゴリから直接検索できます。"
+
+#: ../../i18n.md:0
+msgid "没有结果。您也可以直接从侧边栏的关键词或分类中搜索。"
+msgstr "没有结果。您也可以直接从侧边栏的关键词或分类中搜索。"
+
+#: ../../i18n.md:0
+msgid "`pin`"
+msgstr "`pin`"
+
+#: ../../i18n.md:0
+msgid "Pin"
+msgstr "Pin"
+
+#: ../../i18n.md:0
+msgid "ピン留め"
+msgstr "ピン留め"
+
+#: ../../i18n.md:0
+msgid "固定"
+msgstr "固定"
+
+#: ../../i18n.md:0
+msgid "`unpin`"
+msgstr "`unpin`"
+
+#: ../../i18n.md:0
+msgid "Unpin"
+msgstr "Unpin"
+
+#: ../../i18n.md:0
+msgid "ピン解除"
+msgstr "ピン解除"
+
+#: ../../i18n.md:0
+msgid "取消固定"
+msgstr "取消固定"
+
+#: ../../i18n.md:0
+msgid "`best_match`"
+msgstr "`best_match`"
+
+#: ../../i18n.md:0
+msgid "Best Match"
+msgstr "Best Match"
+
+#: ../../i18n.md:0
+msgid "ベストマッチ"
+msgstr "ベストマッチ"
+
+#: ../../i18n.md:0
+msgid "最佳匹配"
+msgstr "最佳匹配"
+
+#: ../../i18n.md:0
+msgid "`clear_all`"
+msgstr "`clear_all`"
+
+#: ../../i18n.md:0
+msgid "Clear all"
+msgstr "Clear all"
+
+#: ../../i18n.md:0
+msgid "すべてクリア"
+msgstr "すべてクリア"
+
+#: ../../i18n.md:0
+msgid "清除全部"
+msgstr "清除全部"
+
+#: ../../i18n.md:0
+msgid "`admin`"
+msgstr "`admin`"
+
+#: ../../i18n.md:0
+msgid "Admin"
+msgstr "Admin"
+
+#: ../../i18n.md:0
+msgid "管理"
+msgstr "管理"
+
+#: ../../i18n.md:0
+msgid "`site_name_ph`"
+msgstr "`site_name_ph`"
+
+#: ../../i18n.md:0
+msgid "Site name"
+msgstr "Site name"
+
+#: ../../i18n.md:0
+msgid "サイト名"
+msgstr "サイト名"
+
+#: ../../i18n.md:0
+msgid "站点名称"
+msgstr "站点名称"
+
+#: ../../i18n.md:0
+msgid "`kw_ph`"
+msgstr "`kw_ph`"
+
+#: ../../i18n.md:0
+msgid "type keyword, press Enter..."
+msgstr "type keyword, press Enter..."
+
+#: ../../i18n.md:0
+msgid "キーワードを入力、Enter..."
+msgstr "キーワードを入力、Enter..."
+
+#: ../../i18n.md:0
+msgid "输入关键词，按回车..."
+msgstr "输入关键词，按回车..."
+
+#: ../../i18n.md:0
+msgid "`desc_ph`"
+msgstr "`desc_ph`"
+
+#: ../../i18n.md:0
+msgid "What this category contains"
+msgstr "What this category contains"
+
+#: ../../i18n.md:0
+msgid "このカテゴリの内容"
+msgstr "このカテゴリの内容"
+
+#: ../../i18n.md:0
+msgid "此分类包含的内容"
+msgstr "此分类包含的内容"
+
+#: ../../i18n.md:0
+msgid "`users_tab`"
+msgstr "`users_tab`"
+
+#: ../../i18n.md:0
+msgid "Users"
+msgstr "Users"
+
+#: ../../i18n.md:0
+msgid "ユーザー"
+msgstr "ユーザー"
+
+#: ../../i18n.md:0
+msgid "用户"
+msgstr "用户"
+
+#: ../../i18n.md:0
+msgid "`add_edit_user`"
+msgstr "`add_edit_user`"
+
+#: ../../i18n.md:0
+msgid "Add / Edit User"
+msgstr "Add / Edit User"
+
+#: ../../i18n.md:0
+msgid "ユーザーの追加・編集"
+msgstr "ユーザーの追加・編集"
+
+#: ../../i18n.md:0
+msgid "添加/编辑用户"
+msgstr "添加/编辑用户"
+
+#: ../../i18n.md:0
+msgid "`username`"
+msgstr "`username`"
+
+#: ../../i18n.md:0
+msgid "Username:"
+msgstr "Username:"
+
+#: ../../i18n.md:0
+msgid "ユーザー名:"
+msgstr "ユーザー名:"
+
+#: ../../i18n.md:0
+msgid "用户名:"
+msgstr "用户名:"
+
+#: ../../i18n.md:0
+msgid "`role`"
+msgstr "`role`"
+
+#: ../../i18n.md:0
+msgid "Role:"
+msgstr "Role:"
+
+#: ../../i18n.md:0
+msgid "ロール:"
+msgstr "ロール:"
+
+#: ../../i18n.md:0
+msgid "角色:"
+msgstr "角色:"
+
+#: ../../i18n.md:0
+msgid "`password`"
+msgstr "`password`"
+
+#: ../../i18n.md:0
+msgid "Password:"
+msgstr "Password:"
+
+#: ../../i18n.md:0
+msgid "パスワード:"
+msgstr "パスワード:"
+
+#: ../../i18n.md:0
+msgid "密码:"
+msgstr "密码:"
+
+#: ../../i18n.md:0
+msgid "`save_user`"
+msgstr "`save_user`"
+
+#: ../../i18n.md:0
+msgid "Save User"
+msgstr "Save User"
+
+#: ../../i18n.md:0
+msgid "ユーザーを保存"
+msgstr "ユーザーを保存"
+
+#: ../../i18n.md:0
+msgid "保存用户"
+msgstr "保存用户"
+
+#: ../../i18n.md:0
+msgid "`all_users`"
+msgstr "`all_users`"
+
+#: ../../i18n.md:0
+msgid "All Users"
+msgstr "All Users"
+
+#: ../../i18n.md:0
+msgid "全ユーザー"
+msgstr "全ユーザー"
+
+#: ../../i18n.md:0
+msgid "所有用户"
+msgstr "所有用户"
+
+#: ../../i18n.md:0
+msgid "`created`"
+msgstr "`created`"
+
+#: ../../i18n.md:0
+msgid "Created"
+msgstr "Created"
+
+#: ../../i18n.md:0
+msgid "作成日"
+msgstr "作成日"
+
+#: ../../i18n.md:0
+msgid "创建时间"
+msgstr "创建时间"
+
+#: ../../i18n.md:0
+msgid "`pw_ph`"
+msgstr "`pw_ph`"
+
+#: ../../i18n.md:0
+msgid "leave blank when editing to keep current"
+msgstr "leave blank when editing to keep current"
+
+#: ../../i18n.md:0
+msgid "編集時は空欄のまま（変更なし）"
+msgstr "編集時は空欄のまま（変更なし）"
+
+#: ../../i18n.md:0
+msgid "编辑时留空保持不变"
+msgstr "编辑时留空保持不变"
+
+#: ../../i18n.md:0
+msgid "`footer`"
+msgstr "`footer`"
+
+#: ../../i18n.md:0
+msgid ".condo — The Internet's Business Directory"
+msgstr ".condo — The Internet's Business Directory"
+
+#: ../../i18n.md:0
+msgid ".コンド — ローカルウェブディレクトリ"
+msgstr ".コンド — ローカルウェブディレクトリ"
+
+#: ../../i18n.md:0
+msgid ".condo — 本地网站目录"
+msgstr ".condo — 本地网站目录"
+
+#: ../../i18n.md:109
+msgid "How Language Selection Works"
+msgstr "语言选择的工作原理"
+
+#: ../../i18n.md:111
+msgid ""
+"On page load, the frontend checks `localStorage` for a `condo-lang` key."
+msgstr "页面加载时，前端检查 `localStorage` 中的 `condo-lang` 键。"
+
+#: ../../i18n.md:112
+msgid ""
+"If not set, it falls back to `navigator.language` --- if the browser "
+"language starts with `ja`, Japanese is used; otherwise English."
+msgstr ""
+"如果未设置，则回退到 `navigator.language` --- 如果浏览器语言以 `ja` 开头，则"
+"使用日语；否则使用英语。"
+
+#: ../../i18n.md:114
+msgid ""
+"The language toggle button (visible in the admin panel header, login page "
+"footer, search page navbar, and Sphinx docs footer) cycles through `en` -> "
+"`ja` -> `zh` -> `en` and persists the choice to `localStorage`."
+msgstr ""
+"语言切换按钮（在管理面板头部、登录页面底部、搜索页面导航栏和 Sphinx 文档底部"
+"可见）按 `en` -> `ja` -> `zh` -> `en` 循环，并将选择持久化到 `localStorage`。"
+
+#: ../../i18n.md:117
+msgid ""
+"All elements with a `data-i18n` attribute are updated with the corresponding "
+"string from the locale data.  Elements with `data-ph-i18n` have their "
+"`placeholder` attribute updated."
+msgstr ""
+"所有带有 `data-i18n` 属性的元素都会使用对应的语言字符串更新。带有 `data-ph-"
+"i18n` 属性的元素将更新其 `placeholder` 属性。"
+
+#: ../../i18n.md:121
+msgid "The Language Toggle Cycle"
+msgstr "语言切换循环"
+
+#: ../../i18n.md:123
+msgid ""
+"The toggle follows a fixed cycle defined in every JS file that implements it:"
+msgstr "切换按钮遵循实现它的每个 JS 文件中定义的固定循环："
+
+#: ../../i18n.md:131
+msgid "The button label updates to show the *next* language in the cycle:"
+msgstr "按钮标签会更新以显示循环中的*下一种*语言："
+
+#: ../../i18n.md:0
+msgid "Current Language"
+msgstr "当前语言"
+
+#: ../../i18n.md:0
+msgid "Button Shows"
+msgstr "按钮显示"
+
+#: ../../i18n.md:0
+msgid "Next Language"
+msgstr "下一语言"
+
+#: ../../i18n.md:0
+msgid "English"
+msgstr "英语"
+
+#: ../../i18n.md:0
+msgid "EN -> JA"
+msgstr "EN -> JA"
+
+#: ../../i18n.md:0
+msgid "Japanese"
+msgstr "日语"
+
+#: ../../i18n.md:0
+msgid "JA -> ZH"
+msgstr "JA -> ZH"
+
+#: ../../i18n.md:0
+msgid "Chinese"
+msgstr "中文"
+
+#: ../../i18n.md:0
+msgid "ZH -> EN"
+msgstr "ZH -> EN"
+
+#: ../../i18n.md:139
+msgid "Locale API"
+msgstr "语言 API"
+
+#: ../../i18n.md:141
+msgid ""
+"The `GET /api/locales` endpoint returns the full contents of `locales.json`. "
+"The admin panel fetches this once on load and caches it in memory.  The "
+"search page and login page use inline dictionaries instead (to avoid an "
+"extra network round-trip before the UI renders)."
+msgstr ""
+"`GET /api/locales` 端点返回 `locales.json` 的完整内容。管理面板在加载时获取一"
+"次并缓存在内存中。搜索页面和登录页面使用内联字典（以避免在 UI 渲染前进行额外"
+"的网络往返）。"
+
+#: ../../i18n.md:146
+msgid "Login Page i18n"
+msgstr "登录页面 i18n"
+
+#: ../../i18n.md:148
+msgid ""
+"The login page (`/login`) has its own inline locale dictionary rather than "
+"fetching from the API.  This avoids an extra network request before "
+"authentication.  It covers:"
+msgstr ""
+"登录页面 (`/login`) 有自己的内联语言字典，而非从 API 获取。这避免了身份验证之"
+"前的额外网络请求。它涵盖："
+
+#: ../../i18n.md:0
+msgid "Element"
+msgstr "元素"
+
+#: ../../i18n.md:0
+msgid "Logo"
+msgstr "Logo"
+
+#: ../../i18n.md:0
+msgid "Tagline"
+msgstr "标语"
+
+#: ../../i18n.md:0
+msgid "Username label"
+msgstr "用户名标签"
+
+#: ../../i18n.md:0
+msgid "Username"
+msgstr "Username"
+
+#: ../../i18n.md:0
+msgid "ユーザー名"
+msgstr "ユーザー名"
+
+#: ../../i18n.md:0
+msgid "用户名"
+msgstr "用户名"
+
+#: ../../i18n.md:0
+msgid "Password label"
+msgstr "密码标签"
+
+#: ../../i18n.md:0
+msgid "Password"
+msgstr "Password"
+
+#: ../../i18n.md:0
+msgid "パスワード"
+msgstr "パスワード"
+
+#: ../../i18n.md:0
+msgid "密码"
+msgstr "密码"
+
+#: ../../i18n.md:0
+msgid "Submit button"
+msgstr "提交按钮"
+
+#: ../../i18n.md:0
+msgid "Sign In"
+msgstr "Sign In"
+
+#: ../../i18n.md:0
+msgid "ログイン"
+msgstr "ログイン"
+
+#: ../../i18n.md:0
+msgid "登录"
+msgstr "登录"
+
+#: ../../i18n.md:0
+msgid "Toggle label"
+msgstr "切换标签"
+
+#: ../../i18n.md:0
+msgid "Error: required"
+msgstr "错误：必填"
+
+#: ../../i18n.md:0
+msgid "Username and password required"
+msgstr "Username and password required"
+
+#: ../../i18n.md:0
+msgid "ユーザー名とパスワードが必要です"
+msgstr "ユーザー名とパスワードが必要です"
+
+#: ../../i18n.md:0
+msgid "需要用户名和密码"
+msgstr "需要用户名和密码"
+
+#: ../../i18n.md:0
+msgid "Error: failed"
+msgstr "错误：失败"
+
+#: ../../i18n.md:0
+msgid "Login failed"
+msgstr "Login failed"
+
+#: ../../i18n.md:0
+msgid "ログインに失敗しました"
+msgstr "ログインに失敗しました"
+
+#: ../../i18n.md:0
+msgid "登录失败"
+msgstr "登录失败"
+
+#: ../../i18n.md:0
+msgid "Error: connection"
+msgstr "错误：连接"
+
+#: ../../i18n.md:0
+msgid "Connection error"
+msgstr "Connection error"
+
+#: ../../i18n.md:0
+msgid "接続エラー"
+msgstr "接続エラー"
+
+#: ../../i18n.md:0
+msgid "连接错误"
+msgstr "连接错误"
+
+#: ../../i18n.md:164
+msgid "Files Containing i18n Code"
+msgstr "包含 i18n 代码的文件"
+
+#: ../../i18n.md:166
+msgid ""
+"Every file that contains internationalization logic is listed below with a "
+"description of what it translates."
+msgstr "下面列出了每个包含国际化逻辑的文件及其翻译内容的描述。"
+
+#: ../../i18n.md:0
+msgid "File"
+msgstr "文件"
+
+#: ../../i18n.md:0
+msgid "What It Translates"
+msgstr "翻译内容"
+
+#: ../../i18n.md:0 ../../i18n.md:325
+msgid "`locales.json`"
+msgstr "`locales.json`"
+
+#: ../../i18n.md:0
+msgid "Master string file --- all UI strings in EN, JA, ZH"
+msgstr "主字符串文件 --- EN、JA、ZH 的所有 UI 字符串"
+
+#: ../../i18n.md:0
+msgid "`server.py` (admin panel HTML)"
+msgstr "`server.py`（管理面板 HTML）"
+
+#: ../../i18n.md:0
+msgid "Admin panel uses `data-i18n` attributes; fetches `/api/locales` on load"
+msgstr "管理面板使用 `data-i18n` 属性；加载时获取 `/api/locales`"
+
+#: ../../i18n.md:0
+msgid "`server.py` (login page HTML)"
+msgstr "`server.py`（登录页面 HTML）"
+
+#: ../../i18n.md:0
+msgid "Inline `L` dictionary for login-specific strings in EN, JA, ZH"
+msgstr "内联 `L` 字典，包含 EN、JA、ZH 的登录特定字符串"
+
+#: ../../i18n.md:0
+msgid "`yacysearch.html`"
+msgstr "`yacysearch.html`"
+
+#: ../../i18n.md:0
+msgid ""
+"Inline `I18N_MAP` for search UI: logo, pin/unpin, best match, no results, "
+"search button.  Also defines `_toggleLang()` and dispatches "
+"`condoLangChange` events"
+msgstr ""
+"内联 `I18N_MAP`，用于搜索 UI：logo、固定/取消固定、最佳匹配、无结果、搜索按"
+"钮。同时定义 `_toggleLang()` 并分发 `condoLangChange` 事件"
+
+#: ../../i18n.md:0
+msgid "`yacysearchtrailer.html`"
+msgstr "`yacysearchtrailer.html`"
+
+#: ../../i18n.md:0
+msgid ""
+"Inline `SB_I18N` for sidebar: \"Categories\", \"Keywords\", \"Clear all\".  "
+"Also uses `catTranslations`/`kwTranslations` caches from `/api/translate`"
+msgstr ""
+"内联 `SB_I18N`，用于侧边栏：\"分类\"、\"关键词\"、\"清除全部\"。同时使用来自 "
+"`/api/translate` 的 `catTranslations`/`kwTranslations` 缓存"
+
+#: ../../i18n.md:0
+msgid "`index.html`"
+msgstr "`index.html`"
+
+#: ../../i18n.md:0
+msgid "Does not have its own i18n (uses the simpleSearchHeader toggle)"
+msgstr "没有自己的 i18n（使用 simpleSearchHeader 的切换）"
+
+#: ../../i18n.md:0
+msgid "`condo-admin.html`"
+msgstr "`condo-admin.html`"
+
+#: ../../i18n.md:0
+msgid "Fetches `/api/locales` and applies to all `data-i18n` elements"
+msgstr "获取 `/api/locales` 并应用于所有 `data-i18n` 元素"
+
+#: ../../i18n.md:0
+msgid "`simpleSearchHeader.template`"
+msgstr "`simpleSearchHeader.template`"
+
+#: ../../i18n.md:0
+msgid ""
+"Contains the language toggle button; the `_toggleLang()` function is in "
+"`yacysearch.html`"
+msgstr "包含语言切换按钮；`_toggleLang()` 函数在 `yacysearch.html` 中"
+
+#: ../../i18n.md:0
+msgid "`docs/_templates/footer.html`"
+msgstr "`docs/_templates/footer.html`"
+
+#: ../../i18n.md:0
+msgid ""
+"Inline `T` dictionary for docs footer: admin/search/crawler links, sidebar "
+"captions (\"Guide\"/\"Reference\"), \"On this page\" TOC header, brand text"
+msgstr ""
+"内联 `T` 字典，用于文档底部：管理/搜索/爬虫链接、侧边栏标题（\"指南\"/\"参考"
+"\"）、\"本页内容\"目录标题、品牌文本"
+
+#: ../../i18n.md:181
+msgid "Search Query Translation"
+msgstr "搜索查询翻译"
+
+#: ../../i18n.md:183
+msgid ""
+"When a user enters a search query, each term is expanded with up to 3 "
+"translations from the JMdict EN/JA dictionary.  This allows searching in one "
+"language and finding results tagged in the other."
+msgstr ""
+"当用户输入搜索查询时，每个词项使用 JMdict EN/JA 字典扩展最多 3 个翻译。这允许"
+"使用一种语言搜索并找到以另一种语言标记的结果。"
+
+#: ../../i18n.md:187
+msgid "How Query Expansion Works"
+msgstr "查询扩展的工作原理"
+
+#: ../../i18n.md:197
+msgid ""
+"The AND logic applies to original terms, not translations.  If the user "
+"searches \"メール 管理\", a site must match at least one variant of \"メール"
+"\" AND at least one variant of \"管理\"."
+msgstr ""
+"AND 逻辑应用于原始词项而非翻译。如果用户搜索\"メール 管理\"，站点必须匹配"
+"\"メール\"的至少一个变体**且**匹配\"管理\"的至少一个变体。"
+
+#: ../../i18n.md:201
+msgid "JMdict Dictionary"
+msgstr "JMdict 字典"
+
+#: ../../i18n.md:203
+msgid ""
+"The translation dictionary is built from [JMdict](https://www.edrdg.org/wiki/"
+"index.php/JMdict-EDICT_Dictionary_Project) (EN↔JA) and CC-CEDICT (EN↔ZH)."
+msgstr ""
+"翻译字典基于 [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-"
+"EDICT_Dictionary_Project)（EN↔JA）和 CC-CEDICT（EN↔ZH）构建。"
+
+#: ../../i18n.md:207
+msgid "**Build process:**"
+msgstr "**构建过程：**"
+
+#: ../../i18n.md:214
+msgid "**Dictionary stats:**"
+msgstr "**字典统计：**"
+
+#: ../../i18n.md:216
+msgid "Approximately 1,050,000 word pairs total"
+msgstr "约 1,050,000 个词对总计"
+
+#: ../../i18n.md:217
+msgid "Approximately 200,000 high-frequency entries"
+msgstr "约 200,000 个高频词条"
+
+#: ../../i18n.md:218
+msgid "SQLite file size: ~50 MB"
+msgstr "SQLite 文件大小：约 50 MB"
+
+#: ../../i18n.md:220
+msgid "Translation Filtering"
+msgstr "翻译过滤"
+
+#: ../../i18n.md:222
+msgid ""
+"The `translate_term()` function in `server.py` applies several filters to "
+"produce useful translations:"
+msgstr ""
+"`server.py` 中的 `translate_term()` 函数应用多个过滤器以产生有用的翻译："
+
+#: ../../i18n.md:225
+msgid "Looks up the term in both directions (EN to JA and JA to EN)."
+msgstr "双向查找词项（EN 到 JA 和 JA 到 EN）。"
+
+#: ../../i18n.md:226
+msgid "Results are sorted by JMdict frequency (most common first)."
+msgstr "结果按 JMdict 频率排序（最常见的排在前面）。"
+
+#: ../../i18n.md:227
+msgid "Parenthetical notes are stripped (e.g. \"(tennis, etc.)\" is removed)."
+msgstr "去除括号注释（例如 \"(tennis, etc.)\" 会被移除）。"
+
+#: ../../i18n.md:228
+msgid "Multi-word results are split into individual words."
+msgstr "多词结果拆分为单独的词。"
+
+#: ../../i18n.md:229
+msgid "Single-character results are discarded."
+msgstr "单字符结果被丢弃。"
+
+#: ../../i18n.md:230
+msgid "Final results are sorted by length (shorter = more likely a core word)."
+msgstr "最终结果按长度排序（越短越可能是核心词）。"
+
+#: ../../i18n.md:232
+msgid "Translation API"
+msgstr "翻译 API"
+
+#: ../../i18n.md:234
+msgid "`GET /api/translate?q=term` returns translations for a single term:"
+msgstr "`GET /api/translate?q=term` 返回单个词条的翻译："
+
+#: ../../i18n.md:240
+msgid ""
+"This endpoint is used by the sidebar keyword translation feature and can be "
+"called directly for debugging."
+msgstr "此端点被侧边栏关键词翻译功能使用，也可直接调用用于调试。"
+
+#: ../../i18n.md:243
+msgid "Auto-Translation in sites.json"
+msgstr "sites.json 中的自动翻译"
+
+#: ../../i18n.md:245
+msgid ""
+"When a site or category is created through the admin panel, the server "
+"automatically translates its keywords and metadata using the JMdict "
+"dictionary. These translations are stored directly in `sites.json` for fast "
+"retrieval without repeated dictionary lookups."
+msgstr ""
+"当通过管理面板创建站点或分类时，服务器使用 JMdict 字典自动翻译其关键词和元数"
+"据。这些翻译直接存储在 `sites.json` 中，以便快速检索，无需重复进行字典查找。"
+
+#: ../../i18n.md:250
+msgid "Site Keyword Translations"
+msgstr "站点关键词翻译"
+
+#: ../../i18n.md:252
+msgid ""
+"When a site is added via `POST /api/sites/add`, the server iterates over "
+"each keyword and calls `translate_term()`.  The first non-ASCII result "
+"(i.e., a Japanese translation) is stored in a `keywords_ja` map:"
+msgstr ""
+"当通过 `POST /api/sites/add` 添加站点时，服务器遍历每个关键词并调用 "
+"`translate_term()`。第一个非 ASCII 结果（即日语翻译）存储在 `keywords_ja` 映"
+"射中："
+
+#: ../../i18n.md:270
+msgid ""
+"Not every keyword gets a translation --- only those where JMdict returns a "
+"result containing non-ASCII characters."
+msgstr ""
+"并非每个关键词都能获得翻译 --- 只有当 JMdict 返回包含非 ASCII 字符的结果时才"
+"会有。"
+
+#: ../../i18n.md:273
+msgid "Category Translations"
+msgstr "分类翻译"
+
+#: ../../i18n.md:275
+msgid ""
+"When a category is added via `POST /api/categories/add`, three things are "
+"auto-translated:"
+msgstr "当通过 `POST /api/categories/add` 添加分类时，有三项内容会被自动翻译："
+
+#: ../../i18n.md:278
+msgid ""
+"**`slug_ja`** --- the category slug is translated (e.g., `documentation` -> `"
+"文書化`)."
+msgstr "**`slug_ja`** --- 分类标识被翻译（例如 `documentation` -> `文書化`）。"
+
+#: ../../i18n.md:280
+msgid ""
+"**`description_ja`** --- the description is translated (best-effort; falls "
+"back to the English description if no translation is found)."
+msgstr ""
+"**`description_ja`** --- 描述被翻译（尽力而为；如果找不到翻译则回退到英文描"
+"述）。"
+
+#: ../../i18n.md:282
+msgid ""
+"**`keywords_ja`** --- each category keyword is translated, same as site "
+"keywords."
+msgstr "**`keywords_ja`** --- 每个分类关键词被翻译，与站点关键词相同。"
+
+#: ../../i18n.md:303
+msgid "How Translations Are Used"
+msgstr "翻译的使用方式"
+
+#: ../../i18n.md:305
+msgid "The stored translations serve two purposes:"
+msgstr "存储的翻译有两个用途："
+
+#: ../../i18n.md:307
+msgid ""
+"**Directory API response** --- `compute_directory()` collects all "
+"`keywords_ja` and `categories_ja` (slug translations) and includes them in "
+"the `/api/directory` response.  The search page JavaScript uses these to "
+"display translated keywords and category names when the language is set to "
+"Japanese."
+msgstr ""
+"**目录 API 响应** --- `compute_directory()` 收集所有 `keywords_ja` 和 "
+"`categories_ja`（标识翻译）并将其包含在 `/api/directory` 响应中。当语言设置为"
+"日语时，搜索页面的 JavaScript 使用这些来显示翻译后的关键词和分类名称。"
+
+#: ../../i18n.md:313
+msgid ""
+"**Sidebar rendering** --- the sidebar script also uses `catTranslations` and "
+"`kwTranslations` (fetched live from `/api/translate`) to show Japanese "
+"labels.  The stored `keywords_ja` in `sites.json` serves as a pre-computed "
+"cache that the directory script reads directly."
+msgstr ""
+"**侧边栏渲染** --- 侧边栏脚本也使用 `catTranslations` 和 `kwTranslations`"
+"（从 `/api/translate` 实时获取）来显示日语标签。`sites.json` 中存储的 "
+"`keywords_ja` 作为预计算的缓存，目录脚本可以直接读取。"
+
+#: ../../i18n.md:318
+msgid "Category and Keyword Translation"
+msgstr "分类和关键词翻译"
+
+#: ../../i18n.md:320
+msgid ""
+"Categories and keywords defined in `sites.json` are stored in their original "
+"language.  The query expansion mechanism handles cross-language matching "
+"automatically --- if a keyword is \"billing\" and the user searches \"課金"
+"\", the JMdict lookup bridges the gap."
+msgstr ""
+"`sites.json` 中定义的分类和关键词以其原始语言存储。查询扩展机制自动处理跨语言"
+"匹配 --- 如果关键词是 \"billing\" 而用户搜索 \"課金\"，JMdict 查找会桥接两者"
+"之间的差距。"
+
+#: ../../i18n.md:326
+msgid ""
+"For best multilingual coverage, define keywords in both English and Japanese "
+"where possible.  The automatic translation handles most common terms, but "
+"domain-specific jargon may not be in JMdict."
+msgstr ""
+"为了获得最佳的多语言覆盖率，请尽可能同时用英语和日语定义关键词。自动翻译处理"
+"了大多数常见术语，但特定领域的术语可能不在 JMdict 中。"
+
+#: ../../i18n.md:331
+msgid "Adding a New Language"
+msgstr "添加新语言"
+
+#: ../../i18n.md:333
+msgid ""
+"Adding a new language to .condo is straightforward.  The system is designed "
+"so that all language data is centralized in a small number of locations.  "
+"Here is the complete procedure, using Korean (ko) as an example."
+msgstr ""
+"向 .condo 添加新语言非常简单。系统设计为所有语言数据集中在少数位置。以下是完"
+"整的步骤，以韩语 (ko) 为例。"
+
+#: ../../i18n.md:337
+msgid "Step 1: Add the Language to locales.json"
+msgstr "步骤 1：将语言添加到 locales.json"
+
+#: ../../i18n.md:339
+msgid ""
+"Open `locales.json` and add a new top-level key with translations for every "
+"string.  Copy the `en` block as a starting point:"
+msgstr ""
+"打开 `locales.json` 并添加一个新的顶级键，包含每个字符串的翻译。复制 `en` 块"
+"作为起点："
+
+#: ../../i18n.md:358
+msgid "Every key that exists in `en` must also exist in `ko`."
+msgstr "`en` 中存在的每个键也必须在 `ko` 中存在。"
+
+#: ../../i18n.md:360
+msgid "Step 2: Add the Language to the Toggle Cycle"
+msgstr "步骤 2：将语言添加到切换循环"
+
+#: ../../i18n.md:362
+msgid ""
+"Four files contain the `langs` array that defines the toggle cycle.  In each "
+"one, add `'ko'` to the array:"
+msgstr ""
+"有四个文件包含定义切换循环的 `langs` 数组。在每个文件中，将 `'ko'` 添加到数组"
+"中："
+
+#: ../../i18n.md:365
+msgid "**`server.py` --- login page inline script:**"
+msgstr "**`server.py` --- 登录页面内联脚本：**"
+
+#: ../../i18n.md:374
+msgid ""
+"Also add a `ko` entry to the `L` dictionary in the login page with "
+"translated login strings."
+msgstr "还要在登录页面的 `L` 字典中添加带有翻译登录字符串的 `ko` 条目。"
+
+#: ../../i18n.md:377
+msgid "**`yacysearch.html` --- i18n script block:**"
+msgstr "**`yacysearch.html` --- i18n 脚本块：**"
+
+#: ../../i18n.md:386
+msgid ""
+"Also add a `ko` entry to the `I18N_MAP` object with translations for logo, "
+"pin/unpin, best_match, no_results, and search."
+msgstr ""
+"还要在 `I18N_MAP` 对象中添加 `ko` 条目，包含 logo、固定/取消固定、"
+"best_match、no_results 和 search 的翻译。"
+
+#: ../../i18n.md:389
+msgid "**`docs/_templates/footer.html` --- docs footer script:**"
+msgstr "**`docs/_templates/footer.html` --- 文档底部脚本：**"
+
+#: ../../i18n.md:398
+msgid ""
+"Also add a `ko` entry to the `T` dictionary with translations for admin, "
+"search, crawl, guide, reference, and \"On this page\"."
+msgstr ""
+"还要在 `T` 字典中添加 `ko` 条目，包含 admin、search、crawl、guide、reference "
+"和 \"On this page\" 的翻译。"
+
+#: ../../i18n.md:401
+msgid "**`yacysearchtrailer.html` --- sidebar script:**"
+msgstr "**`yacysearchtrailer.html` --- 侧边栏脚本：**"
+
+#: ../../i18n.md:403
+msgid ""
+"No toggle array here (the sidebar does not have its own toggle button), but "
+"add a `ko` entry to the `SB_I18N` object:"
+msgstr ""
+"这里没有切换数组（侧边栏没有自己的切换按钮），但要在 `SB_I18N` 对象中添加 "
+"`ko` 条目："
+
+#: ../../i18n.md:415
+msgid "Step 3: Update the Language Button Labels"
+msgstr "步骤 3：更新语言按钮标签"
+
+#: ../../i18n.md:417
+msgid ""
+"Each toggle button shows the *next* language in the cycle.  Update the label "
+"mappings in the same files:"
+msgstr "每个切换按钮显示循环中的*下一种*语言。在相同文件中更新标签映射："
+
+#: ../../i18n.md:431
+msgid "Summary"
+msgstr "总结"
+
+#: ../../i18n.md:433
+msgid "That is the complete procedure.  The three steps are:"
+msgstr "以上就是完整步骤。三个步骤分别是："
+
+#: ../../i18n.md:435
+msgid "**`locales.json`** --- add the new language block (all ~60 string keys)"
+msgstr "**`locales.json`** --- 添加新语言块（全部约 60 个字符串键）"
+
+#: ../../i18n.md:436
+msgid ""
+"**Toggle arrays** --- add the language code to the `langs` array in 3 JS "
+"files"
+msgstr "**切换数组** --- 在 3 个 JS 文件中将语言代码添加到 `langs` 数组"
+
+#: ../../i18n.md:437
+msgid ""
+"**Sidebar strings** --- add the language to `SB_I18N` in "
+"`yacysearchtrailer.html`"
+msgstr ""
+"**侧边栏字符串** --- 在 `yacysearchtrailer.html` 的 `SB_I18N` 中添加该语言"
+
+#: ../../i18n.md:439
+msgid ""
+"No Python code changes are needed.  No database migrations.  No build steps "
+"(beyond the optional Sphinx rebuild for documentation).  The admin panel, "
+"login page, search page, sidebar, and documentation footer will all pick up "
+"the new language immediately."
+msgstr ""
+"无需修改 Python 代码。无需数据库迁移。无需构建步骤（除了可选的文档 Sphinx 重"
+"建）。管理面板、登录页面、搜索页面、侧边栏和文档底部都会立即识别新语言。"
+
+#: ../../i18n.md:444
+msgid "Sphinx Documentation i18n"
+msgstr "Sphinx 文档 i18n"
+
+#: ../../i18n.md:446
+msgid ""
+"The Sphinx documentation site (served at `/docs`) has its own lightweight "
+"i18n layer implemented in the custom footer template (`docs/_templates/"
+"footer.html`).  It translates:"
+msgstr ""
+"Sphinx 文档站点（提供在 `/docs`）有自己的轻量级 i18n 层，实现在自定义底部模"
+"板 (`docs/_templates/footer.html`) 中。它翻译："
+
+#: ../../i18n.md:450
+msgid "Footer link labels (\"Admin Panel\", \"Search\", \"Crawler\")"
+msgstr "底部链接标签（\"管理面板\"、\"搜索\"、\"爬虫\"）"
+
+#: ../../i18n.md:451
+msgid "Sidebar section captions (\"Guide\", \"Reference\")"
+msgstr "侧边栏章节标题（\"指南\"、\"参考\"）"
+
+#: ../../i18n.md:452
+msgid "The \"On this page\" table-of-contents header"
+msgstr "\"本页内容\"目录标题"
+
+#: ../../i18n.md:453
+msgid "The sidebar brand text (`.condo` / `.コンド`)"
+msgstr "侧边栏品牌文本（`.condo` / `.コンド`）"
+
+#: ../../i18n.md:455
+msgid ""
+"This uses the same `localStorage('condo-lang')` key as the rest of the "
+"application, so switching the language on any page is reflected everywhere."
+msgstr ""
+"这使用与应用程序其他部分相同的 `localStorage('condo-lang')` 键，因此在任何页"
+"面上切换语言都会在所有地方反映。"
+
+#: ../../i18n.md:458
+msgid "Dependencies"
+msgstr "依赖"
+
+#: ../../i18n.md:325
+msgid "Component"
+msgstr "组件"
+
+#: ../../i18n.md:325
+msgid "Source"
+msgstr "来源"
+
+#: ../../i18n.md:325
+msgid "Size"
+msgstr "大小"
+
+#: ../../i18n.md:325
+msgid "`dictionary.db`"
+msgstr "`dictionary.db`"
+
+#: ../../i18n.md:325
+msgid "Built from JMdict_e.gz"
+msgstr "从 JMdict_e.gz 构建"
+
+#: ../../i18n.md:325
+msgid "~50MB"
+msgstr "约 50MB"
+
+#: ../../i18n.md:325
+msgid "`JMdict_e.gz`"
+msgstr "`JMdict_e.gz`"
+
+#: ../../i18n.md:325
+msgid "ftp.edrdg.org"
+msgstr "ftp.edrdg.org"
+
+#: ../../i18n.md:325
+msgid "~10MB (download)"
+msgstr "约 10MB（下载）"
+
+#: ../../i18n.md:325
+msgid "Manual"
+msgstr "手动维护"
+
+#: ../../i18n.md:325
+msgid "<5KB"
+msgstr "<5KB"
+
+#: ../../i18n.md:325
+msgid "`build_dict.py`"
+msgstr "`build_dict.py`"
+
+#: ../../i18n.md:325
+msgid "Local script"
+msgstr "本地脚本"
+
+#: ../../i18n.md:325
+msgid "~3KB"
+msgstr "约 3KB"
+
+#: ../../i18n.md:467
+msgid ""
+"No external Python packages are required --- the dictionary uses only "
+"`sqlite3` (stdlib) and the build script uses `xml.etree.ElementTree` "
+"(stdlib)."
+msgstr ""
+"无需外部 Python 包 --- 字典仅使用 `sqlite3`（标准库），构建脚本使用 "
+"`xml.etree.ElementTree`（标准库）。"

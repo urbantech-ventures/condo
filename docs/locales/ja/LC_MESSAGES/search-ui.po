@@ -1,0 +1,387 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 12:15+0900\n"
+"PO-Revision-Date: 2026-03-30 15:49+0900\n"
+"Last-Translator: \n"
+"Language-Team: ja\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../search-ui.md:2
+msgid "Search Interface"
+msgstr "検索インターフェース"
+
+#: ../../search-ui.md:4
+msgid ""
+"The search interface runs at `http://localhost:8090`.  It is YaCy's built-in "
+"web UI with custom JavaScript and CSS injected into three files."
+msgstr ""
+"検索インターフェースは `http://localhost:8090` で動作します。これは YaCy "
+"組み込みの Web UI で、3 つのファイルにカスタムの JavaScript と CSS が注入"
+"されています。"
+
+#: ../../search-ui.md:7
+msgid "Domain Cards"
+msgstr "ドメインカード"
+
+#: ../../search-ui.md:9
+msgid ""
+"Instead of showing individual page results, the search page displays "
+"**domain cards**.  Each card represents one hostname and shows:"
+msgstr ""
+"検索ページは、個別のページ結果を表示するのではなく **ドメインカード** を表示"
+"します。各カードは 1 つのホスト名を表し、次の項目を表示します:"
+
+#: ../../search-ui.md:12
+msgid "**Title and hostname** --- linked to the site's URL."
+msgstr "**タイトルとホスト名** --- サイトの URL にリンクされています。"
+
+#: ../../search-ui.md:13
+msgid ""
+"**Category chips** --- colored badges for each category the site scores in. "
+"Colors follow a red-to-green gradient based on the score (0 = red, 5 = "
+"yellow, 10 = green)."
+msgstr ""
+"**カテゴリチップ** --- サイトがスコアを獲得している各カテゴリの色付きバッジ。"
+"色はスコアに基づき赤から緑へのグラデーションになります (0 = 赤、5 = 黄色、"
+"10 = 緑)。"
+
+#: ../../search-ui.md:16
+msgid "**Keywords** --- small tags showing the site's keywords (up to 15)."
+msgstr "**キーワード** --- サイトのキーワードを表す小さなタグ (最大 15 個)。"
+
+#: ../../search-ui.md:17
+msgid "**Pin button** --- pins the site for comparison."
+msgstr "**ピンボタン** --- 比較用にサイトをピン留めします。"
+
+#: ../../search-ui.md:19
+msgid ""
+"When a search query is entered, the domain cards are filtered to show only "
+"sites that match ALL query terms (AND logic).  Sites are sorted by query "
+"relevance score."
+msgstr ""
+"検索クエリが入力されると、ドメインカードはクエリ語のすべてに一致するサイト"
+"のみを表示するようにフィルタリングされます (AND ロジック)。サイトはクエリの"
+"関連度スコアでソートされます。"
+
+#: ../../search-ui.md:23
+msgid "Sidebar Filters"
+msgstr "サイドバーのフィルタ"
+
+#: ../../search-ui.md:25
+msgid "The left sidebar (`yacysearchtrailer.html`) provides two filter modes:"
+msgstr ""
+"左側のサイドバー (`yacysearchtrailer.html`) には 2 つのフィルタモードがあり"
+"ます:"
+
+#: ../../search-ui.md:27
+msgid "Categories"
+msgstr "カテゴリ"
+
+#: ../../search-ui.md:29
+msgid ""
+"Lists all categories from the .condo admin panel.  Click to toggle.  "
+"Multiple selections use AND logic --- only sites belonging to ALL selected "
+"categories appear.  A count badge shows how many categories are active."
+msgstr ""
+".condo 管理パネルのすべてのカテゴリが表示されます。クリックで切り替えられ"
+"ます。複数選択は AND ロジックです。選択したすべてのカテゴリに属するサイト"
+"のみが表示されます。カウントバッジが、有効になっているカテゴリの数を示します。"
+
+#: ../../search-ui.md:33
+msgid "Keywords"
+msgstr "キーワード"
+
+#: ../../search-ui.md:35
+msgid ""
+"Lists all keywords across sites and categories, sorted by frequency.  Click "
+"to toggle.  Multiple selections use AND logic.  Keywords are sent as a space-"
+"separated query to the `/api/directory` endpoint."
+msgstr ""
+"サイトとカテゴリ全体のすべてのキーワードを頻度順に一覧表示します。クリック"
+"で切り替えられます。複数選択は AND ロジックです。キーワードはスペース区切り"
+"のクエリとして `/api/directory` エンドポイントに送信されます。"
+
+#: ../../search-ui.md:39
+msgid "Both sections have a \"Clear all\" link to reset the selection."
+msgstr "どちらのセクションにも、選択をリセットする「Clear all」リンクがあります。"
+
+#: ../../search-ui.md:41
+msgid "Pin & Compare"
+msgstr "ピン留めと比較"
+
+#: ../../search-ui.md:43
+msgid ""
+"Clicking \"Pin\" on a domain card pins it for comparison.  Multiple sites "
+"can be pinned simultaneously."
+msgstr ""
+"ドメインカードの「Pin」をクリックすると、そのサイトが比較用にピン留めされ"
+"ます。複数のサイトを同時にピン留めできます。"
+
+#: ../../search-ui.md:46
+msgid "When one or more sites are pinned:"
+msgstr "1 つ以上のサイトがピン留めされているとき:"
+
+#: ../../search-ui.md:48
+msgid "Pinned cards appear at the top with a blue highlight."
+msgstr "ピン留めされたカードは青いハイライト付きで上部に表示されます。"
+
+#: ../../search-ui.md:49
+msgid ""
+"Non-pinned cards show **per-pin match percentages** --- individual badges "
+"for each pinned site showing the similarity score."
+msgstr ""
+"ピン留めされていないカードには、**ピンごとのマッチ率** が表示されます。各"
+"ピン留めサイトに対する類似度スコアを示す個別のバッジです。"
+
+#: ../../search-ui.md:51
+msgid ""
+"The **top 3 best matches** (by average similarity across all pins) get a "
+"green \"#1 Best Match\" / \"#2 Best Match\" / \"#3 Best Match\" badge."
+msgstr ""
+"全ピンに対する平均類似度で **上位 3 件のベストマッチ** には、緑色の"
+"「#1 Best Match」「#2 Best Match」「#3 Best Match」バッジが付きます。"
+
+#: ../../search-ui.md:53
+msgid "Non-pinned cards are sorted by match percentage (highest first)."
+msgstr "ピン留めされていないカードは、マッチ率の高い順にソートされます。"
+
+#: ../../search-ui.md:55
+msgid "Clicking \"Unpin\" removes a site from the comparison."
+msgstr "「Unpin」をクリックすると、そのサイトが比較から削除されます。"
+
+#: ../../search-ui.md:57
+msgid "How Filtering Works"
+msgstr "フィルタリングの仕組み"
+
+#: ../../search-ui.md:59
+msgid "The JavaScript in `yacysearch.html` maintains a `currentFilter` object:"
+msgstr "`yacysearch.html` の JavaScript は `currentFilter` オブジェクトを保持します:"
+
+#: ../../search-ui.md:69
+msgid "On every filter change, the JS calls:"
+msgstr "フィルタが変更されるたびに、JS は次を呼び出します:"
+
+#: ../../search-ui.md:75
+msgid ""
+"The admin API computes the filtered, scored, pinned directory and returns "
+"JSON. The JS replaces the `#dir-results` container with rendered domain "
+"cards."
+msgstr ""
+"管理 API はフィルタリング、スコアリング、ピン留めを反映したディレクトリを計算"
+"し、JSON を返します。JS は `#dir-results` コンテナをレンダリング済みのドメイ"
+"ンカードで置き換えます。"
+
+#: ../../search-ui.md:78
+msgid "Home Page Directory"
+msgstr "ホームページのディレクトリ"
+
+#: ../../search-ui.md:80
+msgid ""
+"The home page (`index.html`) shows the same domain card layout but without "
+"search filtering.  It displays all registered sites sorted by rating, with "
+"full pin/compare support.  Category buttons above the directory trigger "
+"searches by submitting the category's keywords to the search form."
+msgstr ""
+"ホームページ (`index.html`) は同じドメインカードのレイアウトを表示しますが、"
+"検索フィルタリングは行いません。登録済みのすべてのサイトを評価順に表示し、"
+"ピン留め / 比較機能を完全にサポートします。ディレクトリの上にあるカテゴリ"
+"ボタンは、そのカテゴリのキーワードを検索フォームに送信することで検索を実行"
+"します。"
+
+#: ../../search-ui.md:85
+msgid "Language Toggle"
+msgstr "言語切り替え"
+
+#: ../../search-ui.md:87
+msgid ""
+"A language toggle button appears in the top-right corner of the navigation "
+"bar on every search page.  It cycles through English, Japanese, and Chinese:"
+msgstr ""
+"言語切り替えボタンは、すべての検索ページのナビゲーションバー右上に表示され"
+"ます。ボタンは英語、日本語、中国語を順番に切り替えます:"
+
+#: ../../search-ui.md:0
+msgid "Click"
+msgstr "クリック"
+
+#: ../../search-ui.md:0
+msgid "Transitions From"
+msgstr "遷移元"
+
+#: ../../search-ui.md:0
+msgid "To"
+msgstr "遷移先"
+
+#: ../../search-ui.md:0
+msgid "1st"
+msgstr "1 回目"
+
+#: ../../search-ui.md:0
+msgid "English"
+msgstr "英語"
+
+#: ../../search-ui.md:0
+msgid "Japanese"
+msgstr "日本語"
+
+#: ../../search-ui.md:0
+msgid "2nd"
+msgstr "2 回目"
+
+#: ../../search-ui.md:0
+msgid "Chinese"
+msgstr "中国語"
+
+#: ../../search-ui.md:0
+msgid "3rd"
+msgstr "3 回目"
+
+#: ../../search-ui.md:96
+msgid ""
+"When the language changes, the following elements are updated in real time "
+"(no page reload):"
+msgstr ""
+"言語が変更されると、次の要素がページの再読み込みなしにリアルタイムで更新さ"
+"れます:"
+
+#: ../../search-ui.md:99
+msgid "The `.condo` logo text (becomes `.コンド` in Japanese)"
+msgstr "`.condo` のロゴテキスト (日本語では `.コンド` になります)"
+
+#: ../../search-ui.md:100
+msgid "The search button label"
+msgstr "検索ボタンのラベル"
+
+#: ../../search-ui.md:101
+msgid "Pin / Unpin button labels on all domain cards"
+msgstr "すべてのドメインカード上の Pin / Unpin ボタンのラベル"
+
+#: ../../search-ui.md:102
+msgid "\"Best Match\" badge text"
+msgstr "「Best Match」バッジのテキスト"
+
+#: ../../search-ui.md:103
+msgid "\"No Results\" message text"
+msgstr "「No Results」メッセージのテキスト"
+
+#: ../../search-ui.md:104
+msgid "Sidebar section headers (\"Categories\" / \"Keywords\")"
+msgstr "サイドバーのセクションヘッダー (「Categories」/「Keywords」)"
+
+#: ../../search-ui.md:105
+msgid ""
+"Sidebar category names (using cached translations from `/api/translate`)"
+msgstr ""
+"サイドバーのカテゴリ名 (`/api/translate` からキャッシュした翻訳を使用)"
+
+#: ../../search-ui.md:106
+msgid ""
+"Sidebar keyword labels (using cached translations from `/api/translate`)"
+msgstr ""
+"サイドバーのキーワードラベル (`/api/translate` からキャッシュした翻訳を使用)"
+
+#: ../../search-ui.md:107
+msgid "Sidebar \"Clear all\" links"
+msgstr "サイドバーの「Clear all」リンク"
+
+#: ../../search-ui.md:109
+msgid ""
+"The current language is persisted in `localStorage` under the key `condo-"
+"lang`, so it survives page reloads and navigation between pages."
+msgstr ""
+"現在の言語は `localStorage` のキー `condo-lang` に永続化されるため、ページの"
+"再読み込みやページ間のナビゲーションでも維持されます。"
+
+#: ../../search-ui.md:112
+msgid "Data Flow"
+msgstr "データフロー"
+
+#: ../../search-ui.md:114
+msgid "The complete data flow for a search query:"
+msgstr "検索クエリの完全なデータフロー:"
+
+#: ../../search-ui.md:131
+msgid ""
+"When sidebar filters are active, the flow adds category and keyword "
+"parameters:"
+msgstr ""
+"サイドバーフィルタが有効な場合、フローにカテゴリとキーワードのパラメータが"
+"追加されます:"
+
+#: ../../search-ui.md:137
+msgid "Cross-Origin Architecture"
+msgstr "クロスオリジンアーキテクチャ"
+
+#: ../../search-ui.md:139
+msgid ""
+"The search UI runs on port 8090 (YaCy) but fetches data from port 8787 "
+"(.condo console).  This creates a cross-origin request situation.  "
+"The .condo console handles this by:"
+msgstr ""
+"検索 UI はポート 8090 (YaCy) で動作しますが、データはポート 8787 (.condo "
+"コンソール) から取得します。これによりクロスオリジンリクエストの状況が発生"
+"します。.condo コンソールは次の方法でこれに対処します:"
+
+#: ../../search-ui.md:143
+msgid "Checking the `Origin` header on each request."
+msgstr "各リクエストで `Origin` ヘッダーをチェックします。"
+
+#: ../../search-ui.md:144
+msgid ""
+"Setting `Access-Control-Allow-Origin` to the requesting origin if it is "
+"`localhost:NNNN`, an RFC1918 LAN IP, or listed in `CONDO_ALLOWED_ORIGINS`."
+msgstr ""
+"リクエスト元のオリジンが `localhost:NNNN`、RFC1918 の LAN IP、または "
+"`CONDO_ALLOWED_ORIGINS` に含まれている場合、`Access-Control-Allow-Origin` を"
+"そのオリジンに設定します。"
+
+#: ../../search-ui.md:146
+msgid ""
+"Setting `Access-Control-Allow-Credentials: true` to allow session cookies."
+msgstr ""
+"セッションクッキーを許可するために `Access-Control-Allow-Credentials: true` "
+"を設定します。"
+
+#: ../../search-ui.md:147
+msgid ""
+"Responding to `OPTIONS` preflight requests with the appropriate CORS headers."
+msgstr ""
+"`OPTIONS` プリフライトリクエストに対して、適切な CORS ヘッダーで応答します。"
+
+#: ../../search-ui.md:149
+msgid ""
+"This means the injected JavaScript in YaCy's pages can fetch from the .condo "
+"API with credentials (for admin-only features) without browser CORS errors, "
+"and a native client running on the LAN gets the same treatment without any "
+"extra config."
+msgstr ""
+"これにより、YaCy のページに注入された JavaScript は、ブラウザの CORS エラー"
+"なしに認証情報付き (管理者専用機能向け) で .condo API からデータを取得でき"
+"ます。LAN 上で動作するネイティブクライアントも追加の設定なしで同じ扱いを"
+"受けます。"
+
+#: ../../search-ui.md:154
+msgid "URL hook: `?show=h1,h2,...`"
+msgstr "URL フック: `?show=h1,h2,...`"
+
+#: ../../search-ui.md:156
+msgid ""
+"`yacysearch.html` also accepts a `show` query parameter. When present, the "
+"JavaScript filters the directory response to only those hostnames, clears "
+"the search input, and shows a \"Showing N matched sites --- Show all sites\" "
+"banner. The .condo terminal links to `http://localhost:8090/yacysearch.html?"
+"show=...` to deep-link curated subsets. See [YaCy Configuration → URL Hook]"
+"(yacy-config.md)."
+msgstr ""
+"`yacysearch.html` は `show` クエリパラメータも受け付けます。指定された場合、"
+"JavaScript はディレクトリレスポンスを指定されたホスト名のみにフィルタリング"
+"し、検索入力をクリアし、「Showing N matched sites --- Show all sites」バナー"
+"を表示します。.condo ターミナルは、キュレーションされたサブセットへディープ"
+"リンクするために `http://localhost:8090/yacysearch.html?show=...` にリンク"
+"します。詳細は [YaCy 設定 → URL フック](yacy-config.md) を参照してください。"

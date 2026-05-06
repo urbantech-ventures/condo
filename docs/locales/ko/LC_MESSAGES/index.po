@@ -1,0 +1,571 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 12:15+0900\n"
+"PO-Revision-Date: 2026-04-14 12:00+0900\n"
+"Last-Translator: \n"
+"Language-Team: ko\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../index.md:151
+msgid "Guide"
+msgstr "가이드"
+
+#: ../../index.md:171
+msgid "Reference"
+msgstr "레퍼런스"
+
+#: ../../index.md:5
+msgid ".condo"
+msgstr ".condo"
+
+#: ../../index.md:7
+msgid ""
+".condo is a local-first business directory, search engine, and finance "
+"terminal. It runs entirely on your own machine: a Python admin/API server on "
+"port 8787 and a YaCy P2P search node on port 8090. Nothing is shipped with "
+"API keys, user accounts, or test data --- the source tree includes only "
+"three Wikipedia seed sites and twelve seed categories, just enough to "
+"exercise the pipeline."
+msgstr ""
+".condo는 로컬 우선 비즈니스 디렉토리, 검색 엔진 및 금융 터미널입니다. 사용자의 머신에서 "
+"전적으로 실행됩니다: 포트 8787의 Python 관리/API 서버와 포트 8090의 YaCy P2P 검색 노드. "
+"API 키, 사용자 계정 또는 테스트 데이터와 함께 제공되는 것은 없습니다 --- 소스 트리에는 "
+"세 개의 Wikipedia 시드 사이트와 열두 개의 시드 카테고리만 포함되어 있으며, 파이프라인을 "
+"실행하기에 충분합니다."
+
+#: ../../index.md:13
+msgid ""
+"Out of the box you get domain-level grouping with quadratic scoring, "
+"category and keyword filters, a Bloomberg-style finance terminal backed by "
+"Yahoo Finance (no key needed), an automatic discovery worker that pulls "
+"hostnames from the YaCy P2P network and categorizes them with batched AI "
+"calls, optional email digests for new sites in your interest categories, "
+"trilingual UI (EN/JA/ZH), and native clients for Android, Apple platforms, "
+"and the Windows/macOS/Linux desktop. Every external service (Groq, Alpaca, J-"
+"Quants, gBizINFO, EDINET, WorkOS, SMTP) is optional; missing keys disable "
+"the related feature instead of crashing the server."
+msgstr ""
+"기본적으로 이차 점수가 있는 도메인 수준 그룹화, 카테고리 및 키워드 필터, Yahoo Finance가 "
+"지원하는 Bloomberg 스타일 금융 터미널 (키 불필요), YaCy P2P 네트워크에서 호스트명을 가져와 "
+"일괄 AI 호출로 카테고라이즈하는 자동 디스커버리 워커, 관심 카테고리의 새 사이트에 대한 선택적 "
+"이메일 다이제스트, 삼개국어 UI (EN/JA/ZH) 및 Android, Apple 플랫폼, Windows/macOS/Linux "
+"데스크톱용 네이티브 클라이언트를 얻을 수 있습니다. 모든 외부 서비스 (Groq, Alpaca, J-Quants, "
+"gBizINFO, EDINET, WorkOS, SMTP)는 선택 사항입니다. 누락된 키는 서버를 중단시키는 대신 "
+"관련 기능을 비활성화합니다."
+
+#: ../../index.md:23
+msgid "Architecture"
+msgstr "아키텍처"
+
+#: ../../index.md:53
+msgid "Two background workers run inside `server.py`:"
+msgstr "두 개의 백그라운드 워커가 `server.py` 내부에서 실행됩니다:"
+
+#: ../../index.md:55
+msgid ""
+"**Discovery worker** (`discovery.py`) --- every 10 min pulls new hostnames "
+"out of YaCy's Solr index, runs local TF-IDF for keywords, every 1 hr batches "
+"up to 50 sites per Groq call for category + JA/ZH translation, every 2 hr "
+"refreshes keywords for existing sites and \"wakes\" dormant sites whose "
+"extracted keywords match their assigned category."
+msgstr ""
+"**디스커버리 워커** (`discovery.py`) --- 10분마다 YaCy의 Solr 인덱스에서 새 호스트명을 "
+"가져오고, 키워드를 위한 로컬 TF-IDF를 실행하며, 1시간마다 카테고리 + JA/ZH 번역을 위해 "
+"Groq 호출당 최대 50개의 사이트를 일괄 처리하고, 2시간마다 기존 사이트의 키워드를 "
+"새로 고치고 추출된 키워드가 할당된 카테고리와 일치하는 휴면 사이트를 \"활성화\"합니다."
+
+#: ../../index.md:60
+msgid ""
+"**Email worker** (`mailer.py`) --- once an hour checks `user_profiles` for "
+"users due a digest by their selected frequency (daily / weekly / monthly) "
+"and sends an HTML email of new sites in their interests."
+msgstr ""
+"**이메일 워커** (`mailer.py`) --- 매 시간 한 번씩 `user_profiles`에서 선택된 빈도 "
+"(daily / weekly / monthly)에 따라 다이제스트 대상 사용자를 확인하고, 그들의 관심사에 있는 "
+"새 사이트의 HTML 이메일을 전송합니다."
+
+#: ../../index.md:64
+msgid ""
+"A UDP discovery responder on port 8788 lets native clients on the same LAN "
+"auto-detect the server: they broadcast `CONDO_DISCOVER` and the server "
+"replies `CONDO_SERVER:http://<lan-ip>:8787`."
+msgstr ""
+"포트 8788의 UDP 디스커버리 응답기는 동일한 LAN의 네이티브 클라이언트가 서버를 자동 감지할 "
+"수 있게 합니다: 클라이언트가 `CONDO_DISCOVER`를 브로드캐스트하면 서버는 "
+"`CONDO_SERVER:http://<lan-ip>:8787`로 응답합니다."
+
+#: ../../index.md:68
+msgid "Pages"
+msgstr "페이지"
+
+#: ../../index.md:0
+msgid "Route"
+msgstr "라우트"
+
+#: ../../index.md:0
+msgid "Purpose"
+msgstr "용도"
+
+#: ../../index.md:0
+msgid "`/`"
+msgstr "`/`"
+
+#: ../../index.md:0
+msgid "Animated landing page (`landing.html`)"
+msgstr "애니메이션 랜딩 페이지 (`landing.html`)"
+
+#: ../../index.md:0
+msgid "`/login`"
+msgstr "`/login`"
+
+#: ../../index.md:0
+msgid "User sign-in"
+msgstr "사용자 로그인"
+
+#: ../../index.md:0
+msgid "`/admin/login`"
+msgstr "`/admin/login`"
+
+#: ../../index.md:0
+msgid "Separate admin sign-in (red banner)"
+msgstr "별도의 관리자 로그인 (빨간색 배너)"
+
+#: ../../index.md:0
+msgid "`/admin`"
+msgstr "`/admin`"
+
+#: ../../index.md:0
+msgid "Admin panel: Sites, Categories, Discover, Users tabs"
+msgstr "관리 패널: Sites, Categories, Discover, Users 탭"
+
+#: ../../index.md:0
+msgid "`/register`"
+msgstr "`/register`"
+
+#: ../../index.md:0
+msgid "4-step wizard: account → verify email code → interests → frequency"
+msgstr "4단계 마법사: 계정 → 이메일 코드 인증 → 관심사 → 빈도"
+
+#: ../../index.md:0
+msgid "`/profile`"
+msgstr "`/profile`"
+
+#: ../../index.md:0
+msgid ""
+"Searchable interests, frequency, top-5 recs per interest, finance insights"
+msgstr "검색 가능한 관심사, 빈도, 관심사별 상위 5개 추천, 재무 인사이트"
+
+#: ../../index.md:0
+msgid "`/terminal`"
+msgstr "`/terminal`"
+
+#: ../../index.md:0
+msgid ""
+"Bloomberg-style finance terminal (search, quote, chart, watchlist, related)"
+msgstr "Bloomberg 스타일 금융 터미널 (검색, 시세, 차트, 워치리스트, 관련 항목)"
+
+#: ../../index.md:0
+msgid "`/results?hosts=h1,h2`"
+msgstr "`/results?hosts=h1,h2`"
+
+#: ../../index.md:0
+msgid "Clean rendered list of specific directory hostnames"
+msgstr "특정 디렉토리 호스트명의 깔끔하게 렌더링된 목록"
+
+#: ../../index.md:0
+msgid ""
+"`/news`, `/heatmap`, `/compare`, `/orbit`, `/xray`, `/watcher`, `/dossier`, "
+"`/dispatch`, `/mesh`, `/topology`"
+msgstr ""
+"`/news`, `/heatmap`, `/compare`, `/orbit`, `/xray`, `/watcher`, `/dossier`, "
+"`/dispatch`, `/mesh`, `/topology`"
+
+#: ../../index.md:0
+msgid "Terminal sub-modules"
+msgstr "터미널 서브 모듈"
+
+#: ../../index.md:0
+msgid "`/api/*`"
+msgstr "`/api/*`"
+
+#: ../../index.md:0
+msgid "JSON API (see [API reference](api.md))"
+msgstr "JSON API ([API 참조](api.md) 참조)"
+
+#: ../../index.md:0
+msgid "`/docs/{en,ja,zh,...}/...`"
+msgstr "`/docs/{en,ja,zh,...}/...`"
+
+#: ../../index.md:0
+msgid "This documentation"
+msgstr "이 문서"
+
+#: ../../index.md:84
+msgid "Components"
+msgstr "구성 요소"
+
+#: ../../index.md:86
+msgid ""
+"**YaCy** (port 8090, Java) --- Solr-based crawler/index, DHT enabled "
+"(`crawlOrder=on`, `indexReceiveBlockBlacklist=false`) so peer index updates "
+"flow into the local Solr automatically. See [YaCy Configuration](yacy-"
+"config.md)."
+msgstr ""
+"**YaCy** (포트 8090, Java) --- Solr 기반 크롤러/인덱스, DHT 활성화 "
+"(`crawlOrder=on`, `indexReceiveBlockBlacklist=false`)되어 피어 인덱스 업데이트가 "
+"로컬 Solr로 자동으로 흘러 들어옵니다. [YaCy 구성](yacy-config.md)을 참조하세요."
+
+#: ../../index.md:90
+msgid ""
+"**.condo server** (port 8787, Python `server.py`) --- HTTP server, admin "
+"panel, API, all HTML, scoring logic, finance proxy, discovery & email "
+"workers."
+msgstr ""
+"**.condo 서버** (포트 8787, Python `server.py`) --- HTTP 서버, 관리 패널, API, "
+"모든 HTML, 점수 산정 로직, 금융 프록시, 디스커버리 & 이메일 워커."
+
+#: ../../index.md:94
+msgid ""
+"**Discovery worker** (`discovery.py`) --- TF-IDF keyword extraction, batched "
+"AI categorization, peer index sync, dormant-site activation. See [Discovery "
+"Pipeline](discover.md)."
+msgstr ""
+"**디스커버리 워커** (`discovery.py`) --- TF-IDF 키워드 추출, 일괄 AI 카테고라이제이션, "
+"피어 인덱스 동기화, 휴면 사이트 활성화. [디스커버리 파이프라인](discover.md)을 참조하세요."
+
+#: ../../index.md:98
+msgid ""
+"**Mailer** (`mailer.py`) --- verification codes, welcome email, periodic "
+"digests. See [Email & Notifications](email.md)."
+msgstr ""
+"**메일러** (`mailer.py`) --- 인증 코드, 환영 이메일, 정기 다이제스트. "
+"[이메일 & 알림](email.md)을 참조하세요."
+
+#: ../../index.md:101
+msgid ""
+"**Finance** (`finance.py`) --- Yahoo Finance quote/chart/search; optional J-"
+"Quants, gBizINFO, Corporate Number, EDINET adapters."
+msgstr ""
+"**금융** (`finance.py`) --- Yahoo Finance 시세/차트/검색. 선택적 J-Quants, "
+"gBizINFO, 법인 번호, EDINET 어댑터."
+
+#: ../../index.md:104
+msgid ""
+"**User management** (`users.py`) --- SQLite-backed auth, sessions, profiles, "
+"saved comparisons, invite codes, feature gates, notifications."
+msgstr ""
+"**사용자 관리** (`users.py`) --- SQLite 기반 인증, 세션, 프로필, 저장된 비교, "
+"초대 코드, 기능 게이트, 알림."
+
+#: ../../index.md:107
+msgid ""
+"**Native clients** (`android/`, `apple/`, `desktop/`) --- Kotlin+Compose, "
+"Swift Package, Electron. UDP auto-discovery on first launch. See [Native "
+"Clients](clients.md)."
+msgstr ""
+"**네이티브 클라이언트** (`android/`, `apple/`, `desktop/`) --- Kotlin+Compose, "
+"Swift Package, Electron. 첫 실행 시 UDP 자동 검색. [네이티브 클라이언트](clients.md)를 "
+"참조하세요."
+
+#: ../../index.md:111
+msgid ""
+"**i18n** (`locales.json`) --- EN/JA/ZH UI strings; `dictionary.db` provides "
+"JMdict + CC-CEDICT for query expansion. See [Internationalization](i18n.md)."
+msgstr ""
+"**i18n** (`locales.json`) --- EN/JA/ZH UI 문자열. `dictionary.db`가 쿼리 확장을 위한 "
+"JMdict + CC-CEDICT를 제공합니다. [국제화](i18n.md)를 참조하세요."
+
+#: ../../index.md:114
+msgid "Key Files"
+msgstr "주요 파일"
+
+#: ../../index.md:0
+msgid "File"
+msgstr "파일"
+
+#: ../../index.md:0
+msgid "`server.py`"
+msgstr "`server.py`"
+
+#: ../../index.md:0
+msgid "Main HTTP server, admin/API/HTML, scoring, all page routes"
+msgstr "메인 HTTP 서버, 관리/API/HTML, 점수 산정, 모든 페이지 라우트"
+
+#: ../../index.md:0
+msgid "`discovery.py`"
+msgstr "`discovery.py`"
+
+#: ../../index.md:0
+msgid "TF-IDF keyword extraction, batched AI categorization, P2P sync"
+msgstr "TF-IDF 키워드 추출, 일괄 AI 카테고라이제이션, P2P 동기화"
+
+#: ../../index.md:0
+msgid "`finance.py`"
+msgstr "`finance.py`"
+
+#: ../../index.md:0
+msgid "Yahoo Finance + J-Quants/gBiz/CorpNum/EDINET adapters"
+msgstr "Yahoo Finance + J-Quants/gBiz/CorpNum/EDINET 어댑터"
+
+#: ../../index.md:0
+msgid "`mailer.py`"
+msgstr "`mailer.py`"
+
+#: ../../index.md:0
+msgid "SMTP sender, verification/welcome/digest templates, email worker"
+msgstr "SMTP 송신기, 인증/환영/다이제스트 템플릿, 이메일 워커"
+
+#: ../../index.md:0
+msgid "`users.py`"
+msgstr "`users.py`"
+
+#: ../../index.md:0
+msgid "Auth, sessions, profiles, comparisons, invites, features, notifications"
+msgstr "인증, 세션, 프로필, 비교, 초대, 기능, 알림"
+
+#: ../../index.md:0
+msgid "`trading.py`"
+msgstr "`trading.py`"
+
+#: ../../index.md:0
+msgid "Optional Alpaca trading (paper or live)"
+msgstr "선택적 Alpaca 거래 (페이퍼 또는 실시간)"
+
+#: ../../index.md:0
+msgid "`landing.html`"
+msgstr "`landing.html`"
+
+#: ../../index.md:0
+msgid "Animated landing page"
+msgstr "애니메이션 랜딩 페이지"
+
+#: ../../index.md:0
+msgid "`sites.json`"
+msgstr "`sites.json`"
+
+#: ../../index.md:0
+msgid "Seed registry (3 Wikipedia entry points + 12 categories)"
+msgstr "시드 레지스트리 (3개의 Wikipedia 진입점 + 12개의 카테고리)"
+
+#: ../../index.md:0
+msgid "`locales.json`"
+msgstr "`locales.json`"
+
+#: ../../index.md:0
+msgid "EN / JA / ZH UI strings"
+msgstr "EN / JA / ZH UI 문자열"
+
+#: ../../index.md:0
+msgid "`build_dict.py`"
+msgstr "`build_dict.py`"
+
+#: ../../index.md:0
+msgid "Builds `dictionary.db` from JMdict + CC-CEDICT (one-time, ~5 min)"
+msgstr "JMdict + CC-CEDICT에서 `dictionary.db`를 빌드 (일회성, 약 5분)"
+
+#: ../../index.md:0
+msgid "`dictionary.db`"
+msgstr "`dictionary.db`"
+
+#: ../../index.md:0
+msgid "EN↔JA / EN↔ZH translation dictionary (built locally)"
+msgstr "EN↔JA / EN↔ZH 번역 사전 (로컬에서 빌드)"
+
+#: ../../index.md:0
+msgid "`users.db`"
+msgstr "`users.db`"
+
+#: ../../index.md:0
+msgid "SQLite: users, sessions, profiles, comparisons, invites, etc."
+msgstr "SQLite: 사용자, 세션, 프로필, 비교, 초대 등."
+
+#: ../../index.md:0
+msgid "`start.sh`"
+msgstr "`start.sh`"
+
+#: ../../index.md:0
+msgid "Launcher: starts both .condo and YaCy; `./start.sh --stop` to halt"
+msgstr "런처: .condo와 YaCy를 모두 시작합니다. 중지하려면 `./start.sh --stop`."
+
+#: ../../index.md:0
+msgid "`.env.example`"
+msgstr "`.env.example`"
+
+#: ../../index.md:0
+msgid "All optional API key slots, with notes on what each enables"
+msgstr "모든 선택적 API 키 슬롯과 각 키가 무엇을 활성화하는지에 대한 비고"
+
+#: ../../index.md:0
+msgid "`android/`"
+msgstr "`android/`"
+
+#: ../../index.md:0
+msgid "Kotlin + Jetpack Compose Android client"
+msgstr "Kotlin + Jetpack Compose Android 클라이언트"
+
+#: ../../index.md:0
+msgid "`apple/`"
+msgstr "`apple/`"
+
+#: ../../index.md:0
+msgid "iOS / macOS / tvOS Swift Package"
+msgstr "iOS / macOS / tvOS Swift Package"
+
+#: ../../index.md:0
+msgid "`desktop/`"
+msgstr "`desktop/`"
+
+#: ../../index.md:0
+msgid "Electron desktop wrapper"
+msgstr "Electron 데스크톱 래퍼"
+
+#: ../../index.md:0
+msgid "`docs/`"
+msgstr "`docs/`"
+
+#: ../../index.md:0
+msgid "Sphinx documentation source"
+msgstr "Sphinx 문서 소스"
+
+#: ../../index.md:137
+msgid "Quick Start"
+msgstr "빠른 시작"
+
+#: ../../index.md:146
+msgid ""
+"First admin account is auto-seeded as `admin / admin` the moment `users.db` "
+"is touched. Change it immediately from `/admin → Users`."
+msgstr ""
+"첫 관리자 계정은 `users.db`가 처음 만들어지는 순간 `admin / admin`으로 자동 시드됩니다. "
+"`/admin → Users`에서 즉시 변경하세요."
+
+#: ../../index.md:149
+msgid ""
+"See [Setup](setup.md) for full installation, configuration, and "
+"troubleshooting."
+msgstr ""
+"전체 설치, 구성 및 문제 해결은 [설치](setup.md)를 참조하세요."
+
+#~ msgid ""
+#~ ".condo is a personal web directory built on top of the YaCy search "
+#~ "engine.  It adds domain-level grouping, quadratic keyword scoring, "
+#~ "category filtering, a pin-and-compare workflow, user authentication, "
+#~ "trilingual i18n (EN/JA/ZH), and saved comparisons to YaCy's full-text "
+#~ "search."
+#~ msgstr ""
+#~ ".condo는 YaCy 검색 엔진 위에 구축된 개인 웹 디렉토리입니다. 도메인 수준 그"
+#~ "룹화, 이차 키워드 점수 산정, 카테고리 필터링, 핀 및 비교 워크플로, 사용자 "
+#~ "인증, 삼개국어 i18n (EN/JA/ZH), 저장된 비교 기능을 YaCy의 전문 검색에 추가"
+#~ "합니다."
+
+#~ msgid ""
+#~ "Users log in and manage sites, categories, and other users through an "
+#~ "admin panel.  The search interface is YaCy's own web UI, extended with "
+#~ "injected JavaScript that fetches directory data from the admin API.  All "
+#~ "UI strings are available in English, Japanese, and Chinese via a locale "
+#~ "toggle that cycles through the three languages.  Adding a new language "
+#~ "requires only editing `locales.json` and three JavaScript files --- see "
+#~ "the [i18n page](i18n.md)."
+#~ msgstr ""
+#~ "사용자는 로그인하여 관리 패널을 통해 사이트, 카테고리, 다른 사용자를 관리"
+#~ "합니다. 검색 인터페이스는 YaCy 자체의 웹 UI이며, 관리 API에서 디렉토리 데"
+#~ "이터를 가져오는 주입된 JavaScript로 확장됩니다. 모든 UI 문자열은 세 언어"
+#~ "를 순환하는 로케일 토글을 통해 영어, 일본어, 중국어로 제공됩니다. 새 언어"
+#~ "를 추가하려면 `locales.json`과 세 개의 JavaScript 파일만 편집하면 됩니다 "
+#~ "--- [i18n 페이지](i18n.md)를 참조하세요."
+
+#~ msgid ""
+#~ "**YaCy** (port 8090) --- the Java-based search engine.  Runs in local-"
+#~ "only mode with P2P/DHT disabled.  Provides crawling, Solr-based full-text "
+#~ "indexing, and the web search interface."
+#~ msgstr ""
+#~ "**YaCy** (포트 8090) --- Java 기반 검색 엔진. P2P/DHT가 비활성화된 로컬 전"
+#~ "용 모드로 실행됩니다. 크롤링, Solr 기반 전문 인덱싱, 웹 검색 인터페이스를 "
+#~ "제공합니다."
+
+#~ msgid ""
+#~ "**.condo Console** (port 8787) --- a Python HTTP server (`server.py`). "
+#~ "Manages the site registry (`sites.json`), computes the domain directory "
+#~ "with quadratic scores, handles user authentication and sessions "
+#~ "(`users.py` / `users.db`), provides bilingual UI via `locales.json`, and "
+#~ "serves the API that the search page JavaScript calls."
+#~ msgstr ""
+#~ "**.condo Console** (포트 8787) --- Python HTTP 서버 (`server.py`). 사이트 "
+#~ "레지스트리 (`sites.json`)를 관리하고, 이차 점수로 도메인 디렉토리를 계산하"
+#~ "며, 사용자 인증 및 세션 (`users.py` / `users.db`)을 처리하고, "
+#~ "`locales.json`을 통해 다국어 UI를 제공하며, 검색 페이지 JavaScript가 호출"
+#~ "하는 API를 제공합니다."
+
+#~ msgid ""
+#~ "**Injected JavaScript** --- custom `<script>` blocks appended to YaCy's "
+#~ "`yacysearch.html`, `yacysearchtrailer.html`, and `index.html`.  These "
+#~ "fetch from the admin API and render domain cards, category chips, and the "
+#~ "pin/compare UI."
+#~ msgstr ""
+#~ "**주입된 JavaScript** --- YaCy의 `yacysearch.html`, "
+#~ "`yacysearchtrailer.html`, `index.html`에 추가된 사용자 정의 `<script>` 블"
+#~ "록. 관리 API에서 데이터를 가져와 도메인 카드, 카테고리 칩, 핀/비교 UI를 렌"
+#~ "더링합니다."
+
+#~ msgid ""
+#~ "**i18n** (`locales.json`) --- all UI strings in English, Japanese, and "
+#~ "Chinese, cycled via a language toggle button.  Search queries are also "
+#~ "expanded with EN/JA translations from a JMdict-based dictionary "
+#~ "(`dictionary.db`).  The system is designed to make adding new languages "
+#~ "trivial --- see the [i18n page](i18n.md)."
+#~ msgstr ""
+#~ "**i18n** (`locales.json`) --- 영어, 일본어, 중국어의 모든 UI 문자열이 언"
+#~ "어 토글 버튼으로 순환됩니다. 검색 쿼리도 JMdict 기반 사전 "
+#~ "(`dictionary.db`)의 EN/JA 번역으로 확장됩니다. 새 언어 추가가 간편하도록 "
+#~ "설계되었습니다 --- [i18n 페이지](i18n.md)를 참조하세요."
+
+#~ msgid ".condo console --- HTTP server, API, HTML, scoring logic"
+#~ msgstr ".condo 콘솔 --- HTTP 서버, API, HTML, 점수 산정 로직"
+
+#~ msgid "Site registry --- URLs, titles, categories, keywords, priorities"
+#~ msgstr "사이트 레지스트리 --- URL, 제목, 카테고리, 키워드, 우선순위"
+
+#~ msgid "User management --- auth, sessions, saved comparisons"
+#~ msgstr "사용자 관리 --- 인증, 세션, 저장된 비교"
+
+#~ msgid "UI strings in English and Japanese"
+#~ msgstr "영어 및 일본어 UI 문자열"
+
+#~ msgid "JMdict-based EN/JA translation dictionary"
+#~ msgstr "JMdict 기반 EN/JA 번역 사전"
+
+#~ msgid "Script to rebuild `dictionary.db` from JMdict"
+#~ msgstr "JMdict에서 `dictionary.db`를 재구축하는 스크립트"
+
+#~ msgid "Modified search results page"
+#~ msgstr "수정된 검색 결과 페이지"
+
+#~ msgid "Sidebar with category/keyword filters"
+#~ msgstr "카테고리/키워드 필터가 있는 사이드바"
+
+#~ msgid "Modified home page with directory"
+#~ msgstr "디렉토리가 포함된 수정된 홈페이지"
+
+#~ msgid "YaCy configuration (P2P disabled, greeting cleared)"
+#~ msgstr "YaCy 설정 (P2P 비활성화, 인사말 제거)"
+
+#~ msgid "Starting the System"
+#~ msgstr "시스템 시작"
+
+#~ msgid "Both services must be running:"
+#~ msgstr "두 서비스가 모두 실행 중이어야 합니다:"
+
+#~ msgid ""
+#~ "YaCy's built-in launcher script (`/opt/yacy/yacy`) has a quoting bug that "
+#~ "passes `\"-\"` as a Java argument.  Always start YaCy with the explicit "
+#~ "`java` command above."
+#~ msgstr ""
+#~ "YaCy의 내장 런처 스크립트 (`/opt/yacy/yacy`)에는 `\"-\"`를 Java 인수로 전"
+#~ "달하는 따옴표 버그가 있습니다. 항상 위의 명시적 `java` 명령으로 YaCy를 시"
+#~ "작하세요."

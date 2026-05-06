@@ -1,0 +1,1811 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 12:15+0900\n"
+"PO-Revision-Date: 2026-04-14 12:00+0900\n"
+"Last-Translator: \n"
+"Language-Team: ko\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../yacy-config.md:2
+msgid "YaCy Configuration"
+msgstr "YaCy 설정"
+
+#: ../../yacy-config.md:4
+msgid ""
+"YaCy provides the crawler, full-text Solr index, and the search front-end. "
+"The .condo project drives YaCy in **active P2P mode** with DHT receive "
+"enabled, so peer index pushes flow into the local Solr automatically and "
+"seed crawls can be distributed to other peers. Branding, the navigation bar, "
+"and the search UI have been replaced with .condo-themed templates."
+msgstr "YaCy는 크롤러, 풀텍스트 Solr 인덱스 및 검색 프론트엔드를 제공합니다. .condo 프로젝트는 DHT 수신이 활성화된 **활성 P2P 모드**에서 YaCy를 구동하므로, 피어 인덱스 푸시가 로컬 Solr로 자동으로 흘러 들어오고 시드 크롤은 다른 피어에 분산될 수 있습니다. 브랜딩, 내비게이션 바 및 검색 UI는 .condo 테마 템플릿으로 대체되었습니다."
+
+#: ../../yacy-config.md:10
+msgid ""
+"This page documents every configuration change, every modified HTML file, "
+"the CSS theme, the Java startup procedure, and common troubleshooting steps."
+msgstr "이 페이지에서는 모든 구성 변경, 수정된 모든 HTML 파일, CSS 테마, Java 시작 절차 및 일반적인 문제 해결 단계를 문서화합니다."
+
+#: ../../yacy-config.md:13
+msgid "yacy.conf Settings"
+msgstr "yacy.conf 설정"
+
+#: ../../yacy-config.md:15
+msgid ""
+"The YaCy configuration file lives at `/usr/share/yacy/DATA/SETTINGS/"
+"yacy.conf`.  The following settings differ from default and are required for "
+"the .condo discovery pipeline to work."
+msgstr "YaCy 구성 파일은 `/usr/share/yacy/DATA/SETTINGS/yacy.conf`에 있습니다. 다음 설정은 기본값과 다르며 .condo 디스커버리 파이프라인이 작동하는 데 필요합니다."
+
+#: ../../yacy-config.md:19
+msgid "P2P / DHT --- enabled, with peer index receive"
+msgstr "P2P / DHT --- 활성화, 피어 인덱스 수신 포함"
+
+#: ../../yacy-config.md:0 ../../yacy-config.md:37
+msgid "Setting"
+msgstr "설정"
+
+#: ../../yacy-config.md:0 ../../yacy-config.md:37
+msgid "Default"
+msgstr "기본값"
+
+#: ../../yacy-config.md:0 ../../yacy-config.md:37
+msgid "Changed To"
+msgstr "변경값"
+
+#: ../../yacy-config.md:0 ../../yacy-config.md:37
+msgid "Purpose"
+msgstr "목적"
+
+#: ../../yacy-config.md:0
+msgid "`network.unit.dht`"
+msgstr "`network.unit.dht`"
+
+#: ../../yacy-config.md:0 ../../yacy-config.md:37
+msgid "`true`"
+msgstr "`true`"
+
+#: ../../yacy-config.md:0
+msgid ""
+"DHT stays on. We want peers to know about us and us to know about peers."
+msgstr "DHT는 계속 켜져 있습니다. 피어가 우리를 알고 우리도 피어를 알기를 원합니다."
+
+#: ../../yacy-config.md:0
+msgid "`crawlOrder` (form param on every seed crawl)"
+msgstr "`crawlOrder` (모든 시드 크롤의 폼 파라미터)"
+
+#: ../../yacy-config.md:0
+msgid "n/a"
+msgstr "해당 없음"
+
+#: ../../yacy-config.md:0
+msgid "`on`"
+msgstr "`on`"
+
+#: ../../yacy-config.md:0
+msgid ""
+"Distributes seed crawls to peers; they index in parallel and push results "
+"back to us via DHT. Set per-crawl by `discovery.submit_seed()`."
+msgstr "시드 크롤을 피어에 분산합니다. 피어가 병렬로 인덱싱하고 결과를 DHT를 통해 우리에게 다시 푸시합니다. `discovery.submit_seed()`에서 크롤별로 설정합니다."
+
+#: ../../yacy-config.md:0
+msgid "`indexReceiveBlockBlacklist`"
+msgstr "`indexReceiveBlockBlacklist`"
+
+#: ../../yacy-config.md:0 ../../yacy-config.md:37
+msgid "`false`"
+msgstr "`false`"
+
+#: ../../yacy-config.md:0
+msgid ""
+"Allows accepting index pushes from peers (the **DHT receive** half of P2P). "
+"Without this the local Solr would never gain documents from the network."
+msgstr "피어로부터 인덱스 푸시를 수락하도록 허용합니다 (P2P의 **DHT 수신** 절반). 이것이 없으면 로컬 Solr은 네트워크에서 문서를 얻지 못합니다."
+
+#: ../../yacy-config.md:33
+msgid ""
+"When `discovery.run_p2p_discovery()` submits found URLs back for local "
+"indexing, it does so with `crawlOrder=off` --- those pages are crawled and "
+"indexed only on this node, not pushed back to peers, so we don't echo them."
+msgstr "`discovery.run_p2p_discovery()`가 찾은 URL을 로컬 인덱싱을 위해 다시 제출할 때, `crawlOrder=off`로 그렇게 합니다 --- 해당 페이지는 이 노드에서만 크롤링 및 인덱싱되며 피어에 다시 푸시되지 않으므로 우리는 그것들을 에코하지 않습니다."
+
+#: ../../yacy-config.md:38
+msgid ""
+"Because DHT receive is on, the local Solr will accumulate documents that "
+"neither this user nor the discovery worker explicitly fetched. This is "
+"expected: those documents become candidates for the discovery cycle, which "
+"runs TF-IDF + AI categorization on every new hostname."
+msgstr "DHT 수신이 켜져 있기 때문에 로컬 Solr은 이 사용자나 디스커버리 워커가 명시적으로 가져오지 않은 문서를 축적합니다. 이는 예상된 동작입니다: 해당 문서는 디스커버리 사이클의 후보가 되며, 모든 새 호스트명에서 TF-IDF + AI 카테고라이제이션이 실행됩니다."
+
+#: ../../yacy-config.md:44
+msgid "Greeting / Branding"
+msgstr "인사말 / 브랜딩"
+
+#: ../../yacy-config.md:37
+msgid "`promoteSearchPageGreeting`"
+msgstr "`promoteSearchPageGreeting`"
+
+#: ../../yacy-config.md:37
+msgid "`Web Search by the People, for the People`"
+msgstr "`Web Search by the People, for the People`"
+
+#: ../../yacy-config.md:37
+msgid "*(empty)*"
+msgstr "*(비어 있음)*"
+
+#: ../../yacy-config.md:37
+msgid "Clears the text greeting shown on the home page below the search box."
+msgstr "홈페이지 검색 상자 아래에 표시되는 텍스트 인사말을 제거합니다."
+
+#: ../../yacy-config.md:37
+msgid "`promoteSearchPageGreeting.homepage`"
+msgstr "`promoteSearchPageGreeting.homepage`"
+
+#: ../../yacy-config.md:37
+msgid "`https://yacy.net`"
+msgstr "`https://yacy.net`"
+
+#: ../../yacy-config.md:37
+msgid "`http://localhost:8090/yacysearch.html`"
+msgstr "`http://localhost:8090/yacysearch.html`"
+
+#: ../../yacy-config.md:37
+msgid ""
+"The logo click destination.  Changed from the YaCy project site to the local "
+"search page."
+msgstr "로고 클릭 대상. YaCy 프로젝트 사이트에서 로컬 검색 페이지로 변경."
+
+#: ../../yacy-config.md:37
+msgid "`promoteSearchPageGreeting.useNetworkName`"
+msgstr "`promoteSearchPageGreeting.useNetworkName`"
+
+#: ../../yacy-config.md:37
+msgid ""
+"Prevents YaCy from showing the network name (\"freeworld\") in the greeting "
+"area."
+msgstr ""
+"YaCy가 인사말 영역에 네트워크 이름 (\"freeworld\")을 표시하지 않도록 합니다."
+
+#: ../../yacy-config.md:37
+msgid "`promoteSearchPageGreeting.imageAlt`"
+msgstr "`promoteSearchPageGreeting.imageAlt`"
+
+#: ../../yacy-config.md:37
+msgid "`YaCy`"
+msgstr "`YaCy`"
+
+#: ../../yacy-config.md:37
+msgid "`.condo`"
+msgstr "`.condo`"
+
+#: ../../yacy-config.md:37
+msgid "Alt text for the logo image on the home page."
+msgstr "홈페이지 로고 이미지의 대체 텍스트."
+
+#: ../../yacy-config.md:37
+msgid "`promoteSearchPageGreeting.largeImage`"
+msgstr "`promoteSearchPageGreeting.largeImage`"
+
+#: ../../yacy-config.md:37
+msgid "`env/grafics/YaCyLogo_120ppi.png`"
+msgstr "`env/grafics/YaCyLogo_120ppi.png`"
+
+#: ../../yacy-config.md:37
+msgid "`env/grafics/condo-logo-large.svg`"
+msgstr "`env/grafics/condo-logo-large.svg`"
+
+#: ../../yacy-config.md:37
+msgid ""
+"The large logo shown on the home page.  Replaced with a custom `.condo` SVG."
+msgstr "홈페이지에 표시되는 큰 로고. 사용자 정의 `.condo` SVG로 대체."
+
+#: ../../yacy-config.md:37
+msgid "`promoteSearchPageGreeting.smallImage`"
+msgstr "`promoteSearchPageGreeting.smallImage`"
+
+#: ../../yacy-config.md:37
+msgid "`env/grafics/YaCyLogo_60ppi.png`"
+msgstr "`env/grafics/YaCyLogo_60ppi.png`"
+
+#: ../../yacy-config.md:37
+msgid "`env/grafics/condo-logo-small.svg`"
+msgstr "`env/grafics/condo-logo-small.svg`"
+
+#: ../../yacy-config.md:37
+msgid ""
+"The small logo shown in the search header.  Replaced with a custom `.condo` "
+"SVG."
+msgstr "검색 헤더에 표시되는 작은 로고. 사용자 정의 `.condo` SVG로 대체."
+
+#: ../../yacy-config.md:64
+msgid "Resource Mode"
+msgstr "리소스 모드"
+
+#: ../../yacy-config.md:66
+msgid ""
+"The standard `/yacysearch.html?query=...&resource=local` URL is what "
+"the .condo search and home pages use --- searches hit only the local Solr "
+"index. For active P2P discovery, `discovery.py` issues a separate "
+"`yacysearch.json?...&resource=global` request, which contacts peers in real "
+"time. The two paths are intentionally split."
+msgstr "표준 `/yacysearch.html?query=...&resource=local` URL은 .condo 검색 및 홈 페이지가 사용하는 것입니다 --- 검색은 로컬 Solr 인덱스만 적중합니다. 활성 P2P 디스커버리의 경우 `discovery.py`가 별도의 `yacysearch.json?...&resource=global` 요청을 발행하며 실시간으로 피어에 연결합니다. 두 경로는 의도적으로 분리되어 있습니다."
+
+#: ../../yacy-config.md:72
+msgid "Favicon and Logo Replacement"
+msgstr "파비콘 및 로고 교체"
+
+#: ../../yacy-config.md:74
+msgid "Three custom SVG files replace the default YaCy branding:"
+msgstr "세 개의 사용자 정의 SVG 파일이 기본 YaCy 브랜딩을 대체합니다:"
+
+#: ../../yacy-config.md:37 ../../yacy-config.md:657
+msgid "File"
+msgstr "파일"
+
+#: ../../yacy-config.md:37
+msgid "Location"
+msgstr "위치"
+
+#: ../../yacy-config.md:37
+msgid "Description"
+msgstr "설명"
+
+#: ../../yacy-config.md:37
+msgid "`condo-favicon.svg`"
+msgstr "`condo-favicon.svg`"
+
+#: ../../yacy-config.md:37
+msgid "`/usr/share/yacy/htroot/env/grafics/`"
+msgstr "`/usr/share/yacy/htroot/env/grafics/`"
+
+#: ../../yacy-config.md:37
+msgid ""
+"Favicon: black rounded rectangle with white \".c\" monospace text.  "
+"Referenced in `metas.template`."
+msgstr ""
+"파비콘: 흰색 \".c\" 모노스페이스 텍스트가 있는 검은색 둥근 사각형. "
+"`metas.template`에서 참조."
+
+#: ../../yacy-config.md:37
+msgid "`condo-logo-large.svg`"
+msgstr "`condo-logo-large.svg`"
+
+#: ../../yacy-config.md:37
+msgid "Large logo shown on the home page greeting area."
+msgstr "홈페이지 인사말 영역에 표시되는 큰 로고."
+
+#: ../../yacy-config.md:37
+msgid "`condo-logo-small.svg`"
+msgstr "`condo-logo-small.svg`"
+
+#: ../../yacy-config.md:37
+msgid "Small logo used in compact header contexts."
+msgstr "컴팩트 헤더 컨텍스트에서 사용되는 작은 로고."
+
+#: ../../yacy-config.md:82
+msgid "The `metas.template` file was modified to reference the condo favicon:"
+msgstr "`metas.template` 파일이 condo 파비콘을 참조하도록 수정되었습니다:"
+
+#: ../../yacy-config.md:88
+msgid ""
+"The .condo console (port 8787) also serves its own inline SVG favicon at `/"
+"favicon.ico` and `/favicon.svg` --- a black rounded rectangle with white "
+"\".c\" text, generated dynamically in `server.py`."
+msgstr ""
+".condo 콘솔 (포트 8787)도 `/favicon.ico`와 `/favicon.svg`에서 자체 인라인 "
+"SVG 파비콘을 제공합니다 --- `server.py`에서 동적으로 생성되는 흰색 \".c\" 텍"
+"스트가 있는 검은색 둥근 사각형."
+
+#: ../../yacy-config.md:92
+msgid "Modified HTML Files"
+msgstr "수정된 HTML 파일"
+
+#: ../../yacy-config.md:94
+msgid ""
+"The following YaCy htroot files have been modified.  If YaCy is updated, "
+"these changes will need to be reapplied.  Each file and its modifications "
+"are described in detail below."
+msgstr ""
+"다음 YaCy htroot 파일이 수정되었습니다. YaCy가 업데이트되면 이러한 변경 사항"
+"을 다시 적용해야 합니다. 각 파일과 수정 사항은 아래에 자세히 설명되어 있습니"
+"다."
+
+#: ../../yacy-config.md:98
+msgid "`env/templates/metas.template` (global head includes)"
+msgstr "`env/templates/metas.template` (전역 head 인클루드)"
+
+#: ../../yacy-config.md:100
+msgid ""
+"This template is included in the `<head>` of every YaCy page.  One line was "
+"added at the bottom, after the existing stylesheets:"
+msgstr ""
+"이 템플릿은 모든 YaCy 페이지의 `<head>`에 포함됩니다. 기존 스타일시트 뒤에 "
+"한 줄이 하단에 추가되었습니다:"
+
+#: ../../yacy-config.md:108
+msgid "And the favicon line was changed from the default YaCy icon to:"
+msgstr "파비콘 줄이 기본 YaCy 아이콘에서 다음으로 변경되었습니다:"
+
+#: ../../yacy-config.md:114
+msgid ""
+"This means every YaCy admin page (Crawler, Status, Performance, etc.) loads "
+"the condo.css theme while also getting the custom favicon."
+msgstr ""
+"이는 모든 YaCy 관리 페이지 (Crawler, Status, Performance 등)가 사용자 정의 파"
+"비콘을 받으면서 condo.css 테마를 로드한다는 것을 의미합니다."
+
+#: ../../yacy-config.md:117
+msgid "`env/templates/simpleSearchHeader.template` (top navigation)"
+msgstr "`env/templates/simpleSearchHeader.template` (상단 내비게이션)"
+
+#: ../../yacy-config.md:119
+msgid ""
+"The entire top navigation bar was replaced.  The original template contained:"
+msgstr ""
+"전체 상단 내비게이션 바가 교체되었습니다. 원래 템플릿에는 다음이 포함되었습니"
+"다:"
+
+#: ../../yacy-config.md:121
+msgid "A \"Search Interfaces\" dropdown with links to various search modes"
+msgstr "다양한 검색 모드에 대한 링크가 있는 \"검색 인터페이스\" 드롭다운"
+
+#: ../../yacy-config.md:122
+msgid "A \"?\" help dropdown linking to YaCy documentation"
+msgstr "YaCy 문서에 연결되는 \"?\" 도움말 드롭다운"
+
+#: ../../yacy-config.md:123
+msgid "A login/logout display showing the current user"
+msgstr "현재 사용자를 보여주는 로그인/로그아웃 표시"
+
+#: ../../yacy-config.md:125
+msgid "All of these were **removed**.  The replacement contains:"
+msgstr "이 모든 것이 **제거**되었습니다. 대체 내용에는 다음이 포함됩니다:"
+
+#: ../../yacy-config.md:127
+msgid ""
+"**Brand link** --- a `.condo` text logo (monospace, 20px, weight 800) that "
+"links back to `http://localhost:8090/yacysearch.html`."
+msgstr ""
+"**브랜드 링크** --- `http://localhost:8090/yacysearch.html`에 연결되는 "
+"`.condo` 텍스트 로고 (모노스페이스, 20px, 두께 800)."
+
+#: ../../yacy-config.md:129
+msgid ""
+"**Language toggle** --- a button labeled \"EN / JA\" in the right navbar "
+"that calls `window._toggleLang()` to cycle through EN, JA, and ZH."
+msgstr ""
+"**언어 전환** --- 오른쪽 내비바에 \"EN / JA\"로 표시된 버튼으로, "
+"`window._toggleLang()`을 호출하여 EN, JA, ZH를 순환합니다."
+
+#: ../../yacy-config.md:142
+msgid "The language toggle button:"
+msgstr "언어 전환 버튼:"
+
+#: ../../yacy-config.md:151
+msgid ""
+"The `_toggleLang()` function is defined in the i18n script block appended to "
+"`yacysearch.html` (see below).  It cycles through `['en', 'ja', 'zh']`, "
+"updates `localStorage`, and re-renders all translatable elements."
+msgstr ""
+"`_toggleLang()` 함수는 `yacysearch.html`에 추가된 i18n 스크립트 블록에 정의되"
+"어 있습니다 (아래 참조). `['en', 'ja', 'zh']`를 순환하며 `localStorage`를 업"
+"데이트하고 모든 번역 가능한 요소를 다시 렌더링합니다."
+
+#: ../../yacy-config.md:155
+msgid "`yacysearch.html` (search results page)"
+msgstr "`yacysearch.html` (검색 결과 페이지)"
+
+#: ../../yacy-config.md:157
+msgid ""
+"This is the main search results page.  Four blocks of custom code were added:"
+msgstr ""
+"메인 검색 결과 페이지입니다. 네 블록의 사용자 정의 코드가 추가되었습니다:"
+
+#: ../../yacy-config.md:159 ../../yacy-config.md:326
+msgid "1. P2P Element Hiding (CSS, top of file)"
+msgstr "1. P2P 요소 숨김 (CSS, 파일 상단)"
+
+#: ../../yacy-config.md:169
+msgid ""
+"Hides all navigation links related to P2P networking, the Peers page, and "
+"the ConfigNetwork page.  These are irrelevant in local-only mode and would "
+"confuse users."
+msgstr ""
+"P2P 네트워킹, Peers 페이지, ConfigNetwork 페이지와 관련된 모든 내비게이션 링"
+"크를 숨깁니다. 로컬 전용 모드에서는 관련이 없으며 사용자를 혼란스럽게 할 수 "
+"있습니다."
+
+#: ../../yacy-config.md:173
+msgid "2. Domain Card Styles (CSS, top of file)"
+msgstr "2. 도메인 카드 스타일 (CSS, 파일 상단)"
+
+#: ../../yacy-config.md:175
+msgid ""
+"A comprehensive set of CSS classes for the domain card UI.  Key classes:"
+msgstr "도메인 카드 UI를 위한 포괄적인 CSS 클래스 세트. 주요 클래스:"
+
+#: ../../yacy-config.md:37
+msgid "Class"
+msgstr "클래스"
+
+#: ../../yacy-config.md:37
+msgid "`.domain-card`"
+msgstr "`.domain-card`"
+
+#: ../../yacy-config.md:37
+msgid "Base card: white background, 1px border, 6px radius, hover shadow"
+msgstr "기본 카드: 흰색 배경, 1px 테두리, 6px 반경, 호버 그림자"
+
+#: ../../yacy-config.md:37
+msgid "`.domain-card.pinned`"
+msgstr "`.domain-card.pinned`"
+
+#: ../../yacy-config.md:37
+msgid "Blue border (2px, `#5090D0`), light blue background"
+msgstr "파란색 테두리 (2px, `#5090D0`), 연한 파란색 배경"
+
+#: ../../yacy-config.md:37
+msgid "`.domain-card.best-match`"
+msgstr "`.domain-card.best-match`"
+
+#: ../../yacy-config.md:37
+msgid "Green left border (4px, `#65AC2A`)"
+msgstr "녹색 왼쪽 테두리 (4px, `#65AC2A`)"
+
+#: ../../yacy-config.md:37
+msgid "`.dc-header`"
+msgstr "`.dc-header`"
+
+#: ../../yacy-config.md:37
+msgid "Flex row: site info on left, pin button on right"
+msgstr "Flex 행: 왼쪽에 사이트 정보, 오른쪽에 핀 버튼"
+
+#: ../../yacy-config.md:37
+msgid "`.dc-host`"
+msgstr "`.dc-host`"
+
+#: ../../yacy-config.md:37
+msgid "Hostname link: 14px bold, dark blue, truncated with ellipsis"
+msgstr "호스트명 링크: 14px 굵게, 짙은 파란색, 줄임표로 잘림"
+
+#: ../../yacy-config.md:37
+msgid "`.dc-cat-chip`"
+msgstr "`.dc-cat-chip`"
+
+#: ../../yacy-config.md:37
+msgid "Category badge: pill shape, colored background via HSL, white text"
+msgstr "카테고리 배지: 알약 모양, HSL을 통한 색상 배경, 흰색 텍스트"
+
+#: ../../yacy-config.md:37
+msgid "`.dc-kw`"
+msgstr "`.dc-kw`"
+
+#: ../../yacy-config.md:37
+msgid "Keyword tag: small pill, light blue background"
+msgstr "키워드 태그: 작은 알약, 연한 파란색 배경"
+
+#: ../../yacy-config.md:37
+msgid "`.dc-pin`"
+msgstr "`.dc-pin`"
+
+#: ../../yacy-config.md:37
+msgid "Pin button: light background, toggles to filled blue when active"
+msgstr "핀 버튼: 밝은 배경, 활성 시 채워진 파란색으로 전환"
+
+#: ../../yacy-config.md:37
+msgid "`.dc-match`"
+msgstr "`.dc-match`"
+
+#: ../../yacy-config.md:37
+msgid "Per-pin match percentage badge, color-coded by score"
+msgstr "핀별 일치 백분율 배지, 점수에 따라 색상 코딩"
+
+#: ../../yacy-config.md:37
+msgid "`.dc-best`"
+msgstr "`.dc-best`"
+
+#: ../../yacy-config.md:37
+msgid "\"#1 Best Match\" badge: green text on light green background"
+msgstr "\"#1 Best Match\" 배지: 연한 녹색 배경에 녹색 텍스트"
+
+#: ../../yacy-config.md:37
+msgid "`.dc-qscore`"
+msgstr "`.dc-qscore`"
+
+#: ../../yacy-config.md:37
+msgid "Query relevance score: small gray text"
+msgstr "쿼리 관련성 점수: 작은 회색 텍스트"
+
+#: ../../yacy-config.md:191
+msgid "3. Domain Directory Script (JavaScript, after the footer template)"
+msgstr "3. 도메인 디렉토리 스크립트 (JavaScript, 푸터 템플릿 뒤)"
+
+#: ../../yacy-config.md:193
+msgid ""
+"This is the main script block (~170 lines) that replaces YaCy's default "
+"results with domain cards.  Key behaviors:"
+msgstr ""
+"YaCy의 기본 결과를 도메인 카드로 대체하는 메인 스크립트 블록 (약 170행)입니"
+"다. 주요 동작:"
+
+#: ../../yacy-config.md:196
+msgid ""
+"**`fetchDir()`** --- builds the API URL from `currentFilter` and "
+"`pinnedHosts`, then calls `GET /api/directory` with `q`, `category`, and "
+"`pin` parameters."
+msgstr "**`fetchDir()`** --- `currentFilter`와 `pinnedHosts`에서 API URL을 빌드한 다음, `q`, `category`, `pin` 파라미터와 함께 `GET /api/directory`를 호출합니다."
+
+#: ../../yacy-config.md:198
+msgid ""
+"**`render(directory)`** --- generates HTML for each domain in the directory "
+"response.  Pinned domains appear first, then best matches, then the rest "
+"sorted by match percentage or rating."
+msgstr "**`render(directory)`** --- 디렉토리 응답의 각 도메인에 대한 HTML을 생성합니다. 핀된 도메인이 먼저 나타나고, 그 다음 최적 일치, 그리고 나머지는 일치 백분율 또는 평점으로 정렬됩니다."
+
+#: ../../yacy-config.md:201
+msgid ""
+"**`renderCard(d)`** --- renders a single domain card with hostname, title, "
+"category chips (colored by score), keywords (up to 15), pin button, per-pin "
+"match badges, and best-match indicator."
+msgstr "**`renderCard(d)`** --- 호스트명, 제목, 카테고리 칩 (점수에 따라 색상 지정), 키워드 (최대 15개), 핀 버튼, 핀별 일치 배지, 최적 일치 표시기를 포함한 단일 도메인 카드를 렌더링합니다."
+
+#: ../../yacy-config.md:204
+msgid ""
+"**`scoreColor(v)`** --- maps a 0-10 score to an HSL hue: `hsl(score * 12, "
+"70%, 42%)`.  Score 0 = red, 5 = yellow, 10 = green."
+msgstr "**`scoreColor(v)`** --- 0-10 점수를 HSL 색조로 매핑합니다: `hsl(score * 12, 70%, 42%)`. 점수 0 = 빨강, 5 = 노랑, 10 = 녹색."
+
+#: ../../yacy-config.md:206
+msgid ""
+"**`window._dirFilter(opts)`** --- callback invoked by the sidebar when "
+"categories or keywords are toggled.  Updates `currentFilter` and re-renders."
+msgstr "**`window._dirFilter(opts)`** --- 카테고리 또는 키워드가 토글될 때 사이드바에서 호출되는 콜백. `currentFilter`를 업데이트하고 다시 렌더링합니다."
+
+#: ../../yacy-config.md:208
+msgid ""
+"**`window._dirPin(host)`** --- toggles a hostname in the `pinnedHosts` array "
+"and re-renders with comparison data."
+msgstr "**`window._dirPin(host)`** --- `pinnedHosts` 배열에서 호스트명을 토글하고 비교 데이터로 다시 렌더링합니다."
+
+#: ../../yacy-config.md:210
+msgid ""
+"**`loadAndRender()`** --- fetches the directory, populates the translation "
+"cache from `keywords_ja` and `categories_ja` fields in the response, then "
+"renders."
+msgstr "**`loadAndRender()`** --- 디렉토리를 가져오고, 응답의 `keywords_ja` 및 `categories_ja` 필드에서 번역 캐시를 채운 다음, 렌더링합니다."
+
+#: ../../yacy-config.md:214
+msgid ""
+"The script also reads `?query=` from the URL on initial load to support "
+"search queries."
+msgstr ""
+"스크립트는 검색 쿼리를 지원하기 위해 초기 로드 시 URL에서 `?query=`를 읽습니"
+"다."
+
+#: ../../yacy-config.md:217
+msgid ""
+"The script listens for a `condoLangChange` CustomEvent (dispatched by the "
+"i18n script) to re-render cards when the language is toggled."
+msgstr ""
+"스크립트는 언어가 전환될 때 카드를 다시 렌더링하기 위해 `condoLangChange` "
+"CustomEvent (i18n 스크립트에서 디스패치)를 리슨합니다."
+
+#: ../../yacy-config.md:220
+msgid "URL Hook: `?show=h1,h2,...`"
+msgstr "URL 후크: `?show=h1,h2,...`"
+
+#: ../../yacy-config.md:222
+msgid "The search page also recognises a `show` query parameter:"
+msgstr "검색 페이지는 `show` 쿼리 파라미터도 인식합니다:"
+
+#: ../../yacy-config.md:228
+msgid ""
+"When present, the JS filters the directory response to only the listed "
+"hostnames, renders them, clears the search input, removes the `?show=` from "
+"the address bar via `history.replaceState`, and shows a small \"Showing N "
+"matched sites --- Show all sites\" header above the results. This is the "
+"mechanism the `.condo` console at `/results?hosts=...` and the terminal's "
+"\"Related in .condo\" panel use to deep-link directly to a curated subset."
+msgstr ""
+"존재하는 경우, JS는 디렉토리 응답을 나열된 호스트명으로만 필터링하고, 렌더링하며, "
+"검색 입력을 지우고, `history.replaceState`를 통해 주소 표시줄에서 `?show=`를 제거하고, "
+"결과 위에 작은 \"Showing N matched sites --- Show all sites\" 헤더를 표시합니다. 이것은 "
+"`/results?hosts=...`의 `.condo` 콘솔과 터미널의 \"Related in .condo\" 패널이 큐레이트된 "
+"부분 집합에 직접 딥 링크하는 데 사용하는 메커니즘입니다."
+
+#: ../../yacy-config.md:235
+msgid "4. i18n Script (JavaScript, end of file)"
+msgstr "4. i18n 스크립트 (JavaScript, 파일 끝)"
+
+#: ../../yacy-config.md:237
+msgid "A self-contained internationalization block that:"
+msgstr "다음을 수행하는 자체 포함된 국제화 블록:"
+
+#: ../../yacy-config.md:239
+msgid ""
+"Loads the current language from `localStorage('condo-lang')`, falling back "
+"to `navigator.language`."
+msgstr ""
+"`localStorage('condo-lang')`에서 현재 언어를 로드하며, `navigator.language`"
+"로 폴백합니다."
+
+#: ../../yacy-config.md:241
+msgid ""
+"Maintains an `I18N_MAP` with translations for the logo, pin/unpin buttons, "
+"\"Best Match\" label, \"No Results\" message, and the search button --- in "
+"EN, JA, and ZH."
+msgstr ""
+"로고, 핀/핀 해제 버튼, \"Best Match\" 라벨, \"No Results\" 메시지, 검색 버튼"
+"의 EN, JA, ZH 번역이 포함된 `I18N_MAP`을 유지합니다."
+
+#: ../../yacy-config.md:244
+msgid ""
+"**`applyLang()`** --- updates the logo text, search button text, language "
+"toggle button label (shows \"EN -> JA\", \"JA -> ZH\", or \"ZH -> EN\"), and "
+"any \"No Results\" paragraphs."
+msgstr ""
+"**`applyLang()`** --- 로고 텍스트, 검색 버튼 텍스트, 언어 전환 버튼 라벨 "
+"(\"EN -> JA\", \"JA -> ZH\" 또는 \"ZH -> EN\" 표시), \"No Results\" 단락을 "
+"업데이트합니다."
+
+#: ../../yacy-config.md:247
+msgid ""
+"**`window._toggleLang()`** --- cycles through `['en', 'ja', 'zh']`, persists "
+"to `localStorage`, calls `applyLang()`, notifies the sidebar via "
+"`window._sbApplyLang(lang)`, and dispatches the `condoLangChange` event for "
+"the domain card script."
+msgstr ""
+"**`window._toggleLang()`** --- `['en', 'ja', 'zh']`를 순환하고, `localStorage`에 "
+"영구화하고, `applyLang()`을 호출하고, `window._sbApplyLang(lang)`을 통해 사이드바에 "
+"알리며, 도메인 카드 스크립트를 위한 `condoLangChange` 이벤트를 디스패치합니다."
+
+#: ../../yacy-config.md:252
+msgid "`yacysearchtrailer.html` (sidebar)"
+msgstr "`yacysearchtrailer.html` (사이드바)"
+
+#: ../../yacy-config.md:254
+msgid ""
+"The entire original sidebar content was **replaced** with a custom two-"
+"section filter panel.  The original sidebar showed YaCy's default navigation "
+"facets (hosts, topics, dates, etc.).  The replacement provides:"
+msgstr ""
+"원래 사이드바 콘텐츠 전체가 사용자 정의 2개 섹션 필터 패널로 **교체**되었습니"
+"다. 원래 사이드바에는 YaCy의 기본 내비게이션 패싯 (호스트, 토픽, 날짜 등)이 "
+"표시되었습니다. 교체된 것은 다음을 제공합니다:"
+
+#: ../../yacy-config.md:258
+msgid "Sidebar Structure"
+msgstr "사이드바 구조"
+
+#: ../../yacy-config.md:277
+msgid "CSS (inline `<style>` block)"
+msgstr "CSS (인라인 `<style>` 블록)"
+
+#: ../../yacy-config.md:37
+msgid "`.sb-section-head`"
+msgstr "`.sb-section-head`"
+
+#: ../../yacy-config.md:37
+msgid "Gray header bar (`#ccc` background, bold 11px)"
+msgstr "회색 헤더 바 (`#ccc` 배경, 굵게 11px)"
+
+#: ../../yacy-config.md:37
+msgid "`.sb-cat-item`"
+msgstr "`.sb-cat-item`"
+
+#: ../../yacy-config.md:37
+msgid ""
+"Category button: block-level, light blue background, toggles to dark gray "
+"when active"
+msgstr "카테고리 버튼: 블록 수준, 연한 파란색 배경, 활성 시 짙은 회색으로 전환"
+
+#: ../../yacy-config.md:37
+msgid "`.sb-cat-count`"
+msgstr "`.sb-cat-count`"
+
+#: ../../yacy-config.md:37
+msgid "Right-aligned site count badge (gray, 10px)"
+msgstr "오른쪽 정렬된 사이트 수 배지 (회색, 10px)"
+
+#: ../../yacy-config.md:37
+msgid "`.sb-kw-item`"
+msgstr "`.sb-kw-item`"
+
+#: ../../yacy-config.md:37
+msgid "Keyword pill: inline, light blue, toggles to dark gray when active"
+msgstr "키워드 알약: 인라인, 연한 파란색, 활성 시 짙은 회색으로 전환"
+
+#: ../../yacy-config.md:37
+msgid "`.sb-kw-item sup`"
+msgstr "`.sb-kw-item sup`"
+
+#: ../../yacy-config.md:37
+msgid "Frequency superscript next to keyword"
+msgstr "키워드 옆의 빈도 상첨자"
+
+#: ../../yacy-config.md:37
+msgid "`.sb-clear`"
+msgstr "`.sb-clear`"
+
+#: ../../yacy-config.md:37
+msgid "Centered \"Clear all\" link (gray, underlined, 10px)"
+msgstr "중앙 정렬된 \"Clear all\" 링크 (회색, 밑줄, 10px)"
+
+#: ../../yacy-config.md:37
+msgid "`.sb-active-count`"
+msgstr "`.sb-active-count`"
+
+#: ../../yacy-config.md:37
+msgid "Small pill showing how many filters are active in each section header"
+msgstr "각 섹션 헤더에서 활성화된 필터 수를 표시하는 작은 알약"
+
+#: ../../yacy-config.md:289
+msgid "JavaScript Logic"
+msgstr "JavaScript 로직"
+
+#: ../../yacy-config.md:291
+msgid ""
+"The sidebar script is a self-invoking function (~170 lines) with these key "
+"components:"
+msgstr ""
+"사이드바 스크립트는 약 170행의 자기 호출 함수이며, 다음과 같은 주요 구성 요소"
+"가 있습니다:"
+
+#: ../../yacy-config.md:294
+msgid ""
+"**Data loading** --- `fetch(API + '/sites')` retrieves all categories and "
+"sites on page load.  Categories are counted by how many sites belong to "
+"each. Keywords are aggregated from both site keywords and category keywords, "
+"with frequency counts."
+msgstr ""
+"**데이터 로딩** --- `fetch(API + '/sites')`가 페이지 로드 시 모든 카테고리와 "
+"사이트를 가져옵니다. 카테고리는 속한 사이트 수로 카운트됩니다. 키워드는 사이"
+"트 키워드와 카테고리 키워드 모두에서 빈도 카운트와 함께 집계됩니다."
+
+#: ../../yacy-config.md:299
+msgid ""
+"**Translation caching** --- for each category slug and keyword, the script "
+"calls `GET /api/translate?q=...` to get a Japanese translation.  "
+"Translations are stored in `catTranslations` and `kwTranslations` objects.  "
+"Only the first non-ASCII translation is kept (i.e., the first one that looks "
+"Japanese or Chinese)."
+msgstr ""
+"**번역 캐싱** --- 각 카테고리 슬러그와 키워드에 대해 스크립트는 `GET /api/"
+"translate?q=...`를 호출하여 일본어 번역을 가져옵니다. 번역은 "
+"`catTranslations`와 `kwTranslations` 객체에 저장됩니다. 첫 번째 비ASCII 번역"
+"만 유지됩니다 (즉, 일본어 또는 중국어처럼 보이는 것)."
+
+#: ../../yacy-config.md:305
+msgid ""
+"**Multi-select filtering** --- `selectedCats` and `selectedKws` arrays track "
+"active filters.  Clicking a category or keyword toggles it in/out of the "
+"array.  The `pushFilter()` function calls `window._dirFilter(opts)` (defined "
+"in `yacysearch.html`) with the current filter state as comma-separated "
+"categories and space-separated keywords."
+msgstr ""
+"**다중 선택 필터링** --- `selectedCats`와 `selectedKws` 배열이 활성 필터를 추적합니다. "
+"카테고리나 키워드를 클릭하면 배열에서 토글됩니다. `pushFilter()` 함수는 현재 필터 상태를 "
+"쉼표로 구분된 카테고리와 공백으로 구분된 키워드로 `window._dirFilter(opts)` "
+"(`yacysearch.html`에 정의됨)에 호출합니다."
+
+#: ../../yacy-config.md:311
+msgid ""
+"**i18n** --- an `SB_I18N` object provides translations for \"Categories\", "
+"\"Keywords\", and \"Clear all\" in EN, JA, and ZH.  The "
+"`window._sbApplyLang(lang)` function (called by the page-level language "
+"toggle) updates section headers and re-renders categories and keywords with "
+"their cached translations."
+msgstr ""
+"**i18n** --- `SB_I18N` 객체가 EN, JA, ZH로 \"Categories\", \"Keywords\", "
+"\"Clear all\"의 번역을 제공합니다. `window._sbApplyLang(lang)` 함수 (페이지 수준 언어 "
+"토글에 의해 호출됨)는 섹션 헤더를 업데이트하고 캐시된 번역으로 카테고리와 키워드를 "
+"다시 렌더링합니다."
+
+#: ../../yacy-config.md:317
+msgid ""
+"**Re-rendering** --- `renderCategoriesWithTranslation()` and "
+"`renderKeywordsWithTranslation()` regenerate the sidebar HTML using the "
+"cached translation data.  When the language is Japanese, translated names "
+"are shown; otherwise the English slug/keyword is displayed."
+msgstr ""
+"**다시 렌더링** --- `renderCategoriesWithTranslation()`과 "
+"`renderKeywordsWithTranslation()`은 캐시된 번역 데이터를 사용하여 사이드바 HTML을 "
+"재생성합니다. 언어가 일본어인 경우 번역된 이름이 표시되고, 그렇지 않으면 영어 "
+"슬러그/키워드가 표시됩니다."
+
+#: ../../yacy-config.md:322
+msgid "`index.html` (home page)"
+msgstr "`index.html` (홈페이지)"
+
+#: ../../yacy-config.md:324
+msgid "Three blocks of custom code were added to the YaCy home page:"
+msgstr "YaCy 홈페이지에 세 블록의 사용자 정의 코드가 추가되었습니다:"
+
+#: ../../yacy-config.md:328
+msgid ""
+"Same CSS as `yacysearch.html` --- hides ConfigNetwork, Network, and Peers "
+"links from the navigation."
+msgstr ""
+"`yacysearch.html`과 동일한 CSS --- 내비게이션에서 ConfigNetwork, Network, "
+"Peers 링크를 숨깁니다."
+
+#: ../../yacy-config.md:331
+msgid "2. Category Tag Buttons (HTML + JS)"
+msgstr "2. 카테고리 태그 버튼 (HTML + JS)"
+
+#: ../../yacy-config.md:333
+msgid "Below the search form, a row of category buttons is rendered:"
+msgstr "검색 양식 아래에 카테고리 버튼 행이 렌더링됩니다:"
+
+#: ../../yacy-config.md:339
+msgid ""
+"The JavaScript fetches `GET /api/sites`, iterates over categories, and "
+"creates a button for each one.  Clicking a category button fills the search "
+"input with that category's keywords and submits the form, effectively "
+"searching for all sites matching that category."
+msgstr ""
+"JavaScript가 `GET /api/sites`를 가져오고, 카테고리를 반복하며, 각각에 대한 버"
+"튼을 생성합니다. 카테고리 버튼을 클릭하면 검색 입력이 해당 카테고리의 키워드"
+"로 채워지고 양식이 제출되어 해당 카테고리와 일치하는 모든 사이트를 효과적으"
+"로 검색합니다."
+
+#: ../../yacy-config.md:344
+msgid "3. Domain Directory (HTML + JS)"
+msgstr "3. 도메인 디렉토리 (HTML + JS)"
+
+#: ../../yacy-config.md:346
+msgid "Below the category tags, the full domain directory is rendered:"
+msgstr "카테고리 태그 아래에 전체 도메인 디렉토리가 렌더링됩니다:"
+
+#: ../../yacy-config.md:352
+msgid ""
+"The JavaScript calls `GET /api/directory` (with `?pin=...` if any sites are "
+"pinned) and renders domain cards using the same `renderCard()` function as "
+"the search results page.  Pin/compare support is fully functional on the "
+"home page."
+msgstr ""
+"JavaScript는 `GET /api/directory`를 호출 (사이트가 핀되어 있으면 `?pin=...`와 함께)하고, "
+"검색 결과 페이지와 동일한 `renderCard()` 함수를 사용하여 도메인 카드를 렌더링합니다. "
+"핀/비교 지원은 홈페이지에서 완전히 작동합니다."
+
+#: ../../yacy-config.md:356
+msgid "4. Admin Link"
+msgstr "4. 관리자 링크"
+
+#: ../../yacy-config.md:358
+msgid "A centered link to the .condo admin panel:"
+msgstr ".condo 관리 패널에 대한 중앙 정렬 링크:"
+
+#: ../../yacy-config.md:364
+msgid "5. Resource Mode"
+msgstr "5. 리소스 모드"
+
+#: ../../yacy-config.md:366
+msgid "The hidden form field for search resource is forced to `local`:"
+msgstr "검색 리소스의 숨겨진 폼 필드가 `local`로 강제됩니다:"
+
+#: ../../yacy-config.md:372
+msgid "`condo-admin.html` (unified admin page)"
+msgstr "`condo-admin.html` (통합 관리 페이지)"
+
+#: ../../yacy-config.md:374
+msgid ""
+"A standalone HTML page at `/usr/share/yacy/htroot/condo-admin.html` that "
+"provides a unified admin interface without leaving the YaCy port (8090).  It "
+"replicates a subset of the .condo console functionality:"
+msgstr ""
+"YaCy 포트 (8090)를 벗어나지 않고 통합 관리 인터페이스를 제공하는 `/usr/share/"
+"yacy/htroot/condo-admin.html`의 독립형 HTML 페이지. .condo 콘솔 기능의 일부"
+"를 복제합니다:"
+
+#: ../../yacy-config.md:378
+msgid "Black header bar with `.condo` branding and tagline"
+msgstr "`.condo` 브랜딩과 태그라인이 있는 검은색 헤더 바"
+
+#: ../../yacy-config.md:379
+msgid "Tab navigation: Sites, Categories, Links, Users"
+msgstr "탭 내비게이션: 사이트, 카테고리, 링크, 사용자"
+
+#: ../../yacy-config.md:380
+msgid ""
+"Site management form (add/edit/delete, keyword entry, category checkboxes)"
+msgstr "사이트 관리 양식 (추가/편집/삭제, 키워드 입력, 카테고리 체크박스)"
+
+#: ../../yacy-config.md:381
+msgid "Category management form (slug, description, keywords)"
+msgstr "카테고리 관리 양식 (슬러그, 설명, 키워드)"
+
+#: ../../yacy-config.md:382
+msgid ""
+"Links tab with quick access to YaCy admin pages (Crawler, Status, Index "
+"Browser, Performance)"
+msgstr ""
+"YaCy 관리 페이지 (Crawler, Status, Index Browser, Performance)에 대한 빠른 접"
+"근이 있는 링크 탭"
+
+#: ../../yacy-config.md:384
+msgid "User management tab (add/edit/delete users, change passwords)"
+msgstr "사용자 관리 탭 (사용자 추가/편집/삭제, 비밀번호 변경)"
+
+#: ../../yacy-config.md:385
+msgid "CSV export and import buttons"
+msgstr "CSV 내보내기 및 가져오기 버튼"
+
+#: ../../yacy-config.md:386
+msgid "\"Crawl All Sites\" button"
+msgstr "\"모든 사이트 크롤\" 버튼"
+
+#: ../../yacy-config.md:388
+msgid ""
+"All API calls go to `http://localhost:8787/api/...`.  The page uses its own "
+"inline styles (no external CSS) and includes full i18n support via the `/api/"
+"locales` endpoint."
+msgstr ""
+"모든 API 호출은 `http://localhost:8787/api/...`로 이동합니다. 페이지는 자체 "
+"인라인 스타일 (외부 CSS 없음)을 사용하며 `/api/locales` 엔드포인트를 통한 전"
+"체 i18n 지원을 포함합니다."
+
+#: ../../yacy-config.md:392
+msgid "condo.css Theme Override"
+msgstr "condo.css 테마 오버라이드"
+
+#: ../../yacy-config.md:394
+msgid ""
+"The file `/usr/share/yacy/htroot/env/condo.css` is a comprehensive CSS "
+"override that applies a black/monochrome theme to all YaCy admin pages "
+"**except** the search pages."
+msgstr ""
+"`/usr/share/yacy/htroot/env/condo.css` 파일은 검색 페이지를 **제외한** 모든 "
+"YaCy 관리 페이지에 블랙/모노크롬 테마를 적용하는 포괄적인 CSS 오버라이드입니"
+"다."
+
+#: ../../yacy-config.md:398
+msgid "Scoping Mechanism"
+msgstr "스코핑 메커니즘"
+
+#: ../../yacy-config.md:400
+msgid ""
+"Every rule is prefixed with `body:not(#yacysearch):not(#index)` to ensure "
+"the theme only applies to YaCy's internal admin pages (Crawler, Status, "
+"Performance, etc.) and does **not** override the custom styles on the search "
+"results page or home page.  This works because `yacysearch.html` adds "
+"`id=\"yacysearch\"` to its `<body>` tag, and `index.html` adds "
+"`id=\"index\"`."
+msgstr ""
+"모든 규칙은 `body:not(#yacysearch):not(#index)`로 접두사가 붙어서 테마가 YaCy의 내부 "
+"관리 페이지 (Crawler, Status, Performance 등)에만 적용되고 검색 결과 페이지나 홈페이지의 "
+"사용자 정의 스타일을 **덮어쓰지 않도록** 보장합니다. 이는 `yacysearch.html`이 "
+"`<body>` 태그에 `id=\"yacysearch\"`를 추가하고 `index.html`이 `id=\"index\"`를 "
+"추가하기 때문에 작동합니다."
+
+#: ../../yacy-config.md:406
+msgid "What It Overrides"
+msgstr "오버라이드 대상"
+
+#: ../../yacy-config.md:37
+msgid "Component"
+msgstr "구성 요소"
+
+#: ../../yacy-config.md:37
+msgid "Default YaCy Style"
+msgstr "기본 YaCy 스타일"
+
+#: ../../yacy-config.md:37
+msgid ".condo Override"
+msgstr ".condo 오버라이드"
+
+#: ../../yacy-config.md:37
+msgid "Navbar"
+msgstr "내비바"
+
+#: ../../yacy-config.md:37
+msgid "Bootstrap blue gradient"
+msgstr "Bootstrap 파란색 그라디언트"
+
+#: ../../yacy-config.md:37
+msgid "Solid black (`#000`)"
+msgstr "단색 검정 (`#000`)"
+
+#: ../../yacy-config.md:37
+msgid "Navbar text/links"
+msgstr "내비바 텍스트/링크"
+
+#: ../../yacy-config.md:37
+msgid "Bootstrap defaults"
+msgstr "Bootstrap 기본값"
+
+#: ../../yacy-config.md:37
+msgid "White text, gray hover"
+msgstr "흰색 텍스트, 회색 호버"
+
+#: ../../yacy-config.md:37
+msgid "Sidebar"
+msgstr "사이드바"
+
+#: ../../yacy-config.md:37
+msgid "Light gray"
+msgstr "연한 회색"
+
+#: ../../yacy-config.md:37
+msgid "`#fafafa` with subtle border"
+msgstr "은은한 테두리가 있는 `#fafafa`"
+
+#: ../../yacy-config.md:37
+msgid "Sidebar active item"
+msgstr "사이드바 활성 항목"
+
+#: ../../yacy-config.md:37
+msgid "Bootstrap blue"
+msgstr "Bootstrap 파란색"
+
+#: ../../yacy-config.md:37
+msgid "Black background, white text"
+msgstr "검은색 배경, 흰색 텍스트"
+
+#: ../../yacy-config.md:37
+msgid "`.btn-primary`"
+msgstr "`.btn-primary`"
+
+#: ../../yacy-config.md:37
+msgid "Black"
+msgstr "검정"
+
+#: ../../yacy-config.md:37
+msgid "`.btn-default`"
+msgstr "`.btn-default`"
+
+#: ../../yacy-config.md:37
+msgid "`.btn-success`"
+msgstr "`.btn-success`"
+
+#: ../../yacy-config.md:37
+msgid "Green"
+msgstr "녹색"
+
+#: ../../yacy-config.md:37
+msgid "Dark gray (`#222`)"
+msgstr "짙은 회색 (`#222`)"
+
+#: ../../yacy-config.md:37
+msgid "`.btn-info`"
+msgstr "`.btn-info`"
+
+#: ../../yacy-config.md:37
+msgid "Teal"
+msgstr "청록색"
+
+#: ../../yacy-config.md:37
+msgid "Medium gray (`#444`)"
+msgstr "중간 회색 (`#444`)"
+
+#: ../../yacy-config.md:37
+msgid "`.btn-warning`"
+msgstr "`.btn-warning`"
+
+#: ../../yacy-config.md:37
+msgid "Orange"
+msgstr "주황색"
+
+#: ../../yacy-config.md:37
+msgid "Dark gray (`#333`)"
+msgstr "짙은 회색 (`#333`)"
+
+#: ../../yacy-config.md:37
+msgid "`.btn-danger`"
+msgstr "`.btn-danger`"
+
+#: ../../yacy-config.md:37
+msgid "Red"
+msgstr "빨강"
+
+#: ../../yacy-config.md:37
+msgid "Near-black (`#111`)"
+msgstr "거의 검정 (`#111`)"
+
+#: ../../yacy-config.md:37
+msgid "Links"
+msgstr "링크"
+
+#: ../../yacy-config.md:37
+msgid "Panel headings"
+msgstr "패널 헤더"
+
+#: ../../yacy-config.md:37
+msgid "Bootstrap default"
+msgstr "Bootstrap 기본값"
+
+#: ../../yacy-config.md:37
+msgid "Gray background, black text, bold"
+msgstr "회색 배경, 검은색 텍스트, 굵게"
+
+#: ../../yacy-config.md:37
+msgid "Table headers"
+msgstr "테이블 헤더"
+
+#: ../../yacy-config.md:37
+msgid "`#f5f5f5` background, black bold text"
+msgstr "`#f5f5f5` 배경, 검은색 굵은 텍스트"
+
+#: ../../yacy-config.md:37
+msgid "Labels/badges"
+msgstr "라벨/배지"
+
+#: ../../yacy-config.md:37
+msgid "Colored"
+msgstr "색상 있음"
+
+#: ../../yacy-config.md:37
+msgid "Black/gray spectrum"
+msgstr "검정/회색 스펙트럼"
+
+#: ../../yacy-config.md:37
+msgid "Progress bars"
+msgstr "진행 막대"
+
+#: ../../yacy-config.md:37
+msgid "Alerts"
+msgstr "알림"
+
+#: ../../yacy-config.md:37
+msgid "Colored backgrounds"
+msgstr "색상 배경"
+
+#: ../../yacy-config.md:37
+msgid "Neutral gray backgrounds, black text"
+msgstr "중립 회색 배경, 검은색 텍스트"
+
+#: ../../yacy-config.md:37
+msgid "Pagination active"
+msgstr "활성 페이지네이션"
+
+#: ../../yacy-config.md:37
+msgid "Form focus"
+msgstr "폼 포커스"
+
+#: ../../yacy-config.md:37
+msgid "Blue glow"
+msgstr "파란색 빛"
+
+#: ../../yacy-config.md:37
+msgid "Black border, subtle shadow"
+msgstr "검은색 테두리, 은은한 그림자"
+
+#: ../../yacy-config.md:37
+msgid "Selection highlight"
+msgstr "선택 강조"
+
+#: ../../yacy-config.md:37
+msgid "Browser default"
+msgstr "브라우저 기본값"
+
+#: ../../yacy-config.md:430
+msgid ""
+"The result is that YaCy's admin interface appears as a clean, monochrome "
+"application that visually matches the .condo branding, while the search page "
+"retains its own distinct blue/green color scheme for category chips and "
+"match indicators."
+msgstr ""
+"결과적으로 YaCy의 관리 인터페이스는 .condo 브랜딩과 시각적으로 일치하는 깔끔한 "
+"모노크롬 애플리케이션으로 나타나며, 검색 페이지는 카테고리 칩과 일치 표시기에 대한 "
+"고유한 파란색/녹색 색상 구성표를 유지합니다."
+
+#: ../../yacy-config.md:435
+msgid "Java Startup"
+msgstr "Java 시작"
+
+#: ../../yacy-config.md:437
+msgid "Use `start.sh`"
+msgstr "`start.sh` 사용"
+
+#: ../../yacy-config.md:439
+msgid ""
+"The launcher script `./start.sh` starts both YaCy and the .condo Python "
+"server, waits for both to come up, and prints status. Use `./start.sh --"
+"stop` to halt both. The rest of this section documents what `start.sh` does "
+"internally."
+msgstr ""
+"런처 스크립트 `./start.sh`는 YaCy와 .condo Python 서버를 모두 시작하고, 둘 다 시작될 "
+"때까지 기다린 후 상태를 출력합니다. 둘 다 중지하려면 `./start.sh --stop`을 사용하세요. "
+"이 섹션의 나머지 부분에서는 `start.sh`가 내부적으로 수행하는 작업을 문서화합니다."
+
+#: ../../yacy-config.md:443
+msgid "The Launcher Bug"
+msgstr "런처 버그"
+
+#: ../../yacy-config.md:445
+msgid ""
+"YaCy ships with a launcher script at `/opt/yacy/yacy` (or `/usr/share/yacy/"
+"yacy` depending on the installation).  This script has a quoting bug in how "
+"it constructs the Java command line: it passes a literal `\"-\"` as an "
+"argument to the JVM, which causes a startup error.  The exact problematic "
+"line varies by version, but the effect is that running `./yacy` fails "
+"silently or produces obscure Java errors. `start.sh` runs the equivalent "
+"`java` command directly to avoid the bug."
+msgstr ""
+"YaCy에는 `/opt/yacy/yacy` (또는 설치에 따라 `/usr/share/yacy/yacy`)에 런처 스"
+"크립트가 포함되어 있습니다. 이 스크립트에는 Java 명령줄 구성 시 따옴표 버그"
+"가 있어 리터럴 `\"-\"`를 JVM에 인수로 전달하여 시작 오류를 유발합니다."
+
+#: ../../yacy-config.md:453
+msgid "Manual Startup Command"
+msgstr "수동 시작 명령"
+
+#: ../../yacy-config.md:455
+msgid ""
+"Instead of using the launcher, YaCy can be started directly with the `java` "
+"command:"
+msgstr "런처 대신 `java` 명령으로 YaCy를 직접 시작합니다:"
+
+#: ../../yacy-config.md:467
+msgid "Classpath Construction"
+msgstr "클래스패스 구성"
+
+#: ../../yacy-config.md:469
+msgid ""
+"YaCy's `lib/` directory contains dozens of JAR files (Solr, Lucene, Jetty, "
+"etc.).  The `find lib -name \"*.jar\" | tr '\\n' ':'` command constructs a "
+"colon-separated classpath from all of them.  This is equivalent to what the "
+"launcher script does, minus the quoting bug."
+msgstr ""
+"YaCy의 `lib/` 디렉토리에는 수십 개의 JAR 파일 (Solr, Lucene, Jetty 등)이 포함되어 "
+"있습니다. `find lib -name \"*.jar\" | tr '\\n' ':'` 명령은 그것들로부터 콜론으로 구분된 "
+"클래스패스를 구성합니다. 이는 따옴표 버그를 제외하면 런처 스크립트가 하는 것과 동일합니다."
+
+#: ../../yacy-config.md:474
+msgid "JVM Flags"
+msgstr "JVM 플래그"
+
+#: ../../yacy-config.md:37
+msgid "Flag"
+msgstr "플래그"
+
+#: ../../yacy-config.md:37
+msgid "`-server`"
+msgstr "`-server`"
+
+#: ../../yacy-config.md:37
+msgid ""
+"Uses the server JVM which optimizes for long-running processes with better "
+"JIT compilation."
+msgstr "더 나은 JIT 컴파일로 장시간 실행 프로세스에 최적화된 서버 JVM을 사용합니다."
+
+#: ../../yacy-config.md:37
+msgid "`-Xss256k`"
+msgstr "`-Xss256k`"
+
+#: ../../yacy-config.md:37
+msgid ""
+"Sets the thread stack size to 256KB (down from the default 512KB-1MB).  YaCy "
+"creates many threads; smaller stacks reduce memory usage."
+msgstr ""
+"스레드 스택 크기를 256KB로 설정합니다 (기본 512KB-1MB에서 감소). YaCy는 많은 스레드를 "
+"생성하므로 더 작은 스택은 메모리 사용량을 줄입니다."
+
+#: ../../yacy-config.md:37
+msgid "`-Xmx512m`"
+msgstr "`-Xmx512m`"
+
+#: ../../yacy-config.md:37
+msgid ""
+"Limits the Java heap to 512MB.  Sufficient for a personal directory with a "
+"few hundred indexed pages.  Increase if indexing thousands of pages."
+msgstr ""
+"Java 힙을 512MB로 제한합니다. 수백 개의 인덱싱된 페이지가 있는 개인 디렉토리에는 "
+"충분합니다. 수천 페이지를 인덱싱하는 경우 늘리세요."
+
+#: ../../yacy-config.md:37
+msgid "`-Djava.net.preferIPv4Stack=true`"
+msgstr "`-Djava.net.preferIPv4Stack=true`"
+
+#: ../../yacy-config.md:37
+msgid ""
+"Forces IPv4.  Prevents issues on dual-stack systems where YaCy might bind to "
+"IPv6 and become unreachable from `localhost`."
+msgstr ""
+"IPv4를 강제합니다. YaCy가 IPv6에 바인딩되어 `localhost`에서 도달할 수 없게 되는 듀얼 "
+"스택 시스템의 문제를 방지합니다."
+
+#: ../../yacy-config.md:37
+msgid "`-Djava.awt.headless=true`"
+msgstr "`-Djava.awt.headless=true`"
+
+#: ../../yacy-config.md:37
+msgid ""
+"Disables AWT/Swing GUI support.  YaCy includes some GUI code that would "
+"otherwise try to open windows on a headless server."
+msgstr ""
+"AWT/Swing GUI 지원을 비활성화합니다. YaCy에는 헤드리스 서버에서 창을 열려고 "
+"시도할 GUI 코드가 일부 포함되어 있습니다."
+
+#: ../../yacy-config.md:484
+msgid "Running as the yacy User"
+msgstr "yacy 사용자로 실행"
+
+#: ../../yacy-config.md:486
+msgid ""
+"The `sudo -u yacy` prefix runs YaCy as a dedicated `yacy` system user.  This "
+"ensures:"
+msgstr ""
+"`sudo -u yacy` 접두사로 전용 `yacy` 시스템 사용자로 YaCy를 실행합니다. 이를 "
+"통해:"
+
+#: ../../yacy-config.md:489
+msgid "YaCy cannot read/write files outside its own directory"
+msgstr "YaCy는 자체 디렉토리 외부의 파일을 읽거나 쓸 수 없음"
+
+#: ../../yacy-config.md:490
+msgid "The Solr index files are owned by `yacy:yacy`"
+msgstr "Solr 인덱스 파일은 `yacy:yacy` 소유"
+
+#: ../../yacy-config.md:491
+msgid "Log files and PID files have consistent ownership"
+msgstr "로그 파일과 PID 파일의 일관된 소유권"
+
+#: ../../yacy-config.md:493
+msgid "Starting the .condo Console"
+msgstr ".condo 콘솔 시작"
+
+#: ../../yacy-config.md:495
+msgid ""
+"The companion Python server must also be running. The simplest way is the "
+"launcher:"
+msgstr "동반 Python 서버도 실행 중이어야 합니다:"
+
+#: ../../yacy-config.md:504
+msgid "Or run only the Python side directly:"
+msgstr "또는 Python 측만 직접 실행하세요:"
+
+#: ../../yacy-config.md:511
+msgid ""
+"This starts the .condo console on port 8787 (HTTP) and a UDP discovery "
+"responder on port 8788 for native clients.  It serves the admin panel, the "
+"API, the Sphinx documentation, and the public pages."
+msgstr ""
+"이것은 포트 8787에서 .condo 콘솔을 시작합니다. 관리 패널, API, Sphinx 문서를 "
+"제공합니다."
+
+#: ../../yacy-config.md:515
+msgid "Troubleshooting"
+msgstr "문제 해결"
+
+#: ../../yacy-config.md:517
+msgid "YaCy Dies Silently"
+msgstr "YaCy가 조용히 종료됨"
+
+#: ../../yacy-config.md:519
+msgid ""
+"YaCy tends to stop running after periods of inactivity without any visible "
+"error.  There is no systemd service or watchdog in place."
+msgstr ""
+"YaCy는 눈에 보이는 오류 없이 비활성 기간 후 실행을 중단하는 경향이 있습니다. "
+"systemd 서비스나 워치독이 설치되어 있지 않습니다."
+
+#: ../../yacy-config.md:522
+msgid "**Symptoms:**"
+msgstr "**증상:**"
+
+#: ../../yacy-config.md:524
+msgid ""
+"The search page at `http://localhost:8090` returns \"Connection refused\""
+msgstr "`http://localhost:8090`의 검색 페이지가 \"Connection refused\"를 반환"
+
+#: ../../yacy-config.md:525
+msgid ""
+"The .condo console still works (port 8787) but domain cards show no data or "
+"fail to load category chips"
+msgstr ""
+".condo 콘솔은 여전히 작동 (포트 8787)하지만 도메인 카드에 데이터가 없거나 카"
+"테고리 칩 로드 실패"
+
+#: ../../yacy-config.md:528
+msgid "**Check:**"
+msgstr "**확인:**"
+
+#: ../../yacy-config.md:534
+msgid "If this returns nothing, YaCy is not running."
+msgstr "아무것도 반환하지 않으면 YaCy가 실행되고 있지 않습니다."
+
+#: ../../yacy-config.md:536
+msgid "**Restart:**"
+msgstr "**재시작:**"
+
+#: ../../yacy-config.md:543
+msgid "**Check logs:**"
+msgstr "**로그 확인:**"
+
+#: ../../yacy-config.md:549
+msgid "Common causes of silent death:"
+msgstr "조용한 종료의 일반적인 원인:"
+
+#: ../../yacy-config.md:551
+msgid ""
+"Out-of-memory (increase `-Xmx` if the log shows `java.lang.OutOfMemoryError`)"
+msgstr ""
+"메모리 부족 (로그에 `java.lang.OutOfMemoryError`가 표시되면 `-Xmx` 증가)"
+
+#: ../../yacy-config.md:552
+msgid "Port conflict (another process grabbed port 8090)"
+msgstr "포트 충돌 (다른 프로세스가 포트 8090을 점유)"
+
+#: ../../yacy-config.md:553
+msgid "Disk full (Solr index can grow large)"
+msgstr "디스크 가득 참 (Solr 인덱스가 커질 수 있음)"
+
+#: ../../yacy-config.md:555
+msgid "Clearing the Index"
+msgstr "인덱스 초기화"
+
+#: ../../yacy-config.md:557
+msgid ""
+"If the index becomes corrupted, contains unwanted P2P data, or you want to "
+"start fresh:"
+msgstr ""
+"인덱스가 손상되었거나 원치 않는 P2P 데이터가 포함되어 있거나 새로 시작하려는 "
+"경우:"
+
+#: ../../yacy-config.md:581
+msgid ""
+"Deleting `SEGMENTS/*` destroys the entire search index.  All sites will need "
+"to be re-crawled.  Use the \"Crawl All Sites\" button in the admin panel or "
+"call `GET /api/crawl-all` after restarting."
+msgstr ""
+"`SEGMENTS/*`를 삭제하면 전체 검색 인덱스가 파괴됩니다. 모든 사이트를 다시 크"
+"롤링해야 합니다. 재시작 후 관리 패널의 \"Crawl All Sites\" 버튼을 사용하거나 "
+"`GET /api/crawl-all`을 호출하세요."
+
+#: ../../yacy-config.md:586
+msgid ".condo Console Not Responding"
+msgstr ".condo 콘솔 무응답"
+
+#: ../../yacy-config.md:588
+msgid "If the admin panel at `http://localhost:8787` is down:"
+msgstr "`http://localhost:8787`의 관리 패널이 다운된 경우:"
+
+#: ../../yacy-config.md:594
+msgid "If nothing is returned, restart:"
+msgstr "아무것도 반환되지 않으면 재시작:"
+
+#: ../../yacy-config.md:601
+msgid "Port Conflicts"
+msgstr "포트 충돌"
+
+#: ../../yacy-config.md:580
+msgid "Service"
+msgstr "서비스"
+
+#: ../../yacy-config.md:580
+msgid "Default Port"
+msgstr "기본 포트"
+
+#: ../../yacy-config.md:580
+msgid "Check"
+msgstr "확인"
+
+#: ../../yacy-config.md:580
+msgid "YaCy"
+msgstr "YaCy"
+
+#: ../../yacy-config.md:580
+msgid "8090"
+msgstr "8090"
+
+#: ../../yacy-config.md:580
+msgid "`ss -tlnp | grep 8090`"
+msgstr "`ss -tlnp | grep 8090`"
+
+#: ../../yacy-config.md:580
+msgid ".condo Console"
+msgstr ".condo 콘솔"
+
+#: ../../yacy-config.md:580
+msgid "8787"
+msgstr "8787"
+
+#: ../../yacy-config.md:580
+msgid "`ss -tlnp | grep 8787`"
+msgstr "`ss -tlnp | grep 8787`"
+
+#: ../../yacy-config.md:608
+msgid ""
+"If a port is in use by another process, either kill that process or change "
+"the port:"
+msgstr ""
+"다른 프로세스에서 포트를 사용 중인 경우, 해당 프로세스를 종료하거나 포트를 변"
+"경하세요:"
+
+#: ../../yacy-config.md:611
+msgid ""
+"YaCy: edit `yacy.conf` setting `port=8090` (requires reapplying all "
+"`localhost:8090` references in the HTML files)"
+msgstr ""
+"YaCy: `yacy.conf`에서 `port=8090` 설정 편집 (HTML 파일의 모든 "
+"`localhost:8090` 참조를 다시 적용해야 함)"
+
+#: ../../yacy-config.md:613
+msgid ""
+".condo: run `python3 server.py --port 9000` (requires reapplying all "
+"`localhost:8787` references in the HTML files and JavaScript)"
+msgstr ""
+".condo: `python3 server.py --port 9000` 실행 (HTML 파일 및 JavaScript의 모든 "
+"`localhost:8787` 참조를 다시 적용해야 함)"
+
+#: ../../yacy-config.md:616
+msgid "CORS Issues"
+msgstr "CORS 문제"
+
+#: ../../yacy-config.md:618
+msgid ""
+"If the browser console shows CORS errors when the search page tries to fetch "
+"from the .condo API, check that both services are running on the expected "
+"ports. The `_json()` method in `server.py` explicitly allows cross-origin "
+"requests from `http://localhost:8090` and `http://localhost:8787`."
+msgstr ""
+"검색 페이지가 .condo API에서 데이터를 가져오려 할 때 브라우저 콘솔에 CORS 오"
+"류가 표시되면, 두 서비스가 예상 포트에서 실행되고 있는지 확인하세요. "
+"`server.py`의 `_json()` 메서드는 `http://localhost:8090` 및 `http://"
+"localhost:8787`에서의 크로스 오리진 요청을 명시적으로 허용합니다."
+
+#: ../../yacy-config.md:623
+msgid "CSV Export & Import"
+msgstr "CSV 내보내기 & 가져오기"
+
+#: ../../yacy-config.md:625
+msgid ""
+"The .condo admin panel provides CSV export and import for the site registry."
+msgstr ""
+".condo 관리 패널은 사이트 레지스트리의 CSV 내보내기 및 가져오기를 제공합니다."
+
+#: ../../yacy-config.md:627
+msgid "Export"
+msgstr "내보내기"
+
+#: ../../yacy-config.md:629
+msgid ""
+"Click **Export CSV** on the Sites tab (or `GET /api/export`).  Downloads a "
+"file with one row per site:"
+msgstr ""
+"사이트 탭에서 **CSV 내보내기**를 클릭합니다 (또는 `GET /api/export`). 사이트"
+"당 한 행의 파일이 다운로드됩니다:"
+
+#: ../../yacy-config.md:637
+msgid "Categories and keywords are semicolon-separated within their columns."
+msgstr "카테고리와 키워드는 각 컬럼 내에서 세미콜론으로 구분됩니다."
+
+#: ../../yacy-config.md:639
+msgid "Import"
+msgstr "가져오기"
+
+#: ../../yacy-config.md:641
+msgid ""
+"Click **Import CSV** on the Sites tab.  Select a `.csv` file.  A dialog asks "
+"which mode to use:"
+msgstr ""
+"사이트 탭에서 **CSV 가져오기**를 클릭합니다. `.csv` 파일을 선택합니다. 사용"
+"할 모드를 묻는 대화 상자가 나타납니다:"
+
+#: ../../yacy-config.md:644
+msgid "**Replace** --- wipes all existing sites and loads only the CSV data."
+msgstr "**바꾸기** --- 기존 모든 사이트를 삭제하고 CSV 데이터만 로드합니다."
+
+#: ../../yacy-config.md:645
+msgid ""
+"**Add** --- appends new sites from the CSV.  Sites whose URL already exists "
+"are skipped (no duplicates)."
+msgstr ""
+"**추가** --- CSV에서 새 사이트를 추가합니다. URL이 이미 존재하는 사이트는 건"
+"너뜁니다 (중복 없음)."
+
+#: ../../yacy-config.md:648
+msgid ""
+"The CSV must have a header row with columns: `url`, `title`, `categories`, "
+"`keywords`, `priority`."
+msgstr ""
+"CSV에는 `url`, `title`, `categories`, `keywords`, `priority` 컬럼이 있는 헤"
+"더 행이 있어야 합니다."
+
+#: ../../yacy-config.md:651
+msgid "API"
+msgstr "API"
+
+#: ../../yacy-config.md:653
+msgid "`GET /api/export` --- returns the CSV file as a download."
+msgstr "`GET /api/export` --- CSV 파일을 다운로드로 반환합니다."
+
+#: ../../yacy-config.md:654
+msgid ""
+"`POST /api/import` --- body: `{\"csv\": \"...csv text...\", \"mode\": "
+"\"add\"|\"replace\"}`. Returns `{\"ok\": true, \"imported\": N, \"mode\": "
+"\"...\"}`."
+msgstr ""
+"`POST /api/import` --- 본문: `{\"csv\": \"...csv text...\", \"mode\": "
+"\"add\"|\"replace\"}`. `{\"ok\": true, \"imported\": N, \"mode\": "
+"\"...\"}`를 반환합니다."
+
+#: ../../yacy-config.md:658
+msgid ""
+"Use CSV export before making bulk changes.  If something goes wrong, re-"
+"import the exported file in \"replace\" mode to restore the previous state."
+msgstr ""
+"대량 변경을 하기 전에 CSV 내보내기를 사용하세요. 문제가 발생하면 \"바꾸기\" "
+"모드로 내보낸 파일을 다시 가져와 이전 상태를 복원하세요."
+
+#: ../../yacy-config.md:662
+msgid "Summary of All Modified Files"
+msgstr "수정된 모든 파일 요약"
+
+#: ../../yacy-config.md:657
+msgid "Type"
+msgstr "타입"
+
+#: ../../yacy-config.md:657
+msgid "What Changed"
+msgstr "변경 내용"
+
+#: ../../yacy-config.md:657
+msgid "`DATA/SETTINGS/yacy.conf`"
+msgstr "`DATA/SETTINGS/yacy.conf`"
+
+#: ../../yacy-config.md:657
+msgid "Config"
+msgstr "구성"
+
+#: ../../yacy-config.md:657
+msgid "P2P disabled, branding cleared, logo paths changed"
+msgstr "P2P 비활성화, 브랜딩 제거, 로고 경로 변경"
+
+#: ../../yacy-config.md:657
+msgid "`htroot/env/templates/metas.template`"
+msgstr "`htroot/env/templates/metas.template`"
+
+#: ../../yacy-config.md:657
+msgid "Template"
+msgstr "템플릿"
+
+#: ../../yacy-config.md:657
+msgid "Added `condo.css` stylesheet link, changed favicon"
+msgstr "`condo.css` 스타일시트 링크 추가, 파비콘 변경"
+
+#: ../../yacy-config.md:657
+msgid "`htroot/env/templates/simpleSearchHeader.template`"
+msgstr "`htroot/env/templates/simpleSearchHeader.template`"
+
+#: ../../yacy-config.md:657
+msgid "Replaced navigation with `.condo` logo + language toggle"
+msgstr "`.condo` 로고 + 언어 전환으로 내비게이션 교체"
+
+#: ../../yacy-config.md:657
+msgid "`htroot/env/condo.css`"
+msgstr "`htroot/env/condo.css`"
+
+#: ../../yacy-config.md:657
+msgid "CSS"
+msgstr "CSS"
+
+#: ../../yacy-config.md:657
+msgid "Black/monochrome theme for admin pages (scoped to exclude search)"
+msgstr "관리 페이지용 블랙/모노크롬 테마 (검색 제외 범위 지정)"
+
+#: ../../yacy-config.md:657
+msgid "`htroot/env/grafics/condo-favicon.svg`"
+msgstr "`htroot/env/grafics/condo-favicon.svg`"
+
+#: ../../yacy-config.md:657
+msgid "Asset"
+msgstr "에셋"
+
+#: ../../yacy-config.md:657
+msgid "Custom favicon"
+msgstr "사용자 정의 파비콘"
+
+#: ../../yacy-config.md:657
+msgid "`htroot/env/grafics/condo-logo-large.svg`"
+msgstr "`htroot/env/grafics/condo-logo-large.svg`"
+
+#: ../../yacy-config.md:657
+msgid "Large logo for home page"
+msgstr "홈페이지용 큰 로고"
+
+#: ../../yacy-config.md:657
+msgid "`htroot/env/grafics/condo-logo-small.svg`"
+msgstr "`htroot/env/grafics/condo-logo-small.svg`"
+
+#: ../../yacy-config.md:657
+msgid "Small logo for headers"
+msgstr "헤더용 작은 로고"
+
+#: ../../yacy-config.md:657
+msgid "`htroot/yacysearch.html`"
+msgstr "`htroot/yacysearch.html`"
+
+#: ../../yacy-config.md:657
+msgid "HTML+JS+CSS"
+msgstr "HTML+JS+CSS"
+
+#: ../../yacy-config.md:657
+msgid "Domain cards, pin/compare, i18n, P2P hiding"
+msgstr "도메인 카드, 핀/비교, i18n, P2P 숨김"
+
+#: ../../yacy-config.md:657
+msgid "`htroot/yacysearchtrailer.html`"
+msgstr "`htroot/yacysearchtrailer.html`"
+
+#: ../../yacy-config.md:657
+msgid "Multi-select category/keyword sidebar with translation"
+msgstr "번역 포함 카테고리/키워드 다중 선택 사이드바"
+
+#: ../../yacy-config.md:657
+msgid "`htroot/index.html`"
+msgstr "`htroot/index.html`"
+
+#: ../../yacy-config.md:657
+msgid "HTML+JS"
+msgstr "HTML+JS"
+
+#: ../../yacy-config.md:657
+msgid "Home page directory, category tags, admin link"
+msgstr "홈페이지 디렉토리, 카테고리 태그, 관리자 링크"
+
+#: ../../yacy-config.md:657
+msgid "`htroot/condo-admin.html`"
+msgstr "`htroot/condo-admin.html`"
+
+#: ../../yacy-config.md:657
+msgid "Unified admin page on port 8090"
+msgstr "포트 8090의 통합 관리 페이지"
+
+#~ msgid "P2P / DHT Disabled"
+#~ msgstr "P2P / DHT 비활성화"
+
+#~ msgid ""
+#~ "Disables the distributed hash table.  YaCy will not join the global P2P "
+#~ "network or exchange index data with other peers."
+#~ msgstr ""
+#~ "분산 해시 테이블을 비활성화합니다. YaCy는 글로벌 P2P 네트워크에 참여하거"
+#~ "나 다른 피어와 인덱스 데이터를 교환하지 않습니다."
+
+#~ msgid ""
+#~ "Disables SSL preference for DHT connections (moot once DHT is off, but "
+#~ "set explicitly for safety)."
+#~ msgstr ""
+#~ "DHT 연결에 대한 SSL 선호를 비활성화합니다 (DHT가 꺼지면 무의미하지만 안전"
+#~ "을 위해 명시적으로 설정)."
+
+#~ msgid ""
+#~ "Sets the maximum number of remote search results to zero.  Even if a peer "
+#~ "somehow connects, no remote results will be fetched."
+#~ msgstr ""
+#~ "원격 검색 결과의 최대 수를 0으로 설정합니다. 피어가 어떻게든 연결되더라도 "
+#~ "원격 결과는 가져오지 않습니다."
+
+#~ msgid ""
+#~ "Sets the timeout for remote searches to zero milliseconds, ensuring no "
+#~ "time is spent waiting for remote peers."
+#~ msgstr ""
+#~ "원격 검색 타임아웃을 0밀리초로 설정하여 원격 피어를 기다리는 데 시간이 소"
+#~ "요되지 않도록 합니다."
+
+#~ msgid ""
+#~ "Without these settings, YaCy will index foreign documents from the P2P "
+#~ "network.  In a previous session, 757 foreign documents appeared in the "
+#~ "local index from P2P exchanges.  Clearing them required stopping YaCy and "
+#~ "deleting `DATA/INDEX/freeworld/SEGMENTS/*`."
+#~ msgstr ""
+#~ "이러한 설정이 없으면 YaCy는 P2P 네트워크에서 외부 문서를 인덱싱합니다. 이"
+#~ "전 세션에서 P2P 교환으로 로컬 인덱스에 757개의 외부 문서가 나타났습니다. "
+#~ "이를 정리하려면 YaCy를 중지하고 `DATA/INDEX/freeworld/SEGMENTS/*`를 삭제해"
+#~ "야 했습니다."
+
+#~ msgid ""
+#~ "The hidden form field `resource=local` is forced in `index.html` to "
+#~ "ensure all searches only query the local Solr index, never remote peers.  "
+#~ "This is a belt-and-suspenders measure on top of the DHT/remotesearch "
+#~ "disablement above."
+#~ msgstr ""
+#~ "`index.html`에서 숨겨진 폼 필드 `resource=local`이 강제되어 모든 검색이 로"
+#~ "컬 Solr 인덱스만 쿼리하고 원격 피어는 쿼리하지 않도록 합니다. 이것은 위의 "
+#~ "DHT/원격 검색 비활성화 위에 추가적인 안전 조치입니다."

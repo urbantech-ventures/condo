@@ -1,0 +1,434 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C)
+# This file is distributed under the same license as the .condo package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 12:15+0900\n"
+"PO-Revision-Date: 2026-05-06 12:15+0900\n"
+"Last-Translator: \n"
+"Language-Team: es\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../email.md:2
+msgid "Email & Notifications"
+msgstr "Correo electrónico y notificaciones"
+
+#: ../../email.md:4
+msgid "The email subsystem covers three flows:"
+msgstr "El subsistema de correo abarca tres flujos:"
+
+#: ../../email.md:6
+msgid "**Verification** during registration (a 6-digit code)."
+msgstr "**Verificación** durante el registro (un código de 6 dígitos)."
+
+#: ../../email.md:7
+msgid "**Welcome** message right after the user picks their first interests."
+msgstr "Mensaje de **bienvenida** justo después de que el usuario elija sus primeros intereses."
+
+#: ../../email.md:8
+msgid "**Periodic digests** of new directory sites in the user's interests."
+msgstr "**Resúmenes periódicos** de los nuevos sitios del directorio que encajan con los intereses del usuario."
+
+#: ../../email.md:10
+msgid "All three are sent by `mailer.py`, which renders an HTML template and hands the message to whatever SMTP server you have configured in the admin UI."
+msgstr "Los tres los envía `mailer.py`, que renderiza una plantilla HTML y entrega el mensaje al servidor SMTP que hayas configurado en la interfaz de administración."
+
+#: ../../email.md:13
+msgid "SMTP configuration"
+msgstr "Configuración SMTP"
+
+#: ../../email.md:15
+msgid "The admin UI at `/admin → Users → Email Settings` writes to the `email_config` table in `users.db`. Defaults if the table is empty:"
+msgstr "La interfaz de administración en `/admin → Users → Email Settings` escribe en la tabla `email_config` de `users.db`. Valores por defecto si la tabla está vacía:"
+
+#: ../../email.md:0
+msgid "Key"
+msgstr "Clave"
+
+#: ../../email.md:0
+msgid "Default"
+msgstr "Por defecto"
+
+#: ../../email.md:0
+msgid "Notes"
+msgstr "Notas"
+
+#: ../../email.md:0
+msgid "`smtp_host`"
+msgstr "`smtp_host`"
+
+#: ../../email.md:0
+msgid "`127.0.0.1`"
+msgstr "`127.0.0.1`"
+
+#: ../../email.md:0
+msgid "local test SMTP"
+msgstr "SMTP de pruebas local"
+
+#: ../../email.md:0
+msgid "`smtp_port`"
+msgstr "`smtp_port`"
+
+#: ../../email.md:0
+msgid "`2525`"
+msgstr "`2525`"
+
+#: ../../email.md:0
+msgid "matches `aiosmtpd` defaults"
+msgstr "coincide con los valores por defecto de `aiosmtpd`"
+
+#: ../../email.md:0
+msgid "`smtp_user`"
+msgstr "`smtp_user`"
+
+#: ../../email.md:0
+msgid "(empty)"
+msgstr "(vacío)"
+
+#: ../../email.md:0
+msgid "optional"
+msgstr "opcional"
+
+#: ../../email.md:0
+msgid "`smtp_pass`"
+msgstr "`smtp_pass`"
+
+#: ../../email.md:0
+msgid "`smtp_tls`"
+msgstr "`smtp_tls`"
+
+#: ../../email.md:0
+msgid "`false`"
+msgstr "`false`"
+
+#: ../../email.md:0
+msgid "set `true` for SMTPS"
+msgstr "ponlo a `true` para SMTPS"
+
+#: ../../email.md:0
+msgid "`from_addr`"
+msgstr "`from_addr`"
+
+#: ../../email.md:0
+msgid "`noreply@example.invalid`"
+msgstr "`noreply@example.invalid`"
+
+#: ../../email.md:0
+msgid "shown as the `From` header"
+msgstr "se muestra como cabecera `From`"
+
+#: ../../email.md:0
+msgid "`enabled`"
+msgstr "`enabled`"
+
+#: ../../email.md:0
+msgid "**must be `true` for any email to actually send**"
+msgstr "**debe ser `true` para que se envíe realmente cualquier correo**"
+
+#: ../../email.md:28
+msgid "If `enabled` is `false`, `mailer.send_email()` logs the would-be send and returns `False` without touching the network."
+msgstr "Si `enabled` es `false`, `mailer.send_email()` registra el envío que se habría hecho y devuelve `False` sin tocar la red."
+
+#: ../../email.md:31
+msgid "Local test SMTP"
+msgstr "SMTP de pruebas local"
+
+#: ../../email.md:33
+msgid "For development, run a sink with no auth on 127.0.0.1:2525:"
+msgstr "Para desarrollo, ejecuta un sumidero sin autenticación en 127.0.0.1:2525:"
+
+#: ../../email.md:39
+msgid "Configure `enabled=true`, `smtp_host=127.0.0.1`, `smtp_port=2525` and you can inspect every outgoing message in the terminal without delivering anything to the real internet."
+msgstr "Configura `enabled=true`, `smtp_host=127.0.0.1`, `smtp_port=2525` y podrás inspeccionar cada mensaje saliente en la terminal sin enviar nada al internet real."
+
+#: ../../email.md:43
+msgid "API for SMTP config"
+msgstr "API para la configuración SMTP"
+
+#: ../../email.md:51
+msgid "`/api/email/test` renders the welcome template and tries to send it; the response is `{\"ok\": true}` on success, otherwise `{\"ok\": false}` with the error in the server log."
+msgstr "`/api/email/test` renderiza la plantilla de bienvenida e intenta enviarla; la respuesta es `{\"ok\": true}` en caso de éxito, o si no `{\"ok\": false}` con el error en el registro del servidor."
+
+#: ../../email.md:55
+msgid "Verification flow (registration)"
+msgstr "Flujo de verificación (registro)"
+
+#: ../../email.md:57
+msgid "`/register` is a 4-step wizard:"
+msgstr "`/register` es un asistente de 4 pasos:"
+
+#: ../../email.md:59
+msgid "Username, password, email."
+msgstr "Nombre de usuario, contraseña, correo electrónico."
+
+#: ../../email.md:60
+msgid "Verification code (6 digits, sent by email)."
+msgstr "Código de verificación (6 dígitos, enviado por correo)."
+
+#: ../../email.md:61
+msgid "Pick interest categories."
+msgstr "Elegir categorías de interés."
+
+#: ../../email.md:62
+msgid "Pick digest frequency (daily / weekly / monthly)."
+msgstr "Elegir frecuencia del resumen (diario / semanal / mensual)."
+
+#: ../../email.md:64
+msgid "The flow uses two endpoints:"
+msgstr "El flujo utiliza dos endpoints:"
+
+#: ../../email.md:66
+msgid "`POST /api/auth/send-code`"
+msgstr "`POST /api/auth/send-code`"
+
+#: ../../email.md:68
+#: ../../email.md:94
+msgid "Body:"
+msgstr "Cuerpo:"
+
+#: ../../email.md:80
+msgid "The server validates the username, password length (≥ 8 chars), and email, generates a random 6-digit code, stashes it in an in-memory `_pending_verifications` dict keyed by email, and emails the code via `mailer.verification_email()`. The pending record expires after 600 seconds (10 minutes)."
+msgstr "El servidor valida el nombre de usuario, la longitud de la contraseña (≥ 8 caracteres) y el correo, genera un código aleatorio de 6 dígitos, lo guarda en un diccionario en memoria `_pending_verifications` indexado por correo, y envía el código mediante `mailer.verification_email()`. El registro pendiente expira a los 600 segundos (10 minutos)."
+
+#: ../../email.md:86
+msgid "Response: `{\"ok\": true, \"message\": \"Verification code sent\"}`."
+msgstr "Respuesta: `{\"ok\": true, \"message\": \"Verification code sent\"}`."
+
+#: ../../email.md:88
+msgid "The frontend enforces a **30-second cooldown** before allowing the user to request another code. There is no server-side cooldown enforcement; the limit is purely UI."
+msgstr "El frontend impone un **enfriamiento de 30 segundos** antes de permitir al usuario solicitar otro código. No hay aplicación de enfriamiento en el servidor; el límite es puramente de interfaz."
+
+#: ../../email.md:92
+msgid "`POST /api/auth/register`"
+msgstr "`POST /api/auth/register`"
+
+#: ../../email.md:103
+msgid "The server looks up the pending record by email, checks that:"
+msgstr "El servidor busca el registro pendiente por correo y comprueba que:"
+
+#: ../../email.md:105
+msgid "A record exists (else \"No pending verification. Request a new code.\")."
+msgstr "Existe un registro (si no, \"No pending verification. Request a new code.\")."
+
+#: ../../email.md:106
+msgid "It has not expired (else \"Code expired. Request a new one.\")."
+msgstr "No ha expirado (si no, \"Code expired. Request a new one.\")."
+
+#: ../../email.md:107
+msgid "The code matches (else \"Invalid code\")."
+msgstr "El código coincide (si no, \"Invalid code\")."
+
+#: ../../email.md:109
+msgid "If all three pass, the account is created (`user_mgmt.create_user`), a session cookie is issued, the profile is saved (`save_profile(email, interests, email_freq)`), and the pending record is removed. Response includes `Set-Cookie: session=...; Max-Age=604800` (7 days)."
+msgstr "Si las tres se cumplen, se crea la cuenta (`user_mgmt.create_user`), se emite una cookie de sesión, se guarda el perfil (`save_profile(email, interests, email_freq)`) y se elimina el registro pendiente. La respuesta incluye `Set-Cookie: session=...; Max-Age=604800` (7 días)."
+
+#: ../../email.md:114
+msgid "Welcome email"
+msgstr "Correo de bienvenida"
+
+#: ../../email.md:116
+msgid "Triggered the first time the user saves a profile with non-empty interests (`POST /api/profile`). The template (`mailer.welcome_email()`) renders the selected interests as colored pills:"
+msgstr "Se dispara la primera vez que el usuario guarda un perfil con intereses no vacíos (`POST /api/profile`). La plantilla (`mailer.welcome_email()`) muestra los intereses seleccionados como cápsulas de colores:"
+
+#: ../../email.md:126
+msgid "The send happens in a daemon thread so the API response does not block on SMTP."
+msgstr "El envío ocurre en un hilo demonio para que la respuesta de la API no se bloquee por SMTP."
+
+#: ../../email.md:128
+msgid "Digest emails"
+msgstr "Correos de resumen"
+
+#: ../../email.md:130
+msgid "A second background thread (`mailer.email_worker()`) wakes once an hour:"
+msgstr "Un segundo hilo en segundo plano (`mailer.email_worker()`) se despierta una vez por hora:"
+
+#: ../../email.md:145
+msgid "`get_users_due_for_email` returns users whose `last_email` timestamp is older than their selected frequency:"
+msgstr "`get_users_due_for_email` devuelve los usuarios cuya marca de tiempo `last_email` es más antigua que su frecuencia seleccionada:"
+
+#: ../../email.md:0
+msgid "Frequency"
+msgstr "Frecuencia"
+
+#: ../../email.md:0
+msgid "Interval"
+msgstr "Intervalo"
+
+#: ../../email.md:0
+msgid "`daily`"
+msgstr "`daily`"
+
+#: ../../email.md:0
+msgid "86 400 s"
+msgstr "86 400 s"
+
+#: ../../email.md:0
+msgid "`weekly`"
+msgstr "`weekly`"
+
+#: ../../email.md:0
+msgid "604 800 s"
+msgstr "604 800 s"
+
+#: ../../email.md:0
+msgid "`monthly`"
+msgstr "`monthly`"
+
+#: ../../email.md:0
+msgid "2 592 000 s"
+msgstr "2 592 000 s"
+
+#: ../../email.md:154
+msgid "Users with empty `interests` or empty `email` are skipped."
+msgstr "Los usuarios con `interests` vacíos o `email` vacío se omiten."
+
+#: ../../email.md:156
+msgid "The digest body (`mailer.update_email`) lists up to 20 new sites that match the user's interests. Each row shows a 3-letter abbreviation, title, hostname, and top-3 categories. If more than 20 match, the trailer reads \"and N more...\"."
+msgstr "El cuerpo del resumen (`mailer.update_email`) lista hasta 20 sitios nuevos que coinciden con los intereses del usuario. Cada fila muestra una abreviatura de 3 letras, el título, el nombre de host y las 3 categorías principales. Si coinciden más de 20, el pie indica \"and N more...\"."
+
+#: ../../email.md:160
+msgid "If no sites match this period, the digest still goes out with a \"no new sites were found\" body --- this confirms the digest pipeline is alive."
+msgstr "Si en este periodo no coinciden sitios, el resumen sigue enviándose con un cuerpo \"no new sites were found\" --- esto confirma que la canalización de resúmenes está viva."
+
+#: ../../email.md:163
+msgid "Templates"
+msgstr "Plantillas"
+
+#: ../../email.md:165
+msgid "All three templates share a wrapper (`mailer._base_template`) with:"
+msgstr "Las tres plantillas comparten un envoltorio (`mailer._base_template`) con:"
+
+#: ../../email.md:167
+msgid "Black header bar (`#171717`) carrying the `.condo` wordmark."
+msgstr "Barra de cabecera negra (`#171717`) con el logotipo `.condo`."
+
+#: ../../email.md:168
+msgid "White rounded card body."
+msgstr "Cuerpo de tarjeta blanca con bordes redondeados."
+
+#: ../../email.md:169
+msgid "Footer \"The Internet's Business Directory\"."
+msgstr "Pie \"The Internet's Business Directory\"."
+
+#: ../../email.md:171
+msgid "Verification card: large monospace 6-digit code on a soft gray background."
+msgstr "Tarjeta de verificación: código grande de 6 dígitos en monoespaciado sobre fondo gris suave."
+
+#: ../../email.md:173
+msgid "Welcome card: greeting + colored interest pills + \"update from your profile\" hint."
+msgstr "Tarjeta de bienvenida: saludo + cápsulas de intereses coloreadas + sugerencia \"update from your profile\"."
+
+#: ../../email.md:175
+msgid "Digest card: numbered list of new-site rows, colored chip per row, optional \"and N more\" trailer."
+msgstr "Tarjeta de resumen: lista numerada de filas de sitios nuevos, etiqueta coloreada por fila y pie opcional \"and N more\"."
+
+#: ../../email.md:178
+msgid "Files"
+msgstr "Archivos"
+
+#: ../../email.md:0
+msgid "File"
+msgstr "Archivo"
+
+#: ../../email.md:0
+msgid "Purpose"
+msgstr "Propósito"
+
+#: ../../email.md:0
+msgid "`mailer.py`"
+msgstr "`mailer.py`"
+
+#: ../../email.md:0
+msgid "Templates + `send_email` + `email_worker`"
+msgstr "Plantillas + `send_email` + `email_worker`"
+
+#: ../../email.md:0
+msgid "`users.py`"
+msgstr "`users.py`"
+
+#: ../../email.md:0
+msgid "`email_config` table + `get_users_due_for_email` + `save_profile` + `update_last_email`"
+msgstr "tabla `email_config` + `get_users_due_for_email` + `save_profile` + `update_last_email`"
+
+#: ../../email.md:0
+msgid "`server.py` (verification routes)"
+msgstr "`server.py` (rutas de verificación)"
+
+#: ../../email.md:0
+msgid "`/api/auth/send-code` + `/api/auth/register`"
+msgstr "`/api/auth/send-code` + `/api/auth/register`"
+
+#: ../../email.md:186
+msgid "Endpoints"
+msgstr "Endpoints"
+
+#: ../../email.md:0
+msgid "Endpoint"
+msgstr "Endpoint"
+
+#: ../../email.md:0
+msgid "Method"
+msgstr "Método"
+
+#: ../../email.md:0
+msgid "Auth"
+msgstr "Autenticación"
+
+#: ../../email.md:0
+msgid "`/api/auth/send-code`"
+msgstr "`/api/auth/send-code`"
+
+#: ../../email.md:0
+msgid "POST"
+msgstr "POST"
+
+#: ../../email.md:0
+msgid "none"
+msgstr "ninguna"
+
+#: ../../email.md:0
+msgid "Step 1: stash registration + email code"
+msgstr "Paso 1: guardar el registro + enviar código por correo"
+
+#: ../../email.md:0
+msgid "`/api/auth/register`"
+msgstr "`/api/auth/register`"
+
+#: ../../email.md:0
+msgid "Step 2: verify code + create account + session"
+msgstr "Paso 2: verificar el código + crear la cuenta + iniciar sesión"
+
+#: ../../email.md:0
+msgid "`/api/email/config`"
+msgstr "`/api/email/config`"
+
+#: ../../email.md:0
+msgid "GET / POST"
+msgstr "GET / POST"
+
+#: ../../email.md:0
+msgid "admin"
+msgstr "admin"
+
+#: ../../email.md:0
+msgid "Read or update SMTP settings"
+msgstr "Leer o actualizar la configuración SMTP"
+
+#: ../../email.md:0
+msgid "`/api/email/test`"
+msgstr "`/api/email/test`"
+
+#: ../../email.md:0
+msgid "Render + send the welcome template"
+msgstr "Renderizar y enviar la plantilla de bienvenida"
+
+#: ../../email.md:195
+msgid "See [API reference](api.md) for the full schemas."
+msgstr "Consulta la [referencia de la API](api.md) para ver los esquemas completos."

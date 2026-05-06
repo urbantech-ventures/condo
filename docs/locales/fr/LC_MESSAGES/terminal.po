@@ -1,0 +1,357 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C)
+# This file is distributed under the same license as the .condo package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 12:15+0900\n"
+"PO-Revision-Date: 2026-05-06 12:15+0900\n"
+"Last-Translator: \n"
+"Language-Team: fr\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../terminal.md:2
+msgid "Terminal"
+msgstr "Terminal"
+
+#: ../../terminal.md:4
+msgid "`/terminal` is a Bloomberg-style dark-theme finance dashboard. It shares the same data layer as the rest of `.condo` and pairs every quote with cross-links back into the directory."
+msgstr "`/terminal` est un tableau de bord financier au thème sombre style Bloomberg. Il partage la même couche de données que le reste de `.condo` et associe chaque cotation à des liens croisés vers le répertoire."
+
+#: ../../terminal.md:8
+msgid "Layout"
+msgstr "Mise en page"
+
+#: ../../terminal.md:10
+msgid "The page is one search bar and a 2-column grid of panels:"
+msgstr "La page comprend une barre de recherche et une grille à 2 colonnes de panneaux :"
+
+#: ../../terminal.md:0
+msgid "Panel"
+msgstr "Panneau"
+
+#: ../../terminal.md:0
+msgid "What it shows"
+msgstr "Ce qu'il affiche"
+
+#: ../../terminal.md:0
+msgid "**Quote**"
+msgstr "**Cotation**"
+
+#: ../../terminal.md:0
+msgid "Symbol, company name, price, change, volume, 52-week high/low, exchange, currency"
+msgstr "Symbole, nom de l'entreprise, prix, variation, volume, plus haut/plus bas sur 52 semaines, place de cotation, devise"
+
+#: ../../terminal.md:0
+msgid "**Chart**"
+msgstr "**Graphique**"
+
+#: ../../terminal.md:0
+msgid "Price chart with period buttons (5D / 1M / 6M / 1Y / 5Y)"
+msgstr "Graphique de prix avec boutons de période (5J / 1M / 6M / 1A / 5A)"
+
+#: ../../terminal.md:0
+msgid "**Watchlist**"
+msgstr "**Liste de suivi**"
+
+#: ../../terminal.md:0
+msgid "Saved tickers (in `localStorage`); click any to load, click X to remove"
+msgstr "Tickers enregistrés (dans `localStorage`) ; cliquez sur l'un pour le charger, cliquez sur X pour le supprimer"
+
+#: ../../terminal.md:0
+msgid "**Rising from 52-week low**"
+msgstr "**En hausse depuis le plus bas sur 52 semaines**"
+
+#: ../../terminal.md:0
+msgid "Watchlist tickers sorted by gain off their 52-week low"
+msgstr "Tickers de la liste de suivi triés par gain depuis leur plus bas sur 52 semaines"
+
+#: ../../terminal.md:0
+msgid "**Related in .condo**"
+msgstr "**Liés dans .condo**"
+
+#: ../../terminal.md:0
+msgid "Directory sites whose hostname/keywords match the loaded ticker's company name"
+msgstr "Sites du répertoire dont le nom d'hôte/les mots-clés correspondent au nom de l'entreprise du ticker chargé"
+
+#: ../../terminal.md:0
+msgid "**Similar companies**"
+msgstr "**Entreprises similaires**"
+
+#: ../../terminal.md:0
+msgid "Other tickers sharing words with the loaded company's name"
+msgstr "Autres tickers partageant des mots avec le nom de l'entreprise chargée"
+
+#: ../../terminal.md:0
+msgid "**Compare**"
+msgstr "**Comparer**"
+
+#: ../../terminal.md:0
+msgid "Multi-ticker overlay chart + per-ticker quote cards (full row)"
+msgstr "Graphique superposé multi-tickers + cartes de cotation par ticker (ligne entière)"
+
+#: ../../terminal.md:22
+msgid "Sub-modules"
+msgstr "Sous-modules"
+
+#: ../../terminal.md:24
+msgid "The top nav bar exposes the related dashboards as colored pills:"
+msgstr "La barre de navigation supérieure expose les tableaux de bord associés sous forme de pastilles colorées :"
+
+#: ../../terminal.md:0
+msgid "Pill"
+msgstr "Pastille"
+
+#: ../../terminal.md:0
+msgid "Route"
+msgstr "Route"
+
+#: ../../terminal.md:0
+msgid "Purpose"
+msgstr "Rôle"
+
+#: ../../terminal.md:0
+msgid "`.search`"
+msgstr "`.search`"
+
+#: ../../terminal.md:0
+msgid "`/search`"
+msgstr "`/search`"
+
+#: ../../terminal.md:0
+msgid "Free-text site search"
+msgstr "Recherche de sites en texte libre"
+
+#: ../../terminal.md:0
+msgid "`.terminal`"
+msgstr "`.terminal`"
+
+#: ../../terminal.md:0
+msgid "`/terminal`"
+msgstr "`/terminal`"
+
+#: ../../terminal.md:0
+msgid "This page"
+msgstr "Cette page"
+
+#: ../../terminal.md:0
+msgid "`.news`"
+msgstr "`.news`"
+
+#: ../../terminal.md:0
+msgid "`/news`"
+msgstr "`/news`"
+
+#: ../../terminal.md:0
+msgid "Briefing for watchlist tickers (uses Groq)"
+msgstr "Briefing pour les tickers de la liste de suivi (utilise Groq)"
+
+#: ../../terminal.md:0
+msgid "`.heatmap`"
+msgstr "`.heatmap`"
+
+#: ../../terminal.md:0
+msgid "`/heatmap`"
+msgstr "`/heatmap`"
+
+#: ../../terminal.md:0
+msgid "Sector heatmap"
+msgstr "Heatmap par secteur"
+
+#: ../../terminal.md:0
+msgid "`.compare`"
+msgstr "`.compare`"
+
+#: ../../terminal.md:0
+msgid "`/compare`"
+msgstr "`/compare`"
+
+#: ../../terminal.md:0
+msgid "Multi-ticker comparison view"
+msgstr "Vue de comparaison multi-tickers"
+
+#: ../../terminal.md:0
+msgid "`.orbit`"
+msgstr "`.orbit`"
+
+#: ../../terminal.md:0
+msgid "`/orbit`"
+msgstr "`/orbit`"
+
+#: ../../terminal.md:0
+msgid "Visualisation of related sites"
+msgstr "Visualisation des sites liés"
+
+#: ../../terminal.md:0
+msgid "`.xray`"
+msgstr "`.xray`"
+
+#: ../../terminal.md:0
+msgid "`/xray`"
+msgstr "`/xray`"
+
+#: ../../terminal.md:0
+msgid "Per-site analyzer"
+msgstr "Analyseur par site"
+
+#: ../../terminal.md:0
+msgid "`.watcher`"
+msgstr "`.watcher`"
+
+#: ../../terminal.md:0
+msgid "`/watchdog`"
+msgstr "`/watchdog`"
+
+#: ../../terminal.md:0
+msgid "Site change watcher"
+msgstr "Surveillance des changements de site"
+
+#: ../../terminal.md:0
+msgid "`.dossier`"
+msgstr "`.dossier`"
+
+#: ../../terminal.md:0
+msgid "`/dossier`"
+msgstr "`/dossier`"
+
+#: ../../terminal.md:0
+msgid "Auto-generated company dossier"
+msgstr "Dossier d'entreprise auto-généré"
+
+#: ../../terminal.md:0
+msgid "`.dispatch`"
+msgstr "`.dispatch`"
+
+#: ../../terminal.md:0
+msgid "`/dispatch`"
+msgstr "`/dispatch`"
+
+#: ../../terminal.md:0
+msgid "AI-generated newsletter"
+msgstr "Newsletter générée par IA"
+
+#: ../../terminal.md:0
+msgid "`.mesh`"
+msgstr "`.mesh`"
+
+#: ../../terminal.md:0
+msgid "`/mesh`"
+msgstr "`/mesh`"
+
+#: ../../terminal.md:0
+msgid "Site graph view"
+msgstr "Vue en graphe des sites"
+
+#: ../../terminal.md:40
+msgid "Data source"
+msgstr "Source des données"
+
+#: ../../terminal.md:42
+msgid "Yahoo Finance is the primary feed. **No API key is needed.** The server proxies three Yahoo endpoints:"
+msgstr "Yahoo Finance est le flux principal. **Aucune clé API n'est nécessaire.** Le serveur fait office de proxy pour trois endpoints Yahoo :"
+
+#: ../../terminal.md:51
+msgid "Responses are cached in-memory for **5 minutes** (`CACHE_TTL = 300` in `finance.py`). The same cache backs `/api/finance/search`, `/quote`, `/chart`, and `/compare`."
+msgstr "Les réponses sont mises en cache en mémoire pendant **5 minutes** (`CACHE_TTL = 300` dans `finance.py`). Le même cache alimente `/api/finance/search`, `/quote`, `/chart` et `/compare`."
+
+#: ../../terminal.md:55
+msgid "For Japanese-market data the server can also call J-Quants (12-week-delayed free tier), gBizINFO, NTA Corporate Number, and EDINET. These each need their own API key set in `.env`. Cache TTL for SMB/corporate data is 1 hour (`CACHE_TTL_LONG = 3600`)."
+msgstr "Pour les données du marché japonais, le serveur peut également appeler J-Quants (offre gratuite avec délai de 12 semaines), gBizINFO, le numéro d'entreprise NTA et EDINET. Chacun nécessite sa propre clé API définie dans `.env`. Le TTL du cache pour les données PME/entreprises est de 1 heure (`CACHE_TTL_LONG = 3600`)."
+
+#: ../../terminal.md:60
+msgid "Watchlist"
+msgstr "Liste de suivi"
+
+#: ../../terminal.md:62
+msgid "The watchlist is **client-side only** --- it lives in `localStorage` under the key `condo-watchlist`. There is no server-side watchlist storage. Pressing **GO** on a ticker adds it; the X button removes it. The list survives reloads and is unique per browser/profile."
+msgstr "La liste de suivi est **uniquement côté client** --- elle réside dans `localStorage` sous la clé `condo-watchlist`. Il n'y a pas de stockage côté serveur de la liste de suivi. Appuyer sur **GO** sur un ticker l'ajoute ; le bouton X le supprime. La liste survit aux rechargements et est unique par navigateur/profil."
+
+#: ../../terminal.md:67
+msgid "Rising panel"
+msgstr "Panneau « En hausse »"
+
+#: ../../terminal.md:69
+msgid "Sorts watchlist quotes by `(price - low52) / (high52 - low52) * 100` --- i.e. how far each ticker has climbed from its 52-week low towards its 52-week high. Higher = closer to the top of the range."
+msgstr "Trie les cotations de la liste de suivi par `(price - low52) / (high52 - low52) * 100` --- c'est-à-dire à quel point chaque ticker a progressé depuis son plus bas sur 52 semaines vers son plus haut sur 52 semaines. Plus la valeur est élevée, plus on est proche du haut de la plage."
+
+#: ../../terminal.md:73
+msgid "Related in .condo"
+msgstr "Liés dans .condo"
+
+#: ../../terminal.md:75
+msgid "Calls `GET /api/finance/related?symbol=...`. The server pulls the company name from Yahoo, splits it into words (dropping `inc`, `ltd`, `corp`), and:"
+msgstr "Appelle `GET /api/finance/related?symbol=...`. Le serveur récupère le nom de l'entreprise sur Yahoo, le sépare en mots (en supprimant `inc`, `ltd`, `corp`), et :"
+
+#: ../../terminal.md:78
+msgid "Finds directory sites whose keywords or hostname share any of those words."
+msgstr "Trouve les sites du répertoire dont les mots-clés ou le nom d'hôte partagent l'un de ces mots."
+
+#: ../../terminal.md:79
+msgid "Searches Yahoo for similar tickers using the longest 2 name words and returns up to 4 quotes."
+msgstr "Recherche sur Yahoo des tickers similaires en utilisant les 2 mots les plus longs du nom et renvoie jusqu'à 4 cotations."
+
+#: ../../terminal.md:82
+msgid "Results render as compact cards with hostname, title, matched terms, and the top-3 categories."
+msgstr "Les résultats s'affichent sous forme de cartes compactes avec nom d'hôte, titre, termes correspondants et les 3 principales catégories."
+
+#: ../../terminal.md:85
+msgid "Multi-ticker compare"
+msgstr "Comparaison multi-tickers"
+
+#: ../../terminal.md:87
+msgid "The bottom-row Compare panel takes 2+ tickers from the watchlist (or use the add field) and overlays their normalized 6-month charts. Each line is colored per ticker; per-ticker quote cards sit above the canvas."
+msgstr "Le panneau Compare de la rangée inférieure prend 2+ tickers de la liste de suivi (ou utilisez le champ d'ajout) et superpose leurs graphiques normalisés sur 6 mois. Chaque ligne est colorée par ticker ; les cartes de cotation par ticker se trouvent au-dessus du canvas."
+
+#: ../../terminal.md:91
+msgid "The endpoint is `GET /api/finance/compare?symbols=AAPL,MSFT,TSLA` (max 5). Returns quotes + 6-month daily chart for each."
+msgstr "L'endpoint est `GET /api/finance/compare?symbols=AAPL,MSFT,TSLA` (max 5). Renvoie les cotations + graphique quotidien sur 6 mois pour chacun."
+
+#: ../../terminal.md:94
+msgid "Match sites to tickers"
+msgstr "Faire correspondre les sites aux tickers"
+
+#: ../../terminal.md:96
+msgid "Logged-in users get an extra panel on `/profile` (and via `GET /api/finance/match-sites`) that walks the user's interest-matched sites, extracts a probable company name from each hostname, and looks up the ticker on Yahoo. Equity matches are returned with a `matched_host` field so the UI can show which directory site each card came from."
+msgstr "Les utilisateurs connectés obtiennent un panneau supplémentaire sur `/profile` (et via `GET /api/finance/match-sites`) qui parcourt les sites correspondant aux centres d'intérêt de l'utilisateur, extrait un nom d'entreprise probable de chaque nom d'hôte et recherche le ticker sur Yahoo. Les correspondances d'actions sont renvoyées avec un champ `matched_host` afin que l'interface puisse indiquer de quel site du répertoire chaque carte provient."
+
+#: ../../terminal.md:102
+msgid "Endpoints used by the page"
+msgstr "Endpoints utilisés par la page"
+
+#: ../../terminal.md:104
+msgid "`/api/finance/search?q=...`"
+msgstr "`/api/finance/search?q=...`"
+
+#: ../../terminal.md:105
+msgid "`/api/finance/quote?symbol=...`"
+msgstr "`/api/finance/quote?symbol=...`"
+
+#: ../../terminal.md:106
+msgid "`/api/finance/chart?symbol=...&period=...&interval=...`"
+msgstr "`/api/finance/chart?symbol=...&period=...&interval=...`"
+
+#: ../../terminal.md:107
+msgid "`/api/finance/compare?symbols=...`"
+msgstr "`/api/finance/compare?symbols=...`"
+
+#: ../../terminal.md:108
+msgid "`/api/finance/related?symbol=...`"
+msgstr "`/api/finance/related?symbol=...`"
+
+#: ../../terminal.md:109
+msgid "`/api/finance/match-sites`"
+msgstr "`/api/finance/match-sites`"
+
+#: ../../terminal.md:111
+msgid "See [API reference](api.md) for response shapes."
+msgstr "Voir la [Référence API](api.md) pour la structure des réponses."
+
+#: ../../terminal.md:114
+msgid "The terminal page is keyboard-friendly: type a ticker or company name in the top bar, hit Enter, and press the period buttons (5D / 1M / 6M / 1Y / 5Y) to flip the chart. The watchlist sticks around even after closing the browser."
+msgstr "La page Terminal est conviviale au clavier : tapez un ticker ou un nom d'entreprise dans la barre supérieure, appuyez sur Entrée, et utilisez les boutons de période (5J / 1M / 6M / 1A / 5A) pour basculer le graphique. La liste de suivi est conservée même après fermeture du navigateur."

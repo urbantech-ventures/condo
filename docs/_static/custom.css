@@ -1,0 +1,88 @@
+/* .condo — Custom Styles */
+
+/* Force consistent light theme — override Furo's dark mode media query */
+body, body[data-theme="auto"], body[data-theme="dark"], body[data-theme="light"], body:not([data-theme]) {
+    --color-brand-primary: #5b21b6 !important;
+    --color-brand-content: #6d28d9 !important;
+    --color-admonition-background: #f5f3ff !important;
+    --color-background-primary: #fafafa !important;
+    --color-background-secondary: #f0f0f0 !important;
+    --color-foreground-primary: #1e1e1e !important;
+    --color-foreground-secondary: #5c5c5c !important;
+    --color-sidebar-background: #f0eef5 !important;
+    --color-sidebar-brand-text: #5b21b6 !important;
+    --color-code-background: #f2f2f2 !important;
+    --color-code-foreground: #1e1e1e !important;
+    --color-background-border: #e0e0e0 !important;
+    --color-sidebar-link-text: #1e1e1e !important;
+    --color-sidebar-link-text--top-level: #1e1e1e !important;
+    --color-toc-title-text: #5c5c5c !important;
+    --color-toc-item-text: #5c5c5c !important;
+    --color-toc-item-text--hover: #5c5c5c !important;
+    --color-toc-item-text--active: #5c5c5c !important;
+    --color-highlight-on-target: transparent !important;
+    --color-background-hover: #efeff4 !important;
+    --color-background-hover--transparent: #efeff400 !important;
+    --color-sidebar-item-background--hover: linear-gradient(90deg, #efeff400 0%, #efeff4 1rem, #efeff4 100%) !important;
+    --color-sidebar-item-expander-background--hover: #efeff4 !important;
+    --color-background-muted: #e0e0e0 !important;
+    --color-highlighted-background: #ede9fe !important;
+    --color-highlighted-text: #1e1e1e !important;
+    color-scheme: light !important;
+}
+
+/* Sidebar brand — modern text logo */
+.sidebar-brand-text {
+    font-family: 'Noto Sans Mono', Consolas, monospace;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: #000 !important;
+}
+
+/* Search box */
+.sidebar-search-container {
+    margin: 0.8rem 0.6rem;
+}
+input.sidebar-search {
+    border-radius: 8px !important;
+    border-top: 1px solid #888 !important;
+    border-bottom: 1px solid #888 !important;
+    border-left: 1px solid #888 !important;
+    border-right: 1px solid #888 !important;
+    padding: 8px 12px !important;
+    font-size: 0.85rem;
+    background: rgba(255, 255, 255, 0.9) !important;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+input.sidebar-search:focus {
+    border-color: #5b21b6 !important;
+    box-shadow: 0 0 0 3px rgba(91, 33, 182, 0.1) !important;
+    outline: none !important;
+}
+.sidebar-search-container .search-button {
+    display: none;
+}
+
+
+/* Links footer in sidebar */
+.sidebar-condo-links {
+    padding: 0.6rem 1rem;
+    border-top: 1px solid rgba(91, 33, 182, 0.1);
+    margin-top: auto;
+    font-size: 0.75rem;
+}
+.sidebar-condo-links a {
+    color: var(--color-foreground-secondary);
+    text-decoration: none;
+    display: block;
+    padding: 3px 0;
+}
+.sidebar-condo-links a:hover {
+    color: var(--color-brand-primary);
+}
+
+/* Smooth language switch transition */
+.page {
+    transition: opacity 0.15s ease;
+}

@@ -1,0 +1,357 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C)
+# This file is distributed under the same license as the .condo package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 12:15+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <noreply@example.invalid>\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../terminal.md:2
+msgid "Terminal"
+msgstr "ターミナル"
+
+#: ../../terminal.md:4
+msgid "`/terminal` is a Bloomberg-style dark-theme finance dashboard. It shares the same data layer as the rest of `.condo` and pairs every quote with cross-links back into the directory."
+msgstr "`/terminal` は Bloomberg 風のダークテーマ金融ダッシュボードです。`.condo` の他の部分と同じデータレイヤーを共有し、すべての気配値にディレクトリへのクロスリンクを併せて表示します。"
+
+#: ../../terminal.md:8
+msgid "Layout"
+msgstr "レイアウト"
+
+#: ../../terminal.md:10
+msgid "The page is one search bar and a 2-column grid of panels:"
+msgstr "ページは 1 つの検索バーと、2 列のパネルグリッドで構成されています:"
+
+#: ../../terminal.md:0
+msgid "Panel"
+msgstr "パネル"
+
+#: ../../terminal.md:0
+msgid "What it shows"
+msgstr "表示内容"
+
+#: ../../terminal.md:0
+msgid "**Quote**"
+msgstr "**Quote**"
+
+#: ../../terminal.md:0
+msgid "Symbol, company name, price, change, volume, 52-week high/low, exchange, currency"
+msgstr "シンボル、企業名、価格、変動、出来高、52 週間の高値/安値、取引所、通貨"
+
+#: ../../terminal.md:0
+msgid "**Chart**"
+msgstr "**Chart**"
+
+#: ../../terminal.md:0
+msgid "Price chart with period buttons (5D / 1M / 6M / 1Y / 5Y)"
+msgstr "期間ボタン (5D / 1M / 6M / 1Y / 5Y) 付きの価格チャート"
+
+#: ../../terminal.md:0
+msgid "**Watchlist**"
+msgstr "**Watchlist**"
+
+#: ../../terminal.md:0
+msgid "Saved tickers (in `localStorage`); click any to load, click X to remove"
+msgstr "保存されたティッカー (`localStorage` 内)。クリックで読み込み、X で削除"
+
+#: ../../terminal.md:0
+msgid "**Rising from 52-week low**"
+msgstr "**Rising from 52-week low**"
+
+#: ../../terminal.md:0
+msgid "Watchlist tickers sorted by gain off their 52-week low"
+msgstr "52 週安値からの上昇率でソートされたウォッチリスト銘柄"
+
+#: ../../terminal.md:0
+msgid "**Related in .condo**"
+msgstr "**Related in .condo**"
+
+#: ../../terminal.md:0
+msgid "Directory sites whose hostname/keywords match the loaded ticker's company name"
+msgstr "読み込まれた銘柄の企業名と、ホスト名やキーワードが一致するディレクトリサイト"
+
+#: ../../terminal.md:0
+msgid "**Similar companies**"
+msgstr "**Similar companies**"
+
+#: ../../terminal.md:0
+msgid "Other tickers sharing words with the loaded company's name"
+msgstr "読み込まれた企業名と単語を共有する他の銘柄"
+
+#: ../../terminal.md:0
+msgid "**Compare**"
+msgstr "**Compare**"
+
+#: ../../terminal.md:0
+msgid "Multi-ticker overlay chart + per-ticker quote cards (full row)"
+msgstr "複数銘柄のオーバーレイチャートと銘柄ごとの気配値カード (全幅行)"
+
+#: ../../terminal.md:22
+msgid "Sub-modules"
+msgstr "サブモジュール"
+
+#: ../../terminal.md:24
+msgid "The top nav bar exposes the related dashboards as colored pills:"
+msgstr "上部のナビゲーションバーには、関連するダッシュボードが色付きのピルとして表示されます:"
+
+#: ../../terminal.md:0
+msgid "Pill"
+msgstr "ピル"
+
+#: ../../terminal.md:0
+msgid "Route"
+msgstr "ルート"
+
+#: ../../terminal.md:0
+msgid "Purpose"
+msgstr "用途"
+
+#: ../../terminal.md:0
+msgid "`.search`"
+msgstr "`.search`"
+
+#: ../../terminal.md:0
+msgid "`/search`"
+msgstr "`/search`"
+
+#: ../../terminal.md:0
+msgid "Free-text site search"
+msgstr "フリーテキストでのサイト検索"
+
+#: ../../terminal.md:0
+msgid "`.terminal`"
+msgstr "`.terminal`"
+
+#: ../../terminal.md:0
+msgid "`/terminal`"
+msgstr "`/terminal`"
+
+#: ../../terminal.md:0
+msgid "This page"
+msgstr "このページ"
+
+#: ../../terminal.md:0
+msgid "`.news`"
+msgstr "`.news`"
+
+#: ../../terminal.md:0
+msgid "`/news`"
+msgstr "`/news`"
+
+#: ../../terminal.md:0
+msgid "Briefing for watchlist tickers (uses Groq)"
+msgstr "ウォッチリスト銘柄のブリーフィング (Groq を使用)"
+
+#: ../../terminal.md:0
+msgid "`.heatmap`"
+msgstr "`.heatmap`"
+
+#: ../../terminal.md:0
+msgid "`/heatmap`"
+msgstr "`/heatmap`"
+
+#: ../../terminal.md:0
+msgid "Sector heatmap"
+msgstr "セクター別のヒートマップ"
+
+#: ../../terminal.md:0
+msgid "`.compare`"
+msgstr "`.compare`"
+
+#: ../../terminal.md:0
+msgid "`/compare`"
+msgstr "`/compare`"
+
+#: ../../terminal.md:0
+msgid "Multi-ticker comparison view"
+msgstr "複数銘柄の比較ビュー"
+
+#: ../../terminal.md:0
+msgid "`.orbit`"
+msgstr "`.orbit`"
+
+#: ../../terminal.md:0
+msgid "`/orbit`"
+msgstr "`/orbit`"
+
+#: ../../terminal.md:0
+msgid "Visualisation of related sites"
+msgstr "関連サイトの可視化"
+
+#: ../../terminal.md:0
+msgid "`.xray`"
+msgstr "`.xray`"
+
+#: ../../terminal.md:0
+msgid "`/xray`"
+msgstr "`/xray`"
+
+#: ../../terminal.md:0
+msgid "Per-site analyzer"
+msgstr "サイトごとのアナライザー"
+
+#: ../../terminal.md:0
+msgid "`.watcher`"
+msgstr "`.watcher`"
+
+#: ../../terminal.md:0
+msgid "`/watchdog`"
+msgstr "`/watchdog`"
+
+#: ../../terminal.md:0
+msgid "Site change watcher"
+msgstr "サイトの変更ウォッチャー"
+
+#: ../../terminal.md:0
+msgid "`.dossier`"
+msgstr "`.dossier`"
+
+#: ../../terminal.md:0
+msgid "`/dossier`"
+msgstr "`/dossier`"
+
+#: ../../terminal.md:0
+msgid "Auto-generated company dossier"
+msgstr "自動生成される企業のドシエ"
+
+#: ../../terminal.md:0
+msgid "`.dispatch`"
+msgstr "`.dispatch`"
+
+#: ../../terminal.md:0
+msgid "`/dispatch`"
+msgstr "`/dispatch`"
+
+#: ../../terminal.md:0
+msgid "AI-generated newsletter"
+msgstr "AI が生成するニュースレター"
+
+#: ../../terminal.md:0
+msgid "`.mesh`"
+msgstr "`.mesh`"
+
+#: ../../terminal.md:0
+msgid "`/mesh`"
+msgstr "`/mesh`"
+
+#: ../../terminal.md:0
+msgid "Site graph view"
+msgstr "サイトのグラフビュー"
+
+#: ../../terminal.md:40
+msgid "Data source"
+msgstr "データソース"
+
+#: ../../terminal.md:42
+msgid "Yahoo Finance is the primary feed. **No API key is needed.** The server proxies three Yahoo endpoints:"
+msgstr "Yahoo Finance が主要なフィードです。**API キーは不要です。** サーバーは Yahoo の 3 つのエンドポイントをプロキシします:"
+
+#: ../../terminal.md:51
+msgid "Responses are cached in-memory for **5 minutes** (`CACHE_TTL = 300` in `finance.py`). The same cache backs `/api/finance/search`, `/quote`, `/chart`, and `/compare`."
+msgstr "レスポンスは **5 分間** インメモリにキャッシュされます (`finance.py` 内の `CACHE_TTL = 300`)。同じキャッシュが `/api/finance/search`、`/quote`、`/chart`、`/compare` のバックエンドになります。"
+
+#: ../../terminal.md:55
+msgid "For Japanese-market data the server can also call J-Quants (12-week-delayed free tier), gBizINFO, NTA Corporate Number, and EDINET. These each need their own API key set in `.env`. Cache TTL for SMB/corporate data is 1 hour (`CACHE_TTL_LONG = 3600`)."
+msgstr "日本市場のデータについては、サーバーは J-Quants (12 週遅延の無料プラン)、gBizINFO、国税庁の法人番号、EDINET も呼び出せます。それぞれ `.env` に独自の API キーを設定する必要があります。中小企業/法人データのキャッシュ TTL は 1 時間です (`CACHE_TTL_LONG = 3600`)。"
+
+#: ../../terminal.md:60
+msgid "Watchlist"
+msgstr "ウォッチリスト"
+
+#: ../../terminal.md:62
+msgid "The watchlist is **client-side only** --- it lives in `localStorage` under the key `condo-watchlist`. There is no server-side watchlist storage. Pressing **GO** on a ticker adds it; the X button removes it. The list survives reloads and is unique per browser/profile."
+msgstr "ウォッチリストは **クライアント側のみ** で管理されます。`localStorage` のキー `condo-watchlist` に保存され、サーバー側のストレージはありません。銘柄に対して **GO** を押すと追加され、X ボタンで削除されます。一覧は再読み込み後も維持され、ブラウザ/プロフィールごとに固有です。"
+
+#: ../../terminal.md:67
+msgid "Rising panel"
+msgstr "Rising パネル"
+
+#: ../../terminal.md:69
+msgid "Sorts watchlist quotes by `(price - low52) / (high52 - low52) * 100` --- i.e. how far each ticker has climbed from its 52-week low towards its 52-week high. Higher = closer to the top of the range."
+msgstr "ウォッチリストの気配値を `(price - low52) / (high52 - low52) * 100` でソートします。つまり各銘柄が 52 週安値から 52 週高値に向けてどれだけ上昇したかを示します。値が高いほどレンジの上限に近いことを意味します。"
+
+#: ../../terminal.md:73
+msgid "Related in .condo"
+msgstr "Related in .condo"
+
+#: ../../terminal.md:75
+msgid "Calls `GET /api/finance/related?symbol=...`. The server pulls the company name from Yahoo, splits it into words (dropping `inc`, `ltd`, `corp`), and:"
+msgstr "`GET /api/finance/related?symbol=...` を呼び出します。サーバーは Yahoo から企業名を取得し、それを単語に分割し (`inc`、`ltd`、`corp` は除外)、次のように動作します:"
+
+#: ../../terminal.md:78
+msgid "Finds directory sites whose keywords or hostname share any of those words."
+msgstr "それらの単語のいずれかをキーワードまたはホスト名で共有するディレクトリサイトを検索します。"
+
+#: ../../terminal.md:79
+msgid "Searches Yahoo for similar tickers using the longest 2 name words and returns up to 4 quotes."
+msgstr "名前の中で最も長い 2 単語を使って Yahoo から類似銘柄を検索し、最大 4 件の気配値を返します。"
+
+#: ../../terminal.md:82
+msgid "Results render as compact cards with hostname, title, matched terms, and the top-3 categories."
+msgstr "結果は、ホスト名、タイトル、一致した語、上位 3 カテゴリを含むコンパクトなカードとしてレンダリングされます。"
+
+#: ../../terminal.md:85
+msgid "Multi-ticker compare"
+msgstr "複数銘柄の比較"
+
+#: ../../terminal.md:87
+msgid "The bottom-row Compare panel takes 2+ tickers from the watchlist (or use the add field) and overlays their normalized 6-month charts. Each line is colored per ticker; per-ticker quote cards sit above the canvas."
+msgstr "下段の Compare パネルは、ウォッチリスト (または追加フィールド) から 2 銘柄以上を取り、それらの正規化された 6 か月チャートを重ね合わせて表示します。各ラインは銘柄ごとに色分けされ、銘柄ごとの気配値カードがキャンバスの上に表示されます。"
+
+#: ../../terminal.md:91
+msgid "The endpoint is `GET /api/finance/compare?symbols=AAPL,MSFT,TSLA` (max 5). Returns quotes + 6-month daily charts for each."
+msgstr "エンドポイントは `GET /api/finance/compare?symbols=AAPL,MSFT,TSLA` (最大 5 件) です。各銘柄の気配値と 6 か月の日次チャートを返します。"
+
+#: ../../terminal.md:94
+msgid "Match sites to tickers"
+msgstr "サイトと銘柄の対応付け"
+
+#: ../../terminal.md:96
+msgid "Logged-in users get an extra panel on `/profile` (and via `GET /api/finance/match-sites`) that walks the user's interest-matched sites, extracts a probable company name from each hostname, and looks up the ticker on Yahoo. Equity matches are returned with a `matched_host` field so the UI can show which directory site each card came from."
+msgstr "ログイン中のユーザーには `/profile` (および `GET /api/finance/match-sites`) に追加のパネルが表示されます。これはユーザーの関心と一致したサイトを順に処理し、各ホスト名から推定される企業名を抽出し、Yahoo で銘柄を検索します。株式の一致は `matched_host` フィールド付きで返されるため、UI は各カードがどのディレクトリサイト由来かを表示できます。"
+
+#: ../../terminal.md:102
+msgid "Endpoints used by the page"
+msgstr "ページが使用するエンドポイント"
+
+#: ../../terminal.md:104
+msgid "`/api/finance/search?q=...`"
+msgstr "`/api/finance/search?q=...`"
+
+#: ../../terminal.md:105
+msgid "`/api/finance/quote?symbol=...`"
+msgstr "`/api/finance/quote?symbol=...`"
+
+#: ../../terminal.md:106
+msgid "`/api/finance/chart?symbol=...&period=...&interval=...`"
+msgstr "`/api/finance/chart?symbol=...&period=...&interval=...`"
+
+#: ../../terminal.md:107
+msgid "`/api/finance/compare?symbols=...`"
+msgstr "`/api/finance/compare?symbols=...`"
+
+#: ../../terminal.md:108
+msgid "`/api/finance/related?symbol=...`"
+msgstr "`/api/finance/related?symbol=...`"
+
+#: ../../terminal.md:109
+msgid "`/api/finance/match-sites`"
+msgstr "`/api/finance/match-sites`"
+
+#: ../../terminal.md:111
+msgid "See [API reference](api.md) for response shapes."
+msgstr "レスポンスの形式は [API リファレンス](api.md) を参照してください。"
+
+#: ../../terminal.md:114
+msgid "The terminal page is keyboard-friendly: type a ticker or company name in the top bar, hit Enter, and press the period buttons (5D / 1M / 6M / 1Y / 5Y) to flip the chart. The watchlist sticks around even after closing the browser."
+msgstr "ターミナルページはキーボードに優しい設計です。上部のバーに銘柄または企業名を入力して Enter を押し、期間ボタン (5D / 1M / 6M / 1Y / 5Y) を押すとチャートを切り替えられます。ウォッチリストはブラウザを閉じても保持されます。"

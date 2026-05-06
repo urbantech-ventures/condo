@@ -1,0 +1,14 @@
+{% extends "!footer.html" %}
+{% block footer %}
+{{ super() }}
+<div style="text-align:center;padding:12px 0;font-size:0.8rem;border-top:1px solid rgba(91,33,182,0.1);margin-top:1rem;">
+  <a href="http://localhost:8787" style="color:var(--color-brand-content);text-decoration:none;margin:0 8px;">
+    {%- if language == 'ja' %}管理パネル{%- elif language == 'zh' %}管理面板{%- else %}Admin Panel{%- endif %}</a>
+  &middot;
+  <a href="http://localhost:8090/yacysearch.html" style="color:var(--color-brand-content);text-decoration:none;margin:0 8px;">
+    {%- if language == 'ja' %}検索{%- elif language == 'zh' %}搜索{%- else %}Search{%- endif %}</a>
+  &middot;
+  <a href="http://localhost:8090/condo-admin.html" style="color:var(--color-brand-content);text-decoration:none;margin:0 8px;">
+    {%- if language == 'ja' %}クローラー{%- elif language == 'zh' %}爬虫{%- else %}Crawler{%- endif %}</a>
+</div>
+{% endblock %}

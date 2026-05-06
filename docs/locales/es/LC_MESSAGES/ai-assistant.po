@@ -1,0 +1,325 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 12:15+0900\n"
+"PO-Revision-Date: 2026-04-14 12:00+0900\n"
+"Last-Translator: \n"
+"Language-Team: es\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../ai-assistant.md:2
+msgid "AI Assistant"
+msgstr "Asistente de IA"
+
+#: ../../ai-assistant.md:4
+msgid ""
+"The search page includes a floating AI assistant that helps users find sites "
+"using natural language.  It appears as a dark circular button in the bottom-"
+"right corner of the search page."
+msgstr ""
+"La página de búsqueda incluye un asistente de IA flotante que ayuda a los "
+"usuarios a encontrar sitios mediante lenguaje natural. Aparece como un botón "
+"circular oscuro en la esquina inferior derecha de la página de búsqueda."
+
+#: ../../ai-assistant.md:8
+msgid "How It Works"
+msgstr "Cómo funciona"
+
+#: ../../ai-assistant.md:10
+msgid ""
+"The assistant is **not** a large language model.  It is a rule-based pattern "
+"matcher that parses user questions and queries the local `.condo` directory "
+"API to find relevant results."
+msgstr ""
+"El asistente **no** es un gran modelo de lenguaje. Es un comparador de "
+"patrones basado en reglas que analiza las preguntas del usuario y consulta "
+"la API local del directorio `.condo` para encontrar resultados relevantes."
+
+#: ../../ai-assistant.md:18
+msgid "The assistant understands these query types:"
+msgstr "El asistente entiende estos tipos de consultas:"
+
+#: ../../ai-assistant.md:0
+msgid "Pattern"
+msgstr "Patrón"
+
+#: ../../ai-assistant.md:0
+msgid "Example"
+msgstr "Ejemplo"
+
+#: ../../ai-assistant.md:0
+msgid "What it does"
+msgstr "Qué hace"
+
+#: ../../ai-assistant.md:0
+msgid "\"similar to X\""
+msgstr "\"similar to X\""
+
+#: ../../ai-assistant.md:0
+msgid "\"similar to guide\""
+msgstr "\"similar to guide\""
+
+#: ../../ai-assistant.md:0
+msgid "Pins the named site and returns top matches"
+msgstr "Fija el sitio indicado y devuelve las coincidencias principales"
+
+#: ../../ai-assistant.md:0
+msgid "\"sites in category X\""
+msgstr "\"sites in category X\""
+
+#: ../../ai-assistant.md:0
+msgid "\"sites in tools\""
+msgstr "\"sites in tools\""
+
+#: ../../ai-assistant.md:0
+msgid "Filters by category"
+msgstr "Filtra por categoría"
+
+#: ../../ai-assistant.md:0
+msgid "\"sites with keyword X\""
+msgstr "\"sites with keyword X\""
+
+#: ../../ai-assistant.md:0
+msgid "\"sites with billing\""
+msgstr "\"sites with billing\""
+
+#: ../../ai-assistant.md:0
+msgid "Searches by keyword"
+msgstr "Busca por palabra clave"
+
+#: ../../ai-assistant.md:0
+msgid "\"what categories\""
+msgstr "\"what categories\""
+
+#: ../../ai-assistant.md:0
+msgid "\"what categories exist?\""
+msgstr "\"what categories exist?\""
+
+#: ../../ai-assistant.md:0
+msgid "Lists all categories"
+msgstr "Lista todas las categorías"
+
+#: ../../ai-assistant.md:0
+msgid "\"what keywords\""
+msgstr "\"what keywords\""
+
+#: ../../ai-assistant.md:0
+msgid "\"what keywords are there?\""
+msgstr "\"what keywords are there?\""
+
+#: ../../ai-assistant.md:0
+msgid "Lists top keywords"
+msgstr "Lista las palabras clave principales"
+
+#: ../../ai-assistant.md:0
+msgid "free text"
+msgstr "texto libre"
+
+#: ../../ai-assistant.md:0
+msgid "\"documentation\""
+msgstr "\"documentation\""
+
+#: ../../ai-assistant.md:0
+msgid "Keyword search"
+msgstr "Búsqueda por palabra clave"
+
+#: ../../ai-assistant.md:29
+msgid "Implementation"
+msgstr "Implementación"
+
+#: ../../ai-assistant.md:31
+msgid ""
+"The assistant is implemented entirely in client-side JavaScript, appended to "
+"`yacysearch.html`.  It consists of:"
+msgstr ""
+"El asistente está implementado por completo en JavaScript del lado del "
+"cliente, añadido a `yacysearch.html`. Consta de:"
+
+#: ../../ai-assistant.md:34
+msgid ""
+"**Floating action button** (`#ai-fab`) — fixed position, bottom-right, "
+"`.condo` black (`#171717`)"
+msgstr ""
+"**Botón de acción flotante** (`#ai-fab`) — posición fija, esquina inferior "
+"derecha, negro `.condo` (`#171717`)"
+
+#: ../../ai-assistant.md:36
+msgid ""
+"**Chat popup** (`#ai-popup`) — 380px wide modal with header, message area, "
+"and input"
+msgstr ""
+"**Ventana emergente de chat** (`#ai-popup`) — modal de 380px de ancho con "
+"cabecera, área de mensajes y entrada"
+
+#: ../../ai-assistant.md:38
+msgid "**Message parsing** — regex-based extraction of intents and parameters"
+msgstr "**Análisis de mensajes** — extracción de intenciones y parámetros basada en regex"
+
+#: ../../ai-assistant.md:39
+msgid ""
+"**API calls** — fetches from `http://localhost:8787/api/directory` and `/api/"
+"sites` with appropriate filters"
+msgstr ""
+"**Llamadas a la API** — obtiene datos desde `http://localhost:8787/api/directory` "
+"y `/api/sites` con los filtros apropiados"
+
+#: ../../ai-assistant.md:41
+msgid ""
+"**Response formatting** — renders site cards with category chips and scores"
+msgstr ""
+"**Formato de respuesta** — muestra tarjetas de sitios con etiquetas de "
+"categoría y puntuaciones"
+
+#: ../../ai-assistant.md:43
+msgid "i18n"
+msgstr "i18n"
+
+#: ../../ai-assistant.md:45
+msgid "The assistant UI supports all three languages (EN/JA/ZH):"
+msgstr "La interfaz del asistente admite los tres idiomas (EN/JA/ZH):"
+
+#: ../../ai-assistant.md:0
+msgid "Element"
+msgstr "Elemento"
+
+#: ../../ai-assistant.md:0
+msgid "EN"
+msgstr "EN"
+
+#: ../../ai-assistant.md:0
+msgid "JA"
+msgstr "JA"
+
+#: ../../ai-assistant.md:0
+msgid "ZH"
+msgstr "ZH"
+
+#: ../../ai-assistant.md:0
+msgid "Title"
+msgstr "Título"
+
+#: ../../ai-assistant.md:0
+msgid ".condo Assistant"
+msgstr ".condo Assistant"
+
+#: ../../ai-assistant.md:0
+msgid ".コンド アシスタント"
+msgstr ".コンド アシスタント"
+
+#: ../../ai-assistant.md:0
+msgid ".condo 助手"
+msgstr ".condo 助手"
+
+#: ../../ai-assistant.md:0
+msgid "Placeholder"
+msgstr "Marcador de posición"
+
+#: ../../ai-assistant.md:0
+msgid "Ask about sites..."
+msgstr "Ask about sites..."
+
+#: ../../ai-assistant.md:0
+msgid "サイトについて質問..."
+msgstr "サイトについて質問..."
+
+#: ../../ai-assistant.md:0
+msgid "询问站点..."
+msgstr "询问站点..."
+
+#: ../../ai-assistant.md:0
+msgid "Send"
+msgstr "Send"
+
+#: ../../ai-assistant.md:0
+msgid "送信"
+msgstr "送信"
+
+#: ../../ai-assistant.md:0
+msgid "发送"
+msgstr "发送"
+
+#: ../../ai-assistant.md:53
+msgid "The language follows the global `condo-lang` setting in localStorage."
+msgstr "El idioma sigue la configuración global `condo-lang` en localStorage."
+
+#: ../../ai-assistant.md:55
+msgid "Styling"
+msgstr "Estilos"
+
+#: ../../ai-assistant.md:57
+msgid "The assistant uses `.condo`'s monochrome palette:"
+msgstr "El asistente usa la paleta monocroma de `.condo`:"
+
+#: ../../ai-assistant.md:59
+msgid "Header: `#171717` (near-black)"
+msgstr "Cabecera: `#171717` (casi negro)"
+
+#: ../../ai-assistant.md:60
+msgid "User messages: `#171717` background, white text"
+msgstr "Mensajes del usuario: fondo `#171717`, texto blanco"
+
+#: ../../ai-assistant.md:61
+msgid "Bot messages: `#f0f0f0` background, dark text"
+msgstr "Mensajes del bot: fondo `#f0f0f0`, texto oscuro"
+
+#: ../../ai-assistant.md:62
+msgid "Category chips: same HSL color mapping as domain cards"
+msgstr "Etiquetas de categoría: mismo mapeo de color HSL que las tarjetas de dominio"
+
+#: ../../ai-assistant.md:63
+msgid "Border radius: 10px on popup, 16px on messages"
+msgstr "Radio del borde: 10px en la ventana emergente, 16px en los mensajes"
+
+#: ../../ai-assistant.md:65
+msgid "Files"
+msgstr "Archivos"
+
+#: ../../ai-assistant.md:0
+msgid "File"
+msgstr "Archivo"
+
+#: ../../ai-assistant.md:0
+msgid "Lines"
+msgstr "Líneas"
+
+#: ../../ai-assistant.md:0
+msgid "What"
+msgstr "Qué"
+
+#: ../../ai-assistant.md:0
+msgid "`yacysearch.html`"
+msgstr "`yacysearch.html`"
+
+#: ../../ai-assistant.md:0
+msgid "~600-1065"
+msgstr "~600-1065"
+
+#: ../../ai-assistant.md:0
+msgid "CSS and JS for the popup, appended after the directory script"
+msgstr "CSS y JS para la ventana emergente, añadidos tras el script del directorio"
+
+#: ../../ai-assistant.md:71
+msgid "Adding New Intents"
+msgstr "Añadir nuevas intenciones"
+
+#: ../../ai-assistant.md:73
+msgid ""
+"To add a new query pattern, edit the `parseIntent()` function in the AI "
+"script block of `yacysearch.html`.  Each intent returns an object with:"
+msgstr ""
+"Para añadir un nuevo patrón de consulta, edita la función `parseIntent()` en "
+"el bloque de script de IA de `yacysearch.html`. Cada intención devuelve un "
+"objeto con:"
+
+#: ../../ai-assistant.md:84
+msgid ""
+"The `handleIntent()` function then calls the appropriate API endpoint and "
+"formats the response as a chat message."
+msgstr ""
+"A continuación, la función `handleIntent()` llama al endpoint apropiado de "
+"la API y formatea la respuesta como un mensaje de chat."

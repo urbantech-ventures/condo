@@ -1,0 +1,414 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 12:15+0900\n"
+"PO-Revision-Date: 2026-04-14 12:00+0900\n"
+"Last-Translator: \n"
+"Language-Team: it\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../scoring.md:2
+msgid "Quadratic Voting Score"
+msgstr "Punteggio di voto quadratico"
+
+#: ../../scoring.md:4
+msgid ""
+"The ranking system uses a quadratic voting-inspired formula at two levels to "
+"prevent gaming: **cross-site** (a keyword shared by many sites contributes "
+"less) and **per-site** (a site with many matching keywords gets diminishing "
+"returns per keyword)."
+msgstr ""
+"Il sistema di classificazione utilizza una formula ispirata al voto "
+"quadratico su due livelli per prevenire la manipolazione: **tra siti** (una "
+"parola chiave condivisa da molti siti contribuisce meno) e **per sito** (un "
+"sito con molte parole chiave corrispondenti ottiene rendimenti decrescenti "
+"per parola chiave)."
+
+#: ../../scoring.md:9
+msgid "Cross-Site Penalty"
+msgstr "Penalità tra siti"
+
+#: ../../scoring.md:11
+msgid "For a keyword `k` in category `c`:"
+msgstr "Per una parola chiave `k` nella categoria `c`:"
+
+#: ../../scoring.md:17
+msgid ""
+"Where `frequency` is how many sites share that keyword within the same "
+"category."
+msgstr ""
+"Dove `frequency` è il numero di siti che condividono quella parola chiave "
+"nella stessa categoria."
+
+#: ../../scoring.md:0
+msgid "Sites sharing keyword"
+msgstr "Siti che condividono la parola chiave"
+
+#: ../../scoring.md:0
+msgid "Score per site"
+msgstr "Punteggio per sito"
+
+#: ../../scoring.md:0
+msgid "1"
+msgstr "1"
+
+#: ../../scoring.md:0
+msgid "1.000"
+msgstr "1.000"
+
+#: ../../scoring.md:0
+msgid "2"
+msgstr "2"
+
+#: ../../scoring.md:0
+msgid "0.707"
+msgstr "0.707"
+
+#: ../../scoring.md:0
+msgid "4"
+msgstr "4"
+
+#: ../../scoring.md:0
+msgid "0.500"
+msgstr "0.500"
+
+#: ../../scoring.md:0
+msgid "9"
+msgstr "9"
+
+#: ../../scoring.md:0
+msgid "0.333"
+msgstr "0.333"
+
+#: ../../scoring.md:0
+msgid "16"
+msgstr "16"
+
+#: ../../scoring.md:0
+msgid "0.250"
+msgstr "0.250"
+
+#: ../../scoring.md:28
+msgid ""
+"This prevents a keyword from being spammed across multiple sites in a "
+"category."
+msgstr ""
+"Questo impedisce lo spam di una parola chiave su più siti in una categoria."
+
+#: ../../scoring.md:31
+msgid ""
+"**Implementation:** `quadratic_keyword_score()` in `server.py` (line ~132). "
+"Called during `compute_directory()` when computing per-category scores for "
+"each domain.  The frequency table is built by `keyword_frequency()` which "
+"counts how often each keyword appears across all sites in each category."
+msgstr ""
+"**Implementazione:** `quadratic_keyword_score()` in `server.py` (riga ~132). "
+"Chiamata durante `compute_directory()` quando si calcolano i punteggi per "
+"categoria di ciascun dominio. La tabella delle frequenze è costruita da "
+"`keyword_frequency()` che conta quanto spesso ogni parola chiave appare in "
+"tutti i siti di ciascuna categoria."
+
+#: ../../scoring.md:36
+msgid "Per-Site Penalty"
+msgstr "Penalità per sito"
+
+#: ../../scoring.md:38
+msgid "For a site with `n` keywords matching a category:"
+msgstr "Per un sito con `n` parole chiave corrispondenti a una categoria:"
+
+#: ../../scoring.md:0
+msgid "Matching keywords"
+msgstr "Parole chiave corrispondenti"
+
+#: ../../scoring.md:0
+msgid "Credit per keyword"
+msgstr "Credito per parola chiave"
+
+#: ../../scoring.md:51
+msgid ""
+"This prevents a single site from spamming a category by adding many keywords."
+msgstr ""
+"Questo impedisce a un singolo sito di spammare una categoria aggiungendo "
+"molte parole chiave."
+
+#: ../../scoring.md:53
+msgid ""
+"**Implementation:** `quadratic_site_penalty()` in `server.py` (line ~142). "
+"Applied as a multiplier on each keyword's cross-site score during the per-"
+"page scoring loop in `compute_directory()`."
+msgstr ""
+"**Implementazione:** `quadratic_site_penalty()` in `server.py` (riga ~142). "
+"Applicata come moltiplicatore sul punteggio tra siti di ciascuna parola "
+"chiave durante il ciclo di punteggio per pagina in `compute_directory()`."
+
+#: ../../scoring.md:57
+msgid "Combined Score"
+msgstr "Punteggio combinato"
+
+#: ../../scoring.md:59
+msgid "For each page under a domain, the score in a category is computed as:"
+msgstr ""
+"Per ogni pagina sotto un dominio, il punteggio in una categoria è calcolato "
+"come:"
+
+#: ../../scoring.md:73
+msgid ""
+"The two penalties multiply together.  A keyword used by 4 sites on a page "
+"with 4 matching keywords scores `0.5 × 0.5 = 0.25` — one quarter of what it "
+"would score if it were unique to one site and that site's only match."
+msgstr ""
+"Le due penalità si moltiplicano. Una parola chiave utilizzata da 4 siti su "
+"una pagina con 4 parole chiave corrispondenti ottiene un punteggio di `0.5 × "
+"0.5 = 0.25` — un quarto di quello che otterrebbe se fosse unica a un sito e "
+"l'unica corrispondenza di quel sito."
+
+#: ../../scoring.md:78
+msgid "Domain Score Aggregation"
+msgstr "Aggregazione del punteggio di dominio"
+
+#: ../../scoring.md:80
+msgid ""
+"Sites are grouped by hostname.  Subdomains are treated as separate domains "
+"(`docs.example.com` ≠ `www.example.com`), but paths collapse to the host "
+"(`example.com/a` and `example.com/b` both count under `example.com`). Sites "
+"flagged `_dormant: true` (added by the discovery pipeline but not yet "
+"validated) are excluded from `compute_directory()`."
+msgstr ""
+"I siti sono raggruppati per hostname. I sottodomini sono trattati come "
+"domini separati (`docs.example.com` ≠ `www.example.com`), ma i percorsi "
+"vengono ricondotti all'host (`example.com/a` e `example.com/b` contano "
+"entrambi sotto `example.com`). I siti contrassegnati con `_dormant: true` "
+"(aggiunti dalla pipeline di scoperta ma non ancora validati) vengono "
+"esclusi da `compute_directory()`."
+
+#: ../../scoring.md:86
+msgid "For each domain:"
+msgstr "Per ogni dominio:"
+
+#: ../../scoring.md:88
+msgid "Average all page scores → raw domain score for this category"
+msgstr ""
+"Media di tutti i punteggi delle pagine → punteggio grezzo del dominio per "
+"questa categoria"
+
+#: ../../scoring.md:89
+msgid ""
+"**Relative normalization:** after computing raw scores for all domains, each "
+"category is normalized so the best-scoring domain gets **10.0** and all "
+"others are scaled proportionally (`raw / max_raw × 10`). Sites with no "
+"meaningful match score **0** and the category is hidden from their card"
+msgstr ""
+"**Normalizzazione relativa:** dopo aver calcolato i punteggi grezzi per "
+"tutti i domini, ciascuna categoria viene normalizzata in modo che il dominio "
+"con il miglior punteggio ottenga **10.0** e tutti gli altri siano scalati "
+"proporzionalmente (`raw / max_raw × 10`). I siti senza corrispondenze "
+"significative ottengono **0** e la categoria viene nascosta dalla loro scheda"
+
+#: ../../scoring.md:93
+msgid "Overall rating = mean of non-zero category scores, clamped to 1--10"
+msgstr ""
+"Valutazione complessiva = media dei punteggi di categoria non nulli, "
+"limitata a 1--10"
+
+#: ../../scoring.md:95
+msgid ""
+"This means scores are always relative to the current database. If a new site "
+"is added that better matches a category, existing scores adjust downward "
+"automatically."
+msgstr ""
+"Questo significa che i punteggi sono sempre relativi al database corrente. "
+"Se viene aggiunto un nuovo sito che corrisponde meglio a una categoria, i "
+"punteggi esistenti si adeguano automaticamente al ribasso."
+
+#: ../../scoring.md:99
+msgid ""
+"**Implementation:** `compute_directory()` in `server.py`. Raw scores are "
+"computed per-domain, then a normalization pass finds the per-category "
+"maximum and scales all scores to the 1--10 range."
+msgstr ""
+"**Implementazione:** `compute_directory()` in `server.py`. I punteggi grezzi "
+"sono calcolati per ciascun dominio, poi un passaggio di normalizzazione "
+"trova il massimo per categoria e scala tutti i punteggi all'intervallo 1-10."
+
+#: ../../scoring.md:103
+msgid "Color Mapping"
+msgstr "Mappatura dei colori"
+
+#: ../../scoring.md:105
+msgid "Category scores are mapped to colors using HSL:"
+msgstr "I punteggi delle categorie sono mappati in colori usando HSL:"
+
+#: ../../scoring.md:111
+msgid "A score of 0 renders red, 5 renders yellow, 10 renders green."
+msgstr "Un punteggio di 0 è visualizzato in rosso, 5 in giallo, 10 in verde."
+
+#: ../../scoring.md:113
+msgid "Similarity (Pin & Compare)"
+msgstr "Similarità (Fissa e Confronta)"
+
+#: ../../scoring.md:115
+msgid "Match percentage between two domains combines:"
+msgstr "La percentuale di corrispondenza tra due domini combina:"
+
+#: ../../scoring.md:117
+msgid "**70% keyword similarity** — Jaccard index: `|A ∩ B| / |A ∪ B|`"
+msgstr ""
+"**70% similarità delle parole chiave** — indice di Jaccard: `|A ∩ B| / |A ∪ "
+"B|`"
+
+#: ../../scoring.md:118
+msgid "**30% category overlap** — same Jaccard formula on category sets"
+msgstr ""
+"**30% sovrapposizione delle categorie** — stessa formula di Jaccard sugli "
+"insiemi di categorie"
+
+#: ../../scoring.md:120
+msgid ""
+"**Implementation:** computed in the `/api/directory` endpoint handler when "
+"`pin` parameter is provided."
+msgstr ""
+"**Implementazione:** calcolata nel gestore dell'endpoint `/api/directory` "
+"quando il parametro `pin` viene fornito."
+
+#: ../../scoring.md:123
+msgid "AND Filtering"
+msgstr "Filtraggio AND"
+
+#: ../../scoring.md:125
+msgid "When multiple categories or keywords are selected:"
+msgstr "Quando vengono selezionate più categorie o parole chiave:"
+
+#: ../../scoring.md:127
+msgid ""
+"**Categories:** a site must belong to ALL selected categories "
+"(`filter_cats.issubset(site_categories)`)"
+msgstr ""
+"**Categorie:** un sito deve appartenere a TUTTE le categorie selezionate "
+"(`filter_cats.issubset(site_categories)`)"
+
+#: ../../scoring.md:129
+msgid ""
+"**Keywords:** a site must match ALL query terms (each term can match via "
+"translation — see bilingual search)"
+msgstr ""
+"**Parole chiave:** un sito deve corrispondere a TUTTI i termini della query "
+"(ogni termine può corrispondere tramite traduzione — vedere la ricerca "
+"bilingue)"
+
+#: ../../scoring.md:132
+msgid ""
+"**Implementation:** filter logic in `compute_directory()` after directory is "
+"built, before sorting."
+msgstr ""
+"**Implementazione:** logica di filtraggio in `compute_directory()` dopo la "
+"costruzione della directory, prima dell'ordinamento."
+
+#: ../../scoring.md:135
+msgid "Query Relevance Scoring"
+msgstr "Punteggio di rilevanza delle query"
+
+#: ../../scoring.md:137
+msgid ""
+"When a search query is provided (via the `q` parameter), each domain "
+"receives a `query_score` in addition to its category scores.  The query "
+"score is computed as follows:"
+msgstr ""
+"Quando viene fornita una query di ricerca (tramite il parametro `q`), ogni "
+"dominio riceve un `query_score` oltre ai suoi punteggi di categoria. Il "
+"punteggio della query viene calcolato come segue:"
+
+#: ../../scoring.md:141
+msgid ""
+"**Term expansion** — each query term is expanded with up to 3 JMdict "
+"translations (see [Bilingual Search](translation.md))."
+msgstr ""
+"**Espansione dei termini** — ogni termine della query viene espanso con "
+"fino a 3 traduzioni JMdict (vedere [Ricerca bilingue](translation.md))."
+
+#: ../../scoring.md:143
+msgid ""
+"**Keyword matching** — for each expanded term variant, if it matches any of "
+"the domain's keywords, the cross-site quadratic penalty is applied per "
+"category."
+msgstr ""
+"**Corrispondenza delle parole chiave** — per ogni variante di termine "
+"espansa, se corrisponde a una qualsiasi delle parole chiave del dominio, la "
+"penalità quadratica tra siti viene applicata per categoria."
+
+#: ../../scoring.md:146
+msgid ""
+"**Hostname bonus** — if any variant appears in the domain's hostname, a "
+"bonus of 2.0 is added."
+msgstr ""
+"**Bonus hostname** — se una qualsiasi variante appare nell'hostname del "
+"dominio, viene aggiunto un bonus di 2.0."
+
+#: ../../scoring.md:148
+msgid ""
+"**Title bonus** — if any variant appears in the domain's title, a bonus of "
+"1.5 is added."
+msgstr ""
+"**Bonus titolo** — se una qualsiasi variante appare nel titolo del dominio, "
+"viene aggiunto un bonus di 1.5."
+
+#: ../../scoring.md:150
+msgid ""
+"**AND gate** — all original query terms must match at least one variant. "
+"Domains that fail this check are removed entirely."
+msgstr ""
+"**Gate AND** — tutti i termini originali della query devono corrispondere "
+"ad almeno una variante. I domini che non superano questo controllo vengono "
+"rimossi completamente."
+
+#: ../../scoring.md:153
+msgid ""
+"After filtering, results are sorted by `(query_score, rating)` in descending "
+"order."
+msgstr ""
+"Dopo il filtraggio, i risultati vengono ordinati per `(query_score, rating)` "
+"in ordine decrescente."
+
+#: ../../scoring.md:156
+msgid "Worked Example"
+msgstr "Esempio pratico"
+
+#: ../../scoring.md:158
+msgid "Consider a search for \"billing\" with these registered sites:"
+msgstr "Si consideri una ricerca di \"billing\" con questi siti registrati:"
+
+#: ../../scoring.md:160
+msgid ""
+"**Site A**: keywords `[billing, invoice, payment]`, categories `[tools]`"
+msgstr ""
+"**Sito A**: parole chiave `[billing, invoice, payment]`, categorie `[tools]`"
+
+#: ../../scoring.md:161
+msgid "**Site B**: keywords `[billing, admin]`, categories `[tools]`"
+msgstr "**Sito B**: parole chiave `[billing, admin]`, categorie `[tools]`"
+
+#: ../../scoring.md:162
+msgid "**Site C**: keywords `[chat, messaging]`, categories `[communication]`"
+msgstr ""
+"**Sito C**: parole chiave `[chat, messaging]`, categorie `[communication]`"
+
+#: ../../scoring.md:164
+msgid "Frequency of \"billing\" in category \"tools\" = 2."
+msgstr "Frequenza di \"billing\" nella categoria \"tools\" = 2."
+
+#: ../../scoring.md:183
+msgid ""
+"Site B ranks higher because it has fewer total keyword matches (less "
+"dilution from the per-site penalty)."
+msgstr ""
+"Il sito B si classifica più in alto perché ha meno corrispondenze totali di "
+"parole chiave (meno diluizione dalla penalità per sito)."
+
+#~ msgid ""
+#~ "**Implementation:** `compute_directory()` in `server.py` (line ~243)."
+#~ msgstr ""
+#~ "**Implementazione:** `compute_directory()` in `server.py` (riga ~243)."

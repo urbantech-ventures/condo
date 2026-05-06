@@ -1,0 +1,1631 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 12:15+0900\n"
+"PO-Revision-Date: 2026-04-14 12:00+0900\n"
+"Last-Translator: \n"
+"Language-Team: fr\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../api.md:2
+msgid ".condo API"
+msgstr "API .condo"
+
+#: ../../api.md:4
+msgid ""
+"The .condo console at `http://localhost:8787` exposes a JSON API used by the "
+"admin panel, the public pages (terminal, profile, register), the injected "
+"JavaScript on YaCy's search pages, and the native clients."
+msgstr ""
+"La console .condo à `http://localhost:8787` expose une API JSON utilisée par "
+"l'interface du panneau d'administration et le JavaScript injecté dans les "
+"pages de recherche YaCy."
+
+#: ../../api.md:8
+msgid ""
+"All JSON endpoints respond with `Access-Control-Allow-Credentials: true` and "
+"`Access-Control-Allow-Origin` set to the request `Origin` if it is "
+"`localhost`, an RFC1918 LAN IP, or listed in `CONDO_ALLOWED_ORIGINS`. See "
+"[Setup → Extra CORS origins](setup.md)."
+msgstr ""
+"Tous les endpoints JSON répondent avec `Access-Control-Allow-Credentials: "
+"true` et `Access-Control-Allow-Origin` défini sur l'`Origin` de la requête "
+"si elle est `localhost`, une IP LAN RFC1918, ou listée dans "
+"`CONDO_ALLOWED_ORIGINS`. Voir [Installation → Origines CORS "
+"supplémentaires](setup.md)."
+
+#: ../../api.md:13
+msgid ""
+"Endpoints requiring authentication look for the `session` cookie. Endpoints "
+"marked **admin** additionally require `role == 'admin'`."
+msgstr ""
+"Les endpoints nécessitant une authentification recherchent le cookie "
+"`session`. Les endpoints marqués **admin** nécessitent en plus `role == "
+"'admin'`."
+
+#: ../../api.md:16
+msgid "Directory"
+msgstr "Répertoire"
+
+#: ../../api.md:18
+msgid "`GET /api/directory`"
+msgstr "`GET /api/directory`"
+
+#: ../../api.md:20
+msgid "Returns all registered domains with computed scores."
+msgstr "Renvoie tous les domaines enregistrés avec leurs scores calculés."
+
+#: ../../api.md:22
+msgid "**Parameters:**"
+msgstr "**Paramètres :**"
+
+#: ../../api.md:0
+msgid "Name"
+msgstr "Nom"
+
+#: ../../api.md:0
+msgid "Type"
+msgstr "Type"
+
+#: ../../api.md:0
+msgid "Description"
+msgstr "Description"
+
+#: ../../api.md:0
+msgid "`q`"
+msgstr "`q`"
+
+#: ../../api.md:0
+msgid "string"
+msgstr "chaîne"
+
+#: ../../api.md:0
+msgid "Keyword query (AND logic across terms)"
+msgstr "Requête par mot-clé (logique ET sur les termes)"
+
+#: ../../api.md:0
+msgid "`category`"
+msgstr "`category`"
+
+#: ../../api.md:0
+msgid "Comma-separated category slugs (AND logic)"
+msgstr "Slugs de catégorie séparés par des virgules (logique ET)"
+
+#: ../../api.md:0
+msgid "`pin`"
+msgstr "`pin`"
+
+#: ../../api.md:0
+msgid "Comma-separated hostnames to pin for comparison"
+msgstr "Noms d'hôte séparés par des virgules à épingler pour comparaison."
+
+#: ../../api.md:30
+msgid "**Response:**"
+msgstr "**Réponse :**"
+
+#: ../../api.md:54
+msgid ""
+"`query_score`, `pinned`, `match_pct`, `match_per_pin`, `best_match` only "
+"appear when the relevant params are used."
+msgstr ""
+"`query_score`, `pinned`, `match_pct`, `match_per_pin`, `best_match` "
+"n'apparaissent que lorsque les paramètres correspondants sont utilisés."
+
+#: ../../api.md:57
+msgid "`GET /api/search`"
+msgstr "`GET /api/search`"
+
+#: ../../api.md:59
+msgid ""
+"Same as `/api/directory` but returns a flatter shape used by the desktop "
+"client and the simple `/search` page."
+msgstr ""
+"Identique à `/api/directory` mais renvoie une structure plus plate utilisée "
+"par le client de bureau et la page simple `/search`."
+
+#: ../../api.md:0
+msgid "Free-text query"
+msgstr "Requête en texte libre"
+
+#: ../../api.md:0
+msgid "Single category slug"
+msgstr "Slug de catégorie unique"
+
+#: ../../api.md:67
+msgid "Sites"
+msgstr "Sites"
+
+#: ../../api.md:0
+msgid "Endpoint"
+msgstr "Endpoint"
+
+#: ../../api.md:0
+msgid "Method"
+msgstr "Méthode"
+
+#: ../../api.md:0
+msgid "Auth"
+msgstr "Auth"
+
+#: ../../api.md:0
+msgid "Body"
+msgstr "Corps"
+
+#: ../../api.md:0
+msgid "Purpose"
+msgstr "Rôle"
+
+#: ../../api.md:0
+msgid "`/api/sites`"
+msgstr "`/api/sites`"
+
+#: ../../api.md:0
+msgid "GET"
+msgstr "GET"
+
+#: ../../api.md:0
+msgid "none"
+msgstr "aucune"
+
+#: ../../api.md:0
+msgid "---"
+msgstr "---"
+
+#: ../../api.md:0
+msgid "Full `sites.json` (sites + categories)"
+msgstr "Le `sites.json` complet (sites + catégories)"
+
+#: ../../api.md:0
+msgid "`/api/sites/add`"
+msgstr "`/api/sites/add`"
+
+#: ../../api.md:0
+msgid "POST"
+msgstr "POST"
+
+#: ../../api.md:0
+msgid "session"
+msgstr "session"
+
+#: ../../api.md:0
+msgid "site object"
+msgstr "objet site"
+
+#: ../../api.md:0
+msgid "Append a site, submit to YaCy"
+msgstr "Ajoute un site, soumet à YaCy"
+
+#: ../../api.md:0
+msgid "`/api/sites/update`"
+msgstr "`/api/sites/update`"
+
+#: ../../api.md:0
+msgid "`{index, site}`"
+msgstr "`{index, site}`"
+
+#: ../../api.md:0
+msgid "Replace site at index"
+msgstr "Remplace le site à l'index"
+
+#: ../../api.md:0
+msgid "`/api/sites/delete`"
+msgstr "`/api/sites/delete`"
+
+#: ../../api.md:0
+msgid "`{index}`"
+msgstr "`{index}`"
+
+#: ../../api.md:0
+msgid "Delete site at index"
+msgstr "Supprime le site à l'index"
+
+#: ../../api.md:76
+msgid "Categories"
+msgstr "Catégories"
+
+#: ../../api.md:0
+msgid "`/api/categories`"
+msgstr "`/api/categories`"
+
+#: ../../api.md:0
+msgid "Full categories dict (slug → object)"
+msgstr "Dictionnaire complet de catégories (slug → objet)"
+
+#: ../../api.md:0
+msgid "`/api/categories/add`"
+msgstr "`/api/categories/add`"
+
+#: ../../api.md:0
+msgid "`{slug, description, keywords}`"
+msgstr "`{slug, description, keywords}`"
+
+#: ../../api.md:0
+msgid "Add or update"
+msgstr "Ajouter ou mettre à jour"
+
+#: ../../api.md:0
+msgid "`/api/categories/delete`"
+msgstr "`/api/categories/delete`"
+
+#: ../../api.md:0
+msgid "`{slug}`"
+msgstr "`{slug}`"
+
+#: ../../api.md:0
+msgid "Delete"
+msgstr "Supprimer"
+
+#: ../../api.md:0
+msgid "`/api/categories/realestate-db`"
+msgstr "`/api/categories/realestate-db`"
+
+#: ../../api.md:0
+msgid "Curated real-estate seed categories"
+msgstr "Catégories d'amorçage immobilières curatées"
+
+#: ../../api.md:0
+msgid "`/api/user/categories`"
+msgstr "`/api/user/categories`"
+
+#: ../../api.md:0
+msgid "Current user's custom categories"
+msgstr "Catégories personnalisées de l'utilisateur courant"
+
+#: ../../api.md:0
+msgid "`/api/user/categories/save`"
+msgstr "`/api/user/categories/save`"
+
+#: ../../api.md:0
+msgid "`{name, keywords}`"
+msgstr "`{name, keywords}`"
+
+#: ../../api.md:0
+msgid "Save user category"
+msgstr "Enregistrer la catégorie utilisateur"
+
+#: ../../api.md:0
+msgid "`/api/user/categories/update`"
+msgstr "`/api/user/categories/update`"
+
+#: ../../api.md:0
+msgid "`{id, name, keywords}`"
+msgstr "`{id, name, keywords}`"
+
+#: ../../api.md:0
+msgid "Update"
+msgstr "Mettre à jour"
+
+#: ../../api.md:0
+msgid "`/api/user/categories/delete`"
+msgstr "`/api/user/categories/delete`"
+
+#: ../../api.md:0
+msgid "`{id}`"
+msgstr "`{id}`"
+
+#: ../../api.md:89
+msgid "Crawling"
+msgstr "Exploration"
+
+#: ../../api.md:0
+msgid "`/api/crawl-all`"
+msgstr "`/api/crawl-all`"
+
+#: ../../api.md:0
+msgid "Resubmit every site to YaCy"
+msgstr "Resoumettre chaque site à YaCy"
+
+#: ../../api.md:0
+msgid "`/api/crawl`"
+msgstr "`/api/crawl`"
+
+#: ../../api.md:0
+msgid "`{url, depth}`"
+msgstr "`{url, depth}`"
+
+#: ../../api.md:0
+msgid "Submit one URL"
+msgstr "Soumettre une URL"
+
+#: ../../api.md:0
+msgid "`/api/crawl-status`"
+msgstr "`/api/crawl-status`"
+
+#: ../../api.md:0
+msgid "Active crawl jobs in YaCy"
+msgstr "Jobs d'exploration actifs dans YaCy"
+
+#: ../../api.md:0
+msgid "`/api/crawl-stop`"
+msgstr "`/api/crawl-stop`"
+
+#: ../../api.md:0
+msgid "Terminate all active crawls"
+msgstr "Arrêter toutes les explorations actives"
+
+#: ../../api.md:98
+msgid "Discovery (admin)"
+msgstr "Utilisateurs (admin uniquement)"
+
+#: ../../api.md:100
+msgid "All discovery endpoints require `role == 'admin'`."
+msgstr "Tous les endpoints de découverte nécessitent `role == 'admin'`."
+
+#: ../../api.md:0
+msgid "`/api/discovery/status`"
+msgstr "`/api/discovery/status`"
+
+#: ../../api.md:0
+msgid "Pipeline counts (Solr hosts, queue, cap)"
+msgstr "Compteurs du pipeline (hôtes Solr, file d'attente, plafond)"
+
+#: ../../api.md:0
+msgid "`/api/discovery/seed`"
+msgstr "`/api/discovery/seed`"
+
+#: ../../api.md:0
+msgid "Submit seed URL for deep crawl (depth 1-5)"
+msgstr "Soumettre une URL d'amorce pour exploration en profondeur (profondeur 1-5)"
+
+#: ../../api.md:0
+msgid "`/api/discovery/run`"
+msgstr "`/api/discovery/run`"
+
+#: ../../api.md:0
+msgid "Force one `run_discovery_cycle()`"
+msgstr "Forcer un `run_discovery_cycle()`"
+
+#: ../../api.md:0
+msgid "`/api/discovery/batch`"
+msgstr "`/api/discovery/batch`"
+
+#: ../../api.md:0
+msgid "Force one `run_batch_cycle()`"
+msgstr "Forcer un `run_batch_cycle()`"
+
+#: ../../api.md:0
+msgid "`/api/discover/auto`"
+msgstr "`/api/discover/auto`"
+
+#: ../../api.md:0
+msgid "see below"
+msgstr "voir ci-dessous"
+
+#: ../../api.md:0
+msgid "Full automated pipeline (UI button)"
+msgstr "Pipeline entièrement automatisé (bouton UI)"
+
+#: ../../api.md:0
+msgid "`/api/discover/search`"
+msgstr "`/api/discover/search`"
+
+#: ../../api.md:0
+msgid "`{keywords, max_results}`"
+msgstr "`{keywords, max_results}`"
+
+#: ../../api.md:0
+msgid "YaCy P2P search only"
+msgstr "Recherche YaCy P2P uniquement"
+
+#: ../../api.md:0
+msgid "`/api/discover/import`"
+msgstr "`/api/discover/import`"
+
+#: ../../api.md:0
+msgid "`{urls, sites, category, keywords, depth, use_peers}`"
+msgstr "`{urls, sites, category, keywords, depth, use_peers}`"
+
+#: ../../api.md:0
+msgid "Import + crawl"
+msgstr "Import + exploration"
+
+#: ../../api.md:0
+msgid "`/api/discover/sync`"
+msgstr "`/api/discover/sync`"
+
+#: ../../api.md:0
+msgid "`{keywords, count}`"
+msgstr "`{keywords, count}`"
+
+#: ../../api.md:0
+msgid "Pull peer index into local cache"
+msgstr "Récupère l'index des pairs dans le cache local"
+
+#: ../../api.md:0
+msgid "`/api/discover/translate`"
+msgstr "`/api/discover/translate`"
+
+#: ../../api.md:0
+msgid "`{category, keywords}`"
+msgstr "`{category, keywords}`"
+
+#: ../../api.md:0
+msgid "AI translate one category"
+msgstr "Traduction IA d'une catégorie"
+
+#: ../../api.md:0
+msgid "`/api/discover/save-translations`"
+msgstr "`/api/discover/save-translations`"
+
+#: ../../api.md:0
+msgid "`{category, translations}`"
+msgstr "`{category, translations}`"
+
+#: ../../api.md:0
+msgid "Persist reviewed translations"
+msgstr "Persister les traductions révisées"
+
+#: ../../api.md:0
+msgid "`/api/discover/ai-keywords`"
+msgstr "`/api/discover/ai-keywords`"
+
+#: ../../api.md:0
+msgid "Suggest 20 more keywords (Groq)"
+msgstr "Suggérer 20 mots-clés supplémentaires (Groq)"
+
+#: ../../api.md:0
+msgid "`/api/discover/status`"
+msgstr "`/api/discover/status`"
+
+#: ../../api.md:0
+msgid "`?category=...`"
+msgstr "`?category=...`"
+
+#: ../../api.md:0
+msgid "Queue + crawl status for a category"
+msgstr "Statut de la file d'attente et de l'exploration pour une catégorie"
+
+#: ../../api.md:117
+msgid "`/api/discover/auto` body:"
+msgstr "Corps de `/api/discover/auto` :"
+
+#: ../../api.md:128
+msgid ""
+"Response includes `category`, `seed_keywords`, `ai_keywords`, "
+"`all_keywords`, `sites_found`, `sites_added`, `sources_used`, "
+"`source_counts`, and current `translations`."
+msgstr ""
+"La réponse inclut `category`, `seed_keywords`, `ai_keywords`, "
+"`all_keywords`, `sites_found`, `sites_added`, `sources_used`, "
+"`source_counts`, et les `translations` actuelles."
+
+#: ../../api.md:132
+msgid "Staging (admin-only manual approval queue)"
+msgstr "Staging (file d'approbation manuelle réservée aux administrateurs)"
+
+#: ../../api.md:0
+msgid "`/api/staging`"
+msgstr "`/api/staging`"
+
+#: ../../api.md:0
+msgid "List staged sites pending review"
+msgstr "Lister les sites stagés en attente de revue"
+
+#: ../../api.md:0
+msgid "`/api/staging/add`"
+msgstr "`/api/staging/add`"
+
+#: ../../api.md:0
+msgid "`{url}`"
+msgstr "`{url}`"
+
+#: ../../api.md:0
+msgid "Stage one URL (background analysis)"
+msgstr "Mettre une URL en staging (analyse en arrière-plan)"
+
+#: ../../api.md:0
+msgid "`/api/staging/approve`"
+msgstr "`/api/staging/approve`"
+
+#: ../../api.md:0
+msgid "`{hostname}`"
+msgstr "`{hostname}`"
+
+#: ../../api.md:0
+msgid "Promote staged → directory"
+msgstr "Promouvoir staging → répertoire"
+
+#: ../../api.md:0
+msgid "`/api/staging/reject`"
+msgstr "`/api/staging/reject`"
+
+#: ../../api.md:0
+msgid "Drop staged entry"
+msgstr "Rejeter l'entrée stagée"
+
+#: ../../api.md:0
+msgid "`/api/staging/reanalyze`"
+msgstr "`/api/staging/reanalyze`"
+
+#: ../../api.md:0
+msgid "Re-run analysis on staged entry"
+msgstr "Relancer l'analyse sur une entrée stagée"
+
+#: ../../api.md:142
+msgid "Authentication"
+msgstr "Authentification"
+
+#: ../../api.md:144
+msgid "`POST /api/auth/login`"
+msgstr "`POST /api/auth/login`"
+
+#: ../../api.md:146
+msgid ""
+"Body: `{username, password, remember?}`. On success returns `{ok: true, "
+"user: {...}}` and sets the `session` cookie. Default lifetime is 7 days; "
+"`remember: true` extends it."
+msgstr ""
+"Corps : `{username, password, remember?}`. En cas de succès, renvoie "
+"`{ok: true, user: {...}}` et définit le cookie `session`. La durée de vie "
+"par défaut est de 7 jours ; `remember: true` la prolonge."
+
+#: ../../api.md:150
+msgid "`POST /api/auth/logout`"
+msgstr "`POST /api/auth/logout`"
+
+#: ../../api.md:152
+msgid "Invalidates the current session, clears the cookie."
+msgstr "Invalide la session courante, efface le cookie."
+
+#: ../../api.md:154
+msgid "`GET /api/auth/me`"
+msgstr "`GET /api/auth/me`"
+
+#: ../../api.md:156
+msgid "Returns `{id, username, role}` for the current user, or 401."
+msgstr "Renvoie `{id, username, role}` pour l'utilisateur courant, ou 401."
+
+#: ../../api.md:158
+msgid "`GET /api/auth/provider`"
+msgstr "`GET /api/auth/provider`"
+
+#: ../../api.md:160
+msgid "Returns the auth provider name (`local` or `workos`)."
+msgstr "Renvoie le nom du provider d'authentification (`local` ou `workos`)."
+
+#: ../../api.md:162
+msgid "Email-verified registration"
+msgstr "Inscription vérifiée par e-mail"
+
+#: ../../api.md:164
+msgid "Two-step flow used by `/register`."
+msgstr "Flux en deux étapes utilisé par `/register`."
+
+#: ../../api.md:166
+msgid "`POST /api/auth/send-code`"
+msgstr "`POST /api/auth/send-code`"
+
+#: ../../api.md:168
+msgid "Body:"
+msgstr "Corps :"
+
+#: ../../api.md:180
+msgid "Validates username unused, password ≥ 8 chars, email present."
+msgstr "Vérifie que le nom d'utilisateur n'est pas déjà utilisé, que le mot de passe fait au moins 8 caractères, et que l'e-mail est présent."
+
+#: ../../api.md:181
+msgid "Generates 6-digit code, stashes in-memory with 10-minute expiry."
+msgstr "Génère un code à 6 chiffres, le conserve en mémoire avec une expiration de 10 minutes."
+
+#: ../../api.md:182
+msgid "Emails the code via `mailer.verification_email()`."
+msgstr "Envoie le code par e-mail via `mailer.verification_email()`."
+
+#: ../../api.md:184
+msgid "Response: `{\"ok\": true, \"message\": \"Verification code sent\"}`."
+msgstr "Réponse : `{\"ok\": true, \"message\": \"Verification code sent\"}`."
+
+#: ../../api.md:186
+msgid "The frontend self-imposes a 30-second cooldown before allowing resend."
+msgstr "Le frontend s'impose un délai de 30 secondes avant d'autoriser un renvoi."
+
+#: ../../api.md:188
+msgid "`POST /api/auth/register`"
+msgstr "`POST /api/auth/register`"
+
+#: ../../api.md:190
+msgid "Body: `{email, code}`."
+msgstr "Corps : `{email, code}`."
+
+#: ../../api.md:192
+msgid ""
+"Verifies the code matches the pending record and has not expired. On success "
+"creates the user (`user_mgmt.create_user`), saves the profile (interests + "
+"`email_freq`), issues a session cookie, and clears the pending record."
+msgstr ""
+"Vérifie que le code correspond à l'enregistrement en attente et qu'il n'a "
+"pas expiré. En cas de succès, crée l'utilisateur (`user_mgmt.create_user`), "
+"enregistre le profil (centres d'intérêt + `email_freq`), émet un cookie "
+"de session et efface l'enregistrement en attente."
+
+#: ../../api.md:196
+msgid ""
+"Response: `{ok: true, user: {...}}` + `Set-Cookie: session=...; Max-"
+"Age=604800`."
+msgstr ""
+"Réponse : `{ok: true, user: {...}}` + `Set-Cookie: session=...; Max-"
+"Age=604800`."
+
+#: ../../api.md:198
+msgid "Users (admin)"
+msgstr "Utilisateurs (admin uniquement)"
+
+#: ../../api.md:0
+msgid "`/api/users`"
+msgstr "`/api/users`"
+
+#: ../../api.md:0
+msgid "List users (id, username, role, created_at)"
+msgstr "Lister les utilisateurs (id, username, role, created_at)"
+
+#: ../../api.md:0
+msgid "`/api/users/add`"
+msgstr "`/api/users/add`"
+
+#: ../../api.md:0
+msgid "`{username, password, role}`"
+msgstr "`{username, password, role}`"
+
+#: ../../api.md:0
+msgid "Create"
+msgstr "Créer"
+
+#: ../../api.md:0
+msgid "`/api/users/update`"
+msgstr "`/api/users/update`"
+
+#: ../../api.md:0
+msgid "`{id, username, role}`"
+msgstr "`{id, username, role}`"
+
+#: ../../api.md:0
+msgid "`/api/users/password`"
+msgstr "`/api/users/password`"
+
+#: ../../api.md:0
+msgid "`{id, password}`"
+msgstr "`{id, password}`"
+
+#: ../../api.md:0
+msgid "Change password"
+msgstr "Changer le mot de passe"
+
+#: ../../api.md:0
+msgid "`/api/users/delete`"
+msgstr "`/api/users/delete`"
+
+#: ../../api.md:0
+msgid "Delete (cascades)"
+msgstr "Supprimer (cascade)"
+
+#: ../../api.md:208
+msgid "Invite Codes & Feature Gates (admin)"
+msgstr "Codes d'invitation et feature gates (admin)"
+
+#: ../../api.md:0
+msgid "`/api/invites`"
+msgstr "`/api/invites`"
+
+#: ../../api.md:0
+msgid "`?all=1`"
+msgstr "`?all=1`"
+
+#: ../../api.md:0
+msgid "List invite codes"
+msgstr "Lister les codes d'invitation"
+
+#: ../../api.md:0
+msgid "`/api/invites/create`"
+msgstr "`/api/invites/create`"
+
+#: ../../api.md:0
+msgid "`{features, max_uses, expires_days}`"
+msgstr "`{features, max_uses, expires_days}`"
+
+#: ../../api.md:0
+msgid "`/api/invites/delete`"
+msgstr "`/api/invites/delete`"
+
+#: ../../api.md:0
+msgid "`/api/invites/validate`"
+msgstr "`/api/invites/validate`"
+
+#: ../../api.md:0
+msgid "`?code=...`"
+msgstr "`?code=...`"
+
+#: ../../api.md:0
+msgid "Validate (public)"
+msgstr "Valider (public)"
+
+#: ../../api.md:0
+msgid "`/api/invites/redeem`"
+msgstr "`/api/invites/redeem`"
+
+#: ../../api.md:0
+msgid "`{code}`"
+msgstr "`{code}`"
+
+#: ../../api.md:0
+msgid "Redeem for current user"
+msgstr "Utiliser pour l'utilisateur courant"
+
+#: ../../api.md:0
+msgid "`/api/features`"
+msgstr "`/api/features`"
+
+#: ../../api.md:0
+msgid "Current user's features + all available"
+msgstr "Fonctionnalités de l'utilisateur courant + toutes les fonctionnalités disponibles"
+
+#: ../../api.md:0
+msgid "`/api/features/user`"
+msgstr "`/api/features/user`"
+
+#: ../../api.md:0
+msgid "`?user_id=N`"
+msgstr "`?user_id=N`"
+
+#: ../../api.md:0
+msgid "Specific user's features (admin)"
+msgstr "Fonctionnalités d'un utilisateur spécifique (admin)"
+
+#: ../../api.md:0
+msgid "`/api/features/set`"
+msgstr "`/api/features/set`"
+
+#: ../../api.md:0
+msgid "`{user_id, features}`"
+msgstr "`{user_id, features}`"
+
+#: ../../api.md:0
+msgid "Replace feature set (admin)"
+msgstr "Remplacer l'ensemble des fonctionnalités (admin)"
+
+#: ../../api.md:221
+msgid ""
+"Available features: `search`, `finance`, `comparisons`, `discovery`, "
+"`email`, `categories`. See [User Management](users.md)."
+msgstr ""
+"Fonctionnalités disponibles : `search`, `finance`, `comparisons`, "
+"`discovery`, `email`, `categories`. Voir [Gestion des "
+"utilisateurs](users.md)."
+
+#: ../../api.md:224
+msgid "Profile"
+msgstr "Profil"
+
+#: ../../api.md:0
+msgid "`/api/profile`"
+msgstr "`/api/profile`"
+
+#: ../../api.md:0
+msgid "Current user's profile + top-5 recs per interest"
+msgstr "Profil de l'utilisateur courant + top-5 recommandations par centre d'intérêt"
+
+#: ../../api.md:0
+msgid "`{email, interests, email_freq}`"
+msgstr "`{email, interests, email_freq}`"
+
+#: ../../api.md:0
+msgid "Save profile"
+msgstr "Enregistrer le profil"
+
+#: ../../api.md:231
+msgid "`GET` response shape:"
+msgstr "Forme de la réponse `GET` :"
+
+#: ../../api.md:248
+msgid "Email (admin)"
+msgstr "E-mail (admin)"
+
+#: ../../api.md:0
+msgid "`/api/email/config`"
+msgstr "`/api/email/config`"
+
+#: ../../api.md:0
+msgid "Current SMTP settings"
+msgstr "Paramètres SMTP actuels"
+
+#: ../../api.md:0
+msgid "partial settings dict"
+msgstr "dict de paramètres partiel"
+
+#: ../../api.md:0
+msgid "Save SMTP settings"
+msgstr "Enregistrer les paramètres SMTP"
+
+#: ../../api.md:0
+msgid "`/api/email/test`"
+msgstr "`/api/email/test`"
+
+#: ../../api.md:0
+msgid "`{to}`"
+msgstr "`{to}`"
+
+#: ../../api.md:0
+msgid "Send the welcome template to a test address"
+msgstr "Envoyer le template de bienvenue à une adresse de test"
+
+#: ../../api.md:256
+msgid ""
+"Config keys: `smtp_host`, `smtp_port`, `smtp_user`, `smtp_pass`, `smtp_tls`, "
+"`from_addr`, `enabled`. See [Email & Notifications](email.md)."
+msgstr ""
+"Clés de configuration : `smtp_host`, `smtp_port`, `smtp_user`, `smtp_pass`, "
+"`smtp_tls`, `from_addr`, `enabled`. Voir [E-mail et "
+"notifications](email.md)."
+
+#: ../../api.md:259
+msgid "Saved Comparisons"
+msgstr "Comparaisons sauvegardées"
+
+#: ../../api.md:0
+msgid "`/api/comparisons`"
+msgstr "Comparaisons sauvegardées"
+
+#: ../../api.md:0
+msgid "List user's comparisons"
+msgstr "Comparaisons sauvegardées"
+
+#: ../../api.md:0
+msgid "`/api/comparisons/save`"
+msgstr "`/api/comparisons/save`"
+
+#: ../../api.md:0
+msgid "`{name, pinned_hosts}`"
+msgstr "`{name, pinned_hosts}`"
+
+#: ../../api.md:0
+msgid "Save + initial snapshot"
+msgstr "Enregistrer + instantané initial"
+
+#: ../../api.md:0
+msgid "`/api/comparisons/snapshot`"
+msgstr "`/api/comparisons/snapshot`"
+
+#: ../../api.md:0
+msgid "Take a fresh snapshot"
+msgstr "Prendre un nouvel instantané"
+
+#: ../../api.md:0
+msgid "`/api/comparisons/interval`"
+msgstr "`/api/comparisons/interval`"
+
+#: ../../api.md:0
+msgid "`{id, interval_days}`"
+msgstr "`{id, interval_days}`"
+
+#: ../../api.md:0
+msgid "Schedule snapshots"
+msgstr "Planifier les instantanés"
+
+#: ../../api.md:0
+msgid "`/api/comparisons/delete`"
+msgstr "`/api/comparisons/delete`"
+
+#: ../../api.md:0
+msgid "`/api/comparisons/history`"
+msgstr "`/api/comparisons/history`"
+
+#: ../../api.md:0
+msgid "`?id=N`"
+msgstr "`?id=N`"
+
+#: ../../api.md:0
+msgid "All snapshots for a comparison"
+msgstr "Tous les instantanés pour une comparaison"
+
+#: ../../api.md:270
+msgid "Notifications"
+msgstr "Notifications"
+
+#: ../../api.md:0
+msgid "`/api/notifications`"
+msgstr "`/api/notifications`"
+
+#: ../../api.md:0
+msgid "Recent notifications (most-recent-first)"
+msgstr "Notifications récentes (les plus récentes d'abord)"
+
+#: ../../api.md:0
+msgid "`/api/notifications/count`"
+msgstr "`/api/notifications/count`"
+
+#: ../../api.md:0
+msgid "`{unread: N}`"
+msgstr "`{unread: N}`"
+
+#: ../../api.md:0
+msgid "`/api/notifications/read`"
+msgstr "`/api/notifications/read`"
+
+#: ../../api.md:0
+msgid "`{id}` or `{all: true}`"
+msgstr "`{id}` ou `{all: true}`"
+
+#: ../../api.md:0
+msgid "Mark read"
+msgstr "Marquer comme lu"
+
+#: ../../api.md:278
+msgid "Locales & Translation"
+msgstr "Locales et traduction"
+
+#: ../../api.md:280
+msgid "`GET /api/locales`"
+msgstr "`GET /api/locales`"
+
+#: ../../api.md:282
+msgid ""
+"Returns the entire `locales.json` (EN/JA/ZH UI strings; FR/IT/DE/KO/ES "
+"partial)."
+msgstr ""
+"Renvoie l'intégralité de `locales.json` (chaînes UI EN/JA/ZH ; "
+"FR/IT/DE/KO/ES partielles)."
+
+#: ../../api.md:284
+msgid "`GET /api/translate?q=term`"
+msgstr "`GET /api/translate?q=term`"
+
+#: ../../api.md:286
+msgid "Returns EN/JA translations from `dictionary.db`:"
+msgstr "Renvoie les traductions EN/JA depuis `dictionary.db` :"
+
+#: ../../api.md:292
+msgid "CSV Export / Import"
+msgstr "Export / Import CSV"
+
+#: ../../api.md:0
+msgid "`/api/export`"
+msgstr "`/api/export`"
+
+#: ../../api.md:0
+msgid "Download `sites.csv` (url, title, categories, keywords, priority)"
+msgstr "Télécharge `sites.csv` (url, title, categories, keywords, priority)"
+
+#: ../../api.md:0
+msgid "`/api/import`"
+msgstr "`/api/import`"
+
+#: ../../api.md:0
+msgid "`{csv, mode}`"
+msgstr "`{csv, mode}`"
+
+#: ../../api.md:0
+msgid "`mode = \"add\"` or `\"replace\"`"
+msgstr "`mode = \"add\"` ou `\"replace\"`"
+
+#: ../../api.md:299
+msgid "Finance"
+msgstr "Finance"
+
+#: ../../api.md:301
+msgid ""
+"Yahoo Finance is always available (no key). Japanese providers (J-Quants, "
+"gBizINFO, Corporate Number, EDINET) require keys in `.env`. Quotes/charts "
+"are cached for 5 minutes; SMB/corporate data for 1 hour."
+msgstr ""
+"Yahoo Finance est toujours disponible (aucune clé). Les fournisseurs "
+"japonais (J-Quants, gBizINFO, Corporate Number, EDINET) nécessitent des "
+"clés dans `.env`. Les cotations/graphiques sont mis en cache pendant 5 "
+"minutes ; les données PME/entreprises pendant 1 heure."
+
+#: ../../api.md:305
+msgid "`GET /api/finance/providers`"
+msgstr "`GET /api/finance/providers`"
+
+#: ../../api.md:311
+msgid "Yahoo Finance (global)"
+msgstr "Yahoo Finance (mondial)"
+
+#: ../../api.md:313
+msgid "`GET /api/finance/search?q=...`"
+msgstr "`GET /api/finance/search?q=...`"
+
+#: ../../api.md:315
+msgid "Search tickers by name or symbol."
+msgstr "Rechercher des tickers par nom ou symbole."
+
+#: ../../api.md:317
+msgid "`GET /api/finance/quote?symbol=...`"
+msgstr "`GET /api/finance/quote?symbol=...`"
+
+#: ../../api.md:319
+msgid "Single quote."
+msgstr "Cotation unique."
+
+#: ../../api.md:330
+msgid "`GET /api/finance/chart?symbol=...&period=...&interval=...`"
+msgstr "`GET /api/finance/chart?symbol=...&period=...&interval=...`"
+
+#: ../../api.md:332
+msgid ""
+"Periods: `5d`, `1mo`, `3mo`, `6mo`, `1y`, `5y`. Intervals: `15m`, `1d`, "
+"`1wk`, `1mo`. Returns OHLCV array of `{t, c, v}`."
+msgstr ""
+"Périodes : `5d`, `1mo`, `3mo`, `6mo`, `1y`, `5y`. Intervalles : `15m`, "
+"`1d`, `1wk`, `1mo`. Renvoie un tableau OHLCV de `{t, c, v}`."
+
+#: ../../api.md:335
+msgid "`GET /api/finance/compare?symbols=AAPL,MSFT,TSLA`"
+msgstr "`GET /api/finance/compare?symbols=AAPL,MSFT,TSLA`"
+
+#: ../../api.md:337
+msgid "Comma-separated, max 5. Returns quotes + 6-month daily charts for each."
+msgstr "Séparés par des virgules, max 5. Renvoie les cotations + graphiques quotidiens sur 6 mois pour chacun."
+
+#: ../../api.md:339
+msgid "`GET /api/finance/match-sites`"
+msgstr "`GET /api/finance/match-sites`"
+
+#: ../../api.md:341
+msgid ""
+"**Auth required.** Walks the user's interest-matched, non-dormant sites and "
+"returns Yahoo equity quotes for each, tagged with `matched_host`. Optional `?"
+"hosts=h1,h2` overrides the auto-pick."
+msgstr ""
+"**Authentification requise.** Parcourt les sites non-dormants correspondant "
+"aux centres d'intérêt de l'utilisateur et renvoie pour chacun les cotations "
+"d'actions Yahoo, étiquetées avec `matched_host`. L'option `?hosts=h1,h2` "
+"remplace la sélection automatique."
+
+#: ../../api.md:345
+msgid "`GET /api/finance/related?symbol=...`"
+msgstr "`GET /api/finance/related?symbol=...`"
+
+#: ../../api.md:347
+msgid "Returns:"
+msgstr "Renvoie :"
+
+#: ../../api.md:359
+msgid "Unified multi-provider"
+msgstr "Multi-fournisseurs unifié"
+
+#: ../../api.md:361
+msgid ""
+"`GET /api/finance/unified-search?"
+"q=...&providers=yahoo,jquants,gbiz,corpnum&max_results=10`"
+msgstr ""
+"`GET /api/finance/unified-search?"
+"q=...&providers=yahoo,jquants,gbiz,corpnum&max_results=10`"
+
+#: ../../api.md:363
+msgid "Returns results grouped by provider:"
+msgstr "Renvoie les résultats groupés par fournisseur :"
+
+#: ../../api.md:374
+msgid "`GET /api/finance/profile?q=...&provider=...`"
+msgstr "`GET /api/finance/profile?q=...&provider=...`"
+
+#: ../../api.md:376
+msgid "Aggregates across all available providers for one company."
+msgstr "Agrège sur tous les fournisseurs disponibles pour une entreprise."
+
+#: ../../api.md:378
+msgid "J-Quants"
+msgstr "J-Quants"
+
+#: ../../api.md:0
+msgid "Params"
+msgstr "Paramètres"
+
+#: ../../api.md:0
+msgid "`/api/finance/jquants/search`"
+msgstr "`/api/finance/jquants/search`"
+
+#: ../../api.md:0
+msgid "Search by name or 4-5 digit stock code"
+msgstr "Recherche par nom ou code action à 4-5 chiffres"
+
+#: ../../api.md:0
+msgid "`/api/finance/jquants/quote`"
+msgstr "`/api/finance/jquants/quote`"
+
+#: ../../api.md:0
+msgid "`code`"
+msgstr "`code`"
+
+#: ../../api.md:0
+msgid "Latest daily quote"
+msgstr "Dernière cotation quotidienne"
+
+#: ../../api.md:0
+msgid "`/api/finance/jquants/financials`"
+msgstr "`/api/finance/jquants/financials`"
+
+#: ../../api.md:0
+msgid "Up to 4 most recent statements"
+msgstr "Jusqu'aux 4 états les plus récents"
+
+#: ../../api.md:386
+msgid "gBizINFO"
+msgstr "gBizINFO"
+
+#: ../../api.md:0
+msgid "`/api/finance/gbiz/search`"
+msgstr "`/api/finance/gbiz/search`"
+
+#: ../../api.md:0
+msgid "Search by name"
+msgstr "Rechercher par nom"
+
+#: ../../api.md:0
+msgid "`/api/finance/gbiz/company`"
+msgstr "`/api/finance/gbiz/company`"
+
+#: ../../api.md:0
+msgid "`corporate_number`"
+msgstr "`corporate_number`"
+
+#: ../../api.md:0
+msgid "Lookup by 13-digit number"
+msgstr "Recherche par numéro à 13 chiffres"
+
+#: ../../api.md:393
+msgid "Corporate Number (NTA)"
+msgstr "Numéro d'entreprise (NTA)"
+
+#: ../../api.md:0
+msgid "`/api/finance/corpnum/search`"
+msgstr "`/api/finance/corpnum/search`"
+
+#: ../../api.md:0
+msgid "Partial-name search"
+msgstr "Recherche par nom partiel"
+
+#: ../../api.md:0
+msgid "`/api/finance/corpnum/lookup`"
+msgstr "`/api/finance/corpnum/lookup`"
+
+#: ../../api.md:0
+msgid "`number`"
+msgstr "`number`"
+
+#: ../../api.md:0
+msgid "Exact 13-digit lookup"
+msgstr "Recherche exacte à 13 chiffres"
+
+#: ../../api.md:400
+msgid "EDINET"
+msgstr "EDINET"
+
+#: ../../api.md:0
+msgid "`/api/finance/edinet/filings`"
+msgstr "`/api/finance/edinet/filings`"
+
+#: ../../api.md:0
+msgid "`date`, `doc_type`"
+msgstr "`date`, `doc_type`"
+
+#: ../../api.md:0
+msgid "Filings on a date (`120` annual, `140` quarterly)"
+msgstr "Dépôts à une date (`120` annuel, `140` trimestriel)"
+
+#: ../../api.md:0
+msgid "`/api/finance/edinet/company`"
+msgstr "`/api/finance/edinet/company`"
+
+#: ../../api.md:0
+msgid "`edinet_code`"
+msgstr "`edinet_code`"
+
+#: ../../api.md:0
+msgid "Recent filings for one filer"
+msgstr "Dépôts récents pour un déclarant"
+
+#: ../../api.md:407
+msgid "Trading (Alpaca)"
+msgstr "Trading (Alpaca)"
+
+#: ../../api.md:409
+msgid ""
+"Optional, requires `ALPACA_API_KEY`, `ALPACA_SECRET_KEY`, `ALPACA_BASE_URL`."
+msgstr ""
+"Optionnel, nécessite `ALPACA_API_KEY`, `ALPACA_SECRET_KEY`, "
+"`ALPACA_BASE_URL`."
+
+#: ../../api.md:0
+msgid "`/api/trading/status`"
+msgstr "`/api/trading/status`"
+
+#: ../../api.md:0
+msgid "Whether Alpaca keys are configured"
+msgstr "Indique si les clés Alpaca sont configurées"
+
+#: ../../api.md:0
+msgid "`/api/trading/account`"
+msgstr "`/api/trading/account`"
+
+#: ../../api.md:0
+msgid "Account info (cash, buying power)"
+msgstr "Informations sur le compte (liquidités, pouvoir d'achat)"
+
+#: ../../api.md:0
+msgid "`/api/trading/positions`"
+msgstr "`/api/trading/positions`"
+
+#: ../../api.md:0
+msgid "Current positions"
+msgstr "Positions courantes"
+
+#: ../../api.md:0
+msgid "`/api/trading/orders`"
+msgstr "`/api/trading/orders`"
+
+#: ../../api.md:0
+msgid "Open + recent orders"
+msgstr "Ordres ouverts + récents"
+
+#: ../../api.md:0
+msgid "`/api/trading/place-order`"
+msgstr "`/api/trading/place-order`"
+
+#: ../../api.md:0
+msgid "`{symbol, qty, side, type, time_in_force}`"
+msgstr "`{symbol, qty, side, type, time_in_force}`"
+
+#: ../../api.md:0
+msgid "`/api/trading/cancel-order`"
+msgstr "`/api/trading/cancel-order`"
+
+#: ../../api.md:0
+msgid "`{order_id}`"
+msgstr "`{order_id}`"
+
+#: ../../api.md:0
+msgid "`/api/trading/configure`"
+msgstr "`/api/trading/configure`"
+
+#: ../../api.md:0
+msgid "admin"
+msgstr "admin"
+
+#: ../../api.md:0
+msgid "Update Alpaca credentials"
+msgstr "Mettre à jour les identifiants Alpaca"
+
+#: ../../api.md:421
+msgid "News, Watchdog, Topology, Dossier, Dispatch, X-ray"
+msgstr "News, Watchdog, Topology, Dossier, Dispatch, X-ray"
+
+#: ../../api.md:423
+msgid "These power the terminal sub-modules. Most are admin-or-session gated."
+msgstr "Ils alimentent les sous-modules du terminal. La plupart sont protégés par admin ou session."
+
+#: ../../api.md:0
+msgid "`/api/news/briefing?symbols=...`"
+msgstr "`/api/news/briefing?symbols=...`"
+
+#: ../../api.md:0
+msgid "Groq-generated briefing for a watchlist"
+msgstr "Briefing généré par Groq pour une liste de suivi"
+
+#: ../../api.md:0
+msgid "`/api/watchdog/check?url=...&hostname=...&hash=...`"
+msgstr "`/api/watchdog/check?url=...&hostname=...&hash=...`"
+
+#: ../../api.md:0
+msgid "Snapshot a single site"
+msgstr "Instantané d'un seul site"
+
+#: ../../api.md:0
+msgid "`/api/watchdog/check-all`"
+msgstr "`/api/watchdog/check-all`"
+
+#: ../../api.md:0
+msgid "Snapshot every directory site (admin)"
+msgstr "Instantané de tous les sites du répertoire (admin)"
+
+#: ../../api.md:0
+msgid "`/api/watchdog/history`"
+msgstr "`/api/watchdog/history`"
+
+#: ../../api.md:0
+msgid "Watcher history"
+msgstr "Historique du watcher"
+
+#: ../../api.md:0
+msgid "`/api/watchdog/trends?hosts=...`"
+msgstr "`/api/watchdog/trends?hosts=...`"
+
+#: ../../api.md:0
+msgid "Trends across given hosts"
+msgstr "Tendances sur les hôtes donnés"
+
+#: ../../api.md:0
+msgid "`/api/topology`"
+msgstr "`/api/topology`"
+
+#: ../../api.md:0
+msgid "Directory + Solr topology graph (admin)"
+msgstr "Graphe de topologie répertoire + Solr (admin)"
+
+#: ../../api.md:0
+msgid "`/api/xray/analyze`"
+msgstr "`/api/xray/analyze`"
+
+#: ../../api.md:0
+msgid "`{url}` --- per-site analysis"
+msgstr "`{url}` --- analyse par site"
+
+#: ../../api.md:0
+msgid "`/api/dispatch/generate`"
+msgstr "`/api/dispatch/generate`"
+
+#: ../../api.md:0
+msgid "AI-generated newsletter"
+msgstr "Newsletter générée par IA"
+
+#: ../../api.md:0
+msgid "`/api/dossier/build`"
+msgstr "`/api/dossier/build`"
+
+#: ../../api.md:0
+msgid "`{symbol or hostname}` --- multi-source dossier"
+msgstr "`{symbol or hostname}` --- dossier multi-sources"
+
+#: ../../api.md:437
+msgid "Documentation"
+msgstr "Documentation"
+
+#: ../../api.md:439
+msgid "`GET /docs`"
+msgstr "`GET /docs`"
+
+#: ../../api.md:441
+msgid "Redirects to `/docs/en/`."
+msgstr "Redirige vers `/docs/en/`."
+
+#: ../../api.md:443
+msgid "`GET /docs/{lang}/{page}`"
+msgstr "`GET /docs/{lang}/{page}`"
+
+#: ../../api.md:445
+msgid ""
+"Serves a Sphinx-built page. Languages: `en`, `ja`, `zh`, `fr`, `it`, `de`, "
+"`ko`, `es`. Sphinx static assets at `/_static/`, `/_sources/` are also "
+"served."
+msgstr ""
+"Sert une page construite par Sphinx. Langues : `en`, `ja`, `zh`, `fr`, "
+"`it`, `de`, `ko`, `es`. Les ressources statiques Sphinx à `/_static/`, "
+"`/_sources/` sont également servies."
+
+#: ../../api.md:448
+msgid "Pages (HTML)"
+msgstr "Pages (HTML)"
+
+#: ../../api.md:0
+msgid "Route"
+msgstr "Route"
+
+#: ../../api.md:0
+msgid "Page"
+msgstr "Page"
+
+#: ../../api.md:0
+msgid "`/`"
+msgstr "`/`"
+
+#: ../../api.md:0
+msgid "Animated landing"
+msgstr "Page d'accueil animée"
+
+#: ../../api.md:0
+msgid "`/login`"
+msgstr "`/login`"
+
+#: ../../api.md:0
+msgid "User sign-in"
+msgstr "Connexion utilisateur"
+
+#: ../../api.md:0
+msgid "`/admin/login`"
+msgstr "`/admin/login`"
+
+#: ../../api.md:0
+msgid "Admin sign-in (red banner)"
+msgstr "Connexion admin (bannière rouge)"
+
+#: ../../api.md:0
+msgid "`/admin`"
+msgstr "`/admin`"
+
+#: ../../api.md:0
+msgid "Admin panel"
+msgstr "Panneau d'administration"
+
+#: ../../api.md:0
+msgid "`/register`"
+msgstr "`/register`"
+
+#: ../../api.md:0
+msgid "4-step registration wizard"
+msgstr "Assistant d'inscription en 4 étapes"
+
+#: ../../api.md:0
+msgid "`/profile`"
+msgstr "`/profile`"
+
+#: ../../api.md:0
+msgid "User dashboard"
+msgstr "Tableau de bord utilisateur"
+
+#: ../../api.md:0
+msgid "`/terminal`"
+msgstr "`/terminal`"
+
+#: ../../api.md:0
+msgid "Finance terminal"
+msgstr "Terminal financier"
+
+#: ../../api.md:0
+msgid "`/results?hosts=h1,h2`"
+msgstr "`/results?hosts=h1,h2`"
+
+#: ../../api.md:0
+msgid "Render specific hostnames as cards"
+msgstr "Afficher des noms d'hôtes spécifiques sous forme de cartes"
+
+#: ../../api.md:0
+msgid ""
+"`/search`, `/news`, `/heatmap`, `/compare`, `/orbit`, `/xray`, `/watchdog`, "
+"`/dossier`, `/dispatch`, `/mesh`, `/topology`"
+msgstr ""
+"`/search`, `/news`, `/heatmap`, `/compare`, `/orbit`, `/xray`, `/watchdog`, "
+"`/dossier`, `/dispatch`, `/mesh`, `/topology`"
+
+#: ../../api.md:0
+msgid "varies"
+msgstr "Catégories"
+
+#: ../../api.md:0
+msgid "Terminal sub-modules"
+msgstr "Sous-modules du terminal"
+
+#: ../../api.md:0
+msgid "`/whitepaper`"
+msgstr "`/whitepaper`"
+
+#: ../../api.md:0
+msgid "`whitepaper.pdf` if present"
+msgstr "`whitepaper.pdf` si présent"
+
+#: ../../api.md:0
+msgid "`/favicon.ico`, `/favicon.svg`"
+msgstr "`/favicon.ico`, `/favicon.svg`"
+
+#: ../../api.md:0
+msgid "Inline SVG favicon"
+msgstr "Favicon SVG en ligne"
+
+#: ../../api.md:464
+msgid "Error responses"
+msgstr "Réponses d'erreur"
+
+#: ../../api.md:0
+msgid "Status"
+msgstr "Statut"
+
+#: ../../api.md:0
+msgid "Meaning"
+msgstr "Signification"
+
+#: ../../api.md:0
+msgid "`200`"
+msgstr "`200`"
+
+#: ../../api.md:0
+msgid "Success"
+msgstr "Succès"
+
+#: ../../api.md:0
+msgid "`400`"
+msgstr "`400`"
+
+#: ../../api.md:0
+msgid "Bad request (invalid JSON, missing required fields)"
+msgstr "Requête invalide (JSON invalide, champs requis manquants)"
+
+#: ../../api.md:0
+msgid "`401`"
+msgstr "`401`"
+
+#: ../../api.md:0
+msgid "Not authenticated"
+msgstr "Authentification"
+
+#: ../../api.md:0
+msgid "`403`"
+msgstr "`403`"
+
+#: ../../api.md:0
+msgid "Forbidden (non-admin on admin endpoint, feature-gated)"
+msgstr "Interdit (utilisateur non-admin sur un endpoint réservé aux admins)"
+
+#: ../../api.md:0
+msgid "`404`"
+msgstr "`404`"
+
+#: ../../api.md:0
+msgid "Endpoint or page not found"
+msgstr "Endpoint ou page non trouvé"
+
+#: ../../api.md:0
+msgid "`500`"
+msgstr "`500`"
+
+#: ../../api.md:0
+msgid "Server error (logged to stderr)"
+msgstr "Erreur serveur (journalisée dans stderr)"
+
+#: ../../api.md:479
+msgid "CORS"
+msgstr "CORS"
+
+#: ../../api.md:481
+msgid "Origin is allowed if any of:"
+msgstr "L'origine est autorisée si l'une des conditions suivantes est vraie :"
+
+#: ../../api.md:483
+msgid "`http://localhost:NNNN` or `http://127.0.0.1:NNNN`"
+msgstr "`http://localhost:NNNN` ou `http://127.0.0.1:NNNN`"
+
+#: ../../api.md:484
+msgid ""
+"RFC1918: `10.x.x.x`, `172.16-31.x.x`, `192.168.x.x` (with or without port)"
+msgstr ""
+"RFC1918 : `10.x.x.x`, `172.16-31.x.x`, `192.168.x.x` (avec ou sans port)"
+
+#: ../../api.md:485
+msgid "Exact match against `CONDO_ALLOWED_ORIGINS` (comma-separated env var)"
+msgstr "Correspondance exacte avec `CONDO_ALLOWED_ORIGINS` (variable d'environnement séparée par virgules)"
+
+#: ../../api.md:487
+msgid ""
+"Otherwise the response carries `Access-Control-Allow-Origin: http://"
+"localhost:8787`."
+msgstr ""
+"Sinon, la réponse comporte `Access-Control-Allow-Origin: "
+"http://localhost:8787`."
+
+#: ../../api.md:489
+msgid ""
+"`OPTIONS` preflight returns `204` with `Allow-Methods: GET, POST, OPTIONS`, "
+"`Allow-Headers: Content-Type`, `Allow-Credentials: true`."
+msgstr ""
+"Le preflight `OPTIONS` renvoie `204` avec `Allow-Methods: GET, POST, "
+"OPTIONS`, `Allow-Headers: Content-Type`, `Allow-Credentials: true`."
+
+#: ../../api.md:492
+msgid "Auto-discovery"
+msgstr "Détection automatique"
+
+#: ../../api.md:494
+msgid ""
+"Outside of HTTP, the server binds **UDP port 8788** and replies "
+"`CONDO_SERVER:http://<lan-ip>:8787` to any datagram containing "
+"`CONDO_DISCOVER`. This lets native clients pre-fill their setup screen. See "
+"[Native Clients](clients.md)."
+msgstr ""
+"En dehors du HTTP, le serveur lie le **port UDP 8788** et répond "
+"`CONDO_SERVER:http://<lan-ip>:8787` à tout datagramme contenant "
+"`CONDO_DISCOVER`. Cela permet aux clients natifs de pré-remplir leur écran "
+"de configuration. Voir [Clients natifs](clients.md)."
+
+#~ msgid "Field"
+#~ msgstr "Champ"
+
+#~ msgid "Raw CSV text with header row"
+#~ msgstr "Texte CSV brut avec ligne d'en-tête"
+
+#~ msgid "Error Handling"
+#~ msgstr "Gestion des erreurs"
+
+#~ msgid "Not authenticated (no valid session cookie)"
+#~ msgstr "Non authentifié (pas de cookie de session valide)"

@@ -1,0 +1,323 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-03-30 15:49+0900\n"
+"PO-Revision-Date: 2026-04-14 12:00+0900\n"
+"Last-Translator: \n"
+"Language-Team: ko\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../ai-assistant.md:2
+msgid "AI Assistant"
+msgstr "AI 어시스턴트"
+
+#: ../../ai-assistant.md:4
+msgid ""
+"The search page includes a floating AI assistant that helps users find sites"
+" using natural language.  It appears as a dark circular button in the "
+"bottom-right corner of the search page."
+msgstr ""
+"검색 페이지에는 자연어를 사용하여 사이트를 찾도록 도와주는 플로팅 AI "
+"어시스턴트가 포함되어 있습니다. 검색 페이지 오른쪽 하단에 어두운 원형 "
+"버튼으로 표시됩니다."
+
+#: ../../ai-assistant.md:8
+msgid "How It Works"
+msgstr "작동 방식"
+
+#: ../../ai-assistant.md:10
+msgid ""
+"The assistant is **not** a large language model.  It is a rule-based pattern"
+" matcher that parses user questions and queries the local `.condo` directory"
+" API to find relevant results."
+msgstr ""
+"어시스턴트는 **대형 언어 모델이 아닙니다**. 사용자의 질문을 파싱하고 "
+"로컬 `.condo` 디렉토리 API를 쿼리하여 관련 결과를 찾는 규칙 기반 "
+"패턴 매처입니다."
+
+#: ../../ai-assistant.md:18
+msgid "The assistant understands these query types:"
+msgstr "어시스턴트는 다음과 같은 쿼리 유형을 이해합니다:"
+
+#: ../../ai-assistant.md:0
+msgid "Pattern"
+msgstr "패턴"
+
+#: ../../ai-assistant.md:0
+msgid "Example"
+msgstr "예시"
+
+#: ../../ai-assistant.md:0
+msgid "What it does"
+msgstr "기능"
+
+#: ../../ai-assistant.md:0
+msgid "\"similar to X\""
+msgstr "\"X와 유사한\""
+
+#: ../../ai-assistant.md:0
+msgid "\"similar to guide\""
+msgstr "\"guide와 유사한\""
+
+#: ../../ai-assistant.md:0
+msgid "Pins the named site and returns top matches"
+msgstr "지정된 사이트를 핀으로 고정하고 상위 일치 결과를 반환합니다"
+
+#: ../../ai-assistant.md:0
+msgid "\"sites in category X\""
+msgstr "\"X 카테고리의 사이트\""
+
+#: ../../ai-assistant.md:0
+msgid "\"sites in tools\""
+msgstr "\"tools에 있는 사이트\""
+
+#: ../../ai-assistant.md:0
+msgid "Filters by category"
+msgstr "카테고리로 필터링합니다"
+
+#: ../../ai-assistant.md:0
+msgid "\"sites with keyword X\""
+msgstr "\"X 키워드가 있는 사이트\""
+
+#: ../../ai-assistant.md:0
+msgid "\"sites with billing\""
+msgstr "\"billing 키워드가 있는 사이트\""
+
+#: ../../ai-assistant.md:0
+msgid "Searches by keyword"
+msgstr "키워드로 검색합니다"
+
+#: ../../ai-assistant.md:0
+msgid "\"what categories\""
+msgstr "\"어떤 카테고리\""
+
+#: ../../ai-assistant.md:0
+msgid "\"what categories exist?\""
+msgstr "\"어떤 카테고리가 있나요?\""
+
+#: ../../ai-assistant.md:0
+msgid "Lists all categories"
+msgstr "모든 카테고리를 나열합니다"
+
+#: ../../ai-assistant.md:0
+msgid "\"what keywords\""
+msgstr "\"어떤 키워드\""
+
+#: ../../ai-assistant.md:0
+msgid "\"what keywords are there?\""
+msgstr "\"어떤 키워드가 있나요?\""
+
+#: ../../ai-assistant.md:0
+msgid "Lists top keywords"
+msgstr "상위 키워드를 나열합니다"
+
+#: ../../ai-assistant.md:0
+msgid "free text"
+msgstr "자유 텍스트"
+
+#: ../../ai-assistant.md:0
+msgid "\"documentation\""
+msgstr "\"documentation\""
+
+#: ../../ai-assistant.md:0
+msgid "Keyword search"
+msgstr "키워드 검색"
+
+#: ../../ai-assistant.md:29
+msgid "Implementation"
+msgstr "구현"
+
+#: ../../ai-assistant.md:31
+msgid ""
+"The assistant is implemented entirely in client-side JavaScript, appended to"
+" `yacysearch.html`.  It consists of:"
+msgstr ""
+"어시스턴트는 클라이언트 측 JavaScript로 완전히 구현되어 "
+"`yacysearch.html`에 추가됩니다. 다음으로 구성됩니다:"
+
+#: ../../ai-assistant.md:34
+msgid ""
+"**Floating action button** (`#ai-fab`) — fixed position, bottom-right, "
+"`.condo` black (`#171717`)"
+msgstr ""
+"**플로팅 액션 버튼** (`#ai-fab`) — 고정 위치, 오른쪽 하단, "
+"`.condo` 블랙 (`#171717`)"
+
+#: ../../ai-assistant.md:36
+msgid ""
+"**Chat popup** (`#ai-popup`) — 380px wide modal with header, message area, "
+"and input"
+msgstr ""
+"**채팅 팝업** (`#ai-popup`) — 헤더, 메시지 영역, 입력 필드가 있는 "
+"380px 너비 모달"
+
+#: ../../ai-assistant.md:38
+msgid "**Message parsing** — regex-based extraction of intents and parameters"
+msgstr "**메시지 파싱** — 정규식 기반의 인텐트와 파라미터 추출"
+
+#: ../../ai-assistant.md:39
+msgid ""
+"**API calls** — fetches from `http://localhost:8787/api/directory` and "
+"`/api/sites` with appropriate filters"
+msgstr ""
+"**API 호출** — `http://localhost:8787/api/directory`와 `/api/sites`에서 "
+"적절한 필터를 적용하여 데이터를 가져옴"
+
+#: ../../ai-assistant.md:41
+msgid ""
+"**Response formatting** — renders site cards with category chips and scores"
+msgstr "**응답 포맷팅** — 카테고리 칩과 점수가 있는 사이트 카드를 렌더링"
+
+#: ../../ai-assistant.md:43
+msgid "i18n"
+msgstr "국제화 (i18n)"
+
+#: ../../ai-assistant.md:45
+msgid "The assistant UI supports all three languages (EN/JA/ZH):"
+msgstr "어시스턴트 UI는 세 가지 언어 (EN/JA/ZH)를 모두 지원합니다:"
+
+#: ../../ai-assistant.md:0
+msgid "Element"
+msgstr "요소"
+
+#: ../../ai-assistant.md:0
+msgid "EN"
+msgstr "EN"
+
+#: ../../ai-assistant.md:0
+msgid "JA"
+msgstr "JA"
+
+#: ../../ai-assistant.md:0
+msgid "ZH"
+msgstr "ZH"
+
+#: ../../ai-assistant.md:0
+msgid "Title"
+msgstr "제목"
+
+#: ../../ai-assistant.md:0
+msgid ".condo Assistant"
+msgstr ".condo Assistant"
+
+#: ../../ai-assistant.md:0
+msgid ".コンド アシスタント"
+msgstr ".コンド アシスタント"
+
+#: ../../ai-assistant.md:0
+msgid ".condo 助手"
+msgstr ".condo 助手"
+
+#: ../../ai-assistant.md:0
+msgid "Placeholder"
+msgstr "플레이스홀더"
+
+#: ../../ai-assistant.md:0
+msgid "Ask about sites..."
+msgstr "Ask about sites..."
+
+#: ../../ai-assistant.md:0
+msgid "サイトについて質問..."
+msgstr "サイトについて質問..."
+
+#: ../../ai-assistant.md:0
+msgid "询问站点..."
+msgstr "询问站点..."
+
+#: ../../ai-assistant.md:0
+msgid "Send"
+msgstr "Send"
+
+#: ../../ai-assistant.md:0
+msgid "送信"
+msgstr "送信"
+
+#: ../../ai-assistant.md:0
+msgid "发送"
+msgstr "发送"
+
+#: ../../ai-assistant.md:53
+msgid "The language follows the global `condo-lang` setting in localStorage."
+msgstr "언어는 localStorage의 글로벌 `condo-lang` 설정을 따릅니다."
+
+#: ../../ai-assistant.md:55
+msgid "Styling"
+msgstr "스타일링"
+
+#: ../../ai-assistant.md:57
+msgid "The assistant uses `.condo`'s monochrome palette:"
+msgstr "어시스턴트는 `.condo`의 모노크롬 팔레트를 사용합니다:"
+
+#: ../../ai-assistant.md:59
+msgid "Header: `#171717` (near-black)"
+msgstr "헤더: `#171717` (거의 블랙)"
+
+#: ../../ai-assistant.md:60
+msgid "User messages: `#171717` background, white text"
+msgstr "사용자 메시지: 배경 `#171717`, 텍스트 흰색"
+
+#: ../../ai-assistant.md:61
+msgid "Bot messages: `#f0f0f0` background, dark text"
+msgstr "봇 메시지: 배경 `#f0f0f0`, 텍스트 어두운 색"
+
+#: ../../ai-assistant.md:62
+msgid "Category chips: same HSL color mapping as domain cards"
+msgstr "카테고리 칩: 도메인 카드와 동일한 HSL 색상 매핑"
+
+#: ../../ai-assistant.md:63
+msgid "Border radius: 10px on popup, 16px on messages"
+msgstr "테두리 반경: 팝업 10px, 메시지 16px"
+
+#: ../../ai-assistant.md:65
+msgid "Files"
+msgstr "파일"
+
+#: ../../ai-assistant.md:0
+msgid "File"
+msgstr "파일"
+
+#: ../../ai-assistant.md:0
+msgid "Lines"
+msgstr "라인"
+
+#: ../../ai-assistant.md:0
+msgid "What"
+msgstr "내용"
+
+#: ../../ai-assistant.md:0
+msgid "`yacysearch.html`"
+msgstr "`yacysearch.html`"
+
+#: ../../ai-assistant.md:0
+msgid "~600-1065"
+msgstr "~600-1065"
+
+#: ../../ai-assistant.md:0
+msgid "CSS and JS for the popup, appended after the directory script"
+msgstr "팝업용 CSS와 JS, 디렉토리 스크립트 뒤에 추가됨"
+
+#: ../../ai-assistant.md:71
+msgid "Adding New Intents"
+msgstr "새 인텐트 추가"
+
+#: ../../ai-assistant.md:73
+msgid ""
+"To add a new query pattern, edit the `parseIntent()` function in the AI "
+"script block of `yacysearch.html`.  Each intent returns an object with:"
+msgstr ""
+"새 쿼리 패턴을 추가하려면 `yacysearch.html`의 AI 스크립트 블록에서 "
+"`parseIntent()` 함수를 편집하세요. 각 인텐트는 다음 속성의 객체를 "
+"반환합니다:"
+
+#: ../../ai-assistant.md:84
+msgid ""
+"The `handleIntent()` function then calls the appropriate API endpoint and "
+"formats the response as a chat message."
+msgstr ""
+"`handleIntent()` 함수는 그 후 적절한 API 엔드포인트를 호출하고 "
+"응답을 채팅 메시지로 포맷합니다."

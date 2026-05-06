@@ -1,0 +1,1739 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 12:15+0900\n"
+"PO-Revision-Date: 2026-04-14 12:00+0900\n"
+"Last-Translator: \n"
+"Language-Team: ko\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../api.md:2
+msgid ".condo API"
+msgstr ".condo API"
+
+#: ../../api.md:4
+msgid ""
+"The .condo console at `http://localhost:8787` exposes a JSON API used by the "
+"admin panel, the public pages (terminal, profile, register), the injected "
+"JavaScript on YaCy's search pages, and the native clients."
+msgstr "`http://localhost:8787`의 .condo 콘솔은 관리 패널, 공개 페이지 (터미널, 프로필, 등록), YaCy 검색 페이지에 주입된 JavaScript 및 네이티브 클라이언트에서 사용되는 JSON API를 노출합니다."
+
+#: ../../api.md:8
+msgid ""
+"All JSON endpoints respond with `Access-Control-Allow-Credentials: true` and "
+"`Access-Control-Allow-Origin` set to the request `Origin` if it is "
+"`localhost`, an RFC1918 LAN IP, or listed in `CONDO_ALLOWED_ORIGINS`. See "
+"[Setup → Extra CORS origins](setup.md)."
+msgstr "모든 JSON 엔드포인트는 `Access-Control-Allow-Credentials: true`로 응답하며, 요청 `Origin`이 `localhost`, RFC1918 LAN IP 또는 `CONDO_ALLOWED_ORIGINS`에 나열된 경우 `Access-Control-Allow-Origin`을 해당 오리진으로 설정합니다. [설치 → 추가 CORS 오리진](setup.md)을 참조하세요."
+
+#: ../../api.md:13
+msgid ""
+"Endpoints requiring authentication look for the `session` cookie. Endpoints "
+"marked **admin** additionally require `role == 'admin'`."
+msgstr "인증이 필요한 엔드포인트는 `session` 쿠키를 찾습니다. **admin**으로 표시된 엔드포인트는 추가로 `role == 'admin'`이 필요합니다."
+
+#: ../../api.md:16
+msgid "Directory"
+msgstr "디렉토리"
+
+#: ../../api.md:18
+msgid "`GET /api/directory`"
+msgstr "`GET /api/directory`"
+
+#: ../../api.md:20
+msgid "Returns all registered domains with computed scores."
+msgstr "계산된 점수와 함께 등록된 모든 도메인을 반환합니다."
+
+#: ../../api.md:22
+msgid "**Parameters:**"
+msgstr "**파라미터:**"
+
+#: ../../api.md:0
+msgid "Name"
+msgstr "이름"
+
+#: ../../api.md:0
+msgid "Type"
+msgstr "타입"
+
+#: ../../api.md:0
+msgid "Description"
+msgstr "설명"
+
+#: ../../api.md:0
+msgid "`q`"
+msgstr "`q`"
+
+#: ../../api.md:0
+msgid "string"
+msgstr "string"
+
+#: ../../api.md:0
+msgid "Keyword query (AND logic across terms)"
+msgstr "키워드 쿼리 (용어 전반에 AND 로직)"
+
+#: ../../api.md:0
+msgid "`category`"
+msgstr "`category`"
+
+#: ../../api.md:0
+msgid "Comma-separated category slugs (AND logic)"
+msgstr "쉼표로 구분된 카테고리 슬러그 (AND 로직)"
+
+#: ../../api.md:0
+msgid "`pin`"
+msgstr "`pin`"
+
+#: ../../api.md:0
+msgid "Comma-separated hostnames to pin for comparison"
+msgstr "비교를 위해 핀으로 고정할 쉼표로 구분된 호스트명"
+
+#: ../../api.md:30
+msgid "**Response:**"
+msgstr "**응답:**"
+
+#: ../../api.md:54
+msgid ""
+"`query_score`, `pinned`, `match_pct`, `match_per_pin`, `best_match` only "
+"appear when the relevant params are used."
+msgstr "`query_score`, `pinned`, `match_pct`, `match_per_pin`, `best_match`는 해당 파라미터가 사용될 때만 표시됩니다."
+
+#: ../../api.md:57
+msgid "`GET /api/search`"
+msgstr "`GET /api/search`"
+
+#: ../../api.md:59
+msgid ""
+"Same as `/api/directory` but returns a flatter shape used by the desktop "
+"client and the simple `/search` page."
+msgstr "`/api/directory`와 동일하지만 데스크톱 클라이언트와 단순한 `/search` 페이지에서 사용하는 더 평평한 형태를 반환합니다."
+
+#: ../../api.md:0
+msgid "Free-text query"
+msgstr "자유 텍스트 쿼리"
+
+#: ../../api.md:0
+msgid "Single category slug"
+msgstr "단일 카테고리 슬러그"
+
+#: ../../api.md:67
+msgid "Sites"
+msgstr "사이트"
+
+#: ../../api.md:0
+msgid "Endpoint"
+msgstr "엔드포인트"
+
+#: ../../api.md:0
+msgid "Method"
+msgstr "메서드"
+
+#: ../../api.md:0
+msgid "Auth"
+msgstr "인증"
+
+#: ../../api.md:0
+msgid "Body"
+msgstr "본문"
+
+#: ../../api.md:0
+msgid "Purpose"
+msgstr "목적"
+
+#: ../../api.md:0
+msgid "`/api/sites`"
+msgstr "`/api/sites`"
+
+#: ../../api.md:0
+msgid "GET"
+msgstr "GET"
+
+#: ../../api.md:0
+msgid "none"
+msgstr "없음"
+
+#: ../../api.md:0
+msgid "---"
+msgstr "---"
+
+#: ../../api.md:0
+msgid "Full `sites.json` (sites + categories)"
+msgstr "전체 `sites.json` (사이트 + 카테고리)"
+
+#: ../../api.md:0
+msgid "`/api/sites/add`"
+msgstr "`/api/sites/add`"
+
+#: ../../api.md:0
+msgid "POST"
+msgstr "POST"
+
+#: ../../api.md:0
+msgid "session"
+msgstr "세션"
+
+#: ../../api.md:0
+msgid "site object"
+msgstr "사이트 객체"
+
+#: ../../api.md:0
+msgid "Append a site, submit to YaCy"
+msgstr "사이트 추가, YaCy에 제출"
+
+#: ../../api.md:0
+msgid "`/api/sites/update`"
+msgstr "`/api/sites/update`"
+
+#: ../../api.md:0
+msgid "`{index, site}`"
+msgstr "`{index, site}`"
+
+#: ../../api.md:0
+msgid "Replace site at index"
+msgstr "인덱스의 사이트 교체"
+
+#: ../../api.md:0
+msgid "`/api/sites/delete`"
+msgstr "`/api/sites/delete`"
+
+#: ../../api.md:0
+msgid "`{index}`"
+msgstr "`{index}`"
+
+#: ../../api.md:0
+msgid "Delete site at index"
+msgstr "인덱스의 사이트 삭제"
+
+#: ../../api.md:76
+msgid "Categories"
+msgstr "카테고리"
+
+#: ../../api.md:0
+msgid "`/api/categories`"
+msgstr "`/api/categories`"
+
+#: ../../api.md:0
+msgid "Full categories dict (slug → object)"
+msgstr "전체 카테고리 딕셔너리 (슬러그 → 객체)"
+
+#: ../../api.md:0
+msgid "`/api/categories/add`"
+msgstr "`/api/categories/add`"
+
+#: ../../api.md:0
+msgid "`{slug, description, keywords}`"
+msgstr "`{slug, description, keywords}`"
+
+#: ../../api.md:0
+msgid "Add or update"
+msgstr "추가 또는 업데이트"
+
+#: ../../api.md:0
+msgid "`/api/categories/delete`"
+msgstr "`/api/categories/delete`"
+
+#: ../../api.md:0
+msgid "`{slug}`"
+msgstr "`{slug}`"
+
+#: ../../api.md:0
+msgid "Delete"
+msgstr "삭제"
+
+#: ../../api.md:0
+msgid "`/api/categories/realestate-db`"
+msgstr "`/api/categories/realestate-db`"
+
+#: ../../api.md:0
+msgid "Curated real-estate seed categories"
+msgstr "큐레이트된 부동산 시드 카테고리"
+
+#: ../../api.md:0
+msgid "`/api/user/categories`"
+msgstr "`/api/user/categories`"
+
+#: ../../api.md:0
+msgid "Current user's custom categories"
+msgstr "현재 사용자의 사용자 정의 카테고리"
+
+#: ../../api.md:0
+msgid "`/api/user/categories/save`"
+msgstr "`/api/user/categories/save`"
+
+#: ../../api.md:0
+msgid "`{name, keywords}`"
+msgstr "`{name, keywords}`"
+
+#: ../../api.md:0
+msgid "Save user category"
+msgstr "사용자 카테고리 저장"
+
+#: ../../api.md:0
+msgid "`/api/user/categories/update`"
+msgstr "`/api/user/categories/update`"
+
+#: ../../api.md:0
+msgid "`{id, name, keywords}`"
+msgstr "`{id, name, keywords}`"
+
+#: ../../api.md:0
+msgid "Update"
+msgstr "업데이트"
+
+#: ../../api.md:0
+msgid "`/api/user/categories/delete`"
+msgstr "`/api/user/categories/delete`"
+
+#: ../../api.md:0
+msgid "`{id}`"
+msgstr "`{id}`"
+
+#: ../../api.md:89
+msgid "Crawling"
+msgstr "크롤링"
+
+#: ../../api.md:0
+msgid "`/api/crawl-all`"
+msgstr "`/api/crawl-all`"
+
+#: ../../api.md:0
+msgid "Resubmit every site to YaCy"
+msgstr "모든 사이트를 YaCy에 재제출"
+
+#: ../../api.md:0
+msgid "`/api/crawl`"
+msgstr "`/api/crawl`"
+
+#: ../../api.md:0
+msgid "`{url, depth}`"
+msgstr "`{url, depth}`"
+
+#: ../../api.md:0
+msgid "Submit one URL"
+msgstr "URL 하나 제출"
+
+#: ../../api.md:0
+msgid "`/api/crawl-status`"
+msgstr "`/api/crawl-status`"
+
+#: ../../api.md:0
+msgid "Active crawl jobs in YaCy"
+msgstr "YaCy의 활성 크롤 작업"
+
+#: ../../api.md:0
+msgid "`/api/crawl-stop`"
+msgstr "`/api/crawl-stop`"
+
+#: ../../api.md:0
+msgid "Terminate all active crawls"
+msgstr "모든 활성 크롤 종료"
+
+#: ../../api.md:98
+msgid "Discovery (admin)"
+msgstr "디스커버리 (관리자)"
+
+#: ../../api.md:100
+msgid "All discovery endpoints require `role == 'admin'`."
+msgstr "모든 디스커버리 엔드포인트는 `role == 'admin'`이 필요합니다."
+
+#: ../../api.md:0
+msgid "`/api/discovery/status`"
+msgstr "`/api/discovery/status`"
+
+#: ../../api.md:0
+msgid "Pipeline counts (Solr hosts, queue, cap)"
+msgstr "파이프라인 개수 (Solr 호스트, 큐, 상한)"
+
+#: ../../api.md:0
+msgid "`/api/discovery/seed`"
+msgstr "`/api/discovery/seed`"
+
+#: ../../api.md:0
+msgid "Submit seed URL for deep crawl (depth 1-5)"
+msgstr "딥 크롤을 위한 시드 URL 제출 (깊이 1-5)"
+
+#: ../../api.md:0
+msgid "`/api/discovery/run`"
+msgstr "`/api/discovery/run`"
+
+#: ../../api.md:0
+msgid "Force one `run_discovery_cycle()`"
+msgstr "`run_discovery_cycle()` 한 번 강제 실행"
+
+#: ../../api.md:0
+msgid "`/api/discovery/batch`"
+msgstr "`/api/discovery/batch`"
+
+#: ../../api.md:0
+msgid "Force one `run_batch_cycle()`"
+msgstr "`run_batch_cycle()` 한 번 강제 실행"
+
+#: ../../api.md:0
+msgid "`/api/discover/auto`"
+msgstr "`/api/discover/auto`"
+
+#: ../../api.md:0
+msgid "see below"
+msgstr "아래 참조"
+
+#: ../../api.md:0
+msgid "Full automated pipeline (UI button)"
+msgstr "전체 자동화 파이프라인 (UI 버튼)"
+
+#: ../../api.md:0
+msgid "`/api/discover/search`"
+msgstr "`/api/discover/search`"
+
+#: ../../api.md:0
+msgid "`{keywords, max_results}`"
+msgstr "`{keywords, max_results}`"
+
+#: ../../api.md:0
+msgid "YaCy P2P search only"
+msgstr "YaCy P2P 검색만"
+
+#: ../../api.md:0
+msgid "`/api/discover/import`"
+msgstr "`/api/discover/import`"
+
+#: ../../api.md:0
+msgid "`{urls, sites, category, keywords, depth, use_peers}`"
+msgstr "`{urls, sites, category, keywords, depth, use_peers}`"
+
+#: ../../api.md:0
+msgid "Import + crawl"
+msgstr "가져오기 + 크롤"
+
+#: ../../api.md:0
+msgid "`/api/discover/sync`"
+msgstr "`/api/discover/sync`"
+
+#: ../../api.md:0
+msgid "`{keywords, count}`"
+msgstr "`{keywords, count}`"
+
+#: ../../api.md:0
+msgid "Pull peer index into local cache"
+msgstr "피어 인덱스를 로컬 캐시로 가져오기"
+
+#: ../../api.md:0
+msgid "`/api/discover/translate`"
+msgstr "`/api/discover/translate`"
+
+#: ../../api.md:0
+msgid "`{category, keywords}`"
+msgstr "`{category, keywords}`"
+
+#: ../../api.md:0
+msgid "AI translate one category"
+msgstr "AI로 카테고리 하나 번역"
+
+#: ../../api.md:0
+msgid "`/api/discover/save-translations`"
+msgstr "`/api/discover/save-translations`"
+
+#: ../../api.md:0
+msgid "`{category, translations}`"
+msgstr "`{category, translations}`"
+
+#: ../../api.md:0
+msgid "Persist reviewed translations"
+msgstr "검토된 번역 영구화"
+
+#: ../../api.md:0
+msgid "`/api/discover/ai-keywords`"
+msgstr "`/api/discover/ai-keywords`"
+
+#: ../../api.md:0
+msgid "Suggest 20 more keywords (Groq)"
+msgstr "20개의 추가 키워드 제안 (Groq)"
+
+#: ../../api.md:0
+msgid "`/api/discover/status`"
+msgstr "`/api/discover/status`"
+
+#: ../../api.md:0
+msgid "`?category=...`"
+msgstr "`?category=...`"
+
+#: ../../api.md:0
+msgid "Queue + crawl status for a category"
+msgstr "카테고리에 대한 큐 + 크롤 상태"
+
+#: ../../api.md:117
+msgid "`/api/discover/auto` body:"
+msgstr "`/api/discover/auto` 본문:"
+
+#: ../../api.md:128
+msgid ""
+"Response includes `category`, `seed_keywords`, `ai_keywords`, "
+"`all_keywords`, `sites_found`, `sites_added`, `sources_used`, "
+"`source_counts`, and current `translations`."
+msgstr "응답에는 `category`, `seed_keywords`, `ai_keywords`, `all_keywords`, `sites_found`, `sites_added`, `sources_used`, `source_counts` 및 현재 `translations`가 포함됩니다."
+
+#: ../../api.md:132
+msgid "Staging (admin-only manual approval queue)"
+msgstr "스테이징 (관리자 전용 수동 승인 큐)"
+
+#: ../../api.md:0
+msgid "`/api/staging`"
+msgstr "`/api/staging`"
+
+#: ../../api.md:0
+msgid "List staged sites pending review"
+msgstr "검토 대기 중인 스테이징 사이트 목록"
+
+#: ../../api.md:0
+msgid "`/api/staging/add`"
+msgstr "`/api/staging/add`"
+
+#: ../../api.md:0
+msgid "`{url}`"
+msgstr "`{url}`"
+
+#: ../../api.md:0
+msgid "Stage one URL (background analysis)"
+msgstr "URL 하나 스테이지 (백그라운드 분석)"
+
+#: ../../api.md:0
+msgid "`/api/staging/approve`"
+msgstr "`/api/staging/approve`"
+
+#: ../../api.md:0
+msgid "`{hostname}`"
+msgstr "`{hostname}`"
+
+#: ../../api.md:0
+msgid "Promote staged → directory"
+msgstr "스테이징 → 디렉토리로 승격"
+
+#: ../../api.md:0
+msgid "`/api/staging/reject`"
+msgstr "`/api/staging/reject`"
+
+#: ../../api.md:0
+msgid "Drop staged entry"
+msgstr "스테이징 항목 삭제"
+
+#: ../../api.md:0
+msgid "`/api/staging/reanalyze`"
+msgstr "`/api/staging/reanalyze`"
+
+#: ../../api.md:0
+msgid "Re-run analysis on staged entry"
+msgstr "스테이징 항목에 대해 분석 재실행"
+
+#: ../../api.md:142
+msgid "Authentication"
+msgstr "인증"
+
+#: ../../api.md:144
+msgid "`POST /api/auth/login`"
+msgstr "`POST /api/auth/login`"
+
+#: ../../api.md:146
+msgid ""
+"Body: `{username, password, remember?}`. On success returns `{ok: true, "
+"user: {...}}` and sets the `session` cookie. Default lifetime is 7 days; "
+"`remember: true` extends it."
+msgstr "본문: `{username, password, remember?}`. 성공 시 `{ok: true, user: {...}}`를 반환하고 `session` 쿠키를 설정합니다. 기본 수명은 7일이며, `remember: true`는 이를 연장합니다."
+
+#: ../../api.md:150
+msgid "`POST /api/auth/logout`"
+msgstr "`POST /api/auth/logout`"
+
+#: ../../api.md:152
+msgid "Invalidates the current session, clears the cookie."
+msgstr "현재 세션을 무효화하고 쿠키를 삭제합니다."
+
+#: ../../api.md:154
+msgid "`GET /api/auth/me`"
+msgstr "`GET /api/auth/me`"
+
+#: ../../api.md:156
+msgid "Returns `{id, username, role}` for the current user, or 401."
+msgstr "현재 사용자의 `{id, username, role}`을 반환하거나 401을 반환합니다."
+
+#: ../../api.md:158
+msgid "`GET /api/auth/provider`"
+msgstr "`GET /api/auth/provider`"
+
+#: ../../api.md:160
+msgid "Returns the auth provider name (`local` or `workos`)."
+msgstr "인증 제공자 이름 (`local` 또는 `workos`)을 반환합니다."
+
+#: ../../api.md:162
+msgid "Email-verified registration"
+msgstr "이메일 인증 등록"
+
+#: ../../api.md:164
+msgid "Two-step flow used by `/register`."
+msgstr "`/register`에서 사용하는 2단계 흐름."
+
+#: ../../api.md:166
+msgid "`POST /api/auth/send-code`"
+msgstr "`POST /api/auth/send-code`"
+
+#: ../../api.md:168
+msgid "Body:"
+msgstr "본문:"
+
+#: ../../api.md:180
+msgid "Validates username unused, password ≥ 8 chars, email present."
+msgstr "사용되지 않은 사용자명, 비밀번호 ≥ 8자, 이메일 존재를 검증합니다."
+
+#: ../../api.md:181
+msgid "Generates 6-digit code, stashes in-memory with 10-minute expiry."
+msgstr "6자리 코드를 생성하여 10분 만료로 인메모리에 저장합니다."
+
+#: ../../api.md:182
+msgid "Emails the code via `mailer.verification_email()`."
+msgstr "`mailer.verification_email()`을 통해 코드를 이메일로 전송합니다."
+
+#: ../../api.md:184
+msgid "Response: `{\"ok\": true, \"message\": \"Verification code sent\"}`."
+msgstr "응답: `{\"ok\": true, \"message\": \"Verification code sent\"}`."
+
+#: ../../api.md:186
+msgid "The frontend self-imposes a 30-second cooldown before allowing resend."
+msgstr "프론트엔드는 재전송을 허용하기 전에 30초 쿨다운을 자체 적용합니다."
+
+#: ../../api.md:188
+msgid "`POST /api/auth/register`"
+msgstr "`POST /api/auth/register`"
+
+#: ../../api.md:190
+msgid "Body: `{email, code}`."
+msgstr "본문: `{email, code}`."
+
+#: ../../api.md:192
+msgid ""
+"Verifies the code matches the pending record and has not expired. On success "
+"creates the user (`user_mgmt.create_user`), saves the profile (interests + "
+"`email_freq`), issues a session cookie, and clears the pending record."
+msgstr "코드가 대기 레코드와 일치하고 만료되지 않았는지 확인합니다. 성공 시 사용자를 생성하고 (`user_mgmt.create_user`), 프로필을 저장하고 (관심사 + `email_freq`), 세션 쿠키를 발급하고, 대기 레코드를 삭제합니다."
+
+#: ../../api.md:196
+msgid ""
+"Response: `{ok: true, user: {...}}` + `Set-Cookie: session=...; Max-"
+"Age=604800`."
+msgstr "응답: `{ok: true, user: {...}}` + `Set-Cookie: session=...; Max-Age=604800`."
+
+#: ../../api.md:198
+msgid "Users (admin)"
+msgstr "사용자 (관리자)"
+
+#: ../../api.md:0
+msgid "`/api/users`"
+msgstr "`/api/users`"
+
+#: ../../api.md:0
+msgid "List users (id, username, role, created_at)"
+msgstr "사용자 목록 (id, username, role, created_at)"
+
+#: ../../api.md:0
+msgid "`/api/users/add`"
+msgstr "`/api/users/add`"
+
+#: ../../api.md:0
+msgid "`{username, password, role}`"
+msgstr "`{username, password, role}`"
+
+#: ../../api.md:0
+msgid "Create"
+msgstr "생성"
+
+#: ../../api.md:0
+msgid "`/api/users/update`"
+msgstr "`/api/users/update`"
+
+#: ../../api.md:0
+msgid "`{id, username, role}`"
+msgstr "`{id, username, role}`"
+
+#: ../../api.md:0
+msgid "`/api/users/password`"
+msgstr "`/api/users/password`"
+
+#: ../../api.md:0
+msgid "`{id, password}`"
+msgstr "`{id, password}`"
+
+#: ../../api.md:0
+msgid "Change password"
+msgstr "비밀번호 변경"
+
+#: ../../api.md:0
+msgid "`/api/users/delete`"
+msgstr "`/api/users/delete`"
+
+#: ../../api.md:0
+msgid "Delete (cascades)"
+msgstr "삭제 (캐스케이드)"
+
+#: ../../api.md:208
+msgid "Invite Codes & Feature Gates (admin)"
+msgstr "초대 코드 & 기능 게이트 (관리자)"
+
+#: ../../api.md:0
+msgid "`/api/invites`"
+msgstr "`/api/invites`"
+
+#: ../../api.md:0
+msgid "`?all=1`"
+msgstr "`?all=1`"
+
+#: ../../api.md:0
+msgid "List invite codes"
+msgstr "초대 코드 목록"
+
+#: ../../api.md:0
+msgid "`/api/invites/create`"
+msgstr "`/api/invites/create`"
+
+#: ../../api.md:0
+msgid "`{features, max_uses, expires_days}`"
+msgstr "`{features, max_uses, expires_days}`"
+
+#: ../../api.md:0
+msgid "`/api/invites/delete`"
+msgstr "`/api/invites/delete`"
+
+#: ../../api.md:0
+msgid "`/api/invites/validate`"
+msgstr "`/api/invites/validate`"
+
+#: ../../api.md:0
+msgid "`?code=...`"
+msgstr "`?code=...`"
+
+#: ../../api.md:0
+msgid "Validate (public)"
+msgstr "검증 (공개)"
+
+#: ../../api.md:0
+msgid "`/api/invites/redeem`"
+msgstr "`/api/invites/redeem`"
+
+#: ../../api.md:0
+msgid "`{code}`"
+msgstr "`{code}`"
+
+#: ../../api.md:0
+msgid "Redeem for current user"
+msgstr "현재 사용자에게 사용"
+
+#: ../../api.md:0
+msgid "`/api/features`"
+msgstr "`/api/features`"
+
+#: ../../api.md:0
+msgid "Current user's features + all available"
+msgstr "현재 사용자의 기능 + 모든 사용 가능 항목"
+
+#: ../../api.md:0
+msgid "`/api/features/user`"
+msgstr "`/api/features/user`"
+
+#: ../../api.md:0
+msgid "`?user_id=N`"
+msgstr "`?user_id=N`"
+
+#: ../../api.md:0
+msgid "Specific user's features (admin)"
+msgstr "특정 사용자의 기능 (관리자)"
+
+#: ../../api.md:0
+msgid "`/api/features/set`"
+msgstr "`/api/features/set`"
+
+#: ../../api.md:0
+msgid "`{user_id, features}`"
+msgstr "`{user_id, features}`"
+
+#: ../../api.md:0
+msgid "Replace feature set (admin)"
+msgstr "기능 세트 교체 (관리자)"
+
+#: ../../api.md:221
+msgid ""
+"Available features: `search`, `finance`, `comparisons`, `discovery`, "
+"`email`, `categories`. See [User Management](users.md)."
+msgstr "사용 가능한 기능: `search`, `finance`, `comparisons`, `discovery`, `email`, `categories`. [사용자 관리](users.md)를 참조하세요."
+
+#: ../../api.md:224
+msgid "Profile"
+msgstr "프로필"
+
+#: ../../api.md:0
+msgid "`/api/profile`"
+msgstr "`/api/profile`"
+
+#: ../../api.md:0
+msgid "Current user's profile + top-5 recs per interest"
+msgstr "현재 사용자의 프로필 + 관심사별 상위 5개 추천"
+
+#: ../../api.md:0
+msgid "`{email, interests, email_freq}`"
+msgstr "`{email, interests, email_freq}`"
+
+#: ../../api.md:0
+msgid "Save profile"
+msgstr "프로필 저장"
+
+#: ../../api.md:231
+msgid "`GET` response shape:"
+msgstr "`GET` 응답 형태:"
+
+#: ../../api.md:248
+msgid "Email (admin)"
+msgstr "이메일 (관리자)"
+
+#: ../../api.md:0
+msgid "`/api/email/config`"
+msgstr "`/api/email/config`"
+
+#: ../../api.md:0
+msgid "Current SMTP settings"
+msgstr "현재 SMTP 설정"
+
+#: ../../api.md:0
+msgid "partial settings dict"
+msgstr "부분 설정 딕셔너리"
+
+#: ../../api.md:0
+msgid "Save SMTP settings"
+msgstr "SMTP 설정 저장"
+
+#: ../../api.md:0
+msgid "`/api/email/test`"
+msgstr "`/api/email/test`"
+
+#: ../../api.md:0
+msgid "`{to}`"
+msgstr "`{to}`"
+
+#: ../../api.md:0
+msgid "Send the welcome template to a test address"
+msgstr "환영 템플릿을 테스트 주소로 전송"
+
+#: ../../api.md:256
+msgid ""
+"Config keys: `smtp_host`, `smtp_port`, `smtp_user`, `smtp_pass`, `smtp_tls`, "
+"`from_addr`, `enabled`. See [Email & Notifications](email.md)."
+msgstr "구성 키: `smtp_host`, `smtp_port`, `smtp_user`, `smtp_pass`, `smtp_tls`, `from_addr`, `enabled`. [이메일 & 알림](email.md)을 참조하세요."
+
+#: ../../api.md:259
+msgid "Saved Comparisons"
+msgstr "저장된 비교"
+
+#: ../../api.md:0
+msgid "`/api/comparisons`"
+msgstr "`/api/comparisons`"
+
+#: ../../api.md:0
+msgid "List user's comparisons"
+msgstr "사용자의 비교 목록"
+
+#: ../../api.md:0
+msgid "`/api/comparisons/save`"
+msgstr "`/api/comparisons/save`"
+
+#: ../../api.md:0
+msgid "`{name, pinned_hosts}`"
+msgstr "`{name, pinned_hosts}`"
+
+#: ../../api.md:0
+msgid "Save + initial snapshot"
+msgstr "저장 + 초기 스냅샷"
+
+#: ../../api.md:0
+msgid "`/api/comparisons/snapshot`"
+msgstr "`/api/comparisons/snapshot`"
+
+#: ../../api.md:0
+msgid "Take a fresh snapshot"
+msgstr "새 스냅샷 생성"
+
+#: ../../api.md:0
+msgid "`/api/comparisons/interval`"
+msgstr "`/api/comparisons/interval`"
+
+#: ../../api.md:0
+msgid "`{id, interval_days}`"
+msgstr "`{id, interval_days}`"
+
+#: ../../api.md:0
+msgid "Schedule snapshots"
+msgstr "스냅샷 일정 예약"
+
+#: ../../api.md:0
+msgid "`/api/comparisons/delete`"
+msgstr "`/api/comparisons/delete`"
+
+#: ../../api.md:0
+msgid "`/api/comparisons/history`"
+msgstr "`/api/comparisons/history`"
+
+#: ../../api.md:0
+msgid "`?id=N`"
+msgstr "`?id=N`"
+
+#: ../../api.md:0
+msgid "All snapshots for a comparison"
+msgstr "비교의 모든 스냅샷"
+
+#: ../../api.md:270
+msgid "Notifications"
+msgstr "알림"
+
+#: ../../api.md:0
+msgid "`/api/notifications`"
+msgstr "`/api/notifications`"
+
+#: ../../api.md:0
+msgid "Recent notifications (most-recent-first)"
+msgstr "최근 알림 (최신 순)"
+
+#: ../../api.md:0
+msgid "`/api/notifications/count`"
+msgstr "`/api/notifications/count`"
+
+#: ../../api.md:0
+msgid "`{unread: N}`"
+msgstr "`{unread: N}`"
+
+#: ../../api.md:0
+msgid "`/api/notifications/read`"
+msgstr "`/api/notifications/read`"
+
+#: ../../api.md:0
+msgid "`{id}` or `{all: true}`"
+msgstr "`{id}` 또는 `{all: true}`"
+
+#: ../../api.md:0
+msgid "Mark read"
+msgstr "읽음 표시"
+
+#: ../../api.md:278
+msgid "Locales & Translation"
+msgstr "로케일 & 번역"
+
+#: ../../api.md:280
+msgid "`GET /api/locales`"
+msgstr "`GET /api/locales`"
+
+#: ../../api.md:282
+msgid ""
+"Returns the entire `locales.json` (EN/JA/ZH UI strings; FR/IT/DE/KO/ES "
+"partial)."
+msgstr "`locales.json` 전체를 반환합니다 (EN/JA/ZH UI 문자열. FR/IT/DE/KO/ES는 부분)."
+
+#: ../../api.md:284
+msgid "`GET /api/translate?q=term`"
+msgstr "`GET /api/translate?q=term`"
+
+#: ../../api.md:286
+msgid "Returns EN/JA translations from `dictionary.db`:"
+msgstr "`dictionary.db`에서 EN/JA 번역을 반환합니다:"
+
+#: ../../api.md:292
+msgid "CSV Export / Import"
+msgstr "CSV 내보내기 / 가져오기"
+
+#: ../../api.md:0
+msgid "`/api/export`"
+msgstr "`/api/export`"
+
+#: ../../api.md:0
+msgid "Download `sites.csv` (url, title, categories, keywords, priority)"
+msgstr "`sites.csv` 다운로드 (url, title, categories, keywords, priority)"
+
+#: ../../api.md:0
+msgid "`/api/import`"
+msgstr "`/api/import`"
+
+#: ../../api.md:0
+msgid "`{csv, mode}`"
+msgstr "`{csv, mode}`"
+
+#: ../../api.md:0
+msgid "`mode = \"add\"` or `\"replace\"`"
+msgstr "`mode = \"add\"` 또는 `\"replace\"`"
+
+#: ../../api.md:299
+msgid "Finance"
+msgstr "금융"
+
+#: ../../api.md:301
+msgid ""
+"Yahoo Finance is always available (no key). Japanese providers (J-Quants, "
+"gBizINFO, Corporate Number, EDINET) require keys in `.env`. Quotes/charts "
+"are cached for 5 minutes; SMB/corporate data for 1 hour."
+msgstr "Yahoo Finance는 항상 사용 가능합니다 (키 없음). 일본 제공자 (J-Quants, gBizINFO, 법인 번호, EDINET)는 `.env`에 키가 필요합니다. 시세/차트는 5분, 중소기업/법인 데이터는 1시간 동안 캐시됩니다."
+
+#: ../../api.md:305
+msgid "`GET /api/finance/providers`"
+msgstr "`GET /api/finance/providers`"
+
+#: ../../api.md:311
+msgid "Yahoo Finance (global)"
+msgstr "Yahoo Finance (글로벌)"
+
+#: ../../api.md:313
+msgid "`GET /api/finance/search?q=...`"
+msgstr "`GET /api/finance/search?q=...`"
+
+#: ../../api.md:315
+msgid "Search tickers by name or symbol."
+msgstr "이름 또는 심볼로 티커를 검색합니다."
+
+#: ../../api.md:317
+msgid "`GET /api/finance/quote?symbol=...`"
+msgstr "`GET /api/finance/quote?symbol=...`"
+
+#: ../../api.md:319
+msgid "Single quote."
+msgstr "단일 시세."
+
+#: ../../api.md:330
+msgid "`GET /api/finance/chart?symbol=...&period=...&interval=...`"
+msgstr "`GET /api/finance/chart?symbol=...&period=...&interval=...`"
+
+#: ../../api.md:332
+msgid ""
+"Periods: `5d`, `1mo`, `3mo`, `6mo`, `1y`, `5y`. Intervals: `15m`, `1d`, "
+"`1wk`, `1mo`. Returns OHLCV array of `{t, c, v}`."
+msgstr "기간: `5d`, `1mo`, `3mo`, `6mo`, `1y`, `5y`. 간격: `15m`, `1d`, `1wk`, `1mo`. `{t, c, v}`의 OHLCV 배열을 반환합니다."
+
+#: ../../api.md:335
+msgid "`GET /api/finance/compare?symbols=AAPL,MSFT,TSLA`"
+msgstr "`GET /api/finance/compare?symbols=AAPL,MSFT,TSLA`"
+
+#: ../../api.md:337
+msgid "Comma-separated, max 5. Returns quotes + 6-month daily charts for each."
+msgstr "쉼표로 구분, 최대 5개. 각각에 대해 시세 + 6개월 일별 차트를 반환합니다."
+
+#: ../../api.md:339
+msgid "`GET /api/finance/match-sites`"
+msgstr "`GET /api/finance/match-sites`"
+
+#: ../../api.md:341
+msgid ""
+"**Auth required.** Walks the user's interest-matched, non-dormant sites and "
+"returns Yahoo equity quotes for each, tagged with `matched_host`. Optional `?"
+"hosts=h1,h2` overrides the auto-pick."
+msgstr "**인증 필요.** 사용자의 관심사 일치 비휴면 사이트를 순회하고 각각에 대해 `matched_host`로 태그된 Yahoo 주식 시세를 반환합니다. 선택적 `?hosts=h1,h2`는 자동 선택을 재정의합니다."
+
+#: ../../api.md:345
+msgid "`GET /api/finance/related?symbol=...`"
+msgstr "`GET /api/finance/related?symbol=...`"
+
+#: ../../api.md:347
+msgid "Returns:"
+msgstr "반환:"
+
+#: ../../api.md:359
+msgid "Unified multi-provider"
+msgstr "통합 다중 제공자"
+
+#: ../../api.md:361
+msgid ""
+"`GET /api/finance/unified-search?"
+"q=...&providers=yahoo,jquants,gbiz,corpnum&max_results=10`"
+msgstr "`GET /api/finance/unified-search?q=...&providers=yahoo,jquants,gbiz,corpnum&max_results=10`"
+
+#: ../../api.md:363
+msgid "Returns results grouped by provider:"
+msgstr "제공자별로 그룹화된 결과를 반환합니다:"
+
+#: ../../api.md:374
+msgid "`GET /api/finance/profile?q=...&provider=...`"
+msgstr "`GET /api/finance/profile?q=...&provider=...`"
+
+#: ../../api.md:376
+msgid "Aggregates across all available providers for one company."
+msgstr "한 회사에 대해 사용 가능한 모든 제공자에 걸쳐 집계합니다."
+
+#: ../../api.md:378
+msgid "J-Quants"
+msgstr "J-Quants"
+
+#: ../../api.md:0
+msgid "Params"
+msgstr "파라미터"
+
+#: ../../api.md:0
+msgid "`/api/finance/jquants/search`"
+msgstr "`/api/finance/jquants/search`"
+
+#: ../../api.md:0
+msgid "Search by name or 4-5 digit stock code"
+msgstr "이름 또는 4-5자리 주식 코드로 검색"
+
+#: ../../api.md:0
+msgid "`/api/finance/jquants/quote`"
+msgstr "`/api/finance/jquants/quote`"
+
+#: ../../api.md:0
+msgid "`code`"
+msgstr "`code`"
+
+#: ../../api.md:0
+msgid "Latest daily quote"
+msgstr "최신 일별 시세"
+
+#: ../../api.md:0
+msgid "`/api/finance/jquants/financials`"
+msgstr "`/api/finance/jquants/financials`"
+
+#: ../../api.md:0
+msgid "Up to 4 most recent statements"
+msgstr "최근 최대 4개 보고서"
+
+#: ../../api.md:386
+msgid "gBizINFO"
+msgstr "gBizINFO"
+
+#: ../../api.md:0
+msgid "`/api/finance/gbiz/search`"
+msgstr "`/api/finance/gbiz/search`"
+
+#: ../../api.md:0
+msgid "Search by name"
+msgstr "이름으로 검색"
+
+#: ../../api.md:0
+msgid "`/api/finance/gbiz/company`"
+msgstr "`/api/finance/gbiz/company`"
+
+#: ../../api.md:0
+msgid "`corporate_number`"
+msgstr "`corporate_number`"
+
+#: ../../api.md:0
+msgid "Lookup by 13-digit number"
+msgstr "13자리 번호로 조회"
+
+#: ../../api.md:393
+msgid "Corporate Number (NTA)"
+msgstr "법인 번호 (NTA)"
+
+#: ../../api.md:0
+msgid "`/api/finance/corpnum/search`"
+msgstr "`/api/finance/corpnum/search`"
+
+#: ../../api.md:0
+msgid "Partial-name search"
+msgstr "부분 이름 검색"
+
+#: ../../api.md:0
+msgid "`/api/finance/corpnum/lookup`"
+msgstr "`/api/finance/corpnum/lookup`"
+
+#: ../../api.md:0
+msgid "`number`"
+msgstr "`number`"
+
+#: ../../api.md:0
+msgid "Exact 13-digit lookup"
+msgstr "정확한 13자리 조회"
+
+#: ../../api.md:400
+msgid "EDINET"
+msgstr "EDINET"
+
+#: ../../api.md:0
+msgid "`/api/finance/edinet/filings`"
+msgstr "`/api/finance/edinet/filings`"
+
+#: ../../api.md:0
+msgid "`date`, `doc_type`"
+msgstr "`date`, `doc_type`"
+
+#: ../../api.md:0
+msgid "Filings on a date (`120` annual, `140` quarterly)"
+msgstr "날짜의 공시 (`120` 연간, `140` 분기)"
+
+#: ../../api.md:0
+msgid "`/api/finance/edinet/company`"
+msgstr "`/api/finance/edinet/company`"
+
+#: ../../api.md:0
+msgid "`edinet_code`"
+msgstr "`edinet_code`"
+
+#: ../../api.md:0
+msgid "Recent filings for one filer"
+msgstr "한 신고자의 최근 공시"
+
+#: ../../api.md:407
+msgid "Trading (Alpaca)"
+msgstr "거래 (Alpaca)"
+
+#: ../../api.md:409
+msgid ""
+"Optional, requires `ALPACA_API_KEY`, `ALPACA_SECRET_KEY`, `ALPACA_BASE_URL`."
+msgstr "선택 사항, `ALPACA_API_KEY`, `ALPACA_SECRET_KEY`, `ALPACA_BASE_URL`이 필요합니다."
+
+#: ../../api.md:0
+msgid "`/api/trading/status`"
+msgstr "`/api/trading/status`"
+
+#: ../../api.md:0
+msgid "Whether Alpaca keys are configured"
+msgstr "Alpaca 키가 구성되었는지 여부"
+
+#: ../../api.md:0
+msgid "`/api/trading/account`"
+msgstr "`/api/trading/account`"
+
+#: ../../api.md:0
+msgid "Account info (cash, buying power)"
+msgstr "계정 정보 (현금, 매수력)"
+
+#: ../../api.md:0
+msgid "`/api/trading/positions`"
+msgstr "`/api/trading/positions`"
+
+#: ../../api.md:0
+msgid "Current positions"
+msgstr "현재 포지션"
+
+#: ../../api.md:0
+msgid "`/api/trading/orders`"
+msgstr "`/api/trading/orders`"
+
+#: ../../api.md:0
+msgid "Open + recent orders"
+msgstr "열린 주문 + 최근 주문"
+
+#: ../../api.md:0
+msgid "`/api/trading/place-order`"
+msgstr "`/api/trading/place-order`"
+
+#: ../../api.md:0
+msgid "`{symbol, qty, side, type, time_in_force}`"
+msgstr "`{symbol, qty, side, type, time_in_force}`"
+
+#: ../../api.md:0
+msgid "`/api/trading/cancel-order`"
+msgstr "`/api/trading/cancel-order`"
+
+#: ../../api.md:0
+msgid "`{order_id}`"
+msgstr "`{order_id}`"
+
+#: ../../api.md:0
+msgid "`/api/trading/configure`"
+msgstr "`/api/trading/configure`"
+
+#: ../../api.md:0
+msgid "admin"
+msgstr "admin"
+
+#: ../../api.md:0
+msgid "Update Alpaca credentials"
+msgstr "Alpaca 자격 증명 업데이트"
+
+#: ../../api.md:421
+msgid "News, Watchdog, Topology, Dossier, Dispatch, X-ray"
+msgstr "뉴스, 워치독, 토폴로지, 도시에, 디스패치, X-ray"
+
+#: ../../api.md:423
+msgid "These power the terminal sub-modules. Most are admin-or-session gated."
+msgstr "이들은 터미널 서브 모듈을 구동합니다. 대부분 관리자 또는 세션 게이트가 적용됩니다."
+
+#: ../../api.md:0
+msgid "`/api/news/briefing?symbols=...`"
+msgstr "`/api/news/briefing?symbols=...`"
+
+#: ../../api.md:0
+msgid "Groq-generated briefing for a watchlist"
+msgstr "워치리스트에 대한 Groq 생성 브리핑"
+
+#: ../../api.md:0
+msgid "`/api/watchdog/check?url=...&hostname=...&hash=...`"
+msgstr "`/api/watchdog/check?url=...&hostname=...&hash=...`"
+
+#: ../../api.md:0
+msgid "Snapshot a single site"
+msgstr "단일 사이트 스냅샷"
+
+#: ../../api.md:0
+msgid "`/api/watchdog/check-all`"
+msgstr "`/api/watchdog/check-all`"
+
+#: ../../api.md:0
+msgid "Snapshot every directory site (admin)"
+msgstr "모든 디렉토리 사이트 스냅샷 (관리자)"
+
+#: ../../api.md:0
+msgid "`/api/watchdog/history`"
+msgstr "`/api/watchdog/history`"
+
+#: ../../api.md:0
+msgid "Watcher history"
+msgstr "워처 히스토리"
+
+#: ../../api.md:0
+msgid "`/api/watchdog/trends?hosts=...`"
+msgstr "`/api/watchdog/trends?hosts=...`"
+
+#: ../../api.md:0
+msgid "Trends across given hosts"
+msgstr "주어진 호스트 전반의 트렌드"
+
+#: ../../api.md:0
+msgid "`/api/topology`"
+msgstr "`/api/topology`"
+
+#: ../../api.md:0
+msgid "Directory + Solr topology graph (admin)"
+msgstr "디렉토리 + Solr 토폴로지 그래프 (관리자)"
+
+#: ../../api.md:0
+msgid "`/api/xray/analyze`"
+msgstr "`/api/xray/analyze`"
+
+#: ../../api.md:0
+msgid "`{url}` --- per-site analysis"
+msgstr "`{url}` --- 사이트별 분석"
+
+#: ../../api.md:0
+msgid "`/api/dispatch/generate`"
+msgstr "`/api/dispatch/generate`"
+
+#: ../../api.md:0
+msgid "AI-generated newsletter"
+msgstr "AI 생성 뉴스레터"
+
+#: ../../api.md:0
+msgid "`/api/dossier/build`"
+msgstr "`/api/dossier/build`"
+
+#: ../../api.md:0
+msgid "`{symbol or hostname}` --- multi-source dossier"
+msgstr "`{symbol or hostname}` --- 다중 소스 도시에"
+
+#: ../../api.md:437
+msgid "Documentation"
+msgstr "문서"
+
+#: ../../api.md:439
+msgid "`GET /docs`"
+msgstr "`GET /docs`"
+
+#: ../../api.md:441
+msgid "Redirects to `/docs/en/`."
+msgstr "`/docs/en/`으로 리다이렉트합니다."
+
+#: ../../api.md:443
+msgid "`GET /docs/{lang}/{page}`"
+msgstr "`GET /docs/{lang}/{page}`"
+
+#: ../../api.md:445
+msgid ""
+"Serves a Sphinx-built page. Languages: `en`, `ja`, `zh`, `fr`, `it`, `de`, "
+"`ko`, `es`. Sphinx static assets at `/_static/`, `/_sources/` are also "
+"served."
+msgstr "Sphinx로 빌드된 페이지를 제공합니다. 언어: `en`, `ja`, `zh`, `fr`, `it`, `de`, `ko`, `es`. `/_static/`, `/_sources/`의 Sphinx 정적 에셋도 제공됩니다."
+
+#: ../../api.md:448
+msgid "Pages (HTML)"
+msgstr "페이지 (HTML)"
+
+#: ../../api.md:0
+msgid "Route"
+msgstr "라우트"
+
+#: ../../api.md:0
+msgid "Page"
+msgstr "페이지"
+
+#: ../../api.md:0
+msgid "`/`"
+msgstr "`/`"
+
+#: ../../api.md:0
+msgid "Animated landing"
+msgstr "애니메이션 랜딩"
+
+#: ../../api.md:0
+msgid "`/login`"
+msgstr "`/login`"
+
+#: ../../api.md:0
+msgid "User sign-in"
+msgstr "사용자 로그인"
+
+#: ../../api.md:0
+msgid "`/admin/login`"
+msgstr "`/admin/login`"
+
+#: ../../api.md:0
+msgid "Admin sign-in (red banner)"
+msgstr "관리자 로그인 (빨간색 배너)"
+
+#: ../../api.md:0
+msgid "`/admin`"
+msgstr "`/admin`"
+
+#: ../../api.md:0
+msgid "Admin panel"
+msgstr "관리 패널"
+
+#: ../../api.md:0
+msgid "`/register`"
+msgstr "`/register`"
+
+#: ../../api.md:0
+msgid "4-step registration wizard"
+msgstr "4단계 등록 마법사"
+
+#: ../../api.md:0
+msgid "`/profile`"
+msgstr "`/profile`"
+
+#: ../../api.md:0
+msgid "User dashboard"
+msgstr "사용자 대시보드"
+
+#: ../../api.md:0
+msgid "`/terminal`"
+msgstr "`/terminal`"
+
+#: ../../api.md:0
+msgid "Finance terminal"
+msgstr "금융 터미널"
+
+#: ../../api.md:0
+msgid "`/results?hosts=h1,h2`"
+msgstr "`/results?hosts=h1,h2`"
+
+#: ../../api.md:0
+msgid "Render specific hostnames as cards"
+msgstr "특정 호스트명을 카드로 렌더링"
+
+#: ../../api.md:0
+msgid ""
+"`/search`, `/news`, `/heatmap`, `/compare`, `/orbit`, `/xray`, `/watchdog`, "
+"`/dossier`, `/dispatch`, `/mesh`, `/topology`"
+msgstr "`/search`, `/news`, `/heatmap`, `/compare`, `/orbit`, `/xray`, `/watchdog`, `/dossier`, `/dispatch`, `/mesh`, `/topology`"
+
+#: ../../api.md:0
+msgid "varies"
+msgstr "다양함"
+
+#: ../../api.md:0
+msgid "Terminal sub-modules"
+msgstr "터미널 서브 모듈"
+
+#: ../../api.md:0
+msgid "`/whitepaper`"
+msgstr "`/whitepaper`"
+
+#: ../../api.md:0
+msgid "`whitepaper.pdf` if present"
+msgstr "`whitepaper.pdf`가 존재하는 경우"
+
+#: ../../api.md:0
+msgid "`/favicon.ico`, `/favicon.svg`"
+msgstr "`/favicon.ico`, `/favicon.svg`"
+
+#: ../../api.md:0
+msgid "Inline SVG favicon"
+msgstr "인라인 SVG 파비콘"
+
+#: ../../api.md:464
+msgid "Error responses"
+msgstr "오류 응답"
+
+#: ../../api.md:0
+msgid "Status"
+msgstr "상태"
+
+#: ../../api.md:0
+msgid "Meaning"
+msgstr "의미"
+
+#: ../../api.md:0
+msgid "`200`"
+msgstr "`200`"
+
+#: ../../api.md:0
+msgid "Success"
+msgstr "성공"
+
+#: ../../api.md:0
+msgid "`400`"
+msgstr "`400`"
+
+#: ../../api.md:0
+msgid "Bad request (invalid JSON, missing required fields)"
+msgstr "잘못된 요청 (유효하지 않은 JSON, 필수 필드 누락)"
+
+#: ../../api.md:0
+msgid "`401`"
+msgstr "`401`"
+
+#: ../../api.md:0
+msgid "Not authenticated"
+msgstr "인증되지 않음"
+
+#: ../../api.md:0
+msgid "`403`"
+msgstr "`403`"
+
+#: ../../api.md:0
+msgid "Forbidden (non-admin on admin endpoint, feature-gated)"
+msgstr "금지됨 (관리자 엔드포인트의 비관리자, 기능 게이트)"
+
+#: ../../api.md:0
+msgid "`404`"
+msgstr "`404`"
+
+#: ../../api.md:0
+msgid "Endpoint or page not found"
+msgstr "엔드포인트 또는 페이지를 찾을 수 없음"
+
+#: ../../api.md:0
+msgid "`500`"
+msgstr "`500`"
+
+#: ../../api.md:0
+msgid "Server error (logged to stderr)"
+msgstr "서버 오류 (stderr에 로그됨)"
+
+#: ../../api.md:479
+msgid "CORS"
+msgstr "CORS"
+
+#: ../../api.md:481
+msgid "Origin is allowed if any of:"
+msgstr "오리진은 다음 중 하나라도 충족되면 허용됩니다:"
+
+#: ../../api.md:483
+msgid "`http://localhost:NNNN` or `http://127.0.0.1:NNNN`"
+msgstr "`http://localhost:NNNN` 또는 `http://127.0.0.1:NNNN`"
+
+#: ../../api.md:484
+msgid ""
+"RFC1918: `10.x.x.x`, `172.16-31.x.x`, `192.168.x.x` (with or without port)"
+msgstr "RFC1918: `10.x.x.x`, `172.16-31.x.x`, `192.168.x.x` (포트 포함 또는 미포함)"
+
+#: ../../api.md:485
+msgid "Exact match against `CONDO_ALLOWED_ORIGINS` (comma-separated env var)"
+msgstr "`CONDO_ALLOWED_ORIGINS`에 대한 정확한 일치 (쉼표로 구분된 환경 변수)"
+
+#: ../../api.md:487
+msgid ""
+"Otherwise the response carries `Access-Control-Allow-Origin: http://"
+"localhost:8787`."
+msgstr "그렇지 않으면 응답은 `Access-Control-Allow-Origin: http://localhost:8787`을 전달합니다."
+
+#: ../../api.md:489
+msgid ""
+"`OPTIONS` preflight returns `204` with `Allow-Methods: GET, POST, OPTIONS`, "
+"`Allow-Headers: Content-Type`, `Allow-Credentials: true`."
+msgstr "`OPTIONS` 프리플라이트는 `Allow-Methods: GET, POST, OPTIONS`, `Allow-Headers: Content-Type`, `Allow-Credentials: true`와 함께 `204`를 반환합니다."
+
+#: ../../api.md:492
+msgid "Auto-discovery"
+msgstr "자동 검색"
+
+#: ../../api.md:494
+msgid ""
+"Outside of HTTP, the server binds **UDP port 8788** and replies "
+"`CONDO_SERVER:http://<lan-ip>:8787` to any datagram containing "
+"`CONDO_DISCOVER`. This lets native clients pre-fill their setup screen. See "
+"[Native Clients](clients.md)."
+msgstr "HTTP 외에 서버는 **UDP 포트 8788**을 바인딩하고 `CONDO_DISCOVER`를 포함하는 모든 데이터그램에 `CONDO_SERVER:http://<lan-ip>:8787`로 응답합니다. 이를 통해 네이티브 클라이언트가 설정 화면을 미리 채울 수 있습니다. [네이티브 클라이언트](clients.md)를 참조하세요."
+
+#~ msgid ""
+#~ "Endpoints set `Access-Control-Allow-Origin` to allow cross-origin "
+#~ "requests from `localhost:8090` and `localhost:8787`.  Credentials "
+#~ "(session cookies) are supported via `Access-Control-Allow-Credentials: "
+#~ "true`."
+#~ msgstr ""
+#~ "엔드포인트는 `localhost:8090`과 `localhost:8787`에서의 크로스 오리진 요청"
+#~ "을 허용하기 위해 `Access-Control-Allow-Origin`을 설정합니다. 자격 증명 (세"
+#~ "션 쿠키)은 `Access-Control-Allow-Credentials: true`를 통해 지원됩니다."
+
+#~ msgid ""
+#~ "Add a new site.  Body: JSON site object.  Also submits the URL to YaCy "
+#~ "for crawling."
+#~ msgstr ""
+#~ "새 사이트를 추가합니다. 본문: JSON 사이트 객체. YaCy에 URL을 제출하여 크롤"
+#~ "링을 수행합니다."
+
+#~ msgid "Update an existing site.  Body: `{\"index\": 0, \"site\": {...}}`."
+#~ msgstr ""
+#~ "기존 사이트를 업데이트합니다. 본문: `{\"index\": 0, \"site\": {...}}`."
+
+#~ msgid "Delete a site by index.  Body: `{\"index\": 0}`."
+#~ msgstr "인덱스로 사이트를 삭제합니다. 본문: `{\"index\": 0}`."
+
+#~ msgid ""
+#~ "Add or update a category.  Body: `{\"slug\": \"...\", \"description\": "
+#~ "\"...\", \"keywords\": [...]}`."
+#~ msgstr ""
+#~ "카테고리를 추가하거나 업데이트합니다. 본문: `{\"slug\": \"...\", "
+#~ "\"description\": \"...\", \"keywords\": [...]}`."
+
+#~ msgid "Delete a category.  Body: `{\"slug\": \"...\"}`."
+#~ msgstr "카테고리를 삭제합니다. 본문: `{\"slug\": \"...\"}`."
+
+#~ msgid ""
+#~ "Submits all registered sites to YaCy's crawler.  Returns status for each "
+#~ "URL."
+#~ msgstr ""
+#~ "등록된 모든 사이트를 YaCy의 크롤러에 제출합니다. 각 URL의 상태를 반환합니"
+#~ "다."
+
+#~ msgid "Submit a single URL.  Body: `{\"url\": \"...\", \"depth\": 1}`."
+#~ msgstr "단일 URL을 제출합니다. 본문: `{\"url\": \"...\", \"depth\": 1}`."
+
+#~ msgid ""
+#~ "All mutating endpoints (POST) and the admin panel (`/`) require a valid "
+#~ "session cookie.  Admin-only endpoints return `403` for non-admin users."
+#~ msgstr ""
+#~ "모든 변경 엔드포인트 (POST)와 관리 패널 (`/`)은 유효한 세션 쿠키가 필요합"
+#~ "니다. 관리자 전용 엔드포인트는 관리자가 아닌 사용자에게 `403`을 반환합니"
+#~ "다."
+
+#~ msgid ""
+#~ "Authenticate and receive a session cookie.  Body: `{\"username\": \"..."
+#~ "\", \"password\": \"...\"}`.  On success, sets an `HttpOnly` cookie named "
+#~ "`session` (7-day lifetime) and returns `{\"ok\": true, \"user\": {...}}`."
+#~ msgstr ""
+#~ "인증 후 세션 쿠키를 받습니다. 본문: `{\"username\": \"...\", "
+#~ "\"password\": \"...\"}`. 성공 시 `session`이라는 `HttpOnly` 쿠키 (7일 수"
+#~ "명)를 설정하고 `{\"ok\": true, \"user\": {...}}`를 반환합니다."
+
+#~ msgid ""
+#~ "Returns the currently authenticated user: `{\"id\": 1, \"username\": "
+#~ "\"admin\", \"role\": \"admin\"}`.  Returns `401` if not authenticated."
+#~ msgstr ""
+#~ "현재 인증된 사용자를 반환합니다: `{\"id\": 1, \"username\": \"admin\", "
+#~ "\"role\": \"admin\"}`. 인증되지 않은 경우 `401`을 반환합니다."
+
+#~ msgid ""
+#~ "Create a user.  Body: `{\"username\": \"...\", \"password\": \"...\", "
+#~ "\"role\": \"user\"}`."
+#~ msgstr ""
+#~ "사용자를 생성합니다. 본문: `{\"username\": \"...\", \"password\": \"..."
+#~ "\", \"role\": \"user\"}`."
+
+#~ msgid ""
+#~ "Update username and role.  Body: `{\"id\": 1, \"username\": \"...\", "
+#~ "\"role\": \"...\"}`."
+#~ msgstr ""
+#~ "사용자 이름과 역할을 업데이트합니다. 본문: `{\"id\": 1, \"username\": "
+#~ "\"...\", \"role\": \"...\"}`."
+
+#~ msgid ""
+#~ "Change a user's password.  Body: `{\"id\": 1, \"password\": \"...\"}`."
+#~ msgstr ""
+#~ "사용자의 비밀번호를 변경합니다. 본문: `{\"id\": 1, \"password\": \"...\"}"
+#~ "`."
+
+#~ msgid ""
+#~ "Delete a user (cascades to sessions and saved comparisons).  Body: "
+#~ "`{\"id\": 1}`."
+#~ msgstr ""
+#~ "사용자를 삭제합니다 (세션 및 저장된 비교로 캐스케이드). 본문: `{\"id\": 1}"
+#~ "`."
+
+#~ msgid ""
+#~ "Authenticated users can save pin-and-compare configurations with point-in-"
+#~ "time snapshots."
+#~ msgstr ""
+#~ "인증된 사용자는 시점 스냅샷이 포함된 핀 및 비교 구성을 저장할 수 있습니다."
+
+#~ msgid "List all saved comparisons for the current user."
+#~ msgstr "현재 사용자의 모든 저장된 비교를 나열합니다."
+
+#~ msgid ""
+#~ "Save a new comparison.  Body: `{\"name\": \"...\", \"pinned_hosts\": "
+#~ "[\"host1\", \"host2\"]}`. Automatically takes an initial directory "
+#~ "snapshot."
+#~ msgstr ""
+#~ "새 비교를 저장합니다. 본문: `{\"name\": \"...\", \"pinned_hosts\": "
+#~ "[\"host1\", \"host2\"]}`. 초기 디렉토리 스냅샷을 자동으로 촬영합니다."
+
+#~ msgid "Delete a saved comparison.  Body: `{\"id\": 1}`."
+#~ msgstr "저장된 비교를 삭제합니다. 본문: `{\"id\": 1}`."
+
+#~ msgid ""
+#~ "Returns the full site registry as a CSV download.  The `Content-"
+#~ "Disposition` header triggers a file download named `sites.csv`."
+#~ msgstr ""
+#~ "사이트 레지스트리 전체를 CSV 다운로드로 반환합니다. `Content-Disposition` "
+#~ "헤더가 `sites.csv`라는 이름의 파일 다운로드를 트리거합니다."
+
+#~ msgid ""
+#~ "Columns: `url`, `title`, `categories` (semicolon-separated), `keywords` "
+#~ "(semicolon-separated), `priority`."
+#~ msgstr ""
+#~ "컬럼: `url`, `title`, `categories` (세미콜론 구분), `keywords` (세미콜론 "
+#~ "구분), `priority`."
+
+#~ msgid "Import sites from CSV data."
+#~ msgstr "CSV 데이터에서 사이트를 가져옵니다."
+
+#~ msgid "Field"
+#~ msgstr "필드"
+
+#~ msgid "Raw CSV text with header row"
+#~ msgstr "헤더 행이 포함된 원본 CSV 텍스트"
+
+#~ msgid ""
+#~ "`\"add\"` (append, skip duplicates) or `\"replace\"` (wipe and reload)"
+#~ msgstr ""
+#~ "`\"add\"` (추가, 중복 건너뛰기) 또는 `\"replace\"` (초기화 후 다시 로드)"
+
+#~ msgid "Serves the Sphinx-built documentation index page."
+#~ msgstr "Sphinx로 빌드된 문서 인덱스 페이지를 제공합니다."
+
+#~ msgid "Error Handling"
+#~ msgstr "오류 처리"
+
+#~ msgid ""
+#~ "All endpoints return JSON error responses with appropriate HTTP status "
+#~ "codes:"
+#~ msgstr ""
+#~ "모든 엔드포인트는 적절한 HTTP 상태 코드와 함께 JSON 오류 응답을 반환합니"
+#~ "다:"
+
+#~ msgid "Not authenticated (no valid session cookie)"
+#~ msgstr "인증되지 않음 (유효한 세션 쿠키 없음)"
+
+#~ msgid "The server sets CORS headers on every JSON response:"
+#~ msgstr "서버는 모든 JSON 응답에 CORS 헤더를 설정합니다:"
+
+#~ msgid ""
+#~ "`Access-Control-Allow-Origin` matches the request `Origin` if it is "
+#~ "`http://localhost:8090` or `http://localhost:8787`."
+#~ msgstr ""
+#~ "`Access-Control-Allow-Origin`은 요청 `Origin`이 `http://localhost:8090` 또"
+#~ "는 `http://localhost:8787`인 경우 일치합니다."
+
+#~ msgid ""
+#~ "`Access-Control-Allow-Credentials: true` allows session cookies to be "
+#~ "sent cross-origin."
+#~ msgstr ""
+#~ "`Access-Control-Allow-Credentials: true`는 세션 쿠키를 크로스 오리진으로 "
+#~ "전송할 수 있도록 합니다."
+
+#~ msgid ""
+#~ "This enables the JavaScript injected into YaCy's search pages (port 8090) "
+#~ "to call the .condo API (port 8787) without browser CORS errors."
+#~ msgstr ""
+#~ "이를 통해 YaCy 검색 페이지 (포트 8090)에 주입된 JavaScript가 브라우저 "
+#~ "CORS 오류 없이 .condo API (포트 8787)를 호출할 수 있습니다."

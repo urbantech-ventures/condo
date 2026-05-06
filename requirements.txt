@@ -1,0 +1,11 @@
+# YaCy Local Search — Python dependencies
+# Install via pacman on Arch Linux (preferred):
+#   sudo pacman -S python-markdown python-sphinx python-sphinx-furo python-myst-parser
+#
+# Or via pip (if not on Arch):
+#   pip install -r requirements.txt
+
+markdown
+sphinx
+furo
+myst-parser

@@ -1,0 +1,381 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C)
+# This file is distributed under the same license as the .condo package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 12:15+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <noreply@example.invalid>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../terminal.md:2
+msgid "Terminal"
+msgstr "Terminal"
+
+#: ../../terminal.md:4
+msgid "`/terminal` is a Bloomberg-style dark-theme finance dashboard. It shares the same data layer as the rest of `.condo` and pairs every quote with cross-links back into the directory."
+msgstr ""
+"`/terminal` 是一个 Bloomberg 风格的深色主题金融仪表盘。它与 `.condo` 的其余"
+"部分共享相同的数据层，并将每个报价与返回目录的交叉链接配对。"
+
+#: ../../terminal.md:8
+msgid "Layout"
+msgstr "布局"
+
+#: ../../terminal.md:10
+msgid "The page is one search bar and a 2-column grid of panels:"
+msgstr "页面由一个搜索栏和一个 2 列面板网格组成："
+
+#: ../../terminal.md:0
+msgid "Panel"
+msgstr "面板"
+
+#: ../../terminal.md:0
+msgid "What it shows"
+msgstr "显示内容"
+
+#: ../../terminal.md:0
+msgid "**Quote**"
+msgstr "**报价**"
+
+#: ../../terminal.md:0
+msgid "Symbol, company name, price, change, volume, 52-week high/low, exchange, currency"
+msgstr "代码、公司名称、价格、涨跌、成交量、52 周高/低、交易所、币种"
+
+#: ../../terminal.md:0
+msgid "**Chart**"
+msgstr "**图表**"
+
+#: ../../terminal.md:0
+msgid "Price chart with period buttons (5D / 1M / 6M / 1Y / 5Y)"
+msgstr "带有时段按钮的价格图表（5D / 1M / 6M / 1Y / 5Y）"
+
+#: ../../terminal.md:0
+msgid "**Watchlist**"
+msgstr "**Watchlist**"
+
+#: ../../terminal.md:0
+msgid "Saved tickers (in `localStorage`); click any to load, click X to remove"
+msgstr "已保存的代码（位于 `localStorage`）；点击任意代码加载，点击 X 移除"
+
+#: ../../terminal.md:0
+msgid "**Rising from 52-week low**"
+msgstr "**从 52 周低点上涨**"
+
+#: ../../terminal.md:0
+msgid "Watchlist tickers sorted by gain off their 52-week low"
+msgstr "按相对 52 周低点的涨幅排序的 Watchlist 代码"
+
+#: ../../terminal.md:0
+msgid "**Related in .condo**"
+msgstr "**.condo 中的相关项**"
+
+#: ../../terminal.md:0
+msgid "Directory sites whose hostname/keywords match the loaded ticker's company name"
+msgstr "主机名/关键词与已加载代码的公司名称匹配的目录站点"
+
+#: ../../terminal.md:0
+msgid "**Similar companies**"
+msgstr "**相似公司**"
+
+#: ../../terminal.md:0
+msgid "Other tickers sharing words with the loaded company's name"
+msgstr "与已加载公司的名称共享词汇的其他代码"
+
+#: ../../terminal.md:0
+msgid "**Compare**"
+msgstr "**比较**"
+
+#: ../../terminal.md:0
+msgid "Multi-ticker overlay chart + per-ticker quote cards (full row)"
+msgstr "多代码叠加图表 + 每个代码的报价卡片（完整行）"
+
+#: ../../terminal.md:22
+msgid "Sub-modules"
+msgstr "子模块"
+
+#: ../../terminal.md:24
+msgid "The top nav bar exposes the related dashboards as colored pills:"
+msgstr "顶部导航栏将相关仪表盘暴露为彩色胶囊："
+
+#: ../../terminal.md:0
+msgid "Pill"
+msgstr "胶囊"
+
+#: ../../terminal.md:0
+msgid "Route"
+msgstr "路由"
+
+#: ../../terminal.md:0
+msgid "Purpose"
+msgstr "用途"
+
+#: ../../terminal.md:0
+msgid "`.search`"
+msgstr "`.search`"
+
+#: ../../terminal.md:0
+msgid "`/search`"
+msgstr "`/search`"
+
+#: ../../terminal.md:0
+msgid "Free-text site search"
+msgstr "自由文本站点搜索"
+
+#: ../../terminal.md:0
+msgid "`.terminal`"
+msgstr "`.terminal`"
+
+#: ../../terminal.md:0
+msgid "`/terminal`"
+msgstr "`/terminal`"
+
+#: ../../terminal.md:0
+msgid "This page"
+msgstr "本页面"
+
+#: ../../terminal.md:0
+msgid "`.news`"
+msgstr "`.news`"
+
+#: ../../terminal.md:0
+msgid "`/news`"
+msgstr "`/news`"
+
+#: ../../terminal.md:0
+msgid "Briefing for watchlist tickers (uses Groq)"
+msgstr "Watchlist 代码的简报（使用 Groq）"
+
+#: ../../terminal.md:0
+msgid "`.heatmap`"
+msgstr "`.heatmap`"
+
+#: ../../terminal.md:0
+msgid "`/heatmap`"
+msgstr "`/heatmap`"
+
+#: ../../terminal.md:0
+msgid "Sector heatmap"
+msgstr "板块热力图"
+
+#: ../../terminal.md:0
+msgid "`.compare`"
+msgstr "`.compare`"
+
+#: ../../terminal.md:0
+msgid "`/compare`"
+msgstr "`/compare`"
+
+#: ../../terminal.md:0
+msgid "Multi-ticker comparison view"
+msgstr "多代码比较视图"
+
+#: ../../terminal.md:0
+msgid "`.orbit`"
+msgstr "`.orbit`"
+
+#: ../../terminal.md:0
+msgid "`/orbit`"
+msgstr "`/orbit`"
+
+#: ../../terminal.md:0
+msgid "Visualisation of related sites"
+msgstr "相关站点的可视化"
+
+#: ../../terminal.md:0
+msgid "`.xray`"
+msgstr "`.xray`"
+
+#: ../../terminal.md:0
+msgid "`/xray`"
+msgstr "`/xray`"
+
+#: ../../terminal.md:0
+msgid "Per-site analyzer"
+msgstr "单站点分析器"
+
+#: ../../terminal.md:0
+msgid "`.watcher`"
+msgstr "`.watcher`"
+
+#: ../../terminal.md:0
+msgid "`/watchdog`"
+msgstr "`/watchdog`"
+
+#: ../../terminal.md:0
+msgid "Site change watcher"
+msgstr "站点变更监视器"
+
+#: ../../terminal.md:0
+msgid "`.dossier`"
+msgstr "`.dossier`"
+
+#: ../../terminal.md:0
+msgid "`/dossier`"
+msgstr "`/dossier`"
+
+#: ../../terminal.md:0
+msgid "Auto-generated company dossier"
+msgstr "自动生成的公司档案"
+
+#: ../../terminal.md:0
+msgid "`.dispatch`"
+msgstr "`.dispatch`"
+
+#: ../../terminal.md:0
+msgid "`/dispatch`"
+msgstr "`/dispatch`"
+
+#: ../../terminal.md:0
+msgid "AI-generated newsletter"
+msgstr "AI 生成的简报"
+
+#: ../../terminal.md:0
+msgid "`.mesh`"
+msgstr "`.mesh`"
+
+#: ../../terminal.md:0
+msgid "`/mesh`"
+msgstr "`/mesh`"
+
+#: ../../terminal.md:0
+msgid "Site graph view"
+msgstr "站点图谱视图"
+
+#: ../../terminal.md:40
+msgid "Data source"
+msgstr "数据源"
+
+#: ../../terminal.md:42
+msgid "Yahoo Finance is the primary feed. **No API key is needed.** The server proxies three Yahoo endpoints:"
+msgstr "Yahoo Finance 是主要数据源。**无需 API 密钥。**服务器代理三个 Yahoo 端点："
+
+#: ../../terminal.md:51
+msgid "Responses are cached in-memory for **5 minutes** (`CACHE_TTL = 300` in `finance.py`). The same cache backs `/api/finance/search`, `/quote`, `/chart`, and `/compare`."
+msgstr ""
+"响应在内存中缓存 **5 分钟**（`finance.py` 中的 `CACHE_TTL = 300`）。同一缓存"
+"支持 `/api/finance/search`、`/quote`、`/chart` 和 `/compare`。"
+
+#: ../../terminal.md:55
+msgid "For Japanese-market data the server can also call J-Quants (12-week-delayed free tier), gBizINFO, NTA Corporate Number, and EDINET. These each need their own API key set in `.env`. Cache TTL for SMB/corporate data is 1 hour (`CACHE_TTL_LONG = 3600`)."
+msgstr ""
+"对于日本市场数据，服务器还可以调用 J-Quants（免费版有 12 周延迟）、"
+"gBizINFO、NTA 法人编号和 EDINET。它们各自需要在 `.env` 中设置自己的 API 密"
+"钥。中小企业/公司数据的缓存 TTL 为 1 小时（`CACHE_TTL_LONG = 3600`）。"
+
+#: ../../terminal.md:60
+msgid "Watchlist"
+msgstr "Watchlist"
+
+#: ../../terminal.md:62
+msgid "The watchlist is **client-side only** --- it lives in `localStorage` under the key `condo-watchlist`. There is no server-side watchlist storage. Pressing **GO** on a ticker adds it; the X button removes it. The list survives reloads and is unique per browser/profile."
+msgstr ""
+"Watchlist **仅存于客户端** —— 它位于 `localStorage` 中，键为 "
+"`condo-watchlist`。没有服务器端 Watchlist 存储。在代码上按 **GO** 会添加它；"
+"X 按钮会移除它。该列表在重新加载后仍然存在，并且对每个浏览器/配置文件是唯一"
+"的。"
+
+#: ../../terminal.md:67
+msgid "Rising panel"
+msgstr "上涨面板"
+
+#: ../../terminal.md:69
+msgid "Sorts watchlist quotes by `(price - low52) / (high52 - low52) * 100` --- i.e. how far each ticker has climbed from its 52-week low towards its 52-week high. Higher = closer to the top of the range."
+msgstr ""
+"按 `(price - low52) / (high52 - low52) * 100` 对 Watchlist 报价进行排序 —— 即"
+"每个代码从其 52 周低点向 52 周高点攀升了多远。越高 = 越接近区间顶部。"
+
+#: ../../terminal.md:73
+msgid "Related in .condo"
+msgstr ".condo 中的相关项"
+
+#: ../../terminal.md:75
+msgid "Calls `GET /api/finance/related?symbol=...`. The server pulls the company name from Yahoo, splits it into words (dropping `inc`, `ltd`, `corp`), and:"
+msgstr ""
+"调用 `GET /api/finance/related?symbol=...`。服务器从 Yahoo 拉取公司名称，将其"
+"拆分为单词（去掉 `inc`、`ltd`、`corp`），然后："
+
+#: ../../terminal.md:78
+msgid "Finds directory sites whose keywords or hostname share any of those words."
+msgstr "查找关键词或主机名包含这些词的目录站点。"
+
+#: ../../terminal.md:79
+msgid "Searches Yahoo for similar tickers using the longest 2 name words and returns up to 4 quotes."
+msgstr "使用最长的 2 个名称词在 Yahoo 中搜索相似代码，最多返回 4 个报价。"
+
+#: ../../terminal.md:82
+msgid "Results render as compact cards with hostname, title, matched terms, and the top-3 categories."
+msgstr "结果以紧凑卡片渲染，包含主机名、标题、匹配词以及前 3 个类别。"
+
+#: ../../terminal.md:85
+msgid "Multi-ticker compare"
+msgstr "多代码比较"
+
+#: ../../terminal.md:87
+msgid "The bottom-row Compare panel takes 2+ tickers from the watchlist (or use the add field) and overlays their normalized 6-month charts. Each line is colored per ticker; per-ticker quote cards sit above the canvas."
+msgstr ""
+"底部行的 Compare 面板从 Watchlist 中取 2 个以上代码（或使用添加字段），并叠加"
+"它们归一化的 6 个月图表。每条线按代码上色；每个代码的报价卡片位于画布上方。"
+
+#: ../../terminal.md:91
+msgid "The endpoint is `GET /api/finance/compare?symbols=AAPL,MSFT,TSLA` (max 5). Returns quotes + 6-month daily chart for each."
+msgstr ""
+"端点是 `GET /api/finance/compare?symbols=AAPL,MSFT,TSLA`（最多 5 个）。返回每"
+"个的报价 + 6 个月每日图表。"
+
+#: ../../terminal.md:94
+msgid "Match sites to tickers"
+msgstr "将站点匹配到代码"
+
+#: ../../terminal.md:96
+msgid "Logged-in users get an extra panel on `/profile` (and via `GET /api/finance/match-sites`) that walks the user's interest-matched sites, extracts a probable company name from each hostname, and looks up the ticker on Yahoo. Equity matches are returned with a `matched_host` field so the UI can show which directory site each card came from."
+msgstr ""
+"已登录用户在 `/profile` 上会看到一个额外的面板（也可通过 `GET /api/finance/"
+"match-sites` 访问），它会遍历用户兴趣匹配的站点，从每个主机名中提取可能的公司"
+"名称，并在 Yahoo 上查找代码。Equity 匹配项会带 `matched_host` 字段返回，以"
+"便 UI 显示每张卡片来自哪个目录站点。"
+
+#: ../../terminal.md:102
+msgid "Endpoints used by the page"
+msgstr "页面使用的端点"
+
+#: ../../terminal.md:104
+msgid "`/api/finance/search?q=...`"
+msgstr "`/api/finance/search?q=...`"
+
+#: ../../terminal.md:105
+msgid "`/api/finance/quote?symbol=...`"
+msgstr "`/api/finance/quote?symbol=...`"
+
+#: ../../terminal.md:106
+msgid "`/api/finance/chart?symbol=...&period=...&interval=...`"
+msgstr "`/api/finance/chart?symbol=...&period=...&interval=...`"
+
+#: ../../terminal.md:107
+msgid "`/api/finance/compare?symbols=...`"
+msgstr "`/api/finance/compare?symbols=...`"
+
+#: ../../terminal.md:108
+msgid "`/api/finance/related?symbol=...`"
+msgstr "`/api/finance/related?symbol=...`"
+
+#: ../../terminal.md:109
+msgid "`/api/finance/match-sites`"
+msgstr "`/api/finance/match-sites`"
+
+#: ../../terminal.md:111
+msgid "See [API reference](api.md) for response shapes."
+msgstr "响应结构请参阅 [API 参考](api.md)。"
+
+#: ../../terminal.md:114
+msgid "The terminal page is keyboard-friendly: type a ticker or company name in the top bar, hit Enter, and press the period buttons (5D / 1M / 6M / 1Y / 5Y) to flip the chart. The watchlist sticks around even after closing the browser."
+msgstr ""
+"Terminal 页面对键盘友好：在顶部栏中输入代码或公司名称，按 Enter，然后按时段按"
+"钮（5D / 1M / 6M / 1Y / 5Y）切换图表。Watchlist 即使关闭浏览器后也会保留。"

@@ -1,0 +1,381 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 12:15+0900\n"
+"PO-Revision-Date: 2026-03-30 15:49+0900\n"
+"Last-Translator: \n"
+"Language-Team: zh\n"
+"Language: zh\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../scoring.md:2
+msgid "Quadratic Voting Score"
+msgstr "二次方投票评分"
+
+#: ../../scoring.md:4
+msgid ""
+"The ranking system uses a quadratic voting-inspired formula at two levels to "
+"prevent gaming: **cross-site** (a keyword shared by many sites contributes "
+"less) and **per-site** (a site with many matching keywords gets diminishing "
+"returns per keyword)."
+msgstr ""
+"排名系统在两个层面使用受二次方投票启发的公式，以防止作弊：**cross-site**（许"
+"多站点共享的关键词贡献较少）和 **per-site**（拥有许多匹配关键词的站点每个关键"
+"词的收益呈递减）。"
+
+#: ../../scoring.md:9
+msgid "Cross-Site Penalty"
+msgstr "跨站点惩罚"
+
+#: ../../scoring.md:11
+msgid "For a keyword `k` in category `c`:"
+msgstr "对于类别 `c` 中的关键词 `k`："
+
+#: ../../scoring.md:17
+msgid ""
+"Where `frequency` is how many sites share that keyword within the same "
+"category."
+msgstr "其中 `frequency` 表示在同一类别中共享该关键词的站点数量。"
+
+#: ../../scoring.md:0
+msgid "Sites sharing keyword"
+msgstr "共享关键词的站点数"
+
+#: ../../scoring.md:0
+msgid "Score per site"
+msgstr "每站点得分"
+
+#: ../../scoring.md:0
+msgid "1"
+msgstr "1"
+
+#: ../../scoring.md:0
+msgid "1.000"
+msgstr "1.000"
+
+#: ../../scoring.md:0
+msgid "2"
+msgstr "2"
+
+#: ../../scoring.md:0
+msgid "0.707"
+msgstr "0.707"
+
+#: ../../scoring.md:0
+msgid "4"
+msgstr "4"
+
+#: ../../scoring.md:0
+msgid "0.500"
+msgstr "0.500"
+
+#: ../../scoring.md:0
+msgid "9"
+msgstr "9"
+
+#: ../../scoring.md:0
+msgid "0.333"
+msgstr "0.333"
+
+#: ../../scoring.md:0
+msgid "16"
+msgstr "16"
+
+#: ../../scoring.md:0
+msgid "0.250"
+msgstr "0.250"
+
+#: ../../scoring.md:28
+msgid ""
+"This prevents a keyword from being spammed across multiple sites in a "
+"category."
+msgstr "这可以防止关键词在同一类别的多个站点之间被刷量。"
+
+#: ../../scoring.md:31
+msgid ""
+"**Implementation:** `quadratic_keyword_score()` in `server.py` (line ~132). "
+"Called during `compute_directory()` when computing per-category scores for "
+"each domain.  The frequency table is built by `keyword_frequency()` which "
+"counts how often each keyword appears across all sites in each category."
+msgstr ""
+"**实现：** `quadratic_keyword_score()` 在 `server.py` 中（约第 132 行）。 在 "
+"`compute_directory()` 期间被调用，用于为每个域计算每类别的得分。 频率表由 "
+"`keyword_frequency()` 构建，它统计每个关键词在每个类别的所有站点中出现的次"
+"数。"
+
+#: ../../scoring.md:36
+msgid "Per-Site Penalty"
+msgstr "每站点惩罚"
+
+#: ../../scoring.md:38
+msgid "For a site with `n` keywords matching a category:"
+msgstr "对于具有 `n` 个匹配类别的关键词的站点："
+
+#: ../../scoring.md:0
+msgid "Matching keywords"
+msgstr "匹配关键词数"
+
+#: ../../scoring.md:0
+msgid "Credit per keyword"
+msgstr "每个关键词的信用"
+
+#: ../../scoring.md:51
+msgid ""
+"This prevents a single site from spamming a category by adding many keywords."
+msgstr "这可以防止单个站点通过添加许多关键词来刷量某个类别。"
+
+#: ../../scoring.md:53
+msgid ""
+"**Implementation:** `quadratic_site_penalty()` in `server.py` (line ~142). "
+"Applied as a multiplier on each keyword's cross-site score during the per-"
+"page scoring loop in `compute_directory()`."
+msgstr ""
+"**实现：** `quadratic_site_penalty()` 在 `server.py` 中（约第 142 行）。 在 "
+"`compute_directory()` 的每页评分循环中，作为每个关键词的跨站点得分的乘数应"
+"用。"
+
+#: ../../scoring.md:57
+msgid "Combined Score"
+msgstr "合并得分"
+
+#: ../../scoring.md:59
+msgid "For each page under a domain, the score in a category is computed as:"
+msgstr "对于域名下的每个页面，在某个类别中的得分计算如下："
+
+#: ../../scoring.md:73
+msgid ""
+"The two penalties multiply together.  A keyword used by 4 sites on a page "
+"with 4 matching keywords scores `0.5 × 0.5 = 0.25` — one quarter of what it "
+"would score if it were unique to one site and that site's only match."
+msgstr ""
+"两个惩罚相乘。 一个在页面上被 4 个站点使用且有 4 个匹配关键词的关键词得分为 "
+"`0.5 × 0.5 = 0.25` —— 如果它仅在一个站点上出现且该站点只有这一个匹配，则其得"
+"分的四分之一。"
+
+#: ../../scoring.md:78
+msgid "Domain Score Aggregation"
+msgstr "域名得分聚合"
+
+#: ../../scoring.md:80
+msgid ""
+"Sites are grouped by hostname.  Subdomains are treated as separate domains "
+"(`docs.example.com` ≠ `www.example.com`), but paths collapse to the host "
+"(`example.com/a` and `example.com/b` both count under `example.com`). Sites "
+"flagged `_dormant: true` (added by the discovery pipeline but not yet "
+"validated) are excluded from `compute_directory()`."
+msgstr ""
+"站点按主机名分组。子域被视为独立的域名（`docs.example.com` ≠ "
+"`www.example.com`），但路径会折叠到主机（`example.com/a` 和 `example.com/b` "
+"都算作 `example.com`）。被标记为 `_dormant: true` 的站点（由发现流水线添"
+"加但尚未验证）会从 `compute_directory()` 中排除。"
+
+#: ../../scoring.md:86
+msgid "For each domain:"
+msgstr "对于每个域名："
+
+#: ../../scoring.md:88
+msgid "Average all page scores → raw domain score for this category"
+msgstr "平均所有页面得分 → 得到该类别的原始域名得分"
+
+#: ../../scoring.md:89
+msgid ""
+"**Relative normalization:** after computing raw scores for all domains, each "
+"category is normalized so the best-scoring domain gets **10.0** and all "
+"others are scaled proportionally (`raw / max_raw × 10`). Sites with no "
+"meaningful match score **0** and the category is hidden from their card"
+msgstr ""
+"**相对归一化：**在为所有域名计算原始得分之后，每个类别会进行归一化，使得分"
+"最高的域名获得 **10.0**，其他所有得分按比例缩放（`raw / max_raw × 10`）。"
+"没有有效匹配的站点得分为 **0**，且该类别会从它们的卡片上隐藏。"
+
+#: ../../scoring.md:93
+msgid "Overall rating = mean of non-zero category scores, clamped to 1--10"
+msgstr "总体评分 = 非零类别得分的平均值，限制在 1--10 范围内"
+
+#: ../../scoring.md:95
+msgid ""
+"This means scores are always relative to the current database. If a new site "
+"is added that better matches a category, existing scores adjust downward "
+"automatically."
+msgstr ""
+"这意味着得分始终是相对于当前数据库的。如果新增的站点更好地匹配某个类别，现"
+"有得分会自动向下调整。"
+
+#: ../../scoring.md:99
+msgid ""
+"**Implementation:** `compute_directory()` in `server.py`. Raw scores are "
+"computed per-domain, then a normalization pass finds the per-category "
+"maximum and scales all scores to the 1--10 range."
+msgstr ""
+"**实现：**`server.py` 中的 `compute_directory()`。原始得分按域名计算，然后"
+"通过归一化遍历找出每个类别的最大值，并将所有得分缩放到 1--10 范围。"
+
+#: ../../scoring.md:103
+msgid "Color Mapping"
+msgstr "颜色映射"
+
+#: ../../scoring.md:105
+msgid "Category scores are mapped to colors using HSL:"
+msgstr "类别得分使用 HSL 映射到颜色："
+
+#: ../../scoring.md:111
+msgid "A score of 0 renders red, 5 renders yellow, 10 renders green."
+msgstr "得分为 0 时呈红色，5 时呈黄色，10 时呈绿色。"
+
+#: ../../scoring.md:113
+msgid "Similarity (Pin & Compare)"
+msgstr "相似度（Pin & Compare）"
+
+#: ../../scoring.md:115
+msgid "Match percentage between two domains combines:"
+msgstr "两个域名之间的匹配百分比综合考虑："
+
+#: ../../scoring.md:117
+msgid "**70% keyword similarity** — Jaccard index: `|A ∩ B| / |A ∪ B|`"
+msgstr "**70% 关键词相似度** — Jaccard 指数：`|A ∩ B| / |A ∪ B|`"
+
+#: ../../scoring.md:118
+msgid "**30% category overlap** — same Jaccard formula on category sets"
+msgstr "**30% 类别重叠** — 对类别集合使用相同的 Jaccard 公式"
+
+#: ../../scoring.md:120
+msgid ""
+"**Implementation:** computed in the `/api/directory` endpoint handler when "
+"`pin` parameter is provided."
+msgstr ""
+"**实现：** 在提供 `pin` 参数时，在 `/api/directory` 端点处理程序中计算。"
+
+#: ../../scoring.md:123
+msgid "AND Filtering"
+msgstr "AND 过滤"
+
+#: ../../scoring.md:125
+msgid "When multiple categories or keywords are selected:"
+msgstr "当选择多个类别或关键词时:"
+
+#: ../../scoring.md:127
+msgid ""
+"**Categories:** a site must belong to ALL selected categories "
+"(`filter_cats.issubset(site_categories)`)"
+msgstr ""
+"**类别：** 网站必须属于所有选定的类别 "
+"(`filter_cats.issubset(site_categories)`)"
+
+#: ../../scoring.md:129
+msgid ""
+"**Keywords:** a site must match ALL query terms (each term can match via "
+"translation — see bilingual search)"
+msgstr ""
+"**关键词：** 网站必须匹配所有查询词（每个词可以通过翻译匹配 —  — 参见双语搜"
+"索）"
+
+#: ../../scoring.md:132
+msgid ""
+"**Implementation:** filter logic in `compute_directory()` after directory is "
+"built, before sorting."
+msgstr ""
+"**实现：** 在目录构建完成后、排序之前，在 `compute_directory()` 中的过滤逻"
+"辑。"
+
+#: ../../scoring.md:135
+msgid "Query Relevance Scoring"
+msgstr "查询相关性评分"
+
+#: ../../scoring.md:137
+msgid ""
+"When a search query is provided (via the `q` parameter), each domain "
+"receives a `query_score` in addition to its category scores.  The query "
+"score is computed as follows:"
+msgstr ""
+"当提供搜索查询（通过 `q` 参数）时，每个域名除了其类别得分外还会获得一个 "
+"`query_score`。查询得分的计算步骤如下："
+
+#: ../../scoring.md:141
+msgid ""
+"**Term expansion** — each query term is expanded with up to 3 JMdict "
+"translations (see [Bilingual Search](translation.md))."
+msgstr ""
+"**术语扩展** — 每个查询词最多扩展 3 个 JMdict 翻译（参见 [双语搜索]"
+"(translation.md)）。"
+
+#: ../../scoring.md:143
+msgid ""
+"**Keyword matching** — for each expanded term variant, if it matches any of "
+"the domain's keywords, the cross-site quadratic penalty is applied per "
+"category."
+msgstr ""
+"**关键词匹配** — 对每个扩展的术语变体，如果它匹配域名的任何关键词，则按类别应"
+"用交叉站点二次惩罚。"
+
+#: ../../scoring.md:146
+msgid ""
+"**Hostname bonus** — if any variant appears in the domain's hostname, a "
+"bonus of 2.0 is added."
+msgstr "**主机名奖励** — 如果任何变体出现在域名的主机名中，则添加 2.0 的奖励。"
+
+#: ../../scoring.md:148
+msgid ""
+"**Title bonus** — if any variant appears in the domain's title, a bonus of "
+"1.5 is added."
+msgstr "**标题奖励** — 如果任何变体出现在域名的标题中，则添加 1.5 的奖励。"
+
+#: ../../scoring.md:150
+msgid ""
+"**AND gate** — all original query terms must match at least one variant. "
+"Domains that fail this check are removed entirely."
+msgstr ""
+"**AND 门** — 所有原始查询词必须至少匹配一个变体。未通过此检查的域名将被完全删"
+"除。"
+
+#: ../../scoring.md:153
+msgid ""
+"After filtering, results are sorted by `(query_score, rating)` in descending "
+"order."
+msgstr "过滤后，结果按照 `(query_score, rating)` 降序排列。"
+
+#: ../../scoring.md:156
+msgid "Worked Example"
+msgstr "示例"
+
+#: ../../scoring.md:158
+msgid "Consider a search for \"billing\" with these registered sites:"
+msgstr "考虑对 \"billing\" 进行搜索，这些已注册的站点："
+
+#: ../../scoring.md:160
+msgid ""
+"**Site A**: keywords `[billing, invoice, payment]`, categories `[tools]`"
+msgstr "**站点 A**：关键词 `[billing, invoice, payment]`，类别 `[tools]`"
+
+#: ../../scoring.md:161
+msgid "**Site B**: keywords `[billing, admin]`, categories `[tools]`"
+msgstr "**站点 B**：关键词 `[billing, admin]`，类别 `[tools]`"
+
+#: ../../scoring.md:162
+msgid "**Site C**: keywords `[chat, messaging]`, categories `[communication]`"
+msgstr "**站点 C**：关键词 `[chat, messaging]`，类别 `[communication]`"
+
+#: ../../scoring.md:164
+msgid "Frequency of \"billing\" in category \"tools\" = 2."
+msgstr "\"billing\" 在类别 \"tools\" 中的频率 = 2。"
+
+#: ../../scoring.md:183
+msgid ""
+"Site B ranks higher because it has fewer total keyword matches (less "
+"dilution from the per-site penalty)."
+msgstr ""
+"站点 B 排名更高，因为它的总关键词匹配数更少（每站点惩罚的稀释程度更低）。"
+
+#~ msgid ""
+#~ "Normalize: `min(10, average / max_possible × 10)` where `max_possible = "
+#~ "category_keyword_count × 1.3`"
+#~ msgstr ""
+#~ "归一化：`min(10, average / max_possible × 10)`，其中 `max_possible = "
+#~ "category_keyword_count × 1.3`"
+
+#~ msgid ""
+#~ "**Implementation:** `compute_directory()` in `server.py` (line ~243)."
+#~ msgstr "**实现：** `compute_directory()` 在 `server.py` 中（约第 243 行）。"

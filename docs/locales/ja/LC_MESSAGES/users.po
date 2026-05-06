@@ -1,0 +1,986 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 12:15+0900\n"
+"PO-Revision-Date: 2026-03-30 15:49+0900\n"
+"Last-Translator: \n"
+"Language-Team: ja\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../users.md:2
+msgid "User Management"
+msgstr "ユーザー管理"
+
+#: ../../users.md:4
+msgid ""
+".condo includes a local user system backed by SQLite (`users.db`). It "
+"provides authentication, sessions, role-based access control, per-user "
+"profiles (interests + email digest), saved comparisons with snapshots, "
+"notifications, invite codes, and feature gates. Optional WorkOS SSO is wired "
+"in but disabled unless `WORKOS_API_KEY`/`WORKOS_CLIENT_ID` are present."
+msgstr ""
+".condo には、SQLite (`users.db`) をバックエンドとするローカルユーザーシステム"
+"が含まれています。認証、セッション、ロールベースのアクセス制御、ユーザーごと"
+"のプロフィール (関心とメールダイジェスト)、スナップショット付きの保存済み"
+"比較、通知、招待コード、機能ゲートを提供します。WorkOS SSO も任意で組み込まれ"
+"ていますが、`WORKOS_API_KEY` / `WORKOS_CLIENT_ID` が存在しない限り無効です。"
+
+#: ../../users.md:10
+msgid "The implementation lives in `users.py`; routes live in `server.py`."
+msgstr "実装は `users.py` にあり、ルートは `server.py` にあります。"
+
+#: ../../users.md:12
+msgid "Database Schema"
+msgstr "データベーススキーマ"
+
+#: ../../users.md:14
+msgid "`users.db` contains the following tables:"
+msgstr "`users.db` には次のテーブルが含まれます:"
+
+#: ../../users.md:16
+msgid "`users`"
+msgstr "`users`"
+
+#: ../../users.md:0
+msgid "Column"
+msgstr "カラム"
+
+#: ../../users.md:0
+msgid "Type"
+msgstr "型"
+
+#: ../../users.md:0 ../../users.md:142
+msgid "Description"
+msgstr "説明"
+
+#: ../../users.md:0
+msgid "`id`"
+msgstr "`id`"
+
+#: ../../users.md:0
+msgid "INTEGER"
+msgstr "INTEGER"
+
+#: ../../users.md:0
+msgid "Primary key (auto-increment)"
+msgstr "主キー (自動採番)"
+
+#: ../../users.md:0
+msgid "`username`"
+msgstr "`username`"
+
+#: ../../users.md:0
+msgid "TEXT"
+msgstr "TEXT"
+
+#: ../../users.md:0
+msgid "Unique username"
+msgstr "一意のユーザー名"
+
+#: ../../users.md:0
+msgid "`password_hash`"
+msgstr "`password_hash`"
+
+#: ../../users.md:0
+msgid "SHA-256 hex digest of `salt + password`"
+msgstr "`salt + password` の SHA-256 16 進ダイジェスト"
+
+#: ../../users.md:0
+msgid "`salt`"
+msgstr "`salt`"
+
+#: ../../users.md:0
+msgid "16-byte random hex (per user)"
+msgstr "ユーザーごとの 16 バイトランダム 16 進文字列"
+
+#: ../../users.md:0
+msgid "`role`"
+msgstr "`role`"
+
+#: ../../users.md:0
+msgid "`admin` or `user`"
+msgstr "`admin` または `user`"
+
+#: ../../users.md:0
+msgid "`created_at`"
+msgstr "`created_at`"
+
+#: ../../users.md:0
+msgid "ISO 8601 UTC timestamp"
+msgstr "ISO 8601 形式の UTC タイムスタンプ"
+
+#: ../../users.md:27
+msgid "`sessions`"
+msgstr "`sessions`"
+
+#: ../../users.md:0
+msgid "`token`"
+msgstr "`token`"
+
+#: ../../users.md:0
+msgid "Primary key --- 64-char random hex"
+msgstr "主キー --- 64 文字のランダム 16 進文字列"
+
+#: ../../users.md:0
+msgid "`user_id`"
+msgstr "`user_id`"
+
+#: ../../users.md:0
+msgid "FK → `users(id)` (CASCADE)"
+msgstr "外部キー → `users(id)` (CASCADE)"
+
+#: ../../users.md:0
+msgid "ISO 8601"
+msgstr "ISO 8601"
+
+#: ../../users.md:0
+msgid "`expires_at`"
+msgstr "`expires_at`"
+
+#: ../../users.md:0
+msgid "ISO 8601 (default 7 days; 30 days when \"remember\")"
+msgstr "ISO 8601 (デフォルトは 7 日間。「remember」時は 30 日間)"
+
+#: ../../users.md:36
+msgid "`user_profiles`"
+msgstr "`user_profiles`"
+
+#: ../../users.md:0
+msgid "PK + FK → `users(id)` (CASCADE)"
+msgstr "主キーかつ外部キー → `users(id)` (CASCADE)"
+
+#: ../../users.md:0 ../../users.md:142
+msgid "`email`"
+msgstr "`email`"
+
+#: ../../users.md:0
+msgid "Default `''`"
+msgstr "デフォルト `''`"
+
+#: ../../users.md:0
+msgid "`interests`"
+msgstr "`interests`"
+
+#: ../../users.md:0
+msgid "JSON array of category slugs"
+msgstr "カテゴリスラッグの JSON 配列"
+
+#: ../../users.md:0
+msgid "`email_freq`"
+msgstr "`email_freq`"
+
+#: ../../users.md:0
+msgid "`daily` / `weekly` / `monthly` (default `weekly`)"
+msgstr "`daily` / `weekly` / `monthly` (デフォルト `weekly`)"
+
+#: ../../users.md:0
+msgid "`last_email`"
+msgstr "`last_email`"
+
+#: ../../users.md:0
+msgid "Last digest send timestamp"
+msgstr "最後にダイジェストを送信したタイムスタンプ"
+
+#: ../../users.md:46
+msgid ""
+"Profile rows are upserted by `user_mgmt.save_profile()`. Used by `/profile` "
+"and the email worker."
+msgstr ""
+"プロフィール行は `user_mgmt.save_profile()` によって upsert されます。"
+"`/profile` とメールワーカーで使用されます。"
+
+#: ../../users.md:49
+msgid "`email_config`"
+msgstr "`email_config`"
+
+#: ../../users.md:0
+msgid "`key`"
+msgstr "`key`"
+
+#: ../../users.md:0
+msgid "PK"
+msgstr "PK"
+
+#: ../../users.md:0
+msgid "`value`"
+msgstr "`value`"
+
+#: ../../users.md:0
+msgid "Setting value"
+msgstr "設定値"
+
+#: ../../users.md:56
+msgid ""
+"Keys: `smtp_host`, `smtp_port`, `smtp_user`, `smtp_pass`, `smtp_tls`, "
+"`from_addr`, `enabled`. See [Email & Notifications](email.md)."
+msgstr ""
+"キー: `smtp_host`、`smtp_port`、`smtp_user`、`smtp_pass`、`smtp_tls`、"
+"`from_addr`、`enabled`。[メールと通知](email.md) を参照してください。"
+
+#: ../../users.md:59
+msgid "`saved_comparisons`"
+msgstr "`saved_comparisons`"
+
+#: ../../users.md:0
+msgid "FK (CASCADE)"
+msgstr "外部キー (CASCADE)"
+
+#: ../../users.md:0
+msgid "`name`"
+msgstr "`name`"
+
+#: ../../users.md:0
+msgid "User-given name"
+msgstr "ユーザーが付けた名前"
+
+#: ../../users.md:0
+msgid "`pinned_hosts`"
+msgstr "`pinned_hosts`"
+
+#: ../../users.md:0
+msgid "JSON array"
+msgstr "JSON 配列"
+
+#: ../../users.md:69
+msgid "`comparison_snapshots`"
+msgstr "`comparison_snapshots`"
+
+#: ../../users.md:0
+msgid "`comparison_id`"
+msgstr "`comparison_id`"
+
+#: ../../users.md:0
+msgid "`snapshot_at`"
+msgstr "`snapshot_at`"
+
+#: ../../users.md:0
+msgid "`data`"
+msgstr "`data`"
+
+#: ../../users.md:0
+msgid "JSON dump of the directory at snapshot time"
+msgstr "スナップショット時点のディレクトリの JSON ダンプ"
+
+#: ../../users.md:78
+msgid "`user_categories`"
+msgstr "`user_categories`"
+
+#: ../../users.md:80
+msgid ""
+"Per-user custom categories (separate from the global ones in `sites.json`)."
+msgstr ""
+"ユーザーごとのカスタムカテゴリ (`sites.json` のグローバルカテゴリとは別)。"
+
+#: ../../users.md:0
+msgid "---"
+msgstr "---"
+
+#: ../../users.md:0
+msgid "`keywords`"
+msgstr "`keywords`"
+
+#: ../../users.md:90
+msgid "`notifications`"
+msgstr "`notifications`"
+
+#: ../../users.md:0
+msgid "optional FK (CASCADE)"
+msgstr "任意の外部キー (CASCADE)"
+
+#: ../../users.md:0
+msgid "`type`"
+msgstr "`type`"
+
+#: ../../users.md:0
+msgid "event type tag"
+msgstr "イベント種別のタグ"
+
+#: ../../users.md:0
+msgid "`message`"
+msgstr "`message`"
+
+#: ../../users.md:0
+msgid "rendered text"
+msgstr "レンダリング済みのテキスト"
+
+#: ../../users.md:0
+msgid "JSON payload"
+msgstr "JSON ペイロード"
+
+#: ../../users.md:0
+msgid "`read`"
+msgstr "`read`"
+
+#: ../../users.md:0
+msgid "0 or 1"
+msgstr "0 または 1"
+
+#: ../../users.md:103
+msgid "`invite_codes`"
+msgstr "`invite_codes`"
+
+#: ../../users.md:0
+msgid "`code`"
+msgstr "`code`"
+
+#: ../../users.md:0
+msgid "UNIQUE invite token"
+msgstr "UNIQUE な招待トークン"
+
+#: ../../users.md:0
+msgid "`features`"
+msgstr "`features`"
+
+#: ../../users.md:0
+msgid "JSON array of feature names"
+msgstr "機能名の JSON 配列"
+
+#: ../../users.md:0
+msgid "`created_by`"
+msgstr "`created_by`"
+
+#: ../../users.md:0
+msgid "admin FK"
+msgstr "管理者の外部キー"
+
+#: ../../users.md:0
+msgid "`redeemed_by`"
+msgstr "`redeemed_by`"
+
+#: ../../users.md:0
+msgid "user FK (nullable)"
+msgstr "ユーザーの外部キー (NULL 可)"
+
+#: ../../users.md:0
+msgid "`created_at` / `redeemed_at` / `expires_at`"
+msgstr "`created_at` / `redeemed_at` / `expires_at`"
+
+#: ../../users.md:0
+msgid "`max_uses`"
+msgstr "`max_uses`"
+
+#: ../../users.md:0
+msgid "default 1"
+msgstr "デフォルト 1"
+
+#: ../../users.md:0
+msgid "`use_count`"
+msgstr "`use_count`"
+
+#: ../../users.md:0
+msgid "default 0"
+msgstr "デフォルト 0"
+
+#: ../../users.md:116
+msgid "`user_features`"
+msgstr "`user_features`"
+
+#: ../../users.md:0
+msgid "`feature`"
+msgstr "`feature`"
+
+#: ../../users.md:0
+msgid "feature name"
+msgstr "機能名"
+
+#: ../../users.md:0
+msgid "`granted_at`"
+msgstr "`granted_at`"
+
+#: ../../users.md:0
+msgid "`granted_via`"
+msgstr "`granted_via`"
+
+#: ../../users.md:0
+msgid "optional FK to `invite_codes(id)`"
+msgstr "`invite_codes(id)` への任意の外部キー"
+
+#: ../../users.md:126
+msgid "`UNIQUE(user_id, feature)`."
+msgstr "`UNIQUE(user_id, feature)`。"
+
+#: ../../users.md:128
+msgid "Bootstrap"
+msgstr "ブートストラップ"
+
+#: ../../users.md:130
+msgid ""
+"`init_db()` runs on every server start. It is safe to call repeatedly "
+"because every `CREATE TABLE` is `IF NOT EXISTS`."
+msgstr ""
+"`init_db()` はサーバー起動のたびに実行されます。すべての `CREATE TABLE` は "
+"`IF NOT EXISTS` を伴うため、繰り返し呼び出しても安全です。"
+
+#: ../../users.md:133
+msgid ""
+"If the `users` table is empty after creating the schema, a default admin is "
+"seeded:"
+msgstr ""
+"スキーマ作成後に `users` テーブルが空であれば、デフォルトの管理者がシードさ"
+"れます:"
+
+#: ../../users.md:0
+msgid "Field"
+msgstr "フィールド"
+
+#: ../../users.md:0
+msgid "Value"
+msgstr "値"
+
+#: ../../users.md:0
+msgid "Username"
+msgstr "ユーザー名"
+
+#: ../../users.md:0
+msgid "`admin`"
+msgstr "`admin`"
+
+#: ../../users.md:0
+msgid "Password"
+msgstr "パスワード"
+
+#: ../../users.md:0
+msgid "Role"
+msgstr "ロール"
+
+#: ../../users.md:143
+msgid ""
+"Change the default admin password the first time you log in. The credentials "
+"are seeded only when `users.db` is brand new --- if you delete the file, the "
+"seed runs again on next launch."
+msgstr ""
+"初回ログイン時に、デフォルトの管理者パスワードを変更してください。資格情報は "
+"`users.db` がまったく新しいときだけシードされます。ファイルを削除した場合は、"
+"次回起動時に再度シードが実行されます。"
+
+#: ../../users.md:148
+msgid "Authentication Flow"
+msgstr "認証フロー"
+
+#: ../../users.md:150
+msgid "The user navigates to `/admin/login` or `/login`."
+msgstr "ユーザーが `/admin/login` または `/login` にアクセスします。"
+
+#: ../../users.md:151
+msgid "The page calls `POST /api/auth/login` with `{username, password}`."
+msgstr "ページは `{username, password}` を伴って `POST /api/auth/login` を呼び出します。"
+
+#: ../../users.md:152
+msgid ""
+"On success the server creates a session token (64 hex chars), stores it with "
+"a 7-day expiry (30-day if `remember: true`), and sets `Set-Cookie: "
+"session=<token>; Path=/; HttpOnly; SameSite=Lax`."
+msgstr ""
+"成功時、サーバーは 64 文字の 16 進トークンとしてセッショントークンを生成し、"
+"7 日間の有効期限 (`remember: true` の場合は 30 日間) で保存し、`Set-Cookie: "
+"session=<token>; Path=/; HttpOnly; SameSite=Lax` を設定します。"
+
+#: ../../users.md:155
+msgid ""
+"Subsequent requests carry the cookie. `_get_session_user()` parses it and "
+"`users.get_session()` validates expiry."
+msgstr ""
+"その後のリクエストはこのクッキーを伴います。`_get_session_user()` がクッキー"
+"を解析し、`users.get_session()` が有効期限を検証します。"
+
+#: ../../users.md:157
+msgid "`POST /api/auth/logout` deletes the row and clears the cookie."
+msgstr "`POST /api/auth/logout` は該当行を削除し、クッキーをクリアします。"
+
+#: ../../users.md:159
+msgid ""
+"For self-registration the flow is two-step (`send-code` then `register`); "
+"see [Email & Notifications](email.md)."
+msgstr ""
+"自己登録の場合、フローは 2 段階です (`send-code` の後に `register`)。"
+"[メールと通知](email.md) を参照してください。"
+
+#: ../../users.md:162
+msgid "Role enforcement"
+msgstr "ロールの強制"
+
+#: ../../users.md:164
+msgid ""
+"The helper `_require_admin()` in `server.py` is called at the top of every "
+"admin route:"
+msgstr ""
+"`server.py` のヘルパー `_require_admin()` は、管理者向けの各ルートの先頭で"
+"呼び出されます:"
+
+#: ../../users.md:172
+msgid ""
+"It returns the user dict on success, or `None` on failure (and the route is "
+"expected to write the 403 response itself). Non-admin users hit any of these "
+"endpoints and get back `{\"error\": \"admin required\"}` with status `403`."
+msgstr ""
+"成功時にはユーザー辞書を返し、失敗時には `None` を返します (この場合、ルート"
+"側で 403 レスポンスを書き出す必要があります)。非管理者ユーザーがこれらの"
+"エンドポイントにアクセスすると、ステータス `403` で `{\"error\": \"admin "
+"required\"}` が返されます。"
+
+#: ../../users.md:176
+msgid "The full admin-only list:"
+msgstr "管理者専用エンドポイントの一覧:"
+
+#: ../../users.md:178
+msgid "All `/api/users/*` (except `/api/auth/me`)"
+msgstr "すべての `/api/users/*` (`/api/auth/me` を除く)"
+
+#: ../../users.md:179
+msgid "All `/api/discovery/*` and `/api/discover/*`"
+msgstr "すべての `/api/discovery/*` と `/api/discover/*`"
+
+#: ../../users.md:180
+msgid "All `/api/staging/*`"
+msgstr "すべての `/api/staging/*`"
+
+#: ../../users.md:181
+msgid "`/api/email/config`, `/api/email/test`"
+msgstr "`/api/email/config`、`/api/email/test`"
+
+#: ../../users.md:182
+msgid "`/api/invites/*` (except `/validate`)"
+msgstr "`/api/invites/*` (`/validate` を除く)"
+
+#: ../../users.md:183
+msgid "`/api/features/user`, `/api/features/set`"
+msgstr "`/api/features/user`、`/api/features/set`"
+
+#: ../../users.md:184
+msgid "`/api/topology`"
+msgstr "`/api/topology`"
+
+#: ../../users.md:185
+msgid ""
+"`/api/categories/realestate-db` is public, but `/api/categories/add|delete` "
+"require any session."
+msgstr ""
+"`/api/categories/realestate-db` は公開されていますが、"
+"`/api/categories/add|delete` は何らかのセッションが必要です。"
+
+#: ../../users.md:188
+msgid "Password Hashing"
+msgstr "パスワードのハッシュ化"
+
+#: ../../users.md:195
+msgid ""
+"This is fine for a personal LAN tool but **not** suitable for an internet-"
+"facing deployment --- swap to bcrypt/scrypt/argon2 if you ever expose the "
+"server."
+msgstr ""
+"これは個人用 LAN ツールには十分ですが、インターネットに公開されるデプロイには "
+"**適しません**。サーバーを公開する場合は bcrypt / scrypt / argon2 へ切り替え"
+"てください。"
+
+#: ../../users.md:198
+msgid "Saved Comparisons"
+msgstr "保存済み比較"
+
+#: ../../users.md:200
+msgid ""
+"The pin-and-compare workflow on the search page can save its current state "
+"for later review:"
+msgstr ""
+"検索ページのピン留めと比較のワークフローは、現在の状態を後で確認できるよう"
+"保存できます:"
+
+#: ../../users.md:203
+msgid "User pins one or more domains in the search UI."
+msgstr "ユーザーが検索 UI で 1 つ以上のドメインをピン留めします。"
+
+#: ../../users.md:204
+msgid ""
+"Click \"Save Comparison\" → `POST /api/comparisons/save` with `{name, "
+"pinned_hosts}`."
+msgstr ""
+"「Save Comparison」をクリックします → `{name, pinned_hosts}` で "
+"`POST /api/comparisons/save` を呼び出します。"
+
+#: ../../users.md:206
+msgid ""
+"Server takes an immediate snapshot (`add_snapshot`) and returns the new id."
+msgstr ""
+"サーバーはただちにスナップショットを取得 (`add_snapshot`) し、新しい ID を"
+"返します。"
+
+#: ../../users.md:207
+msgid ""
+"`/api/comparisons` lists comparisons, `/api/comparisons/history?id=N` "
+"returns every snapshot, `/api/comparisons/snapshot` adds a fresh one, `/api/"
+"comparisons/interval` schedules automatic snapshots every N days."
+msgstr ""
+"`/api/comparisons` は比較を一覧表示し、`/api/comparisons/history?id=N` は"
+"すべてのスナップショットを返し、`/api/comparisons/snapshot` は新しいスナップ"
+"ショットを追加し、`/api/comparisons/interval` は N 日ごとの自動スナップ"
+"ショットをスケジュールします。"
+
+#: ../../users.md:211
+msgid ""
+"A background snapshot thread runs hourly and takes a snapshot of any "
+"comparison whose interval is due. New host matches against pinned hosts "
+"generate notifications for the owning user."
+msgstr ""
+"バックグラウンドのスナップショットスレッドが 1 時間ごとに動作し、間隔が来た"
+"比較のスナップショットを取得します。ピン留めホストに新たに一致するホストが"
+"見つかると、所有ユーザーに対する通知が生成されます。"
+
+#: ../../users.md:215
+msgid "Invite Codes & Feature Gates"
+msgstr "招待コードと機能ゲート"
+
+#: ../../users.md:217
+msgid ""
+"Every API/UI feature that costs CPU or external calls can be gated by a "
+"feature flag. Available features:"
+msgstr ""
+"CPU や外部呼び出しのコストが発生する API / UI の機能はすべて、機能フラグで"
+"ゲートできます。利用可能な機能:"
+
+#: ../../users.md:142
+msgid "Slug"
+msgstr "スラッグ"
+
+#: ../../users.md:142
+msgid "`search`"
+msgstr "`search`"
+
+#: ../../users.md:142
+msgid "Search & Pin"
+msgstr "検索とピン留め"
+
+#: ../../users.md:142
+msgid "`finance`"
+msgstr "`finance`"
+
+#: ../../users.md:142
+msgid "Financial Data & Terminal"
+msgstr "金融データとターミナル"
+
+#: ../../users.md:142
+msgid "`comparisons`"
+msgstr "`comparisons`"
+
+#: ../../users.md:142
+msgid "Saved Comparisons & Snapshots"
+msgstr "保存済み比較とスナップショット"
+
+#: ../../users.md:142
+msgid "`discovery`"
+msgstr "`discovery`"
+
+#: ../../users.md:142
+msgid "Site Discovery & AI"
+msgstr "サイトディスカバリーと AI"
+
+#: ../../users.md:142
+msgid "Email Digest & Notifications"
+msgstr "メールダイジェストと通知"
+
+#: ../../users.md:142
+msgid "`categories`"
+msgstr "`categories`"
+
+#: ../../users.md:142
+msgid "Custom Categories"
+msgstr "カスタムカテゴリ"
+
+#: ../../users.md:229
+msgid ""
+"Admins generate invite codes (`/api/invites/create`) tied to a feature "
+"subset plus optional `max_uses` and `expires_days`. New users land at `/"
+"register?invite=CODE`; the code is validated (`/api/invites/validate`) and "
+"redeemed (`/api/invites/redeem`) to grant the listed features."
+msgstr ""
+"管理者は、機能のサブセットと任意の `max_uses`・`expires_days` に紐づいた招待"
+"コードを生成します (`/api/invites/create`)。新しいユーザーは `/register?"
+"invite=CODE` に到達します。コードは検証され (`/api/invites/validate`)、"
+"引き換えられて (`/api/invites/redeem`)、列挙された機能が付与されます。"
+
+#: ../../users.md:234
+msgid ""
+"Existing users' features can be edited directly with `POST /api/features/set "
+"{user_id, features}` (admin)."
+msgstr ""
+"既存ユーザーの機能は、`POST /api/features/set {user_id, features}` (管理者) "
+"で直接編集できます。"
+
+#: ../../users.md:237
+msgid ""
+"The dispatcher `_check_feature(user, feature)` runs before any gated route. "
+"If the user lacks the feature, the request returns 403."
+msgstr ""
+"ゲート対象のルートが実行される前に、ディスパッチャー `_check_feature(user, "
+"feature)` が走ります。ユーザーがその機能を持っていない場合、リクエストは "
+"403 を返します。"
+
+#: ../../users.md:240
+msgid "Notifications"
+msgstr "通知"
+
+#: ../../users.md:242
+msgid "The `notifications` table is filled by:"
+msgstr "`notifications` テーブルは次の処理によって埋められます:"
+
+#: ../../users.md:244
+msgid ""
+"The hourly snapshot worker, when a comparison gains a new high-match host."
+msgstr ""
+"1 時間ごとのスナップショットワーカー: 比較に新しい高一致のホストが加わったとき。"
+
+#: ../../users.md:245
+msgid ""
+"The discovery worker (planned), when new sites match a user's interests."
+msgstr ""
+"ディスカバリーワーカー (計画中): 新しいサイトがユーザーの関心に一致したとき。"
+
+#: ../../users.md:247
+msgid ""
+"The badge in the top-right of the navbar polls `/api/notifications/count` "
+"and shows the unread number. The list is shown on `/profile` under the "
+"\"Notifications\" section."
+msgstr ""
+"ナビゲーションバー右上のバッジは `/api/notifications/count` をポーリングし、"
+"未読数を表示します。一覧は `/profile` の「Notifications」セクションに表示"
+"されます。"
+
+#: ../../users.md:251
+msgid "SSO (optional)"
+msgstr "SSO (任意)"
+
+#: ../../users.md:253
+msgid ""
+"If `WORKOS_API_KEY` and `WORKOS_CLIENT_ID` are set in `.env`, the login page "
+"swaps to a \"Sign in with WorkOS\" button. The OAuth callback is handled by "
+"`users.handle_workos_callback`; on success a local row is created (or "
+"matched by email) and a normal session cookie is issued."
+msgstr ""
+"`.env` で `WORKOS_API_KEY` と `WORKOS_CLIENT_ID` が設定されている場合、"
+"ログインページは「Sign in with WorkOS」ボタンに切り替わります。OAuth コール"
+"バックは `users.handle_workos_callback` が処理し、成功時にはローカル行が"
+"作成 (またはメールアドレスで照合) され、通常のセッションクッキーが発行され"
+"ます。"
+
+#: ../../users.md:258
+msgid ""
+"`get_auth_provider()` returns `'workos'` or `'local'` so the login page can "
+"adjust the UI."
+msgstr ""
+"`get_auth_provider()` は `'workos'` または `'local'` を返すので、ログイン"
+"ページは UI を調整できます。"
+
+#: ../../users.md:261
+msgid "API Endpoints"
+msgstr "API エンドポイント"
+
+#: ../../users.md:263
+msgid ""
+"See the [API reference](api.md) for the full list. Key user-related "
+"endpoints:"
+msgstr ""
+"完全な一覧は [API リファレンス](api.md) を参照してください。ユーザー関連の"
+"主要なエンドポイントは以下のとおりです:"
+
+#: ../../users.md:142
+msgid "Endpoint"
+msgstr "エンドポイント"
+
+#: ../../users.md:142
+msgid "Method"
+msgstr "メソッド"
+
+#: ../../users.md:142
+msgid "Auth"
+msgstr "認証"
+
+#: ../../users.md:142
+msgid "Purpose"
+msgstr "用途"
+
+#: ../../users.md:142
+msgid "`/api/auth/login`"
+msgstr "`/api/auth/login`"
+
+#: ../../users.md:142
+msgid "POST"
+msgstr "POST"
+
+#: ../../users.md:142
+msgid "none"
+msgstr "なし"
+
+#: ../../users.md:142
+msgid "Sign in (sets cookie)"
+msgstr "サインイン (クッキーを設定)"
+
+#: ../../users.md:142
+msgid "`/api/auth/logout`"
+msgstr "`/api/auth/logout`"
+
+#: ../../users.md:142
+msgid "session"
+msgstr "session"
+
+#: ../../users.md:142
+msgid "Sign out"
+msgstr "サインアウト"
+
+#: ../../users.md:142
+msgid "`/api/auth/me`"
+msgstr "`/api/auth/me`"
+
+#: ../../users.md:142
+msgid "GET"
+msgstr "GET"
+
+#: ../../users.md:142
+msgid "Current user"
+msgstr "現在のユーザー"
+
+#: ../../users.md:142
+msgid "`/api/auth/send-code`"
+msgstr "`/api/auth/send-code`"
+
+#: ../../users.md:142
+msgid "Step 1 of registration"
+msgstr "登録のステップ 1"
+
+#: ../../users.md:142
+msgid "`/api/auth/register`"
+msgstr "`/api/auth/register`"
+
+#: ../../users.md:142
+msgid "Step 2 of registration"
+msgstr "登録のステップ 2"
+
+#: ../../users.md:142
+msgid "`/api/auth/provider`"
+msgstr "`/api/auth/provider`"
+
+#: ../../users.md:142
+msgid "Auth backend in use"
+msgstr "現在使用中の認証バックエンド"
+
+#: ../../users.md:142
+msgid "`/api/users`"
+msgstr "`/api/users`"
+
+#: ../../users.md:142
+msgid "admin"
+msgstr "管理者"
+
+#: ../../users.md:142
+msgid "List users"
+msgstr "ユーザーを一覧表示"
+
+#: ../../users.md:142
+msgid "`/api/users/add|update|password|delete`"
+msgstr "`/api/users/add|update|password|delete`"
+
+#: ../../users.md:142
+msgid "CRUD"
+msgstr "CRUD"
+
+#: ../../users.md:142
+msgid "`/api/profile`"
+msgstr "`/api/profile`"
+
+#: ../../users.md:142
+msgid "GET / POST"
+msgstr "GET / POST"
+
+#: ../../users.md:142
+msgid "Read / save profile"
+msgstr "プロフィールの読み取り / 保存"
+
+#: ../../users.md:142
+msgid "`/api/comparisons*`"
+msgstr "`/api/comparisons*`"
+
+#: ../../users.md:142
+msgid "various"
+msgstr "複数"
+
+#: ../../users.md:142
+msgid "Saved comparisons"
+msgstr "保存済み比較"
+
+#: ../../users.md:142
+msgid "`/api/notifications*`"
+msgstr "`/api/notifications*`"
+
+#: ../../users.md:142
+msgid "Inbox"
+msgstr "受信箱"
+
+#: ../../users.md:142
+msgid "`/api/invites*`"
+msgstr "`/api/invites*`"
+
+#: ../../users.md:142
+msgid "admin (mostly)"
+msgstr "ほぼ管理者"
+
+#: ../../users.md:142
+msgid "Invite code lifecycle"
+msgstr "招待コードのライフサイクル"
+
+#: ../../users.md:142
+msgid "`/api/features|/api/features/user|/api/features/set`"
+msgstr "`/api/features|/api/features/user|/api/features/set`"
+
+#: ../../users.md:142
+msgid "session / admin"
+msgstr "session / 管理者"
+
+#: ../../users.md:142
+msgid "Feature flags"
+msgstr "機能フラグ"
+
+#: ../../users.md:281
+msgid "Implementation Details"
+msgstr "実装の詳細"
+
+#: ../../users.md:283
+msgid "SQLite configuration"
+msgstr "SQLite の設定"
+
+#: ../../users.md:290
+msgid ""
+"WAL allows concurrent reads while a write is in flight (the server is multi-"
+"threaded). `foreign_keys=ON` ensures `ON DELETE CASCADE` actually fires."
+msgstr ""
+"WAL により、書き込み実行中でも並行して読み取りが可能になります (サーバーは"
+"マルチスレッドです)。`foreign_keys=ON` により、`ON DELETE CASCADE` が実際に"
+"動作することが保証されます。"
+
+#: ../../users.md:294
+msgid "Snapshot storage"
+msgstr "スナップショットの保存"
+
+#: ../../users.md:296
+msgid ""
+"Each `comparison_snapshots.data` row is the full directory state as JSON. "
+"Append-only; never updated. This makes diffing across snapshots trivial at "
+"the cost of disk space (~MB per snapshot once the directory grows)."
+msgstr ""
+"`comparison_snapshots.data` の各行は、ディレクトリの完全な状態を JSON 形式で"
+"保持します。追記専用で、更新されることはありません。これにより、スナップ"
+"ショット間の差分計算が容易になりますが、ディスクスペースのコストがかかります "
+"(ディレクトリが大きくなるとスナップショットあたり数 MB)。"
+
+#: ../../users.md:300
+msgid "Session cleanup"
+msgstr "セッションのクリーンアップ"
+
+#: ../../users.md:302
+msgid ""
+"`get_session(token)` runs `_cleanup_expired(conn)` as a side effect on every "
+"call, deleting any session whose `expires_at` has passed."
+msgstr ""
+"`get_session(token)` は、呼び出されるたびに副作用として `_cleanup_expired"
+"(conn)` を実行し、`expires_at` が過ぎたセッションを削除します。"

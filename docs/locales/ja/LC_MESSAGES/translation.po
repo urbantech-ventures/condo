@@ -1,0 +1,343 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 12:15+0900\n"
+"PO-Revision-Date: 2026-03-30 15:49+0900\n"
+"Last-Translator: \n"
+"Language-Team: ja\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../translation.md:2
+msgid "Multilingual Search & Translation"
+msgstr "多言語検索と翻訳"
+
+#: ../../translation.md:4
+msgid ""
+".condo supports English, Japanese, and Chinese for the user interface, and "
+"English/Japanese for search query expansion.  For the full i18n system "
+"documentation (locale files, language toggle, UI strings), see "
+"[Internationalization](i18n.md)."
+msgstr ""
+".condo はユーザーインターフェイスで英語、日本語、中国語に対応し、検索クエリの"
+"展開では英語と日本語をサポートします。i18n システム全体のドキュメント (ロケー"
+"ルファイル、言語切り替え、UI 文字列) については、[国際化](i18n.md) を参照して"
+"ください。"
+
+#: ../../translation.md:9
+msgid "Dictionary"
+msgstr "辞書"
+
+#: ../../translation.md:11
+msgid ""
+"The EN↔JA dictionary is built from [JMdict](https://www.edrdg.org/wiki/"
+"index.php/JMdict-EDICT_Dictionary_Project), the standard free Japanese-"
+"English dictionary maintained by the Electronic Dictionary Research and "
+"Development Group (EDRDG). The EN↔ZH dictionary is built from CC-CEDICT."
+msgstr ""
+"EN↔JA 辞書は、Electronic Dictionary Research and Development Group "
+"(EDRDG) が維持している無料の標準的な日英辞書である [JMdict](https://"
+"www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project) からビルドされ"
+"ます。EN↔ZH 辞書は CC-CEDICT からビルドされます。"
+
+#: ../../translation.md:17
+msgid ""
+"The build script (`build_dict.py`) downloads both sources and stores word "
+"pairs in a SQLite database (`dictionary.db`). Run once on initial setup (~5 "
+"minutes); the resulting database is ~50 MB."
+msgstr ""
+"ビルドスクリプト (`build_dict.py`) は両方のソースをダウンロードし、SQLite "
+"データベース (`dictionary.db`) に単語ペアを格納します。初回セットアップ時に "
+"1 回実行してください (約 5 分)。生成されるデータベースは約 50 MB です。"
+
+#: ../../translation.md:25
+msgid ""
+"If the file is missing the server still runs --- query expansion just "
+"returns no translations."
+msgstr ""
+"ファイルが存在しなくてもサーバーは動作します。クエリ展開で翻訳が返されなく"
+"なるだけです。"
+
+#: ../../translation.md:28
+msgid "Dictionary stats"
+msgstr "辞書の統計"
+
+#: ../../translation.md:30
+msgid "~1,050,000 word pairs total"
+msgstr "合計約 1,050,000 件の単語ペア"
+
+#: ../../translation.md:31
+msgid ""
+"~200,000 high-frequency entries (tagged `news1`, `ichi1`, `spec1`, `gai1`)"
+msgstr ""
+"約 200,000 件の高頻度エントリ (`news1`、`ichi1`、`spec1`、`gai1` タグ付き)"
+
+#: ../../translation.md:32
+msgid "SQLite indexes on both `en` and `ja` columns for fast lookup"
+msgstr "高速検索のための `en` と `ja` 両方の列に対する SQLite インデックス"
+
+#: ../../translation.md:34
+msgid "Frequency priority"
+msgstr "頻度の優先度"
+
+#: ../../translation.md:36
+msgid ""
+"JMdict marks common words with priority tags (`news1`, `ichi1`, etc.).  When "
+"looking up translations, results are sorted by frequency so the most common "
+"translation appears first."
+msgstr ""
+"JMdict は一般的な単語に優先度タグ (`news1`、`ichi1` など) を付けています。"
+"翻訳を検索すると結果は頻度順にソートされ、最も一般的な翻訳が先頭に表示され"
+"ます。"
+
+#: ../../translation.md:40
+msgid "Query Expansion"
+msgstr "クエリ展開"
+
+#: ../../translation.md:42
+msgid ""
+"When a user searches, each query term is expanded with up to 3 translations:"
+msgstr ""
+"ユーザーが検索すると、各クエリ語は最大 3 件の翻訳で展開されます:"
+
+#: ../../translation.md:49
+msgid ""
+"A site matches a query term if ANY of its variants match.  The AND logic "
+"applies to the original terms — if the user searches \"メール 管理\", a site "
+"must match at least one variant of \"メール\" AND at least one variant of "
+"\"管理\"."
+msgstr ""
+"いずれかのバリアントが一致すれば、そのサイトはクエリ語に一致します。AND ロジ"
+"ックはもとの語に適用されます。ユーザーが「メール 管理」と検索した場合、サイ"
+"トは「メール」のバリアントのうち少なくとも 1 つと、「管理」のバリアントのうち"
+"少なくとも 1 つに一致する必要があります。"
+
+#: ../../translation.md:53
+msgid ""
+"**Implementation:** `expand_query()` and `translate_term()` in `server.py`. "
+"Called during `compute_directory()` when the `q` parameter is provided."
+msgstr ""
+"**実装:** `server.py` の `expand_query()` と `translate_term()`。`q` パラメ"
+"ータが指定されているときに `compute_directory()` 内で呼び出されます。"
+
+#: ../../translation.md:56
+msgid "Translation API"
+msgstr "翻訳 API"
+
+#: ../../translation.md:58
+msgid "`GET /api/translate?q=term`"
+msgstr "`GET /api/translate?q=term`"
+
+#: ../../translation.md:60
+msgid "Returns translations for a single term."
+msgstr "単一の語の翻訳を返します。"
+
+#: ../../translation.md:66
+msgid "UI Internationalization (i18n)"
+msgstr "UI の国際化 (i18n)"
+
+#: ../../translation.md:68
+msgid ""
+"All user-facing strings are stored in `locales.json` with `en`, `ja`, and "
+"`zh` keys."
+msgstr ""
+"ユーザー向けの文字列はすべて `locales.json` に格納され、`en`、`ja`、`zh` の"
+"キーを持ちます。"
+
+#: ../../translation.md:71
+msgid "`GET /api/locales`"
+msgstr "`GET /api/locales`"
+
+#: ../../translation.md:73
+msgid ""
+"Returns the full locale file.  The frontend reads the browser's language "
+"preference and applies the appropriate translations."
+msgstr ""
+"完全なロケールファイルを返します。フロントエンドはブラウザの言語設定を読み"
+"取り、適切な翻訳を適用します。"
+
+#: ../../translation.md:76
+msgid "Adding translations"
+msgstr "翻訳の追加"
+
+#: ../../translation.md:78
+msgid ""
+"Edit `locales.json` directly.  Keys are consistent across all three locales:"
+msgstr ""
+"`locales.json` を直接編集します。キーは 3 つのロケールすべてで一貫しています:"
+
+#: ../../translation.md:88
+msgid "Sidebar Translation"
+msgstr "サイドバーの翻訳"
+
+#: ../../translation.md:90
+msgid ""
+"The search sidebar translates category names and keywords into Japanese on "
+"the fly.  When the sidebar loads, it:"
+msgstr ""
+"検索サイドバーは、カテゴリ名とキーワードを動的に日本語へ翻訳します。サイド"
+"バーが読み込まれたとき、次の動作を行います:"
+
+#: ../../translation.md:93
+msgid "Fetches all categories and sites from `GET /api/sites`."
+msgstr "`GET /api/sites` からすべてのカテゴリとサイトを取得します。"
+
+#: ../../translation.md:94
+msgid ""
+"For each category slug, calls `GET /api/translate?q=<slug>` and picks the "
+"first non-ASCII result as the Japanese name."
+msgstr ""
+"各カテゴリのスラッグに対して `GET /api/translate?q=<slug>` を呼び出し、最初"
+"の非 ASCII 結果を日本語名として採用します。"
+
+#: ../../translation.md:96
+msgid ""
+"For each keyword, calls `GET /api/translate?q=<keyword>` and picks the first "
+"non-ASCII result."
+msgstr ""
+"各キーワードに対して `GET /api/translate?q=<keyword>` を呼び出し、最初の"
+"非 ASCII 結果を採用します。"
+
+#: ../../translation.md:98
+msgid ""
+"Caches all translations in `catTranslations` and `kwTranslations` objects."
+msgstr ""
+"すべての翻訳を `catTranslations` と `kwTranslations` オブジェクトに"
+"キャッシュします。"
+
+#: ../../translation.md:100
+msgid ""
+"When the language is switched to Japanese, the sidebar re-renders using the "
+"cached translations.  When switched back to English, it uses the original "
+"slugs and keywords."
+msgstr ""
+"言語が日本語に切り替えられると、サイドバーはキャッシュされた翻訳を使って再"
+"描画されます。英語に戻すと、元のスラッグとキーワードが使用されます。"
+
+#: ../../translation.md:105
+msgid ""
+"The sidebar translation calls happen in parallel using `Promise.all()`. On a "
+"typical installation with 6 categories and 30 keywords, this produces ~36 "
+"translation API calls.  Each call is a fast SQLite lookup, so the total "
+"overhead is negligible."
+msgstr ""
+"サイドバーの翻訳呼び出しは `Promise.all()` を使って並列に行われます。カテゴ"
+"リ 6 件、キーワード 30 件ほどの一般的な構成では、約 36 回の翻訳 API 呼び出し"
+"が発生します。各呼び出しは高速な SQLite 検索なので、全体のオーバーヘッドは"
+"無視できる程度です。"
+
+#: ../../translation.md:111
+msgid "Dependencies"
+msgstr "依存関係"
+
+#: ../../translation.md:104
+msgid "Component"
+msgstr "コンポーネント"
+
+#: ../../translation.md:104
+msgid "Source"
+msgstr "ソース"
+
+#: ../../translation.md:104
+msgid "Size"
+msgstr "サイズ"
+
+#: ../../translation.md:104
+msgid "`dictionary.db`"
+msgstr "`dictionary.db`"
+
+#: ../../translation.md:104
+msgid "Built from JMdict_e.gz"
+msgstr "JMdict_e.gz からビルド"
+
+#: ../../translation.md:104
+msgid "~50MB"
+msgstr "約 50 MB"
+
+#: ../../translation.md:104
+msgid "`JMdict_e.gz`"
+msgstr "`JMdict_e.gz`"
+
+#: ../../translation.md:104
+msgid "ftp.edrdg.org"
+msgstr "ftp.edrdg.org"
+
+#: ../../translation.md:104
+msgid "~10MB (download)"
+msgstr "約 10 MB (ダウンロード)"
+
+#: ../../translation.md:104
+msgid "`locales.json`"
+msgstr "`locales.json`"
+
+#: ../../translation.md:104
+msgid "Manual"
+msgstr "手動"
+
+#: ../../translation.md:104
+msgid "<5KB"
+msgstr "5 KB 未満"
+
+#: ../../translation.md:104
+msgid "`build_dict.py`"
+msgstr "`build_dict.py`"
+
+#: ../../translation.md:104
+msgid "Local script"
+msgstr "ローカルスクリプト"
+
+#: ../../translation.md:104
+msgid "~3KB"
+msgstr "約 3 KB"
+
+#: ../../translation.md:120
+msgid ""
+"No external Python packages are required — the dictionary uses only "
+"`sqlite3` (stdlib) and the build script uses `xml.etree.ElementTree` "
+"(stdlib)."
+msgstr ""
+"外部の Python パッケージは不要です。辞書は `sqlite3` (標準ライブラリ) のみ、"
+"ビルドスクリプトは `xml.etree.ElementTree` (標準ライブラリ) のみを使用します。"
+
+#: ../../translation.md:124
+msgid "Limitations"
+msgstr "制限事項"
+
+#: ../../translation.md:126
+msgid ""
+"The JMdict dictionary covers general Japanese vocabulary.  Domain-specific "
+"terms (brand names, technical acronyms, product names) may not have "
+"translations."
+msgstr ""
+"JMdict 辞書は一般的な日本語語彙をカバーします。ドメイン固有の用語 (ブランド"
+"名、技術略語、製品名など) には翻訳が存在しない場合があります。"
+
+#: ../../translation.md:129
+msgid ""
+"Only EN↔JA translation is supported in query expansion.  Chinese (ZH) is "
+"supported in the UI strings but not in the dictionary."
+msgstr ""
+"クエリ展開でサポートされているのは EN↔JA 翻訳のみです。中国語 (ZH) は UI "
+"文字列ではサポートされていますが、辞書には含まれていません。"
+
+#: ../../translation.md:131
+msgid ""
+"The `translate_term()` function returns at most ~10 results per direction "
+"and trims to the top 3 per query term.  Very long or ambiguous terms may get "
+"suboptimal translations."
+msgstr ""
+"`translate_term()` 関数は方向ごとに最大約 10 件の結果を返し、クエリ語ごとに"
+"上位 3 件にトリミングします。非常に長い語や曖昧な語では、最適でない翻訳が"
+"返ることがあります。"
+
+#: ../../translation.md:134
+msgid ""
+"Single-character results are discarded to avoid noisy matches (e.g., a "
+"single kanji that could mean many things)."
+msgstr ""
+"単一文字の結果は、ノイズの多い一致を避けるために破棄されます (例: 多義的な"
+"1 文字の漢字)。"

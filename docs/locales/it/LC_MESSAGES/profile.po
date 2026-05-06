@@ -1,0 +1,265 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C)
+# This file is distributed under the same license as the .condo package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 12:15+0900\n"
+"PO-Revision-Date: 2026-05-06 12:15+0900\n"
+"Last-Translator: \n"
+"Language-Team: it\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../profile.md:2
+msgid "Profile"
+msgstr "Profilo"
+
+#: ../../profile.md:4
+msgid "`/profile` is the user-facing dashboard. It shows the signed-in user's email, their selected interest categories, the digest frequency, top recommendations per interest, financial insights for matched companies, saved comparisons, notifications, and a floating bubble visualization of all interests."
+msgstr "`/profile` è la dashboard rivolta all'utente. Mostra l'email dell'utente autenticato, le sue categorie di interesse selezionate, la frequenza del riepilogo, le raccomandazioni principali per ciascun interesse, gli insight finanziari per le aziende corrispondenti, i confronti salvati, le notifiche e una visualizzazione a bolle flottanti di tutti gli interessi."
+
+#: ../../profile.md:9
+msgid "Layout"
+msgstr "Layout"
+
+#: ../../profile.md:11
+msgid "The page is split into two columns:"
+msgstr "La pagina è divisa in due colonne:"
+
+#: ../../profile.md:13
+msgid "**Left** --- vertical stack of sections (interests, digest frequency, recommendations, financial insights, saved comparisons, notifications, log-out)."
+msgstr "**Sinistra** --- sequenza verticale di sezioni (interessi, frequenza del riepilogo, raccomandazioni, insight finanziari, confronti salvati, notifiche, disconnessione)."
+
+#: ../../profile.md:16
+msgid "**Right** --- the floating bubble map."
+msgstr "**Destra** --- la mappa a bolle flottanti."
+
+#: ../../profile.md:18
+msgid "Interests"
+msgstr "Interessi"
+
+#: ../../profile.md:20
+msgid "Searchable list of all categories defined in `sites.json`. Type into the search box to filter; click a category to add it; click the X chip to remove it. Selected interests are shown as colored pills."
+msgstr "Elenco ricercabile di tutte le categorie definite in `sites.json`. Digitare nella casella di ricerca per filtrare; cliccare su una categoria per aggiungerla; cliccare sul badge X per rimuoverla. Gli interessi selezionati vengono mostrati come pillole colorate."
+
+#: ../../profile.md:24
+msgid "The list is saved server-side (`POST /api/profile`) keyed to the user. Saving also fires a toast and refreshes the recommendation list."
+msgstr "L'elenco viene salvato lato server (`POST /api/profile`) associato all'utente. Il salvataggio attiva anche un toast e aggiorna l'elenco delle raccomandazioni."
+
+#: ../../profile.md:27
+msgid "If this is the user's **first** time setting interests (i.e. their profile has empty interests), a welcome email is sent in a background thread:"
+msgstr "Se è la **prima** volta che l'utente imposta gli interessi (cioè il suo profilo ha interessi vuoti), un'email di benvenuto viene inviata in un thread in background:"
+
+#: ../../profile.md:36
+msgid "Email digest frequency"
+msgstr "Frequenza del riepilogo email"
+
+#: ../../profile.md:38
+msgid "A row of three pills: **Daily / Weekly / Monthly**. Click to switch."
+msgstr "Una riga di tre pillole: **Giornaliero / Settimanale / Mensile**. Cliccare per cambiare."
+
+#: ../../profile.md:40
+msgid "**Auto-saves** on click --- no separate save button."
+msgstr "**Salvataggio automatico** al clic --- nessun pulsante di salvataggio separato."
+
+#: ../../profile.md:41
+msgid "The same `POST /api/profile` payload carries `email_freq`."
+msgstr "Lo stesso payload `POST /api/profile` trasporta `email_freq`."
+
+#: ../../profile.md:43
+msgid "The mailer worker (`mailer.py`) checks the user's `last_email` timestamp every hour and sends a digest if the frequency interval has passed."
+msgstr "Il worker del mailer (`mailer.py`) controlla il timestamp `last_email` dell'utente ogni ora e invia un riepilogo se l'intervallo di frequenza è trascorso."
+
+#: ../../profile.md:46
+msgid "Recommendations per interest"
+msgstr "Raccomandazioni per interesse"
+
+#: ../../profile.md:48
+msgid "For each interest category, the server (`/api/profile` on `GET`) builds a top-5 list of matching directory sites:"
+msgstr "Per ogni categoria di interesse, il server (`/api/profile` su `GET`) costruisce un elenco dei primi 5 siti corrispondenti della directory:"
+
+#: ../../profile.md:66
+msgid "Dormant sites (`_dormant: true`) are skipped --- they have not been validated yet by the discovery pipeline."
+msgstr "I siti dormienti (`_dormant: true`) vengono saltati --- non sono ancora stati validati dalla pipeline di scoperta."
+
+#: ../../profile.md:69
+msgid "Each interest renders as its own card with up to 5 site rows."
+msgstr "Ogni interesse viene visualizzato come una propria scheda con fino a 5 righe di siti."
+
+#: ../../profile.md:71
+msgid "Financial insights"
+msgstr "Insight finanziari"
+
+#: ../../profile.md:73
+msgid "If any of the user's interest sites map to a public company, financial cards appear under \"Financial Insights\". The mapping is computed by `GET /api/finance/match-sites` (auth-required):"
+msgstr "Se uno dei siti di interesse dell'utente è associato a un'azienda pubblica, le schede finanziarie appaiono sotto \"Financial Insights\". L'associazione viene calcolata da `GET /api/finance/match-sites` (richiede autenticazione):"
+
+#: ../../profile.md:77
+msgid "Pull every interest-matched, non-dormant site from `sites.json`."
+msgstr "Estrarre ogni sito non dormiente associato agli interessi da `sites.json`."
+
+#: ../../profile.md:78
+msgid "For each hostname, strip `www.` and the TLD to guess the company name."
+msgstr "Per ogni hostname, rimuovere `www.` e il TLD per indovinare il nome dell'azienda."
+
+#: ../../profile.md:79
+msgid "Search Yahoo Finance for that name via `finance.search_ticker(name)`."
+msgstr "Cercare quel nome su Yahoo Finance tramite `finance.search_ticker(name)`."
+
+#: ../../profile.md:80
+msgid "If the top result is an `EQUITY`, fetch its quote and tag the result with `matched_host`."
+msgstr "Se il risultato principale è un `EQUITY`, recuperare la sua quotazione e contrassegnare il risultato con `matched_host`."
+
+#: ../../profile.md:83
+msgid "Up to 20 hosts are checked per call. Each card shows symbol, name, price, change, volume, 52w high/low, exchange, and a link to `/terminal` for the full view."
+msgstr "Vengono controllati fino a 20 host per chiamata. Ogni scheda mostra simbolo, nome, prezzo, variazione, volume, massimi/minimi a 52 settimane, exchange e un link a `/terminal` per la visualizzazione completa."
+
+#: ../../profile.md:87
+msgid "Saved comparisons"
+msgstr "Confronti salvati"
+
+#: ../../profile.md:89
+msgid "Lists comparisons the user has saved from the search/compare pages. Each row shows the comparison name, pinned hostnames, and a \"View history\" link (`GET /api/comparisons/history?id=...`). See [User Management → Saved Comparisons](users.md)."
+msgstr "Elenca i confronti che l'utente ha salvato dalle pagine di ricerca/confronto. Ogni riga mostra il nome del confronto, gli hostname fissati e un link \"View history\" (`GET /api/comparisons/history?id=...`). Vedere [Gestione utenti → Confronti salvati](users.md)."
+
+#: ../../profile.md:94
+msgid "Notifications"
+msgstr "Notifiche"
+
+#: ../../profile.md:96
+msgid "Inbox for snapshot-driven alerts (\"a new site `host.example.com` matched your saved comparison X\"). The badge in the navbar shows the unread count (`/api/notifications/count`); the list is `/api/notifications`. Mark-all-read calls `POST /api/notifications/read` with `{\"all\": true}`."
+msgstr "Casella per gli avvisi basati su snapshot (\"un nuovo sito `host.example.com` corrisponde al tuo confronto salvato X\"). Il badge nella barra di navigazione mostra il conteggio dei non letti (`/api/notifications/count`); l'elenco è `/api/notifications`. \"Segna tutto come letto\" chiama `POST /api/notifications/read` con `{\"all\": true}`."
+
+#: ../../profile.md:101
+msgid "Floating bubble visualization"
+msgstr "Visualizzazione a bolle flottanti"
+
+#: ../../profile.md:103
+msgid "The right column renders every selected interest as a colored circle in a physics simulation. Each bubble:"
+msgstr "La colonna di destra visualizza ogni interesse selezionato come un cerchio colorato in una simulazione fisica. Ogni bolla:"
+
+#: ../../profile.md:106
+msgid "Is sized by the number of recommendations in that interest."
+msgstr "Ha dimensione proporzionale al numero di raccomandazioni in quell'interesse."
+
+#: ../../profile.md:107
+msgid "Is colored from a fixed palette (red, blue, green, amber, violet, pink, teal, orange)."
+msgstr "È colorata da una palette fissa (rosso, blu, verde, ambra, viola, rosa, turchese, arancione)."
+
+#: ../../profile.md:109
+msgid "Floats with a soft repulsion so they do not overlap."
+msgstr "Fluttua con una soft repulsione in modo che non si sovrappongano."
+
+#: ../../profile.md:110
+msgid "**Click** scrolls the page to that interest's recommendation card."
+msgstr "**Clic** fa scorrere la pagina fino alla scheda di raccomandazione di quell'interesse."
+
+#: ../../profile.md:111
+msgid "Empty interests render a \"Add interests to see them here\" placeholder."
+msgstr "Gli interessi vuoti mostrano un segnaposto \"Add interests to see them here\"."
+
+#: ../../profile.md:113
+msgid "The simulation is plain canvas + 2D vector math --- no external library."
+msgstr "La simulazione è puro canvas + matematica vettoriale 2D --- nessuna libreria esterna."
+
+#: ../../profile.md:115
+msgid "API"
+msgstr "API"
+
+#: ../../profile.md:0
+msgid "Endpoint"
+msgstr "Endpoint"
+
+#: ../../profile.md:0
+msgid "Method"
+msgstr "Metodo"
+
+#: ../../profile.md:0
+msgid "Body"
+msgstr "Body"
+
+#: ../../profile.md:0
+msgid "Returns"
+msgstr "Restituisce"
+
+#: ../../profile.md:0
+msgid "`/api/profile`"
+msgstr "`/api/profile`"
+
+#: ../../profile.md:0
+msgid "GET"
+msgstr "GET"
+
+#: ../../profile.md:0
+msgid "---"
+msgstr "---"
+
+#: ../../profile.md:0
+msgid "`{email, interests, email_freq, last_email, recommendations: {cat: [...]}}`"
+msgstr "`{email, interests, email_freq, last_email, recommendations: {cat: [...]}}`"
+
+#: ../../profile.md:0
+msgid "POST"
+msgstr "POST"
+
+#: ../../profile.md:0
+msgid "`{email, interests, email_freq}`"
+msgstr "`{email, interests, email_freq}`"
+
+#: ../../profile.md:0
+msgid "`{ok: true}`"
+msgstr "`{ok: true}`"
+
+#: ../../profile.md:0
+msgid "`/api/finance/match-sites`"
+msgstr "`/api/finance/match-sites`"
+
+#: ../../profile.md:0
+msgid "optional `?hosts=h1,h2`"
+msgstr "facoltativo `?hosts=h1,h2`"
+
+#: ../../profile.md:0
+msgid "`[{symbol, name, price, ..., matched_host}]`"
+msgstr "`[{symbol, name, price, ..., matched_host}]`"
+
+#: ../../profile.md:0
+msgid "`/api/notifications`"
+msgstr "`/api/notifications`"
+
+#: ../../profile.md:0
+msgid "recent notification rows"
+msgstr "righe di notifica recenti"
+
+#: ../../profile.md:0
+msgid "`/api/notifications/count`"
+msgstr "`/api/notifications/count`"
+
+#: ../../profile.md:0
+msgid "`{unread: N}`"
+msgstr "`{unread: N}`"
+
+#: ../../profile.md:0
+msgid "`/api/notifications/read`"
+msgstr "`/api/notifications/read`"
+
+#: ../../profile.md:0
+msgid "`{id: N}` or `{all: true}`"
+msgstr "`{id: N}` o `{all: true}`"
+
+#: ../../profile.md:0
+msgid "`/api/comparisons`"
+msgstr "`/api/comparisons`"
+
+#: ../../profile.md:0
+msgid "saved comparisons for current user"
+msgstr "confronti salvati per l'utente corrente"
+
+#: ../../profile.md:127
+msgid "See [API reference](api.md) for full schemas."
+msgstr "Vedere [Riferimento API](api.md) per gli schemi completi."

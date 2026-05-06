@@ -1,0 +1,455 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C)
+# This file is distributed under the same license as the .condo package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 12:15+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <noreply@example.invalid>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../clients.md:2
+msgid "Native Clients"
+msgstr "原生客户端"
+
+#: ../../clients.md:4
+msgid "Three first-party clients ship in-tree:"
+msgstr "源码树中包含三个官方客户端："
+
+#: ../../clients.md:0
+msgid "Client"
+msgstr "客户端"
+
+#: ../../clients.md:0
+msgid "Path"
+msgstr "路径"
+
+#: ../../clients.md:0
+msgid "Tech"
+msgstr "技术栈"
+
+#: ../../clients.md:0
+msgid "Auto-discovery?"
+msgstr "自动发现？"
+
+#: ../../clients.md:0
+#: ../../clients.md:39
+msgid "Android"
+msgstr "Android"
+
+#: ../../clients.md:0
+msgid "`android/`"
+msgstr "`android/`"
+
+#: ../../clients.md:0
+msgid "Kotlin + Jetpack Compose"
+msgstr "Kotlin + Jetpack Compose"
+
+#: ../../clients.md:0
+msgid "Yes (UDP broadcast on first launch)"
+msgstr "是（首次启动时通过 UDP 广播）"
+
+#: ../../clients.md:0
+#: ../../clients.md:74
+msgid "Apple (iOS / macOS / tvOS)"
+msgstr "Apple（iOS / macOS / tvOS）"
+
+#: ../../clients.md:0
+msgid "`apple/`"
+msgstr "`apple/`"
+
+#: ../../clients.md:0
+msgid "Swift Package, SwiftUI"
+msgstr "Swift Package、SwiftUI"
+
+#: ../../clients.md:0
+msgid "No (manual server URL)"
+msgstr "否（手动输入服务器 URL）"
+
+#: ../../clients.md:0
+msgid "Desktop (Windows / Linux / macOS)"
+msgstr "桌面端（Windows / Linux / macOS）"
+
+#: ../../clients.md:0
+msgid "`desktop/`"
+msgstr "`desktop/`"
+
+#: ../../clients.md:0
+msgid "Electron"
+msgstr "Electron"
+
+#: ../../clients.md:12
+msgid "All three connect to the .condo server's HTTP API at port **8787** over the LAN."
+msgstr "三个客户端均通过局域网连接到 .condo 服务器的 HTTP API（端口 **8787**）。"
+
+#: ../../clients.md:15
+msgid "UDP auto-discovery"
+msgstr "UDP 自动发现"
+
+#: ../../clients.md:17
+msgid "On startup, the .condo server binds a UDP responder on port **8788**:"
+msgstr "启动时，.condo 服务器会在端口 **8788** 上绑定一个 UDP 响应器："
+
+#: ../../clients.md:23
+msgid "A client broadcasts the literal string `CONDO_DISCOVER` to `255.255.255.255:8788`. Any .condo server on the same broadcast domain replies with:"
+msgstr ""
+"客户端将字面字符串 `CONDO_DISCOVER` 广播到 `255.255.255.255:8788`。"
+"同一广播域中的任何 .condo 服务器都会回复："
+
+#: ../../clients.md:31
+msgid "The client parses the URL out of the response and pre-fills its setup form. If no server replies within ~3 seconds, the client falls back to manual entry."
+msgstr ""
+"客户端从响应中解析出 URL，并预填充到设置表单中。如果在约 3 秒内没有服务器"
+"回复，客户端将回退到手动输入。"
+
+#: ../../clients.md:34
+msgid "Currently only the **Android** client implements the broadcast; iOS and the Electron desktop client always start with a manual URL field. The placeholder in those clients is `http://192.168.x.x:8787` --- replace with whatever your LAN actually shows."
+msgstr ""
+"目前仅 **Android** 客户端实现了广播；iOS 和 Electron 桌面客户端始终以手动 "
+"URL 字段启动。这些客户端中的占位符为 `http://192.168.x.x:8787` —— 请替换"
+"为您局域网中实际显示的地址。"
+
+#: ../../clients.md:41
+msgid "Path: `android/`"
+msgstr "路径：`android/`"
+
+#: ../../clients.md:43
+msgid "Stack: Kotlin, Jetpack Compose, Material 3, Gson, OkHttp."
+msgstr "技术栈：Kotlin、Jetpack Compose、Material 3、Gson、OkHttp。"
+
+#: ../../clients.md:57
+#: ../../clients.md:107
+#: ../../clients.md:140
+msgid "Build:"
+msgstr "构建："
+
+#: ../../clients.md:65
+msgid "Output APK: `android/app/build/outputs/apk/{debug,release}/app-*.apk`."
+msgstr "输出 APK：`android/app/build/outputs/apk/{debug,release}/app-*.apk`。"
+
+#: ../../clients.md:67
+msgid "The `SetupScreen` runs the UDP broadcast from a coroutine on `Dispatchers.IO`, 3-second timeout, and pre-fills the URL field on success. Subsequent launches read the URL from the persisted `AppViewModel`."
+msgstr ""
+"`SetupScreen` 在 `Dispatchers.IO` 上的协程中执行 UDP 广播，超时时间为 3 秒，"
+"成功时会预填充 URL 字段。后续启动会从已持久化的 `AppViewModel` 中读取 URL。"
+
+#: ../../clients.md:71
+msgid "Screens implemented: Setup, Directory, Admin (with Discovery, Sites, Users, Settings tabs)."
+msgstr "已实现的屏幕：Setup（设置）、Directory（目录）、Admin（管理，包含 Discovery、Sites、Users、Settings 选项卡）。"
+
+#: ../../clients.md:76
+msgid "Path: `apple/`"
+msgstr "路径：`apple/`"
+
+#: ../../clients.md:78
+msgid "Single Swift Package targets all three platforms:"
+msgstr "单一 Swift Package 同时支持三个平台："
+
+#: ../../clients.md:91
+msgid "Source layout:"
+msgstr "源码布局："
+
+#: ../../clients.md:116
+msgid "`SetupView` renders the same brand wordmark + a `TextField` for the server URL. Tap \"Test Connection\" to verify; tap \"Connect\" to persist via `AppViewModel.setServerURL`."
+msgstr ""
+"`SetupView` 渲染相同的品牌字标，加上一个用于输入服务器 URL 的 `TextField`。"
+"点击 \"Test Connection\" 进行验证；点击 \"Connect\" 通过 `AppViewModel."
+"setServerURL` 持久化保存。"
+
+#: ../../clients.md:120
+msgid "Desktop (Electron)"
+msgstr "桌面端（Electron）"
+
+#: ../../clients.md:122
+msgid "Path: `desktop/`"
+msgstr "路径：`desktop/`"
+
+#: ../../clients.md:124
+msgid "Wraps the web UI in a system-tray Electron shell with multi-window support and native keyboard shortcuts."
+msgstr "将网页 UI 封装在带系统托盘的 Electron 外壳中，支持多窗口和原生键盘快捷键。"
+
+#: ../../clients.md:153
+msgid "Output goes to `desktop/dist/`."
+msgstr "输出位于 `desktop/dist/`。"
+
+#: ../../clients.md:155
+msgid "Pages exposed in the navbar (`Ctrl+1` ... `Ctrl+9`):"
+msgstr "在导航栏中暴露的页面（`Ctrl+1` ... `Ctrl+9`）："
+
+#: ../../clients.md:0
+msgid "#"
+msgstr "#"
+
+#: ../../clients.md:0
+msgid "Label"
+msgstr "标签"
+
+#: ../../clients.md:0
+msgid "Route"
+msgstr "路由"
+
+#: ../../clients.md:0
+msgid "1"
+msgstr "1"
+
+#: ../../clients.md:0
+msgid "Search"
+msgstr "搜索"
+
+#: ../../clients.md:0
+msgid "`/results`"
+msgstr "`/results`"
+
+#: ../../clients.md:0
+msgid "2"
+msgstr "2"
+
+#: ../../clients.md:0
+msgid "Terminal"
+msgstr "Terminal"
+
+#: ../../clients.md:0
+msgid "`/terminal`"
+msgstr "`/terminal`"
+
+#: ../../clients.md:0
+msgid "3"
+msgstr "3"
+
+#: ../../clients.md:0
+msgid "News"
+msgstr "新闻"
+
+#: ../../clients.md:0
+msgid "`/news`"
+msgstr "`/news`"
+
+#: ../../clients.md:0
+msgid "4"
+msgstr "4"
+
+#: ../../clients.md:0
+msgid "Compare"
+msgstr "比较"
+
+#: ../../clients.md:0
+msgid "`/compare`"
+msgstr "`/compare`"
+
+#: ../../clients.md:0
+msgid "5"
+msgstr "5"
+
+#: ../../clients.md:0
+msgid "HeatMap"
+msgstr "热力图"
+
+#: ../../clients.md:0
+msgid "`/heatmap`"
+msgstr "`/heatmap`"
+
+#: ../../clients.md:0
+msgid "6"
+msgstr "6"
+
+#: ../../clients.md:0
+msgid "Orbit"
+msgstr "Orbit"
+
+#: ../../clients.md:0
+msgid "`/orbit`"
+msgstr "`/orbit`"
+
+#: ../../clients.md:0
+msgid "7"
+msgstr "7"
+
+#: ../../clients.md:0
+msgid "Dossier"
+msgstr ".dossier"
+
+#: ../../clients.md:0
+msgid "`/dossier`"
+msgstr "`/dossier`"
+
+#: ../../clients.md:0
+msgid "8"
+msgstr "8"
+
+#: ../../clients.md:0
+msgid "Mesh"
+msgstr "Mesh"
+
+#: ../../clients.md:0
+msgid "`/mesh`"
+msgstr "`/mesh`"
+
+#: ../../clients.md:0
+msgid "9"
+msgstr "9"
+
+#: ../../clients.md:0
+msgid "Dispatch"
+msgstr "Dispatch"
+
+#: ../../clients.md:0
+msgid "`/dispatch`"
+msgstr "`/dispatch`"
+
+#: ../../clients.md:0
+msgid "Shortcut"
+msgstr "快捷键"
+
+#: ../../clients.md:0
+msgid "Action"
+msgstr "操作"
+
+#: ../../clients.md:0
+msgid "`Ctrl+L`"
+msgstr "`Ctrl+L`"
+
+#: ../../clients.md:0
+msgid "Focus address bar"
+msgstr "聚焦地址栏"
+
+#: ../../clients.md:0
+msgid "`Ctrl+R`"
+msgstr "`Ctrl+R`"
+
+#: ../../clients.md:0
+msgid "Reload current page"
+msgstr "重新加载当前页面"
+
+#: ../../clients.md:0
+msgid "`Ctrl+N`"
+msgstr "`Ctrl+N`"
+
+#: ../../clients.md:0
+msgid "New window"
+msgstr "新建窗口"
+
+#: ../../clients.md:0
+msgid "`Ctrl+Q`"
+msgstr "`Ctrl+Q`"
+
+#: ../../clients.md:0
+msgid "Quit"
+msgstr "退出"
+
+#: ../../clients.md:0
+msgid "`F11`"
+msgstr "`F11`"
+
+#: ../../clients.md:0
+msgid "Toggle fullscreen"
+msgstr "切换全屏"
+
+#: ../../clients.md:0
+msgid "`Alt+←/→`"
+msgstr "`Alt+←/→`"
+
+#: ../../clients.md:0
+msgid "Navigate back / forward"
+msgstr "后退 / 前进导航"
+
+#: ../../clients.md:178
+msgid "The setup screen is `renderer/index.html`. Once a server URL is verified, it is persisted in Electron's `electron-store` and the main window loads `renderer/app.html`, which webviews the .condo server."
+msgstr ""
+"设置界面是 `renderer/index.html`。一旦服务器 URL 通过验证，会被持久化到 "
+"Electron 的 `electron-store` 中，主窗口会加载 `renderer/app.html`，其中通过 "
+"webview 显示 .condo 服务器。"
+
+#: ../../clients.md:182
+msgid "CORS for native clients"
+msgstr "原生客户端的 CORS"
+
+#: ../../clients.md:184
+msgid "The server's CORS allowlist already accepts:"
+msgstr "服务器的 CORS 允许列表已接受："
+
+#: ../../clients.md:186
+msgid "Any `localhost:*` origin"
+msgstr "任何 `localhost:*` 来源"
+
+#: ../../clients.md:187
+msgid "Any RFC1918 LAN IP (`10.x`, `172.16-31.x`, `192.168.x`)"
+msgstr "任何 RFC1918 局域网 IP（`10.x`、`172.16-31.x`、`192.168.x`）"
+
+#: ../../clients.md:188
+msgid "Any origin in the `CONDO_ALLOWED_ORIGINS` environment variable"
+msgstr "`CONDO_ALLOWED_ORIGINS` 环境变量中的任何来源"
+
+#: ../../clients.md:190
+msgid "The Android and iOS clients call the server directly with `Origin` set to `null` or absent, which the server treats as same-origin --- no extra config required. Electron passes its own origin header (`http://localhost:NNN` from the Electron renderer process), which is also allowed by default."
+msgstr ""
+"Android 和 iOS 客户端直接调用服务器，`Origin` 被设置为 `null` 或省略，服务器"
+"将其视为同源 —— 无需额外配置。Electron 会传递自身的 origin 标头（来自 "
+"Electron 渲染进程的 `http://localhost:NNN`），默认也允许。"
+
+#: ../../clients.md:195
+msgid "If you serve the desktop client from a custom origin (e.g. a hosted webview), add it to `CONDO_ALLOWED_ORIGINS`."
+msgstr ""
+"如果您从自定义来源（例如托管的 webview）提供桌面客户端，请将其添加到 "
+"`CONDO_ALLOWED_ORIGINS`。"
+
+#: ../../clients.md:198
+msgid "Troubleshooting"
+msgstr "故障排除"
+
+#: ../../clients.md:200
+msgid "Android cannot find the server"
+msgstr "Android 找不到服务器"
+
+#: ../../clients.md:202
+msgid "Phone and server must share an L2 broadcast domain. Most home Wi-Fi works, but corporate / hotel Wi-Fi often blocks broadcast --- type the URL manually on the setup screen."
+msgstr ""
+"手机和服务器必须位于同一个 L2 广播域。大多数家用 Wi-Fi 都可以使用，但企业 / "
+"酒店 Wi-Fi 通常会屏蔽广播 —— 请在设置界面手动输入 URL。"
+
+#: ../../clients.md:205
+msgid "The server must be running and `start.sh` must have printed `[DISCOVER] UDP responder on :8788`."
+msgstr ""
+"服务器必须正在运行，并且 `start.sh` 必须已打印 `[DISCOVER] UDP responder on :8788`。"
+
+#: ../../clients.md:207
+msgid "Try the manual fallback: `http://<your-server-ip>:8787`."
+msgstr "尝试手动回退方式：`http://<your-server-ip>:8787`。"
+
+#: ../../clients.md:209
+msgid "\"Connection failed\" when testing the URL"
+msgstr "测试 URL 时显示 \"Connection failed\""
+
+#: ../../clients.md:211
+msgid "Verify the URL has the correct scheme and port (`http://<host>:8787`)."
+msgstr "验证 URL 使用了正确的协议和端口（`http://<host>:8787`）。"
+
+#: ../../clients.md:212
+msgid "Confirm the server is reachable from the client's network with `curl`:"
+msgstr "使用 `curl` 确认从客户端所在网络可以访问服务器："
+
+#: ../../clients.md:218
+msgid "If the server runs in a container or behind a firewall, expose port 8787 to the LAN."
+msgstr "如果服务器在容器中或防火墙后运行，请将端口 8787 暴露到局域网。"
+
+#: ../../clients.md:221
+msgid "Desktop installer won't open"
+msgstr "桌面安装程序无法打开"
+
+#: ../../clients.md:223
+msgid "Windows SmartScreen may flag unsigned NSIS installers --- \"More info\" → \"Run anyway\"."
+msgstr "Windows SmartScreen 可能会标记未签名的 NSIS 安装程序 —— 点击 \"More info\" → \"Run anyway\"。"
+
+#: ../../clients.md:225
+msgid "macOS Gatekeeper: right-click → Open → confirm."
+msgstr "macOS Gatekeeper：右键点击 → 打开 → 确认。"
+
+#: ../../clients.md:226
+msgid "Linux: `chmod +x condo-*.AppImage && ./condo-*.AppImage`."
+msgstr "Linux：`chmod +x condo-*.AppImage && ./condo-*.AppImage`。"

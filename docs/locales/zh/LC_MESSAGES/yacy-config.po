@@ -1,0 +1,1802 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 12:15+0900\n"
+"PO-Revision-Date: 2026-03-30 15:49+0900\n"
+"Last-Translator: \n"
+"Language-Team: zh\n"
+"Language: zh\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../yacy-config.md:2
+msgid "YaCy Configuration"
+msgstr "YaCy 配置"
+
+#: ../../yacy-config.md:4
+msgid ""
+"YaCy provides the crawler, full-text Solr index, and the search front-end. "
+"The .condo project drives YaCy in **active P2P mode** with DHT receive "
+"enabled, so peer index pushes flow into the local Solr automatically and "
+"seed crawls can be distributed to other peers. Branding, the navigation bar, "
+"and the search UI have been replaced with .condo-themed templates."
+msgstr ""
+"YaCy 提供爬虫、全文 Solr 索引和搜索前端。.condo 项目以**活跃 P2P 模式**驱"
+"动 YaCy，并启用了 DHT 接收，因此节点的索引推送会自动流入本地 Solr，种子爬取"
+"也可以分发给其他节点。品牌、导航栏和搜索 UI 都已替换为 .condo 主题模板。"
+
+#: ../../yacy-config.md:10
+msgid ""
+"This page documents every configuration change, every modified HTML file, "
+"the CSS theme, the Java startup procedure, and common troubleshooting steps."
+msgstr ""
+"本页记录了每项配置更改、每个修改的 HTML 文件、CSS 主题、Java 启动过程以及常"
+"见的故障排除步骤。"
+
+#: ../../yacy-config.md:13
+msgid "yacy.conf Settings"
+msgstr "yacy.conf 设置"
+
+#: ../../yacy-config.md:15
+msgid ""
+"The YaCy configuration file lives at `/usr/share/yacy/DATA/SETTINGS/"
+"yacy.conf`.  The following settings differ from default and are required for "
+"the .condo discovery pipeline to work."
+msgstr ""
+"YaCy 配置文件位于 `/usr/share/yacy/DATA/SETTINGS/yacy.conf`。以下设置与默认"
+"值不同，且是 .condo 发现流水线正常工作所必需的。"
+
+#: ../../yacy-config.md:19
+msgid "P2P / DHT --- enabled, with peer index receive"
+msgstr "P2P / DHT —— 已启用，并接收节点索引"
+
+#: ../../yacy-config.md:0 ../../yacy-config.md:37
+msgid "Setting"
+msgstr "设置"
+
+#: ../../yacy-config.md:0 ../../yacy-config.md:37
+msgid "Default"
+msgstr "默认值"
+
+#: ../../yacy-config.md:0 ../../yacy-config.md:37
+msgid "Changed To"
+msgstr "更改为"
+
+#: ../../yacy-config.md:0 ../../yacy-config.md:37
+msgid "Purpose"
+msgstr "用途"
+
+#: ../../yacy-config.md:0
+msgid "`network.unit.dht`"
+msgstr "`network.unit.dht`"
+
+#: ../../yacy-config.md:0 ../../yacy-config.md:37
+msgid "`true`"
+msgstr "`true`"
+
+#: ../../yacy-config.md:0
+msgid ""
+"DHT stays on. We want peers to know about us and us to know about peers."
+msgstr "DHT 保持开启。我们希望节点了解我们，我们也了解节点。"
+
+#: ../../yacy-config.md:0
+msgid "`crawlOrder` (form param on every seed crawl)"
+msgstr "`crawlOrder`（每次种子爬取的表单参数）"
+
+#: ../../yacy-config.md:0
+msgid "n/a"
+msgstr "n/a"
+
+#: ../../yacy-config.md:0
+msgid "`on`"
+msgstr "`on`"
+
+#: ../../yacy-config.md:0
+msgid ""
+"Distributes seed crawls to peers; they index in parallel and push results "
+"back to us via DHT. Set per-crawl by `discovery.submit_seed()`."
+msgstr ""
+"将种子爬取分发给节点；它们并行索引并通过 DHT 将结果推送回来。由 "
+"`discovery.submit_seed()` 按爬取设置。"
+
+#: ../../yacy-config.md:0
+msgid "`indexReceiveBlockBlacklist`"
+msgstr "`indexReceiveBlockBlacklist`"
+
+#: ../../yacy-config.md:0 ../../yacy-config.md:37
+msgid "`false`"
+msgstr "`false`"
+
+#: ../../yacy-config.md:0
+msgid ""
+"Allows accepting index pushes from peers (the **DHT receive** half of P2P). "
+"Without this the local Solr would never gain documents from the network."
+msgstr ""
+"允许接受来自节点的索引推送（P2P 的 **DHT 接收**部分）。没有此项，本地 Solr "
+"永远不会从网络获取文档。"
+
+#: ../../yacy-config.md:33
+msgid ""
+"When `discovery.run_p2p_discovery()` submits found URLs back for local "
+"indexing, it does so with `crawlOrder=off` --- those pages are crawled and "
+"indexed only on this node, not pushed back to peers, so we don't echo them."
+msgstr ""
+"当 `discovery.run_p2p_discovery()` 将找到的 URL 提交回本地进行索引时，它使"
+"用 `crawlOrder=off` —— 这些页面只在本节点上爬取和索引，不会推回节点，因此"
+"不会产生回音。"
+
+#: ../../yacy-config.md:38
+msgid ""
+"Because DHT receive is on, the local Solr will accumulate documents that "
+"neither this user nor the discovery worker explicitly fetched. This is "
+"expected: those documents become candidates for the discovery cycle, which "
+"runs TF-IDF + AI categorization on every new hostname."
+msgstr ""
+"由于 DHT 接收已开启，本地 Solr 会累积本用户和发现工作线程都未明确获取的文"
+"档。这是预期行为：这些文档会成为发现周期的候选项，发现周期会对每个新主机名"
+"运行 TF-IDF + AI 分类。"
+
+#: ../../yacy-config.md:44
+msgid "Greeting / Branding"
+msgstr "问候语 / 品牌"
+
+#: ../../yacy-config.md:37
+msgid "`promoteSearchPageGreeting`"
+msgstr "`promoteSearchPageGreeting`"
+
+#: ../../yacy-config.md:37
+msgid "`Web Search by the People, for the People`"
+msgstr "`Web Search by the People, for the People`"
+
+#: ../../yacy-config.md:37
+msgid "*(empty)*"
+msgstr "*（空）*"
+
+#: ../../yacy-config.md:37
+msgid "Clears the text greeting shown on the home page below the search box."
+msgstr "清除主页搜索框下方显示的文字问候语。"
+
+#: ../../yacy-config.md:37
+msgid "`promoteSearchPageGreeting.homepage`"
+msgstr "`promoteSearchPageGreeting.homepage`"
+
+#: ../../yacy-config.md:37
+msgid "`https://yacy.net`"
+msgstr "`https://yacy.net`"
+
+#: ../../yacy-config.md:37
+msgid "`http://localhost:8090/yacysearch.html`"
+msgstr "`http://localhost:8090/yacysearch.html`"
+
+#: ../../yacy-config.md:37
+msgid ""
+"The logo click destination.  Changed from the YaCy project site to the local "
+"search page."
+msgstr "Logo 的点击目标。从 YaCy 项目网站更改为本地搜索页面。"
+
+#: ../../yacy-config.md:37
+msgid "`promoteSearchPageGreeting.useNetworkName`"
+msgstr "`promoteSearchPageGreeting.useNetworkName`"
+
+#: ../../yacy-config.md:37
+msgid ""
+"Prevents YaCy from showing the network name (\"freeworld\") in the greeting "
+"area."
+msgstr "防止 YaCy 在问候区域显示网络名称（\"freeworld\"）。"
+
+#: ../../yacy-config.md:37
+msgid "`promoteSearchPageGreeting.imageAlt`"
+msgstr "`promoteSearchPageGreeting.imageAlt`"
+
+#: ../../yacy-config.md:37
+msgid "`YaCy`"
+msgstr "`YaCy`"
+
+#: ../../yacy-config.md:37
+msgid "`.condo`"
+msgstr "`.condo`"
+
+#: ../../yacy-config.md:37
+msgid "Alt text for the logo image on the home page."
+msgstr "主页 logo 图片的 alt 文本。"
+
+#: ../../yacy-config.md:37
+msgid "`promoteSearchPageGreeting.largeImage`"
+msgstr "`promoteSearchPageGreeting.largeImage`"
+
+#: ../../yacy-config.md:37
+msgid "`env/grafics/YaCyLogo_120ppi.png`"
+msgstr "`env/grafics/YaCyLogo_120ppi.png`"
+
+#: ../../yacy-config.md:37
+msgid "`env/grafics/condo-logo-large.svg`"
+msgstr "`env/grafics/condo-logo-large.svg`"
+
+#: ../../yacy-config.md:37
+msgid ""
+"The large logo shown on the home page.  Replaced with a custom `.condo` SVG."
+msgstr "主页显示的大 logo。替换为自定义的 `.condo` SVG。"
+
+#: ../../yacy-config.md:37
+msgid "`promoteSearchPageGreeting.smallImage`"
+msgstr "`promoteSearchPageGreeting.smallImage`"
+
+#: ../../yacy-config.md:37
+msgid "`env/grafics/YaCyLogo_60ppi.png`"
+msgstr "`env/grafics/YaCyLogo_60ppi.png`"
+
+#: ../../yacy-config.md:37
+msgid "`env/grafics/condo-logo-small.svg`"
+msgstr "`env/grafics/condo-logo-small.svg`"
+
+#: ../../yacy-config.md:37
+msgid ""
+"The small logo shown in the search header.  Replaced with a custom `.condo` "
+"SVG."
+msgstr "搜索头部显示的小 logo。替换为自定义的 `.condo` SVG。"
+
+#: ../../yacy-config.md:64
+msgid "Resource Mode"
+msgstr "资源模式"
+
+#: ../../yacy-config.md:66
+msgid ""
+"The standard `/yacysearch.html?query=...&resource=local` URL is what "
+"the .condo search and home pages use --- searches hit only the local Solr "
+"index. For active P2P discovery, `discovery.py` issues a separate "
+"`yacysearch.json?...&resource=global` request, which contacts peers in real "
+"time. The two paths are intentionally split."
+msgstr ""
+"标准的 `/yacysearch.html?query=...&resource=local` URL 是 .condo 搜索和主页"
+"所使用的 —— 搜索仅命中本地 Solr 索引。对于活跃 P2P 发现，`discovery.py` "
+"会发出一个单独的 `yacysearch.json?...&resource=global` 请求，实时联系节点。"
+"这两条路径是有意分开的。"
+
+#: ../../yacy-config.md:72
+msgid "Favicon and Logo Replacement"
+msgstr "图标和 Logo 替换"
+
+#: ../../yacy-config.md:74
+msgid "Three custom SVG files replace the default YaCy branding:"
+msgstr "三个自定义 SVG 文件替换了默认的 YaCy 品牌："
+
+#: ../../yacy-config.md:37 ../../yacy-config.md:657
+msgid "File"
+msgstr "文件"
+
+#: ../../yacy-config.md:37
+msgid "Location"
+msgstr "位置"
+
+#: ../../yacy-config.md:37
+msgid "Description"
+msgstr "描述"
+
+#: ../../yacy-config.md:37
+msgid "`condo-favicon.svg`"
+msgstr "`condo-favicon.svg`"
+
+#: ../../yacy-config.md:37
+msgid "`/usr/share/yacy/htroot/env/grafics/`"
+msgstr "`/usr/share/yacy/htroot/env/grafics/`"
+
+#: ../../yacy-config.md:37
+msgid ""
+"Favicon: black rounded rectangle with white \".c\" monospace text.  "
+"Referenced in `metas.template`."
+msgstr "图标：黑色圆角矩形，白色 \".c\" 等宽文本。在 `metas.template` 中引用。"
+
+#: ../../yacy-config.md:37
+msgid "`condo-logo-large.svg`"
+msgstr "`condo-logo-large.svg`"
+
+#: ../../yacy-config.md:37
+msgid "Large logo shown on the home page greeting area."
+msgstr "主页问候区域显示的大 logo。"
+
+#: ../../yacy-config.md:37
+msgid "`condo-logo-small.svg`"
+msgstr "`condo-logo-small.svg`"
+
+#: ../../yacy-config.md:37
+msgid "Small logo used in compact header contexts."
+msgstr "用于紧凑头部场景的小 logo。"
+
+#: ../../yacy-config.md:82
+msgid "The `metas.template` file was modified to reference the condo favicon:"
+msgstr "`metas.template` 文件已修改以引用 condo 图标："
+
+#: ../../yacy-config.md:88
+msgid ""
+"The .condo console (port 8787) also serves its own inline SVG favicon at `/"
+"favicon.ico` and `/favicon.svg` --- a black rounded rectangle with white "
+"\".c\" text, generated dynamically in `server.py`."
+msgstr ""
+".condo 控制台（端口 8787）也在 `/favicon.ico` 和 `/favicon.svg` 提供自己的内"
+"联 SVG 图标 --- 黑色圆角矩形配白色 \".c\" 文本，在 `server.py` 中动态生成。"
+
+#: ../../yacy-config.md:92
+msgid "Modified HTML Files"
+msgstr "修改的 HTML 文件"
+
+#: ../../yacy-config.md:94
+msgid ""
+"The following YaCy htroot files have been modified.  If YaCy is updated, "
+"these changes will need to be reapplied.  Each file and its modifications "
+"are described in detail below."
+msgstr ""
+"以下 YaCy htroot 文件已被修改。如果 YaCy 更新，这些更改需要重新应用。下面详细"
+"描述每个文件及其修改。"
+
+#: ../../yacy-config.md:98
+msgid "`env/templates/metas.template` (global head includes)"
+msgstr "`env/templates/metas.template`（全局 head 包含）"
+
+#: ../../yacy-config.md:100
+msgid ""
+"This template is included in the `<head>` of every YaCy page.  One line was "
+"added at the bottom, after the existing stylesheets:"
+msgstr ""
+"此模板包含在每个 YaCy 页面的 `<head>` 中。在现有样式表之后的底部添加了一行："
+
+#: ../../yacy-config.md:108
+msgid "And the favicon line was changed from the default YaCy icon to:"
+msgstr "图标行也从默认的 YaCy 图标更改为："
+
+#: ../../yacy-config.md:114
+msgid ""
+"This means every YaCy admin page (Crawler, Status, Performance, etc.) loads "
+"the condo.css theme while also getting the custom favicon."
+msgstr ""
+"这意味着每个 YaCy 管理页面（爬虫、状态、性能等）都会加载 condo.css 主题，同时"
+"获得自定义图标。"
+
+#: ../../yacy-config.md:117
+msgid "`env/templates/simpleSearchHeader.template` (top navigation)"
+msgstr "`env/templates/simpleSearchHeader.template`（顶部导航）"
+
+#: ../../yacy-config.md:119
+msgid ""
+"The entire top navigation bar was replaced.  The original template contained:"
+msgstr "整个顶部导航栏已被替换。原始模板包含："
+
+#: ../../yacy-config.md:121
+msgid "A \"Search Interfaces\" dropdown with links to various search modes"
+msgstr "一个\"搜索界面\"下拉菜单，链接到各种搜索模式"
+
+#: ../../yacy-config.md:122
+msgid "A \"?\" help dropdown linking to YaCy documentation"
+msgstr "一个\"?\"帮助下拉菜单，链接到 YaCy 文档"
+
+#: ../../yacy-config.md:123
+msgid "A login/logout display showing the current user"
+msgstr "一个显示当前用户的登录/登出显示"
+
+#: ../../yacy-config.md:125
+msgid "All of these were **removed**.  The replacement contains:"
+msgstr "所有这些都已**移除**。替换内容包含："
+
+#: ../../yacy-config.md:127
+msgid ""
+"**Brand link** --- a `.condo` text logo (monospace, 20px, weight 800) that "
+"links back to `http://localhost:8090/yacysearch.html`."
+msgstr ""
+"**品牌链接** --- `.condo` 文本 logo（等宽字体，20px，字重 800），链接回 "
+"`http://localhost:8090/yacysearch.html`。"
+
+#: ../../yacy-config.md:129
+msgid ""
+"**Language toggle** --- a button labeled \"EN / JA\" in the right navbar "
+"that calls `window._toggleLang()` to cycle through EN, JA, and ZH."
+msgstr ""
+"**语言切换** --- 右侧导航栏中标记为 \"EN / JA\" 的按钮，调用 "
+"`window._toggleLang()` 在 EN、JA 和 ZH 之间循环切换。"
+
+#: ../../yacy-config.md:142
+msgid "The language toggle button:"
+msgstr "这是主搜索结果页面。添加了四个自定义代码块："
+
+#: ../../yacy-config.md:151
+msgid ""
+"The `_toggleLang()` function is defined in the i18n script block appended to "
+"`yacysearch.html` (see below).  It cycles through `['en', 'ja', 'zh']`, "
+"updates `localStorage`, and re-renders all translatable elements."
+msgstr ""
+"`_toggleLang()` 函数定义在附加到 `yacysearch.html` 的 i18n 脚本块中（见下"
+"文）。它在 `['en', 'ja', 'zh']` 之间循环，更新 `localStorage`，并重新渲染所有"
+"可翻译元素。"
+
+#: ../../yacy-config.md:155
+msgid "`yacysearch.html` (search results page)"
+msgstr "`yacysearch.html`（搜索结果页面）"
+
+#: ../../yacy-config.md:157
+msgid ""
+"This is the main search results page.  Four blocks of custom code were added:"
+msgstr "这是主搜索结果页面。添加了四个自定义代码块："
+
+#: ../../yacy-config.md:159 ../../yacy-config.md:326
+msgid "1. P2P Element Hiding (CSS, top of file)"
+msgstr "1. P2P 元素隐藏（CSS，文件顶部）"
+
+#: ../../yacy-config.md:169
+msgid ""
+"Hides all navigation links related to P2P networking, the Peers page, and "
+"the ConfigNetwork page.  These are irrelevant in local-only mode and would "
+"confuse users."
+msgstr ""
+"隐藏所有与 P2P 网络、节点页面和 ConfigNetwork 页面相关的导航链接。这些在仅本"
+"地模式下无关紧要，会让用户感到困惑。"
+
+#: ../../yacy-config.md:173
+msgid "2. Domain Card Styles (CSS, top of file)"
+msgstr "2. 域名卡片样式（CSS，文件顶部）"
+
+#: ../../yacy-config.md:175
+msgid ""
+"A comprehensive set of CSS classes for the domain card UI.  Key classes:"
+msgstr "一套完整的域名卡片 UI CSS 类。关键类："
+
+#: ../../yacy-config.md:37
+msgid "Class"
+msgstr "类"
+
+#: ../../yacy-config.md:37
+msgid "`.domain-card`"
+msgstr "`.domain-card`"
+
+#: ../../yacy-config.md:37
+msgid "Base card: white background, 1px border, 6px radius, hover shadow"
+msgstr "基础卡片：白色背景、1px 边框、6px 圆角、悬停阴影"
+
+#: ../../yacy-config.md:37
+msgid "`.domain-card.pinned`"
+msgstr "`.domain-card.pinned`"
+
+#: ../../yacy-config.md:37
+msgid "Blue border (2px, `#5090D0`), light blue background"
+msgstr "蓝色边框（2px，`#5090D0`）、浅蓝色背景"
+
+#: ../../yacy-config.md:37
+msgid "`.domain-card.best-match`"
+msgstr "`.domain-card.best-match`"
+
+#: ../../yacy-config.md:37
+msgid "Green left border (4px, `#65AC2A`)"
+msgstr "绿色左边框（4px，`#65AC2A`）"
+
+#: ../../yacy-config.md:37
+msgid "`.dc-header`"
+msgstr "`.dc-header`"
+
+#: ../../yacy-config.md:37
+msgid "Flex row: site info on left, pin button on right"
+msgstr "弹性行：左侧站点信息，右侧固定按钮"
+
+#: ../../yacy-config.md:37
+msgid "`.dc-host`"
+msgstr "`.dc-host`"
+
+#: ../../yacy-config.md:37
+msgid "Hostname link: 14px bold, dark blue, truncated with ellipsis"
+msgstr "主机名链接：14px 粗体、深蓝色、省略号截断"
+
+#: ../../yacy-config.md:37
+msgid "`.dc-cat-chip`"
+msgstr "`.dc-cat-chip`"
+
+#: ../../yacy-config.md:37
+msgid "Category badge: pill shape, colored background via HSL, white text"
+msgstr "分类徽章：药丸形状、通过 HSL 着色背景、白色文本"
+
+#: ../../yacy-config.md:37
+msgid "`.dc-kw`"
+msgstr "`.dc-kw`"
+
+#: ../../yacy-config.md:37
+msgid "Keyword tag: small pill, light blue background"
+msgstr "关键词标签：小药丸、浅蓝色背景"
+
+#: ../../yacy-config.md:37
+msgid "`.dc-pin`"
+msgstr "`.dc-pin`"
+
+#: ../../yacy-config.md:37
+msgid "Pin button: light background, toggles to filled blue when active"
+msgstr "固定按钮：浅色背景、激活时切换为填充蓝色"
+
+#: ../../yacy-config.md:37
+msgid "`.dc-match`"
+msgstr "`.dc-match`"
+
+#: ../../yacy-config.md:37
+msgid "Per-pin match percentage badge, color-coded by score"
+msgstr "每个固定的匹配百分比徽章，按分数着色"
+
+#: ../../yacy-config.md:37
+msgid "`.dc-best`"
+msgstr "`.dc-best`"
+
+#: ../../yacy-config.md:37
+msgid "\"#1 Best Match\" badge: green text on light green background"
+msgstr "\"#1 最佳匹配\"徽章：浅绿色背景上的绿色文本"
+
+#: ../../yacy-config.md:37
+msgid "`.dc-qscore`"
+msgstr "`.dc-qscore`"
+
+#: ../../yacy-config.md:37
+msgid "Query relevance score: small gray text"
+msgstr "查询相关度分数：小号灰色文本"
+
+#: ../../yacy-config.md:191
+msgid "3. Domain Directory Script (JavaScript, after the footer template)"
+msgstr "3. 域名目录脚本（JavaScript，在页脚模板之后）"
+
+#: ../../yacy-config.md:193
+msgid ""
+"This is the main script block (~170 lines) that replaces YaCy's default "
+"results with domain cards.  Key behaviors:"
+msgstr ""
+"这是主要脚本块（约 170 行），用域名卡片替换 YaCy 的默认结果。关键行为："
+
+#: ../../yacy-config.md:196
+msgid ""
+"**`fetchDir()`** --- builds the API URL from `currentFilter` and "
+"`pinnedHosts`, then calls `GET /api/directory` with `q`, `category`, and "
+"`pin` parameters."
+msgstr ""
+"**`fetchDir()`** --- 从 `currentFilter` 和 `pinnedHosts` 构建 API URL，然后使"
+"用 `q`、`category` 和 `pin` 参数调用 `GET /api/directory`。"
+
+#: ../../yacy-config.md:198
+msgid ""
+"**`render(directory)`** --- generates HTML for each domain in the directory "
+"response.  Pinned domains appear first, then best matches, then the rest "
+"sorted by match percentage or rating."
+msgstr ""
+"**`render(directory)`** --- 为目录响应中的每个域名生成 HTML。固定的域名优先显"
+"示，然后是最佳匹配，最后是其余域名按匹配百分比或评分排序。"
+
+#: ../../yacy-config.md:201
+msgid ""
+"**`renderCard(d)`** --- renders a single domain card with hostname, title, "
+"category chips (colored by score), keywords (up to 15), pin button, per-pin "
+"match badges, and best-match indicator."
+msgstr ""
+"**`renderCard(d)`** --- 渲染单个域名卡片，包含主机名、标题、分类标签（按分数"
+"着色）、关键词（最多 15 个）、固定按钮、每个固定的匹配徽章和最佳匹配指示器。"
+
+#: ../../yacy-config.md:204
+msgid ""
+"**`scoreColor(v)`** --- maps a 0-10 score to an HSL hue: `hsl(score * 12, "
+"70%, 42%)`.  Score 0 = red, 5 = yellow, 10 = green."
+msgstr ""
+"**`scoreColor(v)`** --- 将 0-10 分数映射到 HSL 色相：`hsl(score * 12, 70%, "
+"42%)`。分数 0 = 红色，5 = 黄色，10 = 绿色。"
+
+#: ../../yacy-config.md:206
+msgid ""
+"**`window._dirFilter(opts)`** --- callback invoked by the sidebar when "
+"categories or keywords are toggled.  Updates `currentFilter` and re-renders."
+msgstr ""
+"**`window._dirFilter(opts)`** --- 当分类或关键词被切换时由侧边栏调用的回调。"
+"更新 `currentFilter` 并重新渲染。"
+
+#: ../../yacy-config.md:208
+msgid ""
+"**`window._dirPin(host)`** --- toggles a hostname in the `pinnedHosts` array "
+"and re-renders with comparison data."
+msgstr ""
+"**`window._dirPin(host)`** --- 在 `pinnedHosts` 数组中切换主机名并使用比较数"
+"据重新渲染。"
+
+#: ../../yacy-config.md:210
+msgid ""
+"**`loadAndRender()`** --- fetches the directory, populates the translation "
+"cache from `keywords_ja` and `categories_ja` fields in the response, then "
+"renders."
+msgstr ""
+"**`loadAndRender()`** --- 获取目录，从响应中的 `keywords_ja` 和 "
+"`categories_ja` 字段填充翻译缓存，然后渲染。"
+
+#: ../../yacy-config.md:214
+msgid ""
+"The script also reads `?query=` from the URL on initial load to support "
+"search queries."
+msgstr "脚本还在初始加载时从 URL 读取 `?query=` 以支持搜索查询。"
+
+#: ../../yacy-config.md:217
+msgid ""
+"The script listens for a `condoLangChange` CustomEvent (dispatched by the "
+"i18n script) to re-render cards when the language is toggled."
+msgstr ""
+"脚本监听 `condoLangChange` CustomEvent（由 i18n 脚本分发）以在语言切换时重新"
+"渲染卡片。"
+
+#: ../../yacy-config.md:220
+msgid "URL Hook: `?show=h1,h2,...`"
+msgstr "URL 钩子：`?show=h1,h2,...`"
+
+#: ../../yacy-config.md:222
+msgid "The search page also recognises a `show` query parameter:"
+msgstr "搜索页面还能识别一个 `show` 查询参数："
+
+#: ../../yacy-config.md:228
+msgid ""
+"When present, the JS filters the directory response to only the listed "
+"hostnames, renders them, clears the search input, removes the `?show=` from "
+"the address bar via `history.replaceState`, and shows a small \"Showing N "
+"matched sites --- Show all sites\" header above the results. This is the "
+"mechanism the `.condo` console at `/results?hosts=...` and the terminal's "
+"\"Related in .condo\" panel use to deep-link directly to a curated subset."
+msgstr ""
+"当存在该参数时，JS 会将目录响应过滤为仅列出的主机名并渲染它们，清空搜索输"
+"入框，通过 `history.replaceState` 从地址栏移除 `?show=`，并在结果上方显示一"
+"个小的 \"Showing N matched sites --- Show all sites\" 头部。这是 `.condo` "
+"控制台 `/results?hosts=...` 以及 terminal 的 \"Related in .condo\" 面板用来"
+"直接深度链接到精选子集的机制。"
+
+#: ../../yacy-config.md:235
+msgid "4. i18n Script (JavaScript, end of file)"
+msgstr "4. i18n 脚本（JavaScript，文件末尾）"
+
+#: ../../yacy-config.md:237
+msgid "A self-contained internationalization block that:"
+msgstr "居中链接到 .condo 管理面板："
+
+#: ../../yacy-config.md:239
+msgid ""
+"Loads the current language from `localStorage('condo-lang')`, falling back "
+"to `navigator.language`."
+msgstr ""
+"从 `localStorage('condo-lang')` 加载当前语言，回退到 `navigator.language`。"
+
+#: ../../yacy-config.md:241
+msgid ""
+"Maintains an `I18N_MAP` with translations for the logo, pin/unpin buttons, "
+"\"Best Match\" label, \"No Results\" message, and the search button --- in "
+"EN, JA, and ZH."
+msgstr ""
+"维护一个 `I18N_MAP`，包含 logo、固定/取消固定按钮、\"最佳匹配\"标签、\"无结果"
+"\"消息和搜索按钮的 EN、JA 和 ZH 翻译。"
+
+#: ../../yacy-config.md:244
+msgid ""
+"**`applyLang()`** --- updates the logo text, search button text, language "
+"toggle button label (shows \"EN -> JA\", \"JA -> ZH\", or \"ZH -> EN\"), and "
+"any \"No Results\" paragraphs."
+msgstr ""
+"**`applyLang()`** --- 更新 logo 文本、搜索按钮文本、语言切换按钮标签（显示 "
+"\"EN -> JA\"、\"JA -> ZH\" 或 \"ZH -> EN\"）以及任何\"无结果\"段落。"
+
+#: ../../yacy-config.md:247
+msgid ""
+"**`window._toggleLang()`** --- cycles through `['en', 'ja', 'zh']`, persists "
+"to `localStorage`, calls `applyLang()`, notifies the sidebar via "
+"`window._sbApplyLang(lang)`, and dispatches the `condoLangChange` event for "
+"the domain card script."
+msgstr ""
+"**`window._toggleLang()`** --- 在 `['en', 'ja', 'zh']` 之间循环，持久化到 "
+"`localStorage`，调用 `applyLang()`，通过 `window._sbApplyLang(lang)` 通知侧边"
+"栏，并为域名卡片脚本分发 `condoLangChange` 事件。"
+
+#: ../../yacy-config.md:252
+msgid "`yacysearchtrailer.html` (sidebar)"
+msgstr "`yacysearchtrailer.html`（侧边栏）"
+
+#: ../../yacy-config.md:254
+msgid ""
+"The entire original sidebar content was **replaced** with a custom two-"
+"section filter panel.  The original sidebar showed YaCy's default navigation "
+"facets (hosts, topics, dates, etc.).  The replacement provides:"
+msgstr ""
+"整个原始侧边栏内容已被**替换**为自定义的两部分过滤面板。原始侧边栏显示 YaCy "
+"的默认导航分面（主机、主题、日期等）。替换内容提供："
+
+#: ../../yacy-config.md:258
+msgid "Sidebar Structure"
+msgstr "侧边栏结构"
+
+#: ../../yacy-config.md:277
+msgid "CSS (inline `<style>` block)"
+msgstr "CSS（内联 `<style>` 块）"
+
+#: ../../yacy-config.md:37
+msgid "`.sb-section-head`"
+msgstr "`.sb-section-head`"
+
+#: ../../yacy-config.md:37
+msgid "Gray header bar (`#ccc` background, bold 11px)"
+msgstr "灰色头部栏（`#ccc` 背景，粗体 11px）"
+
+#: ../../yacy-config.md:37
+msgid "`.sb-cat-item`"
+msgstr "`.sb-cat-item`"
+
+#: ../../yacy-config.md:37
+msgid ""
+"Category button: block-level, light blue background, toggles to dark gray "
+"when active"
+msgstr "分类按钮：块级、浅蓝色背景、激活时切换为深灰色"
+
+#: ../../yacy-config.md:37
+msgid "`.sb-cat-count`"
+msgstr "`.sb-cat-count`"
+
+#: ../../yacy-config.md:37
+msgid "Right-aligned site count badge (gray, 10px)"
+msgstr "右对齐的站点计数徽章（灰色，10px）"
+
+#: ../../yacy-config.md:37
+msgid "`.sb-kw-item`"
+msgstr "`.sb-kw-item`"
+
+#: ../../yacy-config.md:37
+msgid "Keyword pill: inline, light blue, toggles to dark gray when active"
+msgstr "关键词药丸：内联、浅蓝色、激活时切换为深灰色"
+
+#: ../../yacy-config.md:37
+msgid "`.sb-kw-item sup`"
+msgstr "`.sb-kw-item sup`"
+
+#: ../../yacy-config.md:37
+msgid "Frequency superscript next to keyword"
+msgstr "关键词旁的频率上标"
+
+#: ../../yacy-config.md:37
+msgid "`.sb-clear`"
+msgstr "`.sb-clear`"
+
+#: ../../yacy-config.md:37
+msgid "Centered \"Clear all\" link (gray, underlined, 10px)"
+msgstr "居中的\"清除全部\"链接（灰色、下划线、10px）"
+
+#: ../../yacy-config.md:37
+msgid "`.sb-active-count`"
+msgstr "`.sb-active-count`"
+
+#: ../../yacy-config.md:37
+msgid "Small pill showing how many filters are active in each section header"
+msgstr "在每个区段头中显示有多少个过滤器处于激活状态的小药丸"
+
+#: ../../yacy-config.md:289
+msgid "JavaScript Logic"
+msgstr "JavaScript 逻辑"
+
+#: ../../yacy-config.md:291
+msgid ""
+"The sidebar script is a self-invoking function (~170 lines) with these key "
+"components:"
+msgstr "侧边栏脚本是一个自执行函数（约 170 行），包含以下关键组件："
+
+#: ../../yacy-config.md:294
+msgid ""
+"**Data loading** --- `fetch(API + '/sites')` retrieves all categories and "
+"sites on page load.  Categories are counted by how many sites belong to "
+"each. Keywords are aggregated from both site keywords and category keywords, "
+"with frequency counts."
+msgstr ""
+"**数据加载** --- `fetch(API + '/sites')` 在页面加载时检索所有分类和站点。按每"
+"个分类有多少站点属于它来计数。关键词从站点关键词和分类关键词中聚合，带有频率"
+"计数。"
+
+#: ../../yacy-config.md:299
+msgid ""
+"**Translation caching** --- for each category slug and keyword, the script "
+"calls `GET /api/translate?q=...` to get a Japanese translation.  "
+"Translations are stored in `catTranslations` and `kwTranslations` objects.  "
+"Only the first non-ASCII translation is kept (i.e., the first one that looks "
+"Japanese or Chinese)."
+msgstr ""
+"**翻译缓存** --- 对于每个分类标识和关键词，脚本调用 `GET /api/translate?"
+"q=...` 获取日语翻译。翻译存储在 `catTranslations` 和 `kwTranslations` 对象"
+"中。仅保留第一个非 ASCII 翻译（即看起来像日语或中文的结果）。"
+
+#: ../../yacy-config.md:305
+msgid ""
+"**Multi-select filtering** --- `selectedCats` and `selectedKws` arrays track "
+"active filters.  Clicking a category or keyword toggles it in/out of the "
+"array.  The `pushFilter()` function calls `window._dirFilter(opts)` (defined "
+"in `yacysearch.html`) with the current filter state as comma-separated "
+"categories and space-separated keywords."
+msgstr ""
+"**多选过滤** --- `selectedCats` 和 `selectedKws` 数组跟踪激活的过滤器。点击分"
+"类或关键词在数组中切换其状态。`pushFilter()` 函数调用 "
+"`window._dirFilter(opts)`（定义在 `yacysearch.html` 中），传入当前过滤状态"
+"（逗号分隔的分类和空格分隔的关键词）。"
+
+#: ../../yacy-config.md:311
+msgid ""
+"**i18n** --- an `SB_I18N` object provides translations for \"Categories\", "
+"\"Keywords\", and \"Clear all\" in EN, JA, and ZH.  The "
+"`window._sbApplyLang(lang)` function (called by the page-level language "
+"toggle) updates section headers and re-renders categories and keywords with "
+"their cached translations."
+msgstr ""
+"**i18n** --- `SB_I18N` 对象提供\"分类\"、\"关键词\"和\"清除全部\"的 EN、JA "
+"和 ZH 翻译。`window._sbApplyLang(lang)` 函数（由页面级语言切换调用）更新区段"
+"头并使用缓存的翻译重新渲染分类和关键词。"
+
+#: ../../yacy-config.md:317
+msgid ""
+"**Re-rendering** --- `renderCategoriesWithTranslation()` and "
+"`renderKeywordsWithTranslation()` regenerate the sidebar HTML using the "
+"cached translation data.  When the language is Japanese, translated names "
+"are shown; otherwise the English slug/keyword is displayed."
+msgstr ""
+"**重新渲染** --- `renderCategoriesWithTranslation()` 和 "
+"`renderKeywordsWithTranslation()` 使用缓存的翻译数据重新生成侧边栏 HTML。当语"
+"言为日语时，显示翻译后的名称；否则显示英文标识/关键词。"
+
+#: ../../yacy-config.md:322
+msgid "`index.html` (home page)"
+msgstr "`index.html`（主页）"
+
+#: ../../yacy-config.md:324
+msgid "Three blocks of custom code were added to the YaCy home page:"
+msgstr ""
+"这会在端口 8787 启动 .condo 控制台。它提供管理面板、API 和 Sphinx 文档。"
+
+#: ../../yacy-config.md:328
+msgid ""
+"Same CSS as `yacysearch.html` --- hides ConfigNetwork, Network, and Peers "
+"links from the navigation."
+msgstr ""
+"与 `yacysearch.html` 相同的 CSS --- 从导航中隐藏 ConfigNetwork、Network 和 "
+"Peers 链接。"
+
+#: ../../yacy-config.md:331
+msgid "2. Category Tag Buttons (HTML + JS)"
+msgstr "2. 分类标签按钮（HTML + JS）"
+
+#: ../../yacy-config.md:333
+msgid "Below the search form, a row of category buttons is rendered:"
+msgstr "**症状：**"
+
+#: ../../yacy-config.md:339
+msgid ""
+"The JavaScript fetches `GET /api/sites`, iterates over categories, and "
+"creates a button for each one.  Clicking a category button fills the search "
+"input with that category's keywords and submits the form, effectively "
+"searching for all sites matching that category."
+msgstr ""
+"JavaScript 获取 `GET /api/sites`，遍历分类，并为每个分类创建一个按钮。点击分"
+"类按钮会将搜索输入填充为该分类的关键词并提交表单，实际上就是搜索匹配该分类的"
+"所有站点。"
+
+#: ../../yacy-config.md:344
+msgid "3. Domain Directory (HTML + JS)"
+msgstr "3. 域名目录（HTML + JS）"
+
+#: ../../yacy-config.md:346
+msgid "Below the category tags, the full domain directory is rendered:"
+msgstr "如果没有返回任何内容，说明 YaCy 未在运行。"
+
+#: ../../yacy-config.md:352
+msgid ""
+"The JavaScript calls `GET /api/directory` (with `?pin=...` if any sites are "
+"pinned) and renders domain cards using the same `renderCard()` function as "
+"the search results page.  Pin/compare support is fully functional on the "
+"home page."
+msgstr ""
+"JavaScript 调用 `GET /api/directory`（如果有站点被固定则带 `?pin=...`）并使用"
+"与搜索结果页面相同的 `renderCard()` 函数渲染域名卡片。固定/比较支持在主页上完"
+"全可用。"
+
+#: ../../yacy-config.md:356
+msgid "4. Admin Link"
+msgstr "4. 管理链接"
+
+#: ../../yacy-config.md:358
+msgid "A centered link to the .condo admin panel:"
+msgstr "居中链接到 .condo 管理面板："
+
+#: ../../yacy-config.md:364
+msgid "5. Resource Mode"
+msgstr "5. 资源模式"
+
+#: ../../yacy-config.md:366
+msgid "The hidden form field for search resource is forced to `local`:"
+msgstr "静默崩溃的常见原因："
+
+#: ../../yacy-config.md:372
+msgid "`condo-admin.html` (unified admin page)"
+msgstr "`condo-admin.html`（统一管理页面）"
+
+#: ../../yacy-config.md:374
+msgid ""
+"A standalone HTML page at `/usr/share/yacy/htroot/condo-admin.html` that "
+"provides a unified admin interface without leaving the YaCy port (8090).  It "
+"replicates a subset of the .condo console functionality:"
+msgstr ""
+"位于 `/usr/share/yacy/htroot/condo-admin.html` 的独立 HTML 页面，提供统一的管"
+"理界面而无需离开 YaCy 端口（8090）。它复制了 .condo 控制台功能的一个子集："
+
+#: ../../yacy-config.md:378
+msgid "Black header bar with `.condo` branding and tagline"
+msgstr "黑色头部栏，带 `.condo` 品牌和标语"
+
+#: ../../yacy-config.md:379
+msgid "Tab navigation: Sites, Categories, Links, Users"
+msgstr "标签导航：站点、分类、链接、用户"
+
+#: ../../yacy-config.md:380
+msgid ""
+"Site management form (add/edit/delete, keyword entry, category checkboxes)"
+msgstr "站点管理表单（添加/编辑/删除、关键词输入、分类复选框）"
+
+#: ../../yacy-config.md:381
+msgid "Category management form (slug, description, keywords)"
+msgstr "分类管理表单（标识、描述、关键词）"
+
+#: ../../yacy-config.md:382
+msgid ""
+"Links tab with quick access to YaCy admin pages (Crawler, Status, Index "
+"Browser, Performance)"
+msgstr "链接标签，快速访问 YaCy 管理页面（爬虫、状态、索引浏览器、性能）"
+
+#: ../../yacy-config.md:384
+msgid "User management tab (add/edit/delete users, change passwords)"
+msgstr "用户管理标签（添加/编辑/删除用户、更改密码）"
+
+#: ../../yacy-config.md:385
+msgid "CSV export and import buttons"
+msgstr "CSV 导出和导入按钮"
+
+#: ../../yacy-config.md:386
+msgid "\"Crawl All Sites\" button"
+msgstr "\"爬取所有站点\"按钮"
+
+#: ../../yacy-config.md:388
+msgid ""
+"All API calls go to `http://localhost:8787/api/...`.  The page uses its own "
+"inline styles (no external CSS) and includes full i18n support via the `/api/"
+"locales` endpoint."
+msgstr ""
+"所有 API 调用指向 `http://localhost:8787/api/...`。页面使用自己的内联样式（无"
+"外部 CSS）并通过 `/api/locales` 端点包含完整的 i18n 支持。"
+
+#: ../../yacy-config.md:392
+msgid "condo.css Theme Override"
+msgstr "condo.css 主题覆盖"
+
+#: ../../yacy-config.md:394
+msgid ""
+"The file `/usr/share/yacy/htroot/env/condo.css` is a comprehensive CSS "
+"override that applies a black/monochrome theme to all YaCy admin pages "
+"**except** the search pages."
+msgstr ""
+"文件 `/usr/share/yacy/htroot/env/condo.css` 是一个全面的 CSS 覆盖，将黑色/单"
+"色主题应用于所有 YaCy 管理页面，**但不包括**搜索页面。"
+
+#: ../../yacy-config.md:398
+msgid "Scoping Mechanism"
+msgstr "作用域机制"
+
+#: ../../yacy-config.md:400
+msgid ""
+"Every rule is prefixed with `body:not(#yacysearch):not(#index)` to ensure "
+"the theme only applies to YaCy's internal admin pages (Crawler, Status, "
+"Performance, etc.) and does **not** override the custom styles on the search "
+"results page or home page.  This works because `yacysearch.html` adds "
+"`id=\"yacysearch\"` to its `<body>` tag, and `index.html` adds "
+"`id=\"index\"`."
+msgstr ""
+"每条规则都以 `body:not(#yacysearch):not(#index)` 为前缀，以确保主题仅应用于 "
+"YaCy 的内部管理页面（爬虫、状态、性能等），而**不会**覆盖搜索结果页面或主页的"
+"自定义样式。这是因为 `yacysearch.html` 在其 `<body>` 标签上添加了 "
+"`id=\"yacysearch\"`，而 `index.html` 添加了 `id=\"index\"`。"
+
+#: ../../yacy-config.md:406
+msgid "What It Overrides"
+msgstr "覆盖内容"
+
+#: ../../yacy-config.md:37
+msgid "Component"
+msgstr "组件"
+
+#: ../../yacy-config.md:37
+msgid "Default YaCy Style"
+msgstr "默认 YaCy 样式"
+
+#: ../../yacy-config.md:37
+msgid ".condo Override"
+msgstr ".condo 覆盖"
+
+#: ../../yacy-config.md:37
+msgid "Navbar"
+msgstr "导航栏"
+
+#: ../../yacy-config.md:37
+msgid "Bootstrap blue gradient"
+msgstr "Bootstrap 蓝色渐变"
+
+#: ../../yacy-config.md:37
+msgid "Solid black (`#000`)"
+msgstr "纯黑色 (`#000`)"
+
+#: ../../yacy-config.md:37
+msgid "Navbar text/links"
+msgstr "导航栏文本/链接"
+
+#: ../../yacy-config.md:37
+msgid "Bootstrap defaults"
+msgstr "Bootstrap 默认"
+
+#: ../../yacy-config.md:37
+msgid "White text, gray hover"
+msgstr "白色文本、灰色悬停"
+
+#: ../../yacy-config.md:37
+msgid "Sidebar"
+msgstr "侧边栏"
+
+#: ../../yacy-config.md:37
+msgid "Light gray"
+msgstr "浅灰色"
+
+#: ../../yacy-config.md:37
+msgid "`#fafafa` with subtle border"
+msgstr "`#fafafa`，带微妙边框"
+
+#: ../../yacy-config.md:37
+msgid "Sidebar active item"
+msgstr "侧边栏激活项"
+
+#: ../../yacy-config.md:37
+msgid "Bootstrap blue"
+msgstr "Bootstrap 蓝色"
+
+#: ../../yacy-config.md:37
+msgid "Black background, white text"
+msgstr "黑色背景、白色文本"
+
+#: ../../yacy-config.md:37
+msgid "`.btn-primary`"
+msgstr "`.btn-primary`"
+
+#: ../../yacy-config.md:37
+msgid "Black"
+msgstr "黑色"
+
+#: ../../yacy-config.md:37
+msgid "`.btn-default`"
+msgstr "`.btn-default`"
+
+#: ../../yacy-config.md:37
+msgid "`.btn-success`"
+msgstr "`.btn-success`"
+
+#: ../../yacy-config.md:37
+msgid "Green"
+msgstr "绿色"
+
+#: ../../yacy-config.md:37
+msgid "Dark gray (`#222`)"
+msgstr "深灰色 (`#222`)"
+
+#: ../../yacy-config.md:37
+msgid "`.btn-info`"
+msgstr "`.btn-info`"
+
+#: ../../yacy-config.md:37
+msgid "Teal"
+msgstr "青色"
+
+#: ../../yacy-config.md:37
+msgid "Medium gray (`#444`)"
+msgstr "中灰色 (`#444`)"
+
+#: ../../yacy-config.md:37
+msgid "`.btn-warning`"
+msgstr "`.btn-warning`"
+
+#: ../../yacy-config.md:37
+msgid "Orange"
+msgstr "橙色"
+
+#: ../../yacy-config.md:37
+msgid "Dark gray (`#333`)"
+msgstr "深灰色 (`#333`)"
+
+#: ../../yacy-config.md:37
+msgid "`.btn-danger`"
+msgstr "`.btn-danger`"
+
+#: ../../yacy-config.md:37
+msgid "Red"
+msgstr "红色"
+
+#: ../../yacy-config.md:37
+msgid "Near-black (`#111`)"
+msgstr "近黑色 (`#111`)"
+
+#: ../../yacy-config.md:37
+msgid "Links"
+msgstr "链接"
+
+#: ../../yacy-config.md:37
+msgid "Panel headings"
+msgstr "面板标题"
+
+#: ../../yacy-config.md:37
+msgid "Bootstrap default"
+msgstr "Bootstrap 默认"
+
+#: ../../yacy-config.md:37
+msgid "Gray background, black text, bold"
+msgstr "灰色背景、黑色文本、粗体"
+
+#: ../../yacy-config.md:37
+msgid "Table headers"
+msgstr "表格标题"
+
+#: ../../yacy-config.md:37
+msgid "`#f5f5f5` background, black bold text"
+msgstr "`#f5f5f5` 背景、黑色粗体文本"
+
+#: ../../yacy-config.md:37
+msgid "Labels/badges"
+msgstr "标签/徽章"
+
+#: ../../yacy-config.md:37
+msgid "Colored"
+msgstr "彩色"
+
+#: ../../yacy-config.md:37
+msgid "Black/gray spectrum"
+msgstr "黑色/灰色光谱"
+
+#: ../../yacy-config.md:37
+msgid "Progress bars"
+msgstr "进度条"
+
+#: ../../yacy-config.md:37
+msgid "Alerts"
+msgstr "警告框"
+
+#: ../../yacy-config.md:37
+msgid "Colored backgrounds"
+msgstr "彩色背景"
+
+#: ../../yacy-config.md:37
+msgid "Neutral gray backgrounds, black text"
+msgstr "中性灰色背景、黑色文本"
+
+#: ../../yacy-config.md:37
+msgid "Pagination active"
+msgstr "分页激活项"
+
+#: ../../yacy-config.md:37
+msgid "Form focus"
+msgstr "表单聚焦"
+
+#: ../../yacy-config.md:37
+msgid "Blue glow"
+msgstr "蓝色发光"
+
+#: ../../yacy-config.md:37
+msgid "Black border, subtle shadow"
+msgstr "黑色边框、微妙阴影"
+
+#: ../../yacy-config.md:37
+msgid "Selection highlight"
+msgstr "选择高亮"
+
+#: ../../yacy-config.md:37
+msgid "Browser default"
+msgstr "浏览器默认"
+
+#: ../../yacy-config.md:430
+msgid ""
+"The result is that YaCy's admin interface appears as a clean, monochrome "
+"application that visually matches the .condo branding, while the search page "
+"retains its own distinct blue/green color scheme for category chips and "
+"match indicators."
+msgstr ""
+"结果是 YaCy 的管理界面呈现为简洁的单色应用程序，在视觉上与 .condo 品牌相匹"
+"配，而搜索页面则保留其独特的蓝/绿配色方案，用于类别标签和匹配指示器。"
+
+#: ../../yacy-config.md:435
+msgid "Java Startup"
+msgstr "Java 启动"
+
+#: ../../yacy-config.md:437
+msgid "Use `start.sh`"
+msgstr "使用 `start.sh`"
+
+#: ../../yacy-config.md:439
+msgid ""
+"The launcher script `./start.sh` starts both YaCy and the .condo Python "
+"server, waits for both to come up, and prints status. Use `./start.sh --"
+"stop` to halt both. The rest of this section documents what `start.sh` does "
+"internally."
+msgstr ""
+"启动脚本 `./start.sh` 会同时启动 YaCy 和 .condo Python 服务器，等待两者启"
+"动，并打印状态。使用 `./start.sh --stop` 可停止两者。本节其余部分记录了 "
+"`start.sh` 在内部所做的工作。"
+
+#: ../../yacy-config.md:443
+msgid "The Launcher Bug"
+msgstr "启动器 Bug"
+
+#: ../../yacy-config.md:445
+msgid ""
+"YaCy ships with a launcher script at `/opt/yacy/yacy` (or `/usr/share/yacy/"
+"yacy` depending on the installation).  This script has a quoting bug in how "
+"it constructs the Java command line: it passes a literal `\"-\"` as an "
+"argument to the JVM, which causes a startup error.  The exact problematic "
+"line varies by version, but the effect is that running `./yacy` fails "
+"silently or produces obscure Java errors. `start.sh` runs the equivalent "
+"`java` command directly to avoid the bug."
+msgstr ""
+"YaCy 自带一个启动脚本，位于 `/opt/yacy/yacy`（或 `/usr/share/yacy/yacy`，取决"
+"于安装方式）。该脚本在构造 Java 命令行时有一个引号错误：它将字面 `\"-\"` 作为"
+"参数传递给 JVM，从而导致启动错误。具体出问题的行因版本而异，但其影响是运行 "
+"`./yacy` 会静默失败或产生晦涩的 Java 错误。`start.sh` 直接运行等价的 `java` "
+"命令以避免该 Bug。"
+
+#: ../../yacy-config.md:453
+msgid "Manual Startup Command"
+msgstr "手动启动命令"
+
+#: ../../yacy-config.md:455
+msgid ""
+"Instead of using the launcher, YaCy can be started directly with the `java` "
+"command:"
+msgstr "除了使用启动脚本，YaCy 也可以直接通过 `java` 命令启动："
+
+#: ../../yacy-config.md:467
+msgid "Classpath Construction"
+msgstr "类路径构造"
+
+#: ../../yacy-config.md:469
+msgid ""
+"YaCy's `lib/` directory contains dozens of JAR files (Solr, Lucene, Jetty, "
+"etc.).  The `find lib -name \"*.jar\" | tr '\\n' ':'` command constructs a "
+"colon-separated classpath from all of them.  This is equivalent to what the "
+"launcher script does, minus the quoting bug."
+msgstr ""
+"YaCy 的 `lib/` 目录包含数十个 JAR 文件（Solr、Lucene、Jetty 等）。"
+"`find lib -name \"*.jar\" | tr '\\n' ':'` 命令会从中构造一个冒号分隔的类路"
+"径。这等同于启动脚本所做的事情，但没有那个引号 Bug。"
+
+#: ../../yacy-config.md:474
+msgid "JVM Flags"
+msgstr "JVM 标志"
+
+#: ../../yacy-config.md:37
+msgid "Flag"
+msgstr "标志"
+
+#: ../../yacy-config.md:37
+msgid "`-server`"
+msgstr "`-server`"
+
+#: ../../yacy-config.md:37
+msgid ""
+"Uses the server JVM which optimizes for long-running processes with better "
+"JIT compilation."
+msgstr "使用服务器 JVM，它针对长期运行的进程进行了更好的 JIT 编译优化。"
+
+#: ../../yacy-config.md:37
+msgid "`-Xss256k`"
+msgstr "`-Xss256k`"
+
+#: ../../yacy-config.md:37
+msgid ""
+"Sets the thread stack size to 256KB (down from the default 512KB-1MB).  YaCy "
+"creates many threads; smaller stacks reduce memory usage."
+msgstr ""
+"将线程栈大小设为 256KB（低于默认的 512KB-1MB）。YaCy 创建大量线程；较小的栈可"
+"减少内存使用。"
+
+#: ../../yacy-config.md:37
+msgid "`-Xmx512m`"
+msgstr "`-Xmx512m`"
+
+#: ../../yacy-config.md:37
+msgid ""
+"Limits the Java heap to 512MB.  Sufficient for a personal directory with a "
+"few hundred indexed pages.  Increase if indexing thousands of pages."
+msgstr ""
+"将 Java 堆限制为 512MB。对于索引了几百个页面的个人目录来说足够了。如果索引数"
+"千页，请增加此值。"
+
+#: ../../yacy-config.md:37
+msgid "`-Djava.net.preferIPv4Stack=true`"
+msgstr "`-Djava.net.preferIPv4Stack=true`"
+
+#: ../../yacy-config.md:37
+msgid ""
+"Forces IPv4.  Prevents issues on dual-stack systems where YaCy might bind to "
+"IPv6 and become unreachable from `localhost`."
+msgstr ""
+"强制使用 IPv4。防止在双栈系统上 YaCy 可能绑定到 IPv6 而从 `localhost` 无法访"
+"问的问题。"
+
+#: ../../yacy-config.md:37
+msgid "`-Djava.awt.headless=true`"
+msgstr "`-Djava.awt.headless=true`"
+
+#: ../../yacy-config.md:37
+msgid ""
+"Disables AWT/Swing GUI support.  YaCy includes some GUI code that would "
+"otherwise try to open windows on a headless server."
+msgstr ""
+"禁用 AWT/Swing GUI 支持。YaCy 包含一些 GUI 代码，否则会尝试在无头服务器上打开"
+"窗口。"
+
+#: ../../yacy-config.md:484
+msgid "Running as the yacy User"
+msgstr "以 yacy 用户运行"
+
+#: ../../yacy-config.md:486
+msgid ""
+"The `sudo -u yacy` prefix runs YaCy as a dedicated `yacy` system user.  This "
+"ensures:"
+msgstr "`sudo -u yacy` 前缀使 YaCy 以专用的 `yacy` 系统用户运行。这确保："
+
+#: ../../yacy-config.md:489
+msgid "YaCy cannot read/write files outside its own directory"
+msgstr "YaCy 无法读写自身目录之外的文件"
+
+#: ../../yacy-config.md:490
+msgid "The Solr index files are owned by `yacy:yacy`"
+msgstr "Solr 索引文件由 `yacy:yacy` 拥有"
+
+#: ../../yacy-config.md:491
+msgid "Log files and PID files have consistent ownership"
+msgstr "日志文件和 PID 文件具有一致的所有权"
+
+#: ../../yacy-config.md:493
+msgid "Starting the .condo Console"
+msgstr "启动 .condo 控制台"
+
+#: ../../yacy-config.md:495
+msgid ""
+"The companion Python server must also be running. The simplest way is the "
+"launcher:"
+msgstr "配套的 Python 服务器也必须正在运行。最简单的方法是使用启动脚本："
+
+#: ../../yacy-config.md:504
+msgid "Or run only the Python side directly:"
+msgstr "或者直接只运行 Python 端："
+
+#: ../../yacy-config.md:511
+msgid ""
+"This starts the .condo console on port 8787 (HTTP) and a UDP discovery "
+"responder on port 8788 for native clients.  It serves the admin panel, the "
+"API, the Sphinx documentation, and the public pages."
+msgstr ""
+"这会在端口 8787（HTTP）启动 .condo 控制台，并在端口 8788 启动一个 UDP 发现响"
+"应器供原生客户端使用。它提供管理面板、API、Sphinx 文档和公共页面。"
+
+#: ../../yacy-config.md:515
+msgid "Troubleshooting"
+msgstr "故障排除"
+
+#: ../../yacy-config.md:517
+msgid "YaCy Dies Silently"
+msgstr "YaCy 静默崩溃"
+
+#: ../../yacy-config.md:519
+msgid ""
+"YaCy tends to stop running after periods of inactivity without any visible "
+"error.  There is no systemd service or watchdog in place."
+msgstr ""
+"YaCy 在不活跃一段时间后往往会停止运行，且没有任何可见错误。目前没有 systemd "
+"服务或看门狗机制。"
+
+#: ../../yacy-config.md:522
+msgid "**Symptoms:**"
+msgstr "**症状：**"
+
+#: ../../yacy-config.md:524
+msgid ""
+"The search page at `http://localhost:8090` returns \"Connection refused\""
+msgstr "`http://localhost:8090` 的搜索页面返回\"连接被拒绝\""
+
+#: ../../yacy-config.md:525
+msgid ""
+"The .condo console still works (port 8787) but domain cards show no data or "
+"fail to load category chips"
+msgstr ""
+".condo 控制台仍然工作（端口 8787），但域名卡片不显示数据或无法加载分类标签"
+
+#: ../../yacy-config.md:528
+msgid "**Check:**"
+msgstr "**检查：**"
+
+#: ../../yacy-config.md:534
+msgid "If this returns nothing, YaCy is not running."
+msgstr "如果没有返回任何内容，说明 YaCy 未在运行。"
+
+#: ../../yacy-config.md:536
+msgid "**Restart:**"
+msgstr "**重启：**"
+
+#: ../../yacy-config.md:543
+msgid "**Check logs:**"
+msgstr "**查看日志：**"
+
+#: ../../yacy-config.md:549
+msgid "Common causes of silent death:"
+msgstr "静默崩溃的常见原因："
+
+#: ../../yacy-config.md:551
+msgid ""
+"Out-of-memory (increase `-Xmx` if the log shows `java.lang.OutOfMemoryError`)"
+msgstr "内存不足（如果日志显示 `java.lang.OutOfMemoryError`，请增加 `-Xmx`）"
+
+#: ../../yacy-config.md:552
+msgid "Port conflict (another process grabbed port 8090)"
+msgstr "端口冲突（另一个进程占用了端口 8090）"
+
+#: ../../yacy-config.md:553
+msgid "Disk full (Solr index can grow large)"
+msgstr "磁盘已满（Solr 索引可能增长很大）"
+
+#: ../../yacy-config.md:555
+msgid "Clearing the Index"
+msgstr "清除索引"
+
+#: ../../yacy-config.md:557
+msgid ""
+"If the index becomes corrupted, contains unwanted P2P data, or you want to "
+"start fresh:"
+msgstr "如果索引损坏、包含不需要的 P2P 数据，或者你想重新开始："
+
+#: ../../yacy-config.md:581
+msgid ""
+"Deleting `SEGMENTS/*` destroys the entire search index.  All sites will need "
+"to be re-crawled.  Use the \"Crawl All Sites\" button in the admin panel or "
+"call `GET /api/crawl-all` after restarting."
+msgstr ""
+"删除 `SEGMENTS/*` 会销毁整个搜索索引。所有站点都需要重新爬取。重启后使用管理"
+"面板中的\"爬取所有站点\"按钮或调用 `GET /api/crawl-all`。"
+
+#: ../../yacy-config.md:586
+msgid ".condo Console Not Responding"
+msgstr ".condo 控制台无响应"
+
+#: ../../yacy-config.md:588
+msgid "If the admin panel at `http://localhost:8787` is down:"
+msgstr "如果 `http://localhost:8787` 的管理面板无法访问："
+
+#: ../../yacy-config.md:594
+msgid "If nothing is returned, restart:"
+msgstr "如果没有返回任何内容，请重启："
+
+#: ../../yacy-config.md:601
+msgid "Port Conflicts"
+msgstr "端口冲突"
+
+#: ../../yacy-config.md:580
+msgid "Service"
+msgstr "服务"
+
+#: ../../yacy-config.md:580
+msgid "Default Port"
+msgstr "默认端口"
+
+#: ../../yacy-config.md:580
+msgid "Check"
+msgstr "检查命令"
+
+#: ../../yacy-config.md:580
+msgid "YaCy"
+msgstr "YaCy"
+
+#: ../../yacy-config.md:580
+msgid "8090"
+msgstr "8090"
+
+#: ../../yacy-config.md:580
+msgid "`ss -tlnp | grep 8090`"
+msgstr "`ss -tlnp | grep 8090`"
+
+#: ../../yacy-config.md:580
+msgid ".condo Console"
+msgstr ".condo 控制台"
+
+#: ../../yacy-config.md:580
+msgid "8787"
+msgstr "8787"
+
+#: ../../yacy-config.md:580
+msgid "`ss -tlnp | grep 8787`"
+msgstr "`ss -tlnp | grep 8787`"
+
+#: ../../yacy-config.md:608
+msgid ""
+"If a port is in use by another process, either kill that process or change "
+"the port:"
+msgstr "如果端口被其他进程占用，可以终止该进程或更改端口："
+
+#: ../../yacy-config.md:611
+msgid ""
+"YaCy: edit `yacy.conf` setting `port=8090` (requires reapplying all "
+"`localhost:8090` references in the HTML files)"
+msgstr ""
+"YaCy：编辑 `yacy.conf` 中的 `port=8090` 设置（需要重新应用 HTML 文件中所有 "
+"`localhost:8090` 引用）"
+
+#: ../../yacy-config.md:613
+msgid ""
+".condo: run `python3 server.py --port 9000` (requires reapplying all "
+"`localhost:8787` references in the HTML files and JavaScript)"
+msgstr ""
+".condo：运行 `python3 server.py --port 9000`（需要重新应用 HTML 文件和 "
+"JavaScript 中所有 `localhost:8787` 引用）"
+
+#: ../../yacy-config.md:616
+msgid "CORS Issues"
+msgstr "CORS 问题"
+
+#: ../../yacy-config.md:618
+msgid ""
+"If the browser console shows CORS errors when the search page tries to fetch "
+"from the .condo API, check that both services are running on the expected "
+"ports. The `_json()` method in `server.py` explicitly allows cross-origin "
+"requests from `http://localhost:8090` and `http://localhost:8787`."
+msgstr ""
+"如果浏览器控制台在搜索页面尝试从 .condo API 获取数据时显示 CORS 错误，请检查"
+"两个服务是否在预期端口上运行。`server.py` 中的 `_json()` 方法明确允许来自 "
+"`http://localhost:8090` 和 `http://localhost:8787` 的跨域请求。"
+
+#: ../../yacy-config.md:623
+msgid "CSV Export & Import"
+msgstr "CSV 导出和导入"
+
+#: ../../yacy-config.md:625
+msgid ""
+"The .condo admin panel provides CSV export and import for the site registry."
+msgstr ".condo 管理面板提供站点注册表的 CSV 导出和导入功能。"
+
+#: ../../yacy-config.md:627
+msgid "Export"
+msgstr "导出"
+
+#: ../../yacy-config.md:629
+msgid ""
+"Click **Export CSV** on the Sites tab (or `GET /api/export`).  Downloads a "
+"file with one row per site:"
+msgstr ""
+"在站点标签页点击 **导出 CSV**（或 `GET /api/export`）。下载一个每行一个站点的"
+"文件："
+
+#: ../../yacy-config.md:637
+msgid "Categories and keywords are semicolon-separated within their columns."
+msgstr "分类和关键词在各自列中以分号分隔。"
+
+#: ../../yacy-config.md:639
+msgid "Import"
+msgstr "导入"
+
+#: ../../yacy-config.md:641
+msgid ""
+"Click **Import CSV** on the Sites tab.  Select a `.csv` file.  A dialog asks "
+"which mode to use:"
+msgstr ""
+"在站点标签页点击 **导入 CSV**。选择一个 `.csv` 文件。对话框询问使用哪种模式："
+
+#: ../../yacy-config.md:644
+msgid "**Replace** --- wipes all existing sites and loads only the CSV data."
+msgstr "**替换** --- 清除所有现有站点，仅加载 CSV 数据。"
+
+#: ../../yacy-config.md:645
+msgid ""
+"**Add** --- appends new sites from the CSV.  Sites whose URL already exists "
+"are skipped (no duplicates)."
+msgstr "**添加** --- 从 CSV 追加新站点。已存在 URL 的站点将被跳过（不重复）。"
+
+#: ../../yacy-config.md:648
+msgid ""
+"The CSV must have a header row with columns: `url`, `title`, `categories`, "
+"`keywords`, `priority`."
+msgstr ""
+"CSV 必须有包含以下列的标题行：`url`、`title`、`categories`、`keywords`、"
+"`priority`。"
+
+#: ../../yacy-config.md:651
+msgid "API"
+msgstr "API"
+
+#: ../../yacy-config.md:653
+msgid "`GET /api/export` --- returns the CSV file as a download."
+msgstr "`GET /api/export` --- 以下载方式返回 CSV 文件。"
+
+#: ../../yacy-config.md:654
+msgid ""
+"`POST /api/import` --- body: `{\"csv\": \"...csv text...\", \"mode\": "
+"\"add\"|\"replace\"}`. Returns `{\"ok\": true, \"imported\": N, \"mode\": "
+"\"...\"}`."
+msgstr ""
+"`POST /api/import` --- 请求体：`{\"csv\": \"...csv text...\", \"mode\": "
+"\"add\"|\"replace\"}`。返回 `{\"ok\": true, \"imported\": N, \"mode\": \"..."
+"\"}`。"
+
+#: ../../yacy-config.md:658
+msgid ""
+"Use CSV export before making bulk changes.  If something goes wrong, re-"
+"import the exported file in \"replace\" mode to restore the previous state."
+msgstr ""
+"在进行批量更改之前使用 CSV 导出。如果出现问题，以\"替换\"模式重新导入导出的文"
+"件即可恢复之前的状态。"
+
+#: ../../yacy-config.md:662
+msgid "Summary of All Modified Files"
+msgstr "所有修改文件汇总"
+
+#: ../../yacy-config.md:657
+msgid "Type"
+msgstr "类型"
+
+#: ../../yacy-config.md:657
+msgid "What Changed"
+msgstr "更改内容"
+
+#: ../../yacy-config.md:657
+msgid "`DATA/SETTINGS/yacy.conf`"
+msgstr "`DATA/SETTINGS/yacy.conf`"
+
+#: ../../yacy-config.md:657
+msgid "Config"
+msgstr "配置"
+
+#: ../../yacy-config.md:657
+msgid "P2P disabled, branding cleared, logo paths changed"
+msgstr "P2P 已禁用、品牌已清除、logo 路径已更改"
+
+#: ../../yacy-config.md:657
+msgid "`htroot/env/templates/metas.template`"
+msgstr "`htroot/env/templates/metas.template`"
+
+#: ../../yacy-config.md:657
+msgid "Template"
+msgstr "模板"
+
+#: ../../yacy-config.md:657
+msgid "Added `condo.css` stylesheet link, changed favicon"
+msgstr "添加了 `condo.css` 样式表链接、更改了图标"
+
+#: ../../yacy-config.md:657
+msgid "`htroot/env/templates/simpleSearchHeader.template`"
+msgstr "`htroot/env/templates/simpleSearchHeader.template`"
+
+#: ../../yacy-config.md:657
+msgid "Replaced navigation with `.condo` logo + language toggle"
+msgstr "将导航替换为 `.condo` logo + 语言切换"
+
+#: ../../yacy-config.md:657
+msgid "`htroot/env/condo.css`"
+msgstr "`htroot/env/condo.css`"
+
+#: ../../yacy-config.md:657
+msgid "CSS"
+msgstr "CSS"
+
+#: ../../yacy-config.md:657
+msgid "Black/monochrome theme for admin pages (scoped to exclude search)"
+msgstr "管理页面的黑色/单色主题（排除搜索页面）"
+
+#: ../../yacy-config.md:657
+msgid "`htroot/env/grafics/condo-favicon.svg`"
+msgstr "`htroot/env/grafics/condo-favicon.svg`"
+
+#: ../../yacy-config.md:657
+msgid "Asset"
+msgstr "资源"
+
+#: ../../yacy-config.md:657
+msgid "Custom favicon"
+msgstr "自定义图标"
+
+#: ../../yacy-config.md:657
+msgid "`htroot/env/grafics/condo-logo-large.svg`"
+msgstr "`htroot/env/grafics/condo-logo-large.svg`"
+
+#: ../../yacy-config.md:657
+msgid "Large logo for home page"
+msgstr "主页大 logo"
+
+#: ../../yacy-config.md:657
+msgid "`htroot/env/grafics/condo-logo-small.svg`"
+msgstr "`htroot/env/grafics/condo-logo-small.svg`"
+
+#: ../../yacy-config.md:657
+msgid "Small logo for headers"
+msgstr "头部小 logo"
+
+#: ../../yacy-config.md:657
+msgid "`htroot/yacysearch.html`"
+msgstr "`htroot/yacysearch.html`"
+
+#: ../../yacy-config.md:657
+msgid "HTML+JS+CSS"
+msgstr "HTML+JS+CSS"
+
+#: ../../yacy-config.md:657
+msgid "Domain cards, pin/compare, i18n, P2P hiding"
+msgstr "域名卡片、固定/比较、i18n、P2P 隐藏"
+
+#: ../../yacy-config.md:657
+msgid "`htroot/yacysearchtrailer.html`"
+msgstr "`htroot/yacysearchtrailer.html`"
+
+#: ../../yacy-config.md:657
+msgid "Multi-select category/keyword sidebar with translation"
+msgstr "多选分类/关键词侧边栏（带翻译）"
+
+#: ../../yacy-config.md:657
+msgid "`htroot/index.html`"
+msgstr "`htroot/index.html`"
+
+#: ../../yacy-config.md:657
+msgid "HTML+JS"
+msgstr "HTML+JS"
+
+#: ../../yacy-config.md:657
+msgid "Home page directory, category tags, admin link"
+msgstr "主页目录、分类标签、管理链接"
+
+#: ../../yacy-config.md:657
+msgid "`htroot/condo-admin.html`"
+msgstr "`htroot/condo-admin.html`"
+
+#: ../../yacy-config.md:657
+msgid "Unified admin page on port 8090"
+msgstr "端口 8090 上的统一管理页面"
+
+#~ msgid "P2P / DHT Disabled"
+#~ msgstr "P2P / DHT 已禁用"
+
+#~ msgid ""
+#~ "Disables the distributed hash table.  YaCy will not join the global P2P "
+#~ "network or exchange index data with other peers."
+#~ msgstr ""
+#~ "禁用分布式哈希表。YaCy 将不会加入全局 P2P 网络或与其他节点交换索引数据。"
+
+#~ msgid ""
+#~ "Disables SSL preference for DHT connections (moot once DHT is off, but "
+#~ "set explicitly for safety)."
+#~ msgstr ""
+#~ "禁用 DHT 连接的 SSL 偏好（DHT 关闭后此设置无实际意义，但为安全起见明确设"
+#~ "置）。"
+
+#~ msgid ""
+#~ "Sets the maximum number of remote search results to zero.  Even if a peer "
+#~ "somehow connects, no remote results will be fetched."
+#~ msgstr ""
+#~ "将远程搜索结果的最大数量设为零。即使某个节点以某种方式连接，也不会获取远程"
+#~ "结果。"
+
+#~ msgid ""
+#~ "Sets the timeout for remote searches to zero milliseconds, ensuring no "
+#~ "time is spent waiting for remote peers."
+#~ msgstr "将远程搜索超时设为零毫秒，确保不会花费时间等待远程节点。"
+
+#~ msgid ""
+#~ "Without these settings, YaCy will index foreign documents from the P2P "
+#~ "network.  In a previous session, 757 foreign documents appeared in the "
+#~ "local index from P2P exchanges.  Clearing them required stopping YaCy and "
+#~ "deleting `DATA/INDEX/freeworld/SEGMENTS/*`."
+#~ msgstr ""
+#~ "如果没有这些设置，YaCy 将索引来自 P2P 网络的外部文档。在之前的一次会话中，"
+#~ "757 个外部文档通过 P2P 交换出现在本地索引中。清除它们需要停止 YaCy 并删除 "
+#~ "`DATA/INDEX/freeworld/SEGMENTS/*`。"
+
+#~ msgid ""
+#~ "The hidden form field `resource=local` is forced in `index.html` to "
+#~ "ensure all searches only query the local Solr index, never remote peers.  "
+#~ "This is a belt-and-suspenders measure on top of the DHT/remotesearch "
+#~ "disablement above."
+#~ msgstr ""
+#~ "`index.html` 中的隐藏表单字段 `resource=local` 被强制设置，以确保所有搜索"
+#~ "仅查询本地 Solr 索引，从不查询远程节点。这是在上述 DHT/remotesearch 禁用之"
+#~ "上的双重保险措施。"

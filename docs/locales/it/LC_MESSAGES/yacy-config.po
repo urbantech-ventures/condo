@@ -1,0 +1,1707 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 12:15+0900\n"
+"PO-Revision-Date: 2026-04-14 12:00+0900\n"
+"Last-Translator: \n"
+"Language-Team: it\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../yacy-config.md:2
+msgid "YaCy Configuration"
+msgstr "Configurazione YaCy"
+
+#: ../../yacy-config.md:4
+msgid ""
+"YaCy provides the crawler, full-text Solr index, and the search front-end. "
+"The .condo project drives YaCy in **active P2P mode** with DHT receive "
+"enabled, so peer index pushes flow into the local Solr automatically and "
+"seed crawls can be distributed to other peers. Branding, the navigation bar, "
+"and the search UI have been replaced with .condo-themed templates."
+msgstr ""
+"YaCy fornisce il crawler, l'indice full-text Solr e il front-end di "
+"ricerca. Il progetto .condo pilota YaCy in **modalità P2P attiva** con la "
+"ricezione DHT abilitata, in modo che gli aggiornamenti degli indici dei "
+"peer fluiscano automaticamente nel Solr locale e i crawl seed possano "
+"essere distribuiti ad altri peer. Il branding, la barra di navigazione e "
+"l'interfaccia di ricerca sono stati sostituiti con template a tema .condo."
+
+#: ../../yacy-config.md:10
+msgid ""
+"This page documents every configuration change, every modified HTML file, "
+"the CSS theme, the Java startup procedure, and common troubleshooting steps."
+msgstr "Questa pagina documenta ogni modifica alla configurazione, ogni file HTML modificato, il tema CSS, la procedura di avvio Java e i passaggi comuni di risoluzione dei problemi."
+
+#: ../../yacy-config.md:13
+msgid "yacy.conf Settings"
+msgstr "Impostazioni yacy.conf"
+
+#: ../../yacy-config.md:15
+msgid ""
+"The YaCy configuration file lives at `/usr/share/yacy/DATA/SETTINGS/"
+"yacy.conf`.  The following settings differ from default and are required for "
+"the .condo discovery pipeline to work."
+msgstr "Il file di configurazione di YaCy si trova in `/usr/share/yacy/DATA/SETTINGS/yacy.conf`. Le seguenti impostazioni differiscono da quelle predefinite e sono richieste affinché la pipeline di scoperta .condo funzioni."
+
+#: ../../yacy-config.md:19
+msgid "P2P / DHT --- enabled, with peer index receive"
+msgstr "P2P / DHT --- abilitato, con ricezione indice dei peer"
+
+#: ../../yacy-config.md:0 ../../yacy-config.md:37
+msgid "Setting"
+msgstr "Impostazione"
+
+#: ../../yacy-config.md:0 ../../yacy-config.md:37
+msgid "Default"
+msgstr "Predefinito"
+
+#: ../../yacy-config.md:0 ../../yacy-config.md:37
+msgid "Changed To"
+msgstr "Cambiato in"
+
+#: ../../yacy-config.md:0 ../../yacy-config.md:37
+msgid "Purpose"
+msgstr "Scopo"
+
+#: ../../yacy-config.md:0
+msgid "`network.unit.dht`"
+msgstr "`network.unit.dht`"
+
+#: ../../yacy-config.md:0 ../../yacy-config.md:37
+msgid "`true`"
+msgstr "`true`"
+
+#: ../../yacy-config.md:0
+msgid ""
+"DHT stays on. We want peers to know about us and us to know about peers."
+msgstr "DHT rimane attivo. Vogliamo che i peer sappiano di noi e che noi sappiamo dei peer."
+
+#: ../../yacy-config.md:0
+msgid "`crawlOrder` (form param on every seed crawl)"
+msgstr "`crawlOrder` (parametro del form ad ogni crawl seed)"
+
+#: ../../yacy-config.md:0
+msgid "n/a"
+msgstr "n/d"
+
+#: ../../yacy-config.md:0
+msgid "`on`"
+msgstr "`on`"
+
+#: ../../yacy-config.md:0
+msgid ""
+"Distributes seed crawls to peers; they index in parallel and push results "
+"back to us via DHT. Set per-crawl by `discovery.submit_seed()`."
+msgstr "Distribuisce i crawl seed ai peer; essi indicizzano in parallelo e ci restituiscono i risultati tramite DHT. Impostato per ogni crawl da `discovery.submit_seed()`."
+
+#: ../../yacy-config.md:0
+msgid "`indexReceiveBlockBlacklist`"
+msgstr "`indexReceiveBlockBlacklist`"
+
+#: ../../yacy-config.md:0 ../../yacy-config.md:37
+msgid "`false`"
+msgstr "`false`"
+
+#: ../../yacy-config.md:0
+msgid ""
+"Allows accepting index pushes from peers (the **DHT receive** half of P2P). "
+"Without this the local Solr would never gain documents from the network."
+msgstr "Consente di accettare aggiornamenti degli indici dai peer (la metà **DHT receive** di P2P). Senza questa, il Solr locale non riceverebbe mai documenti dalla rete."
+
+#: ../../yacy-config.md:33
+msgid ""
+"When `discovery.run_p2p_discovery()` submits found URLs back for local "
+"indexing, it does so with `crawlOrder=off` --- those pages are crawled and "
+"indexed only on this node, not pushed back to peers, so we don't echo them."
+msgstr ""
+"Quando `discovery.run_p2p_discovery()` invia gli URL trovati per "
+"l'indicizzazione locale, lo fa con `crawlOrder=off` --- quelle pagine "
+"vengono sottoposte a crawl e indicizzate solo su questo nodo, non rimandate "
+"ai peer, quindi non le rimandiamo in eco."
+
+#: ../../yacy-config.md:38
+msgid ""
+"Because DHT receive is on, the local Solr will accumulate documents that "
+"neither this user nor the discovery worker explicitly fetched. This is "
+"expected: those documents become candidates for the discovery cycle, which "
+"runs TF-IDF + AI categorization on every new hostname."
+msgstr ""
+"Poiché la ricezione DHT è attiva, il Solr locale accumulerà documenti che "
+"né questo utente né il worker di scoperta hanno recuperato esplicitamente. "
+"Questo è atteso: quei documenti diventano candidati per il ciclo di "
+"scoperta, che esegue la categorizzazione TF-IDF + IA su ogni nuovo hostname."
+
+#: ../../yacy-config.md:44
+msgid "Greeting / Branding"
+msgstr "Saluto / Branding"
+
+#: ../../yacy-config.md:37
+msgid "`promoteSearchPageGreeting`"
+msgstr "`promoteSearchPageGreeting`"
+
+#: ../../yacy-config.md:37
+msgid "`Web Search by the People, for the People`"
+msgstr "`Web Search by the People, for the People`"
+
+#: ../../yacy-config.md:37
+msgid "*(empty)*"
+msgstr "*(vuoto)*"
+
+#: ../../yacy-config.md:37
+msgid "Clears the text greeting shown on the home page below the search box."
+msgstr "Cancella il messaggio di benvenuto mostrato sulla pagina iniziale sotto la casella di ricerca."
+
+#: ../../yacy-config.md:37
+msgid "`promoteSearchPageGreeting.homepage`"
+msgstr "`promoteSearchPageGreeting.homepage`"
+
+#: ../../yacy-config.md:37
+msgid "`https://yacy.net`"
+msgstr "`https://yacy.net`"
+
+#: ../../yacy-config.md:37
+msgid "`http://localhost:8090/yacysearch.html`"
+msgstr "`http://localhost:8090/yacysearch.html`"
+
+#: ../../yacy-config.md:37
+msgid ""
+"The logo click destination.  Changed from the YaCy project site to the local "
+"search page."
+msgstr "La destinazione del clic sul logo. Cambiata dal sito del progetto YaCy alla pagina di ricerca locale."
+
+#: ../../yacy-config.md:37
+msgid "`promoteSearchPageGreeting.useNetworkName`"
+msgstr "`promoteSearchPageGreeting.useNetworkName`"
+
+#: ../../yacy-config.md:37
+msgid ""
+"Prevents YaCy from showing the network name (\"freeworld\") in the greeting "
+"area."
+msgstr "Impedisce a YaCy di mostrare il nome della rete (\"freeworld\") nell'area del messaggio di benvenuto."
+
+#: ../../yacy-config.md:37
+msgid "`promoteSearchPageGreeting.imageAlt`"
+msgstr "`promoteSearchPageGreeting.imageAlt`"
+
+#: ../../yacy-config.md:37
+msgid "`YaCy`"
+msgstr "`YaCy`"
+
+#: ../../yacy-config.md:37
+msgid "`.condo`"
+msgstr "`.condo`"
+
+#: ../../yacy-config.md:37
+msgid "Alt text for the logo image on the home page."
+msgstr "Testo alternativo per l'immagine del logo nella pagina iniziale."
+
+#: ../../yacy-config.md:37
+msgid "`promoteSearchPageGreeting.largeImage`"
+msgstr "`promoteSearchPageGreeting.largeImage`"
+
+#: ../../yacy-config.md:37
+msgid "`env/grafics/YaCyLogo_120ppi.png`"
+msgstr "`env/grafics/YaCyLogo_120ppi.png`"
+
+#: ../../yacy-config.md:37
+msgid "`env/grafics/condo-logo-large.svg`"
+msgstr "`env/grafics/condo-logo-large.svg`"
+
+#: ../../yacy-config.md:37
+msgid ""
+"The large logo shown on the home page.  Replaced with a custom `.condo` SVG."
+msgstr "Il logo grande mostrato sulla pagina iniziale. Sostituito con un SVG `.condo` personalizzato."
+
+#: ../../yacy-config.md:37
+msgid "`promoteSearchPageGreeting.smallImage`"
+msgstr "`promoteSearchPageGreeting.smallImage`"
+
+#: ../../yacy-config.md:37
+msgid "`env/grafics/YaCyLogo_60ppi.png`"
+msgstr "`env/grafics/YaCyLogo_60ppi.png`"
+
+#: ../../yacy-config.md:37
+msgid "`env/grafics/condo-logo-small.svg`"
+msgstr "`env/grafics/condo-logo-small.svg`"
+
+#: ../../yacy-config.md:37
+msgid ""
+"The small logo shown in the search header.  Replaced with a custom `.condo` "
+"SVG."
+msgstr "Il logo piccolo mostrato nell'intestazione di ricerca. Sostituito con un SVG `.condo` personalizzato."
+
+#: ../../yacy-config.md:64
+msgid "Resource Mode"
+msgstr "Modalità risorsa"
+
+#: ../../yacy-config.md:66
+msgid ""
+"The standard `/yacysearch.html?query=...&resource=local` URL is what "
+"the .condo search and home pages use --- searches hit only the local Solr "
+"index. For active P2P discovery, `discovery.py` issues a separate "
+"`yacysearch.json?...&resource=global` request, which contacts peers in real "
+"time. The two paths are intentionally split."
+msgstr ""
+"L'URL standard `/yacysearch.html?query=...&resource=local` è quello "
+"utilizzato dalle pagine di ricerca e iniziale di .condo --- le ricerche "
+"colpiscono solo l'indice Solr locale. Per la scoperta P2P attiva, "
+"`discovery.py` emette una richiesta separata "
+"`yacysearch.json?...&resource=global`, che contatta i peer in tempo reale. "
+"I due percorsi sono volutamente separati."
+
+#: ../../yacy-config.md:72
+msgid "Favicon and Logo Replacement"
+msgstr "Sostituzione favicon e logo"
+
+#: ../../yacy-config.md:74
+msgid "Three custom SVG files replace the default YaCy branding:"
+msgstr "Tre file SVG personalizzati sostituiscono il branding YaCy predefinito:"
+
+#: ../../yacy-config.md:37 ../../yacy-config.md:657
+msgid "File"
+msgstr "File"
+
+#: ../../yacy-config.md:37
+msgid "Location"
+msgstr "Posizione"
+
+#: ../../yacy-config.md:37
+msgid "Description"
+msgstr "Descrizione"
+
+#: ../../yacy-config.md:37
+msgid "`condo-favicon.svg`"
+msgstr "`condo-favicon.svg`"
+
+#: ../../yacy-config.md:37
+msgid "`/usr/share/yacy/htroot/env/grafics/`"
+msgstr "`/usr/share/yacy/htroot/env/grafics/`"
+
+#: ../../yacy-config.md:37
+msgid ""
+"Favicon: black rounded rectangle with white \".c\" monospace text.  "
+"Referenced in `metas.template`."
+msgstr "Favicon: rettangolo nero arrotondato con testo monospaziato bianco \".c\". Referenziato in `metas.template`."
+
+#: ../../yacy-config.md:37
+msgid "`condo-logo-large.svg`"
+msgstr "`condo-logo-large.svg`"
+
+#: ../../yacy-config.md:37
+msgid "Large logo shown on the home page greeting area."
+msgstr "Logo grande mostrato nell'area di benvenuto della pagina iniziale."
+
+#: ../../yacy-config.md:37
+msgid "`condo-logo-small.svg`"
+msgstr "`condo-logo-small.svg`"
+
+#: ../../yacy-config.md:37
+msgid "Small logo used in compact header contexts."
+msgstr "Logo piccolo utilizzato in contesti di intestazione compatta."
+
+#: ../../yacy-config.md:82
+msgid "The `metas.template` file was modified to reference the condo favicon:"
+msgstr "Il file `metas.template` è stato modificato per referenziare il favicon condo:"
+
+#: ../../yacy-config.md:88
+msgid ""
+"The .condo console (port 8787) also serves its own inline SVG favicon at `/"
+"favicon.ico` and `/favicon.svg` --- a black rounded rectangle with white "
+"\".c\" text, generated dynamically in `server.py`."
+msgstr "La console .condo (porta 8787) serve anche il proprio favicon SVG inline a `/favicon.ico` e `/favicon.svg` --- un rettangolo nero arrotondato con testo bianco \".c\", generato dinamicamente in `server.py`."
+
+#: ../../yacy-config.md:92
+msgid "Modified HTML Files"
+msgstr "File HTML modificati"
+
+#: ../../yacy-config.md:94
+msgid ""
+"The following YaCy htroot files have been modified.  If YaCy is updated, "
+"these changes will need to be reapplied.  Each file and its modifications "
+"are described in detail below."
+msgstr "I seguenti file htroot di YaCy sono stati modificati. Se YaCy viene aggiornato, queste modifiche dovranno essere riapplicate. Ogni file e le sue modifiche sono descritti in dettaglio di seguito."
+
+#: ../../yacy-config.md:98
+msgid "`env/templates/metas.template` (global head includes)"
+msgstr "`env/templates/metas.template` (include head globali)"
+
+#: ../../yacy-config.md:100
+msgid ""
+"This template is included in the `<head>` of every YaCy page.  One line was "
+"added at the bottom, after the existing stylesheets:"
+msgstr "Questo template è incluso nel `<head>` di ogni pagina YaCy. È stata aggiunta una riga in fondo, dopo i fogli di stile esistenti:"
+
+#: ../../yacy-config.md:108
+msgid "And the favicon line was changed from the default YaCy icon to:"
+msgstr "E la riga del favicon è stata modificata dall'icona YaCy predefinita a:"
+
+#: ../../yacy-config.md:114
+msgid ""
+"This means every YaCy admin page (Crawler, Status, Performance, etc.) loads "
+"the condo.css theme while also getting the custom favicon."
+msgstr "Questo significa che ogni pagina di amministrazione YaCy (Crawler, Status, Performance, ecc.) carica il tema condo.css ottenendo anche il favicon personalizzato."
+
+#: ../../yacy-config.md:117
+msgid "`env/templates/simpleSearchHeader.template` (top navigation)"
+msgstr "`env/templates/simpleSearchHeader.template` (navigazione superiore)"
+
+#: ../../yacy-config.md:119
+msgid ""
+"The entire top navigation bar was replaced.  The original template contained:"
+msgstr "L'intera barra di navigazione superiore è stata sostituita. Il template originale conteneva:"
+
+#: ../../yacy-config.md:121
+msgid "A \"Search Interfaces\" dropdown with links to various search modes"
+msgstr "Un menu a tendina \"Search Interfaces\" con link a diverse modalità di ricerca"
+
+#: ../../yacy-config.md:122
+msgid "A \"?\" help dropdown linking to YaCy documentation"
+msgstr "Un menu a tendina di aiuto \"?\" che collega alla documentazione YaCy"
+
+#: ../../yacy-config.md:123
+msgid "A login/logout display showing the current user"
+msgstr "Una visualizzazione login/logout che mostra l'utente corrente"
+
+#: ../../yacy-config.md:125
+msgid "All of these were **removed**.  The replacement contains:"
+msgstr "Tutti questi sono stati **rimossi**. La sostituzione contiene:"
+
+#: ../../yacy-config.md:127
+msgid ""
+"**Brand link** --- a `.condo` text logo (monospace, 20px, weight 800) that "
+"links back to `http://localhost:8090/yacysearch.html`."
+msgstr "**Link del brand** --- un logo testuale `.condo` (monospaziato, 20px, peso 800) che rimanda a `http://localhost:8090/yacysearch.html`."
+
+#: ../../yacy-config.md:129
+msgid ""
+"**Language toggle** --- a button labeled \"EN / JA\" in the right navbar "
+"that calls `window._toggleLang()` to cycle through EN, JA, and ZH."
+msgstr "**Selettore di lingua** --- un pulsante etichettato \"EN / JA\" nella barra di navigazione destra che chiama `window._toggleLang()` per ciclare tra EN, JA e ZH."
+
+#: ../../yacy-config.md:142
+msgid "The language toggle button:"
+msgstr "Il pulsante di selezione della lingua:"
+
+#: ../../yacy-config.md:151
+msgid ""
+"The `_toggleLang()` function is defined in the i18n script block appended to "
+"`yacysearch.html` (see below).  It cycles through `['en', 'ja', 'zh']`, "
+"updates `localStorage`, and re-renders all translatable elements."
+msgstr "La funzione `_toggleLang()` è definita nel blocco script i18n aggiunto a `yacysearch.html` (vedere sotto). Cicla tra `['en', 'ja', 'zh']`, aggiorna `localStorage` e ri-renderizza tutti gli elementi traducibili."
+
+#: ../../yacy-config.md:155
+msgid "`yacysearch.html` (search results page)"
+msgstr "`yacysearch.html` (pagina dei risultati di ricerca)"
+
+#: ../../yacy-config.md:157
+msgid ""
+"This is the main search results page.  Four blocks of custom code were added:"
+msgstr "Questa è la pagina principale dei risultati di ricerca. Sono stati aggiunti quattro blocchi di codice personalizzato:"
+
+#: ../../yacy-config.md:159 ../../yacy-config.md:326
+msgid "1. P2P Element Hiding (CSS, top of file)"
+msgstr "1. Nascondere elementi P2P (CSS, inizio file)"
+
+#: ../../yacy-config.md:169
+msgid ""
+"Hides all navigation links related to P2P networking, the Peers page, and "
+"the ConfigNetwork page.  These are irrelevant in local-only mode and would "
+"confuse users."
+msgstr "Nasconde tutti i link di navigazione relativi al networking P2P, la pagina Peers e la pagina ConfigNetwork. Sono irrilevanti in modalità solo locale e confonderebbero gli utenti."
+
+#: ../../yacy-config.md:173
+msgid "2. Domain Card Styles (CSS, top of file)"
+msgstr "2. Stili delle schede di dominio (CSS, inizio file)"
+
+#: ../../yacy-config.md:175
+msgid ""
+"A comprehensive set of CSS classes for the domain card UI.  Key classes:"
+msgstr "Un insieme completo di classi CSS per l'interfaccia delle schede di dominio. Classi principali:"
+
+#: ../../yacy-config.md:37
+msgid "Class"
+msgstr "Classe"
+
+#: ../../yacy-config.md:37
+msgid "`.domain-card`"
+msgstr "`.domain-card`"
+
+#: ../../yacy-config.md:37
+msgid "Base card: white background, 1px border, 6px radius, hover shadow"
+msgstr "Scheda base: sfondo bianco, bordo 1px, raggio 6px, ombra al passaggio del mouse"
+
+#: ../../yacy-config.md:37
+msgid "`.domain-card.pinned`"
+msgstr "`.domain-card.pinned`"
+
+#: ../../yacy-config.md:37
+msgid "Blue border (2px, `#5090D0`), light blue background"
+msgstr "Bordo blu (2px, `#5090D0`), sfondo azzurro chiaro"
+
+#: ../../yacy-config.md:37
+msgid "`.domain-card.best-match`"
+msgstr "`.domain-card.best-match`"
+
+#: ../../yacy-config.md:37
+msgid "Green left border (4px, `#65AC2A`)"
+msgstr "Bordo sinistro verde (4px, `#65AC2A`)"
+
+#: ../../yacy-config.md:37
+msgid "`.dc-header`"
+msgstr "`.dc-header`"
+
+#: ../../yacy-config.md:37
+msgid "Flex row: site info on left, pin button on right"
+msgstr "Riga flex: informazioni del sito a sinistra, pulsante di pin a destra"
+
+#: ../../yacy-config.md:37
+msgid "`.dc-host`"
+msgstr "`.dc-host`"
+
+#: ../../yacy-config.md:37
+msgid "Hostname link: 14px bold, dark blue, truncated with ellipsis"
+msgstr "Link hostname: 14px grassetto, blu scuro, troncato con puntini di sospensione"
+
+#: ../../yacy-config.md:37
+msgid "`.dc-cat-chip`"
+msgstr "`.dc-cat-chip`"
+
+#: ../../yacy-config.md:37
+msgid "Category badge: pill shape, colored background via HSL, white text"
+msgstr "Badge di categoria: forma a pillola, sfondo colorato via HSL, testo bianco"
+
+#: ../../yacy-config.md:37
+msgid "`.dc-kw`"
+msgstr "`.dc-kw`"
+
+#: ../../yacy-config.md:37
+msgid "Keyword tag: small pill, light blue background"
+msgstr "Tag parola chiave: piccola pillola, sfondo azzurro chiaro"
+
+#: ../../yacy-config.md:37
+msgid "`.dc-pin`"
+msgstr "`.dc-pin`"
+
+#: ../../yacy-config.md:37
+msgid "Pin button: light background, toggles to filled blue when active"
+msgstr "Pulsante pin: sfondo chiaro, diventa blu pieno quando attivo"
+
+#: ../../yacy-config.md:37
+msgid "`.dc-match`"
+msgstr "`.dc-match`"
+
+#: ../../yacy-config.md:37
+msgid "Per-pin match percentage badge, color-coded by score"
+msgstr "Badge della percentuale di corrispondenza per pin, codificato con colori in base al punteggio"
+
+#: ../../yacy-config.md:37
+msgid "`.dc-best`"
+msgstr "`.dc-best`"
+
+#: ../../yacy-config.md:37
+msgid "\"#1 Best Match\" badge: green text on light green background"
+msgstr "Badge \"#1 Best Match\": testo verde su sfondo verde chiaro"
+
+#: ../../yacy-config.md:37
+msgid "`.dc-qscore`"
+msgstr "`.dc-qscore`"
+
+#: ../../yacy-config.md:37
+msgid "Query relevance score: small gray text"
+msgstr "Punteggio di rilevanza della query: testo grigio piccolo"
+
+#: ../../yacy-config.md:191
+msgid "3. Domain Directory Script (JavaScript, after the footer template)"
+msgstr "3. Script della directory dei domini (JavaScript, dopo il template del piè di pagina)"
+
+#: ../../yacy-config.md:193
+msgid ""
+"This is the main script block (~170 lines) that replaces YaCy's default "
+"results with domain cards.  Key behaviors:"
+msgstr "Questo è il blocco script principale (~170 righe) che sostituisce i risultati predefiniti di YaCy con le schede di dominio. Comportamenti principali:"
+
+#: ../../yacy-config.md:196
+msgid ""
+"**`fetchDir()`** --- builds the API URL from `currentFilter` and "
+"`pinnedHosts`, then calls `GET /api/directory` with `q`, `category`, and "
+"`pin` parameters."
+msgstr "**`fetchDir()`** --- costruisce l'URL dell'API da `currentFilter` e `pinnedHosts`, poi chiama `GET /api/directory` con i parametri `q`, `category` e `pin`."
+
+#: ../../yacy-config.md:198
+msgid ""
+"**`render(directory)`** --- generates HTML for each domain in the directory "
+"response.  Pinned domains appear first, then best matches, then the rest "
+"sorted by match percentage or rating."
+msgstr "**`render(directory)`** --- genera HTML per ogni dominio nella risposta della directory. I domini fissati appaiono per primi, poi le migliori corrispondenze, poi il resto ordinato per percentuale di corrispondenza o valutazione."
+
+#: ../../yacy-config.md:201
+msgid ""
+"**`renderCard(d)`** --- renders a single domain card with hostname, title, "
+"category chips (colored by score), keywords (up to 15), pin button, per-pin "
+"match badges, and best-match indicator."
+msgstr "**`renderCard(d)`** --- renderizza una singola scheda di dominio con hostname, titolo, badge di categoria (colorate in base al punteggio), parole chiave (fino a 15), pulsante pin, badge di corrispondenza per pin e indicatore della migliore corrispondenza."
+
+#: ../../yacy-config.md:204
+msgid ""
+"**`scoreColor(v)`** --- maps a 0-10 score to an HSL hue: `hsl(score * 12, "
+"70%, 42%)`.  Score 0 = red, 5 = yellow, 10 = green."
+msgstr "**`scoreColor(v)`** --- mappa un punteggio 0-10 a una tonalità HSL: `hsl(score * 12, 70%, 42%)`. Punteggio 0 = rosso, 5 = giallo, 10 = verde."
+
+#: ../../yacy-config.md:206
+msgid ""
+"**`window._dirFilter(opts)`** --- callback invoked by the sidebar when "
+"categories or keywords are toggled.  Updates `currentFilter` and re-renders."
+msgstr "**`window._dirFilter(opts)`** --- callback invocato dalla barra laterale quando categorie o parole chiave vengono attivate/disattivate. Aggiorna `currentFilter` e ri-renderizza."
+
+#: ../../yacy-config.md:208
+msgid ""
+"**`window._dirPin(host)`** --- toggles a hostname in the `pinnedHosts` array "
+"and re-renders with comparison data."
+msgstr "**`window._dirPin(host)`** --- alterna un hostname nell'array `pinnedHosts` e ri-renderizza con i dati di confronto."
+
+#: ../../yacy-config.md:210
+msgid ""
+"**`loadAndRender()`** --- fetches the directory, populates the translation "
+"cache from `keywords_ja` and `categories_ja` fields in the response, then "
+"renders."
+msgstr "**`loadAndRender()`** --- recupera la directory, popola la cache di traduzione dai campi `keywords_ja` e `categories_ja` nella risposta, poi renderizza."
+
+#: ../../yacy-config.md:214
+msgid ""
+"The script also reads `?query=` from the URL on initial load to support "
+"search queries."
+msgstr "Lo script legge anche `?query=` dall'URL al caricamento iniziale per supportare le query di ricerca."
+
+#: ../../yacy-config.md:217
+msgid ""
+"The script listens for a `condoLangChange` CustomEvent (dispatched by the "
+"i18n script) to re-render cards when the language is toggled."
+msgstr "Lo script ascolta un CustomEvent `condoLangChange` (inviato dallo script i18n) per ri-renderizzare le schede quando la lingua viene cambiata."
+
+#: ../../yacy-config.md:220
+msgid "URL Hook: `?show=h1,h2,...`"
+msgstr "Hook URL: `?show=h1,h2,...`"
+
+#: ../../yacy-config.md:222
+msgid "The search page also recognises a `show` query parameter:"
+msgstr "La pagina di ricerca riconosce anche un parametro di query `show`:"
+
+#: ../../yacy-config.md:228
+msgid ""
+"When present, the JS filters the directory response to only the listed "
+"hostnames, renders them, clears the search input, removes the `?show=` from "
+"the address bar via `history.replaceState`, and shows a small \"Showing N "
+"matched sites --- Show all sites\" header above the results. This is the "
+"mechanism the `.condo` console at `/results?hosts=...` and the terminal's "
+"\"Related in .condo\" panel use to deep-link directly to a curated subset."
+msgstr ""
+"Quando presente, il JS filtra la risposta della directory solo agli "
+"hostname elencati, li renderizza, cancella l'input di ricerca, rimuove "
+"`?show=` dalla barra degli indirizzi tramite `history.replaceState` e "
+"mostra una piccola intestazione \"Showing N matched sites --- Show all "
+"sites\" sopra i risultati. Questo è il meccanismo utilizzato dalla console "
+"`.condo` a `/results?hosts=...` e dal pannello \"Related in .condo\" del "
+"terminale per fare deep-linking diretto a un sottoinsieme curato."
+
+#: ../../yacy-config.md:235
+msgid "4. i18n Script (JavaScript, end of file)"
+msgstr "4. Script i18n (JavaScript, fine file)"
+
+#: ../../yacy-config.md:237
+msgid "A self-contained internationalization block that:"
+msgstr "Un blocco di internazionalizzazione autonomo che:"
+
+#: ../../yacy-config.md:239
+msgid ""
+"Loads the current language from `localStorage('condo-lang')`, falling back "
+"to `navigator.language`."
+msgstr "Carica la lingua corrente da `localStorage('condo-lang')`, ricadendo su `navigator.language`."
+
+#: ../../yacy-config.md:241
+msgid ""
+"Maintains an `I18N_MAP` with translations for the logo, pin/unpin buttons, "
+"\"Best Match\" label, \"No Results\" message, and the search button --- in "
+"EN, JA, and ZH."
+msgstr "Mantiene un `I18N_MAP` con traduzioni per il logo, i pulsanti pin/unpin, l'etichetta \"Best Match\", il messaggio \"No Results\" e il pulsante di ricerca --- in EN, JA e ZH."
+
+#: ../../yacy-config.md:244
+msgid ""
+"**`applyLang()`** --- updates the logo text, search button text, language "
+"toggle button label (shows \"EN -> JA\", \"JA -> ZH\", or \"ZH -> EN\"), and "
+"any \"No Results\" paragraphs."
+msgstr "**`applyLang()`** --- aggiorna il testo del logo, il testo del pulsante di ricerca, l'etichetta del pulsante di selezione della lingua (mostra \"EN -> JA\", \"JA -> ZH\" o \"ZH -> EN\") e qualsiasi paragrafo \"No Results\"."
+
+#: ../../yacy-config.md:247
+msgid ""
+"**`window._toggleLang()`** --- cycles through `['en', 'ja', 'zh']`, persists "
+"to `localStorage`, calls `applyLang()`, notifies the sidebar via "
+"`window._sbApplyLang(lang)`, and dispatches the `condoLangChange` event for "
+"the domain card script."
+msgstr ""
+"**`window._toggleLang()`** --- cicla tra `['en', 'ja', 'zh']`, persiste in "
+"`localStorage`, chiama `applyLang()`, notifica la barra laterale tramite "
+"`window._sbApplyLang(lang)` e invia l'evento `condoLangChange` per lo "
+"script delle schede di dominio."
+
+#: ../../yacy-config.md:252
+msgid "`yacysearchtrailer.html` (sidebar)"
+msgstr "`yacysearchtrailer.html` (barra laterale)"
+
+#: ../../yacy-config.md:254
+msgid ""
+"The entire original sidebar content was **replaced** with a custom two-"
+"section filter panel.  The original sidebar showed YaCy's default navigation "
+"facets (hosts, topics, dates, etc.).  The replacement provides:"
+msgstr "L'intero contenuto originale della barra laterale è stato **sostituito** con un pannello di filtri personalizzato a due sezioni. La barra laterale originale mostrava le sfaccettature di navigazione predefinite di YaCy (host, argomenti, date, ecc.). La sostituzione fornisce:"
+
+#: ../../yacy-config.md:258
+msgid "Sidebar Structure"
+msgstr "Struttura della barra laterale"
+
+#: ../../yacy-config.md:277
+msgid "CSS (inline `<style>` block)"
+msgstr "CSS (blocco `<style>` inline)"
+
+#: ../../yacy-config.md:37
+msgid "`.sb-section-head`"
+msgstr "`.sb-section-head`"
+
+#: ../../yacy-config.md:37
+msgid "Gray header bar (`#ccc` background, bold 11px)"
+msgstr "Barra di intestazione grigia (sfondo `#ccc`, grassetto 11px)"
+
+#: ../../yacy-config.md:37
+msgid "`.sb-cat-item`"
+msgstr "`.sb-cat-item`"
+
+#: ../../yacy-config.md:37
+msgid ""
+"Category button: block-level, light blue background, toggles to dark gray "
+"when active"
+msgstr "Pulsante di categoria: a livello di blocco, sfondo azzurro chiaro, diventa grigio scuro quando attivo"
+
+#: ../../yacy-config.md:37
+msgid "`.sb-cat-count`"
+msgstr "`.sb-cat-count`"
+
+#: ../../yacy-config.md:37
+msgid "Right-aligned site count badge (gray, 10px)"
+msgstr "Badge del conteggio dei siti allineato a destra (grigio, 10px)"
+
+#: ../../yacy-config.md:37
+msgid "`.sb-kw-item`"
+msgstr "`.sb-kw-item`"
+
+#: ../../yacy-config.md:37
+msgid "Keyword pill: inline, light blue, toggles to dark gray when active"
+msgstr "Pillola della parola chiave: inline, azzurro chiaro, diventa grigio scuro quando attiva"
+
+#: ../../yacy-config.md:37
+msgid "`.sb-kw-item sup`"
+msgstr "`.sb-kw-item sup`"
+
+#: ../../yacy-config.md:37
+msgid "Frequency superscript next to keyword"
+msgstr "Apice di frequenza accanto alla parola chiave"
+
+#: ../../yacy-config.md:37
+msgid "`.sb-clear`"
+msgstr "`.sb-clear`"
+
+#: ../../yacy-config.md:37
+msgid "Centered \"Clear all\" link (gray, underlined, 10px)"
+msgstr "Link \"Clear all\" centrato (grigio, sottolineato, 10px)"
+
+#: ../../yacy-config.md:37
+msgid "`.sb-active-count`"
+msgstr "`.sb-active-count`"
+
+#: ../../yacy-config.md:37
+msgid "Small pill showing how many filters are active in each section header"
+msgstr "Piccola pillola che mostra quanti filtri sono attivi in ogni intestazione di sezione"
+
+#: ../../yacy-config.md:289
+msgid "JavaScript Logic"
+msgstr "Logica JavaScript"
+
+#: ../../yacy-config.md:291
+msgid ""
+"The sidebar script is a self-invoking function (~170 lines) with these key "
+"components:"
+msgstr "Lo script della barra laterale è una funzione auto-invocante (~170 righe) con questi componenti principali:"
+
+#: ../../yacy-config.md:294
+msgid ""
+"**Data loading** --- `fetch(API + '/sites')` retrieves all categories and "
+"sites on page load.  Categories are counted by how many sites belong to "
+"each. Keywords are aggregated from both site keywords and category keywords, "
+"with frequency counts."
+msgstr ""
+"**Caricamento dati** --- `fetch(API + '/sites')` recupera tutte le "
+"categorie e i siti al caricamento della pagina. Le categorie vengono "
+"contate in base al numero di siti che appartengono a ciascuna. Le parole "
+"chiave sono aggregate sia dalle parole chiave dei siti che dalle parole "
+"chiave delle categorie, con conteggi di frequenza."
+
+#: ../../yacy-config.md:299
+msgid ""
+"**Translation caching** --- for each category slug and keyword, the script "
+"calls `GET /api/translate?q=...` to get a Japanese translation.  "
+"Translations are stored in `catTranslations` and `kwTranslations` objects.  "
+"Only the first non-ASCII translation is kept (i.e., the first one that looks "
+"Japanese or Chinese)."
+msgstr ""
+"**Caching delle traduzioni** --- per ogni slug di categoria e parola "
+"chiave, lo script chiama `GET /api/translate?q=...` per ottenere una "
+"traduzione giapponese. Le traduzioni sono memorizzate negli oggetti "
+"`catTranslations` e `kwTranslations`. Viene mantenuta solo la prima "
+"traduzione non-ASCII (cioè la prima che sembra giapponese o cinese)."
+
+#: ../../yacy-config.md:305
+msgid ""
+"**Multi-select filtering** --- `selectedCats` and `selectedKws` arrays track "
+"active filters.  Clicking a category or keyword toggles it in/out of the "
+"array.  The `pushFilter()` function calls `window._dirFilter(opts)` (defined "
+"in `yacysearch.html`) with the current filter state as comma-separated "
+"categories and space-separated keywords."
+msgstr ""
+"**Filtraggio a selezione multipla** --- gli array `selectedCats` e "
+"`selectedKws` tengono traccia dei filtri attivi. Cliccando una categoria o "
+"parola chiave la si attiva/disattiva nell'array. La funzione "
+"`pushFilter()` chiama `window._dirFilter(opts)` (definita in "
+"`yacysearch.html`) con lo stato del filtro corrente come categorie "
+"separate da virgole e parole chiave separate da spazi."
+
+#: ../../yacy-config.md:311
+msgid ""
+"**i18n** --- an `SB_I18N` object provides translations for \"Categories\", "
+"\"Keywords\", and \"Clear all\" in EN, JA, and ZH.  The "
+"`window._sbApplyLang(lang)` function (called by the page-level language "
+"toggle) updates section headers and re-renders categories and keywords with "
+"their cached translations."
+msgstr ""
+"**i18n** --- un oggetto `SB_I18N` fornisce traduzioni per \"Categories\", "
+"\"Keywords\" e \"Clear all\" in EN, JA e ZH. La funzione "
+"`window._sbApplyLang(lang)` (chiamata dal selettore di lingua a livello di "
+"pagina) aggiorna le intestazioni delle sezioni e ri-renderizza categorie e "
+"parole chiave con le loro traduzioni in cache."
+
+#: ../../yacy-config.md:317
+msgid ""
+"**Re-rendering** --- `renderCategoriesWithTranslation()` and "
+"`renderKeywordsWithTranslation()` regenerate the sidebar HTML using the "
+"cached translation data.  When the language is Japanese, translated names "
+"are shown; otherwise the English slug/keyword is displayed."
+msgstr ""
+"**Ri-rendering** --- `renderCategoriesWithTranslation()` e "
+"`renderKeywordsWithTranslation()` rigenerano l'HTML della barra laterale "
+"utilizzando i dati di traduzione memorizzati nella cache. Quando la lingua "
+"è giapponese, vengono mostrati i nomi tradotti; altrimenti viene "
+"visualizzato lo slug/parola chiave inglese."
+
+#: ../../yacy-config.md:322
+msgid "`index.html` (home page)"
+msgstr "`index.html` (pagina iniziale)"
+
+#: ../../yacy-config.md:324
+msgid "Three blocks of custom code were added to the YaCy home page:"
+msgstr "Sono stati aggiunti tre blocchi di codice personalizzato alla pagina iniziale di YaCy:"
+
+#: ../../yacy-config.md:328
+msgid ""
+"Same CSS as `yacysearch.html` --- hides ConfigNetwork, Network, and Peers "
+"links from the navigation."
+msgstr "Stesso CSS di `yacysearch.html` --- nasconde i link ConfigNetwork, Network e Peers dalla navigazione."
+
+#: ../../yacy-config.md:331
+msgid "2. Category Tag Buttons (HTML + JS)"
+msgstr "2. Pulsanti di tag categoria (HTML + JS)"
+
+#: ../../yacy-config.md:333
+msgid "Below the search form, a row of category buttons is rendered:"
+msgstr "Sotto il modulo di ricerca, viene renderizzata una riga di pulsanti di categoria:"
+
+#: ../../yacy-config.md:339
+msgid ""
+"The JavaScript fetches `GET /api/sites`, iterates over categories, and "
+"creates a button for each one.  Clicking a category button fills the search "
+"input with that category's keywords and submits the form, effectively "
+"searching for all sites matching that category."
+msgstr ""
+"Il JavaScript recupera `GET /api/sites`, itera sulle categorie e crea un "
+"pulsante per ciascuna. Cliccando su un pulsante di categoria si riempie "
+"l'input di ricerca con le parole chiave di quella categoria e si invia il "
+"modulo, cercando di fatto tutti i siti che corrispondono a quella categoria."
+
+#: ../../yacy-config.md:344
+msgid "3. Domain Directory (HTML + JS)"
+msgstr "3. Directory dei domini (HTML + JS)"
+
+#: ../../yacy-config.md:346
+msgid "Below the category tags, the full domain directory is rendered:"
+msgstr "Sotto i tag di categoria, viene renderizzata la directory completa dei domini:"
+
+#: ../../yacy-config.md:352
+msgid ""
+"The JavaScript calls `GET /api/directory` (with `?pin=...` if any sites are "
+"pinned) and renders domain cards using the same `renderCard()` function as "
+"the search results page.  Pin/compare support is fully functional on the "
+"home page."
+msgstr ""
+"Il JavaScript chiama `GET /api/directory` (con `?pin=...` se ci sono siti "
+"fissati) e renderizza schede di dominio usando la stessa funzione "
+"`renderCard()` della pagina dei risultati di ricerca. Il supporto "
+"pin/confronto è completamente funzionale sulla pagina iniziale."
+
+#: ../../yacy-config.md:356
+msgid "4. Admin Link"
+msgstr "4. Link admin"
+
+#: ../../yacy-config.md:358
+msgid "A centered link to the .condo admin panel:"
+msgstr "Un link centrato al pannello di amministrazione .condo:"
+
+#: ../../yacy-config.md:364
+msgid "5. Resource Mode"
+msgstr "5. Modalità risorsa"
+
+#: ../../yacy-config.md:366
+msgid "The hidden form field for search resource is forced to `local`:"
+msgstr "Il campo nascosto del modulo per la risorsa di ricerca è forzato a `local`:"
+
+#: ../../yacy-config.md:372
+msgid "`condo-admin.html` (unified admin page)"
+msgstr "`condo-admin.html` (pagina di amministrazione unificata)"
+
+#: ../../yacy-config.md:374
+msgid ""
+"A standalone HTML page at `/usr/share/yacy/htroot/condo-admin.html` that "
+"provides a unified admin interface without leaving the YaCy port (8090).  It "
+"replicates a subset of the .condo console functionality:"
+msgstr "Una pagina HTML autonoma in `/usr/share/yacy/htroot/condo-admin.html` che fornisce un'interfaccia di amministrazione unificata senza lasciare la porta YaCy (8090). Replica un sottoinsieme delle funzionalità della console .condo:"
+
+#: ../../yacy-config.md:378
+msgid "Black header bar with `.condo` branding and tagline"
+msgstr "Barra di intestazione nera con il branding e tagline `.condo`"
+
+#: ../../yacy-config.md:379
+msgid "Tab navigation: Sites, Categories, Links, Users"
+msgstr "Navigazione a schede: Sites, Categories, Links, Users"
+
+#: ../../yacy-config.md:380
+msgid ""
+"Site management form (add/edit/delete, keyword entry, category checkboxes)"
+msgstr "Modulo di gestione siti (aggiunta/modifica/eliminazione, inserimento parole chiave, caselle di controllo categorie)"
+
+#: ../../yacy-config.md:381
+msgid "Category management form (slug, description, keywords)"
+msgstr "Modulo di gestione categorie (slug, descrizione, parole chiave)"
+
+#: ../../yacy-config.md:382
+msgid ""
+"Links tab with quick access to YaCy admin pages (Crawler, Status, Index "
+"Browser, Performance)"
+msgstr "Scheda Links con accesso rapido alle pagine di amministrazione YaCy (Crawler, Status, Index Browser, Performance)"
+
+#: ../../yacy-config.md:384
+msgid "User management tab (add/edit/delete users, change passwords)"
+msgstr "Scheda di gestione utenti (aggiunta/modifica/eliminazione utenti, cambio password)"
+
+#: ../../yacy-config.md:385
+msgid "CSV export and import buttons"
+msgstr "Pulsanti di esportazione e importazione CSV"
+
+#: ../../yacy-config.md:386
+msgid "\"Crawl All Sites\" button"
+msgstr "Pulsante \"Crawl All Sites\""
+
+#: ../../yacy-config.md:388
+msgid ""
+"All API calls go to `http://localhost:8787/api/...`.  The page uses its own "
+"inline styles (no external CSS) and includes full i18n support via the `/api/"
+"locales` endpoint."
+msgstr "Tutte le chiamate API vanno a `http://localhost:8787/api/...`. La pagina usa i propri stili inline (nessun CSS esterno) e include il supporto i18n completo tramite l'endpoint `/api/locales`."
+
+#: ../../yacy-config.md:392
+msgid "condo.css Theme Override"
+msgstr "Override del tema condo.css"
+
+#: ../../yacy-config.md:394
+msgid ""
+"The file `/usr/share/yacy/htroot/env/condo.css` is a comprehensive CSS "
+"override that applies a black/monochrome theme to all YaCy admin pages "
+"**except** the search pages."
+msgstr "Il file `/usr/share/yacy/htroot/env/condo.css` è un override CSS completo che applica un tema nero/monocromatico a tutte le pagine di amministrazione YaCy **eccetto** le pagine di ricerca."
+
+#: ../../yacy-config.md:398
+msgid "Scoping Mechanism"
+msgstr "Meccanismo di scope"
+
+#: ../../yacy-config.md:400
+msgid ""
+"Every rule is prefixed with `body:not(#yacysearch):not(#index)` to ensure "
+"the theme only applies to YaCy's internal admin pages (Crawler, Status, "
+"Performance, etc.) and does **not** override the custom styles on the search "
+"results page or home page.  This works because `yacysearch.html` adds "
+"`id=\"yacysearch\"` to its `<body>` tag, and `index.html` adds "
+"`id=\"index\"`."
+msgstr ""
+"Ogni regola è preceduta da `body:not(#yacysearch):not(#index)` per "
+"garantire che il tema si applichi solo alle pagine di amministrazione "
+"interne di YaCy (Crawler, Status, Performance, ecc.) e **non** sovrascriva "
+"gli stili personalizzati nella pagina dei risultati di ricerca o nella "
+"pagina iniziale. Questo funziona perché `yacysearch.html` aggiunge "
+"`id=\"yacysearch\"` al suo tag `<body>` e `index.html` aggiunge "
+"`id=\"index\"`."
+
+#: ../../yacy-config.md:406
+msgid "What It Overrides"
+msgstr "Cosa sovrascrive"
+
+#: ../../yacy-config.md:37
+msgid "Component"
+msgstr "Componente"
+
+#: ../../yacy-config.md:37
+msgid "Default YaCy Style"
+msgstr "Stile YaCy predefinito"
+
+#: ../../yacy-config.md:37
+msgid ".condo Override"
+msgstr "Override .condo"
+
+#: ../../yacy-config.md:37
+msgid "Navbar"
+msgstr "Navbar"
+
+#: ../../yacy-config.md:37
+msgid "Bootstrap blue gradient"
+msgstr "Gradiente blu Bootstrap"
+
+#: ../../yacy-config.md:37
+msgid "Solid black (`#000`)"
+msgstr "Nero pieno (`#000`)"
+
+#: ../../yacy-config.md:37
+msgid "Navbar text/links"
+msgstr "Testo/link della Navbar"
+
+#: ../../yacy-config.md:37
+msgid "Bootstrap defaults"
+msgstr "Predefiniti Bootstrap"
+
+#: ../../yacy-config.md:37
+msgid "White text, gray hover"
+msgstr "Testo bianco, hover grigio"
+
+#: ../../yacy-config.md:37
+msgid "Sidebar"
+msgstr "Barra laterale"
+
+#: ../../yacy-config.md:37
+msgid "Light gray"
+msgstr "Grigio chiaro"
+
+#: ../../yacy-config.md:37
+msgid "`#fafafa` with subtle border"
+msgstr "`#fafafa` con bordo sottile"
+
+#: ../../yacy-config.md:37
+msgid "Sidebar active item"
+msgstr "Elemento attivo della barra laterale"
+
+#: ../../yacy-config.md:37
+msgid "Bootstrap blue"
+msgstr "Blu Bootstrap"
+
+#: ../../yacy-config.md:37
+msgid "Black background, white text"
+msgstr "Sfondo nero, testo bianco"
+
+#: ../../yacy-config.md:37
+msgid "`.btn-primary`"
+msgstr "`.btn-primary`"
+
+#: ../../yacy-config.md:37
+msgid "Black"
+msgstr "Nero"
+
+#: ../../yacy-config.md:37
+msgid "`.btn-default`"
+msgstr "`.btn-default`"
+
+#: ../../yacy-config.md:37
+msgid "`.btn-success`"
+msgstr "`.btn-success`"
+
+#: ../../yacy-config.md:37
+msgid "Green"
+msgstr "Verde"
+
+#: ../../yacy-config.md:37
+msgid "Dark gray (`#222`)"
+msgstr "Grigio scuro (`#222`)"
+
+#: ../../yacy-config.md:37
+msgid "`.btn-info`"
+msgstr "`.btn-info`"
+
+#: ../../yacy-config.md:37
+msgid "Teal"
+msgstr "Turchese"
+
+#: ../../yacy-config.md:37
+msgid "Medium gray (`#444`)"
+msgstr "Grigio medio (`#444`)"
+
+#: ../../yacy-config.md:37
+msgid "`.btn-warning`"
+msgstr "`.btn-warning`"
+
+#: ../../yacy-config.md:37
+msgid "Orange"
+msgstr "Arancione"
+
+#: ../../yacy-config.md:37
+msgid "Dark gray (`#333`)"
+msgstr "Grigio scuro (`#333`)"
+
+#: ../../yacy-config.md:37
+msgid "`.btn-danger`"
+msgstr "`.btn-danger`"
+
+#: ../../yacy-config.md:37
+msgid "Red"
+msgstr "Rosso"
+
+#: ../../yacy-config.md:37
+msgid "Near-black (`#111`)"
+msgstr "Quasi nero (`#111`)"
+
+#: ../../yacy-config.md:37
+msgid "Links"
+msgstr "Link"
+
+#: ../../yacy-config.md:37
+msgid "Panel headings"
+msgstr "Intestazioni dei pannelli"
+
+#: ../../yacy-config.md:37
+msgid "Bootstrap default"
+msgstr "Predefinito Bootstrap"
+
+#: ../../yacy-config.md:37
+msgid "Gray background, black text, bold"
+msgstr "Sfondo grigio, testo nero, grassetto"
+
+#: ../../yacy-config.md:37
+msgid "Table headers"
+msgstr "Intestazioni delle tabelle"
+
+#: ../../yacy-config.md:37
+msgid "`#f5f5f5` background, black bold text"
+msgstr "Sfondo `#f5f5f5`, testo nero in grassetto"
+
+#: ../../yacy-config.md:37
+msgid "Labels/badges"
+msgstr "Etichette/badge"
+
+#: ../../yacy-config.md:37
+msgid "Colored"
+msgstr "Colorate"
+
+#: ../../yacy-config.md:37
+msgid "Black/gray spectrum"
+msgstr "Spettro nero/grigio"
+
+#: ../../yacy-config.md:37
+msgid "Progress bars"
+msgstr "Barre di avanzamento"
+
+#: ../../yacy-config.md:37
+msgid "Alerts"
+msgstr "Avvisi"
+
+#: ../../yacy-config.md:37
+msgid "Colored backgrounds"
+msgstr "Sfondi colorati"
+
+#: ../../yacy-config.md:37
+msgid "Neutral gray backgrounds, black text"
+msgstr "Sfondi grigi neutri, testo nero"
+
+#: ../../yacy-config.md:37
+msgid "Pagination active"
+msgstr "Paginazione attiva"
+
+#: ../../yacy-config.md:37
+msgid "Form focus"
+msgstr "Focus del modulo"
+
+#: ../../yacy-config.md:37
+msgid "Blue glow"
+msgstr "Bagliore blu"
+
+#: ../../yacy-config.md:37
+msgid "Black border, subtle shadow"
+msgstr "Bordo nero, ombra sottile"
+
+#: ../../yacy-config.md:37
+msgid "Selection highlight"
+msgstr "Evidenziazione della selezione"
+
+#: ../../yacy-config.md:37
+msgid "Browser default"
+msgstr "Predefinito del browser"
+
+#: ../../yacy-config.md:430
+msgid ""
+"The result is that YaCy's admin interface appears as a clean, monochrome "
+"application that visually matches the .condo branding, while the search page "
+"retains its own distinct blue/green color scheme for category chips and "
+"match indicators."
+msgstr ""
+"Il risultato è che l'interfaccia di amministrazione di YaCy appare come "
+"un'applicazione monocromatica pulita che corrisponde visivamente al "
+"branding .condo, mentre la pagina di ricerca mantiene il proprio schema "
+"cromatico distintivo blu/verde per i badge di categoria e gli indicatori "
+"di corrispondenza."
+
+#: ../../yacy-config.md:435
+msgid "Java Startup"
+msgstr "Avvio di Java"
+
+#: ../../yacy-config.md:437
+msgid "Use `start.sh`"
+msgstr "Usare `start.sh`"
+
+#: ../../yacy-config.md:439
+msgid ""
+"The launcher script `./start.sh` starts both YaCy and the .condo Python "
+"server, waits for both to come up, and prints status. Use `./start.sh --"
+"stop` to halt both. The rest of this section documents what `start.sh` does "
+"internally."
+msgstr ""
+"Lo script di avvio `./start.sh` avvia sia YaCy che il server Python "
+".condo, attende che entrambi siano operativi e stampa lo stato. Usare "
+"`./start.sh --stop` per arrestare entrambi. Il resto di questa sezione "
+"documenta cosa fa internamente `start.sh`."
+
+#: ../../yacy-config.md:443
+msgid "The Launcher Bug"
+msgstr "Il bug del launcher"
+
+#: ../../yacy-config.md:445
+msgid ""
+"YaCy ships with a launcher script at `/opt/yacy/yacy` (or `/usr/share/yacy/"
+"yacy` depending on the installation).  This script has a quoting bug in how "
+"it constructs the Java command line: it passes a literal `\"-\"` as an "
+"argument to the JVM, which causes a startup error.  The exact problematic "
+"line varies by version, but the effect is that running `./yacy` fails "
+"silently or produces obscure Java errors. `start.sh` runs the equivalent "
+"`java` command directly to avoid the bug."
+msgstr ""
+"YaCy include uno script di avvio in `/opt/yacy/yacy` (o "
+"`/usr/share/yacy/yacy` a seconda dell'installazione). Questo script ha un "
+"bug di virgolettatura nel modo in cui costruisce la riga di comando Java: "
+"passa un letterale `\"-\"` come argomento alla JVM, il che causa un errore "
+"di avvio. La riga esatta problematica varia per versione, ma l'effetto è "
+"che eseguendo `./yacy` fallisce silenziosamente o produce errori Java "
+"oscuri. `start.sh` esegue direttamente il comando `java` equivalente per "
+"evitare il bug."
+
+#: ../../yacy-config.md:453
+msgid "Manual Startup Command"
+msgstr "Comando di avvio manuale"
+
+#: ../../yacy-config.md:455
+msgid ""
+"Instead of using the launcher, YaCy can be started directly with the `java` "
+"command:"
+msgstr "Invece di usare il launcher, YaCy può essere avviato direttamente con il comando `java`:"
+
+#: ../../yacy-config.md:467
+msgid "Classpath Construction"
+msgstr "Costruzione del classpath"
+
+#: ../../yacy-config.md:469
+msgid ""
+"YaCy's `lib/` directory contains dozens of JAR files (Solr, Lucene, Jetty, "
+"etc.).  The `find lib -name \"*.jar\" | tr '\\n' ':'` command constructs a "
+"colon-separated classpath from all of them.  This is equivalent to what the "
+"launcher script does, minus the quoting bug."
+msgstr ""
+"La directory `lib/` di YaCy contiene decine di file JAR (Solr, Lucene, "
+"Jetty, ecc.). Il comando `find lib -name \"*.jar\" | tr '\\n' ':'` "
+"costruisce un classpath separato da due punti a partire da tutti loro. "
+"Questo è equivalente a ciò che fa lo script di avvio, senza il bug di "
+"virgolettatura."
+
+#: ../../yacy-config.md:474
+msgid "JVM Flags"
+msgstr "Flag della JVM"
+
+#: ../../yacy-config.md:37
+msgid "Flag"
+msgstr "Flag"
+
+#: ../../yacy-config.md:37
+msgid "`-server`"
+msgstr "`-server`"
+
+#: ../../yacy-config.md:37
+msgid ""
+"Uses the server JVM which optimizes for long-running processes with better "
+"JIT compilation."
+msgstr "Usa la JVM server che ottimizza per processi a lunga durata con una migliore compilazione JIT."
+
+#: ../../yacy-config.md:37
+msgid "`-Xss256k`"
+msgstr "`-Xss256k`"
+
+#: ../../yacy-config.md:37
+msgid ""
+"Sets the thread stack size to 256KB (down from the default 512KB-1MB).  YaCy "
+"creates many threads; smaller stacks reduce memory usage."
+msgstr "Imposta la dimensione dello stack del thread a 256KB (rispetto al predefinito 512KB-1MB). YaCy crea molti thread; stack più piccoli riducono l'uso di memoria."
+
+#: ../../yacy-config.md:37
+msgid "`-Xmx512m`"
+msgstr "`-Xmx512m`"
+
+#: ../../yacy-config.md:37
+msgid ""
+"Limits the Java heap to 512MB.  Sufficient for a personal directory with a "
+"few hundred indexed pages.  Increase if indexing thousands of pages."
+msgstr "Limita l'heap Java a 512MB. Sufficiente per una directory personale con qualche centinaio di pagine indicizzate. Aumentare se si indicizzano migliaia di pagine."
+
+#: ../../yacy-config.md:37
+msgid "`-Djava.net.preferIPv4Stack=true`"
+msgstr "`-Djava.net.preferIPv4Stack=true`"
+
+#: ../../yacy-config.md:37
+msgid ""
+"Forces IPv4.  Prevents issues on dual-stack systems where YaCy might bind to "
+"IPv6 and become unreachable from `localhost`."
+msgstr "Forza IPv4. Previene problemi su sistemi dual-stack in cui YaCy potrebbe collegarsi a IPv6 e diventare irraggiungibile da `localhost`."
+
+#: ../../yacy-config.md:37
+msgid "`-Djava.awt.headless=true`"
+msgstr "`-Djava.awt.headless=true`"
+
+#: ../../yacy-config.md:37
+msgid ""
+"Disables AWT/Swing GUI support.  YaCy includes some GUI code that would "
+"otherwise try to open windows on a headless server."
+msgstr "Disabilita il supporto GUI AWT/Swing. YaCy include del codice GUI che altrimenti cercherebbe di aprire finestre su un server headless."
+
+#: ../../yacy-config.md:484
+msgid "Running as the yacy User"
+msgstr "Esecuzione come utente yacy"
+
+#: ../../yacy-config.md:486
+msgid ""
+"The `sudo -u yacy` prefix runs YaCy as a dedicated `yacy` system user.  This "
+"ensures:"
+msgstr "Il prefisso `sudo -u yacy` esegue YaCy come utente di sistema dedicato `yacy`. Questo garantisce:"
+
+#: ../../yacy-config.md:489
+msgid "YaCy cannot read/write files outside its own directory"
+msgstr "YaCy non può leggere/scrivere file al di fuori della propria directory"
+
+#: ../../yacy-config.md:490
+msgid "The Solr index files are owned by `yacy:yacy`"
+msgstr "I file dell'indice Solr sono di proprietà di `yacy:yacy`"
+
+#: ../../yacy-config.md:491
+msgid "Log files and PID files have consistent ownership"
+msgstr "I file di log e i file PID hanno una proprietà consistente"
+
+#: ../../yacy-config.md:493
+msgid "Starting the .condo Console"
+msgstr "Avvio della console .condo"
+
+#: ../../yacy-config.md:495
+msgid ""
+"The companion Python server must also be running. The simplest way is the "
+"launcher:"
+msgstr "Anche il server Python complementare deve essere in esecuzione. Il modo più semplice è il launcher:"
+
+#: ../../yacy-config.md:504
+msgid "Or run only the Python side directly:"
+msgstr "Oppure eseguire direttamente solo il lato Python:"
+
+#: ../../yacy-config.md:511
+msgid ""
+"This starts the .condo console on port 8787 (HTTP) and a UDP discovery "
+"responder on port 8788 for native clients.  It serves the admin panel, the "
+"API, the Sphinx documentation, and the public pages."
+msgstr "Questo avvia la console .condo sulla porta 8787 (HTTP) e un responder di scoperta UDP sulla porta 8788 per i client nativi. Serve il pannello di amministrazione, l'API, la documentazione Sphinx e le pagine pubbliche."
+
+#: ../../yacy-config.md:515
+msgid "Troubleshooting"
+msgstr "Risoluzione dei problemi"
+
+#: ../../yacy-config.md:517
+msgid "YaCy Dies Silently"
+msgstr "YaCy si arresta silenziosamente"
+
+#: ../../yacy-config.md:519
+msgid ""
+"YaCy tends to stop running after periods of inactivity without any visible "
+"error.  There is no systemd service or watchdog in place."
+msgstr "YaCy tende a smettere di funzionare dopo periodi di inattività senza alcun errore visibile. Non è in atto alcun servizio systemd o watchdog."
+
+#: ../../yacy-config.md:522
+msgid "**Symptoms:**"
+msgstr "**Sintomi:**"
+
+#: ../../yacy-config.md:524
+msgid ""
+"The search page at `http://localhost:8090` returns \"Connection refused\""
+msgstr "La pagina di ricerca a `http://localhost:8090` restituisce \"Connection refused\""
+
+#: ../../yacy-config.md:525
+msgid ""
+"The .condo console still works (port 8787) but domain cards show no data or "
+"fail to load category chips"
+msgstr "La console .condo funziona ancora (porta 8787) ma le schede di dominio non mostrano dati o non riescono a caricare i badge di categoria"
+
+#: ../../yacy-config.md:528
+msgid "**Check:**"
+msgstr "**Controllare:**"
+
+#: ../../yacy-config.md:534
+msgid "If this returns nothing, YaCy is not running."
+msgstr "Se questo non restituisce nulla, YaCy non è in esecuzione."
+
+#: ../../yacy-config.md:536
+msgid "**Restart:**"
+msgstr "**Riavviare:**"
+
+#: ../../yacy-config.md:543
+msgid "**Check logs:**"
+msgstr "**Controllare i log:**"
+
+#: ../../yacy-config.md:549
+msgid "Common causes of silent death:"
+msgstr "Cause comuni di terminazione silenziosa:"
+
+#: ../../yacy-config.md:551
+msgid ""
+"Out-of-memory (increase `-Xmx` if the log shows `java.lang.OutOfMemoryError`)"
+msgstr "Out-of-memory (aumentare `-Xmx` se il log mostra `java.lang.OutOfMemoryError`)"
+
+#: ../../yacy-config.md:552
+msgid "Port conflict (another process grabbed port 8090)"
+msgstr "Conflitto di porta (un altro processo ha preso la porta 8090)"
+
+#: ../../yacy-config.md:553
+msgid "Disk full (Solr index can grow large)"
+msgstr "Disco pieno (l'indice Solr può crescere)"
+
+#: ../../yacy-config.md:555
+msgid "Clearing the Index"
+msgstr "Cancellare l'indice"
+
+#: ../../yacy-config.md:557
+msgid ""
+"If the index becomes corrupted, contains unwanted P2P data, or you want to "
+"start fresh:"
+msgstr "Se l'indice si corrompe, contiene dati P2P indesiderati o si vuole ripartire da zero:"
+
+#: ../../yacy-config.md:581
+msgid ""
+"Deleting `SEGMENTS/*` destroys the entire search index.  All sites will need "
+"to be re-crawled.  Use the \"Crawl All Sites\" button in the admin panel or "
+"call `GET /api/crawl-all` after restarting."
+msgstr "Eliminare `SEGMENTS/*` distrugge l'intero indice di ricerca. Tutti i siti dovranno essere ri-sottoposti a crawl. Usare il pulsante \"Crawl All Sites\" nel pannello di amministrazione o chiamare `GET /api/crawl-all` dopo il riavvio."
+
+#: ../../yacy-config.md:586
+msgid ".condo Console Not Responding"
+msgstr ".condo Console non risponde"
+
+#: ../../yacy-config.md:588
+msgid "If the admin panel at `http://localhost:8787` is down:"
+msgstr "Se il pannello di amministrazione a `http://localhost:8787` è inattivo:"
+
+#: ../../yacy-config.md:594
+msgid "If nothing is returned, restart:"
+msgstr "Se non viene restituito nulla, riavviare:"
+
+#: ../../yacy-config.md:601
+msgid "Port Conflicts"
+msgstr "Conflitti di porta"
+
+#: ../../yacy-config.md:580
+msgid "Service"
+msgstr "Servizio"
+
+#: ../../yacy-config.md:580
+msgid "Default Port"
+msgstr "Porta predefinita"
+
+#: ../../yacy-config.md:580
+msgid "Check"
+msgstr "Verifica"
+
+#: ../../yacy-config.md:580
+msgid "YaCy"
+msgstr "YaCy"
+
+#: ../../yacy-config.md:580
+msgid "8090"
+msgstr "8090"
+
+#: ../../yacy-config.md:580
+msgid "`ss -tlnp | grep 8090`"
+msgstr "`ss -tlnp | grep 8090`"
+
+#: ../../yacy-config.md:580
+msgid ".condo Console"
+msgstr "Console .condo"
+
+#: ../../yacy-config.md:580
+msgid "8787"
+msgstr "8787"
+
+#: ../../yacy-config.md:580
+msgid "`ss -tlnp | grep 8787`"
+msgstr "`ss -tlnp | grep 8787`"
+
+#: ../../yacy-config.md:608
+msgid ""
+"If a port is in use by another process, either kill that process or change "
+"the port:"
+msgstr "Se una porta è utilizzata da un altro processo, terminare quel processo o cambiare la porta:"
+
+#: ../../yacy-config.md:611
+msgid ""
+"YaCy: edit `yacy.conf` setting `port=8090` (requires reapplying all "
+"`localhost:8090` references in the HTML files)"
+msgstr "YaCy: modificare l'impostazione `port=8090` di `yacy.conf` (richiede di riapplicare tutti i riferimenti `localhost:8090` nei file HTML)"
+
+#: ../../yacy-config.md:613
+msgid ""
+".condo: run `python3 server.py --port 9000` (requires reapplying all "
+"`localhost:8787` references in the HTML files and JavaScript)"
+msgstr ".condo: eseguire `python3 server.py --port 9000` (richiede di riapplicare tutti i riferimenti `localhost:8787` nei file HTML e JavaScript)"
+
+#: ../../yacy-config.md:616
+msgid "CORS Issues"
+msgstr "Problemi CORS"
+
+#: ../../yacy-config.md:618
+msgid ""
+"If the browser console shows CORS errors when the search page tries to fetch "
+"from the .condo API, check that both services are running on the expected "
+"ports. The `_json()` method in `server.py` explicitly allows cross-origin "
+"requests from `http://localhost:8090` and `http://localhost:8787`."
+msgstr ""
+"Se la console del browser mostra errori CORS quando la pagina di ricerca "
+"tenta di recuperare dati dall'API .condo, controllare che entrambi i "
+"servizi siano in esecuzione sulle porte previste. Il metodo `_json()` in "
+"`server.py` consente esplicitamente le richieste cross-origin da "
+"`http://localhost:8090` e `http://localhost:8787`."
+
+#: ../../yacy-config.md:623
+msgid "CSV Export & Import"
+msgstr "Esportazione e importazione CSV"
+
+#: ../../yacy-config.md:625
+msgid ""
+"The .condo admin panel provides CSV export and import for the site registry."
+msgstr "Il pannello di amministrazione .condo fornisce esportazione e importazione CSV per il registro dei siti."
+
+#: ../../yacy-config.md:627
+msgid "Export"
+msgstr "Esportazione"
+
+#: ../../yacy-config.md:629
+msgid ""
+"Click **Export CSV** on the Sites tab (or `GET /api/export`).  Downloads a "
+"file with one row per site:"
+msgstr "Cliccare su **Export CSV** nella scheda Sites (o `GET /api/export`). Scarica un file con una riga per sito:"
+
+#: ../../yacy-config.md:637
+msgid "Categories and keywords are semicolon-separated within their columns."
+msgstr "Le categorie e le parole chiave sono separate da punto e virgola nelle rispettive colonne."
+
+#: ../../yacy-config.md:639
+msgid "Import"
+msgstr "Importazione"
+
+#: ../../yacy-config.md:641
+msgid ""
+"Click **Import CSV** on the Sites tab.  Select a `.csv` file.  A dialog asks "
+"which mode to use:"
+msgstr "Cliccare su **Import CSV** nella scheda Sites. Selezionare un file `.csv`. Una finestra di dialogo chiede quale modalità usare:"
+
+#: ../../yacy-config.md:644
+msgid "**Replace** --- wipes all existing sites and loads only the CSV data."
+msgstr "**Replace** --- cancella tutti i siti esistenti e carica solo i dati del CSV."
+
+#: ../../yacy-config.md:645
+msgid ""
+"**Add** --- appends new sites from the CSV.  Sites whose URL already exists "
+"are skipped (no duplicates)."
+msgstr "**Add** --- aggiunge nuovi siti dal CSV. I siti il cui URL esiste già vengono saltati (nessun duplicato)."
+
+#: ../../yacy-config.md:648
+msgid ""
+"The CSV must have a header row with columns: `url`, `title`, `categories`, "
+"`keywords`, `priority`."
+msgstr "Il CSV deve avere una riga di intestazione con le colonne: `url`, `title`, `categories`, `keywords`, `priority`."
+
+#: ../../yacy-config.md:651
+msgid "API"
+msgstr "API"
+
+#: ../../yacy-config.md:653
+msgid "`GET /api/export` --- returns the CSV file as a download."
+msgstr "`GET /api/export` --- restituisce il file CSV come download."
+
+#: ../../yacy-config.md:654
+msgid ""
+"`POST /api/import` --- body: `{\"csv\": \"...csv text...\", \"mode\": "
+"\"add\"|\"replace\"}`. Returns `{\"ok\": true, \"imported\": N, \"mode\": "
+"\"...\"}`."
+msgstr "`POST /api/import` --- body: `{\"csv\": \"...csv text...\", \"mode\": \"add\"|\"replace\"}`. Restituisce `{\"ok\": true, \"imported\": N, \"mode\": \"...\"}`."
+
+#: ../../yacy-config.md:658
+msgid ""
+"Use CSV export before making bulk changes.  If something goes wrong, re-"
+"import the exported file in \"replace\" mode to restore the previous state."
+msgstr "Usare l'esportazione CSV prima di apportare modifiche di massa. Se qualcosa va storto, re-importare il file esportato in modalità \"replace\" per ripristinare lo stato precedente."
+
+#: ../../yacy-config.md:662
+msgid "Summary of All Modified Files"
+msgstr "Riepilogo di tutti i file modificati"
+
+#: ../../yacy-config.md:657
+msgid "Type"
+msgstr "Type"
+
+#: ../../yacy-config.md:657
+msgid "What Changed"
+msgstr "Cosa è cambiato"
+
+#: ../../yacy-config.md:657
+msgid "`DATA/SETTINGS/yacy.conf`"
+msgstr "`DATA/SETTINGS/yacy.conf`"
+
+#: ../../yacy-config.md:657
+msgid "Config"
+msgstr "Configurazione"
+
+#: ../../yacy-config.md:657
+msgid "P2P disabled, branding cleared, logo paths changed"
+msgstr "P2P disabilitato, branding rimosso, percorsi del logo modificati"
+
+#: ../../yacy-config.md:657
+msgid "`htroot/env/templates/metas.template`"
+msgstr "`htroot/env/templates/metas.template`"
+
+#: ../../yacy-config.md:657
+msgid "Template"
+msgstr "Template"
+
+#: ../../yacy-config.md:657
+msgid "Added `condo.css` stylesheet link, changed favicon"
+msgstr "Aggiunto il link al foglio di stile `condo.css`, modificato il favicon"
+
+#: ../../yacy-config.md:657
+msgid "`htroot/env/templates/simpleSearchHeader.template`"
+msgstr "`htroot/env/templates/simpleSearchHeader.template`"
+
+#: ../../yacy-config.md:657
+msgid "Replaced navigation with `.condo` logo + language toggle"
+msgstr "Sostituita la navigazione con il logo `.condo` + selettore di lingua"
+
+#: ../../yacy-config.md:657
+msgid "`htroot/env/condo.css`"
+msgstr "`htroot/env/condo.css`"
+
+#: ../../yacy-config.md:657
+msgid "CSS"
+msgstr "CSS"
+
+#: ../../yacy-config.md:657
+msgid "Black/monochrome theme for admin pages (scoped to exclude search)"
+msgstr "Tema nero/monocromatico per le pagine di amministrazione (con scope per escludere la ricerca)"
+
+#: ../../yacy-config.md:657
+msgid "`htroot/env/grafics/condo-favicon.svg`"
+msgstr "`htroot/env/grafics/condo-favicon.svg`"
+
+#: ../../yacy-config.md:657
+msgid "Asset"
+msgstr "Asset"
+
+#: ../../yacy-config.md:657
+msgid "Custom favicon"
+msgstr "Favicon personalizzato"
+
+#: ../../yacy-config.md:657
+msgid "`htroot/env/grafics/condo-logo-large.svg`"
+msgstr "`htroot/env/grafics/condo-logo-large.svg`"
+
+#: ../../yacy-config.md:657
+msgid "Large logo for home page"
+msgstr "Logo grande per la pagina iniziale"
+
+#: ../../yacy-config.md:657
+msgid "`htroot/env/grafics/condo-logo-small.svg`"
+msgstr "`htroot/env/grafics/condo-logo-small.svg`"
+
+#: ../../yacy-config.md:657
+msgid "Small logo for headers"
+msgstr "Logo piccolo per le intestazioni"
+
+#: ../../yacy-config.md:657
+msgid "`htroot/yacysearch.html`"
+msgstr "`htroot/yacysearch.html`"
+
+#: ../../yacy-config.md:657
+msgid "HTML+JS+CSS"
+msgstr "HTML+JS+CSS"
+
+#: ../../yacy-config.md:657
+msgid "Domain cards, pin/compare, i18n, P2P hiding"
+msgstr "Schede di dominio, pin/confronto, i18n, nascondere P2P"
+
+#: ../../yacy-config.md:657
+msgid "`htroot/yacysearchtrailer.html`"
+msgstr "`htroot/yacysearchtrailer.html`"
+
+#: ../../yacy-config.md:657
+msgid "Multi-select category/keyword sidebar with translation"
+msgstr "Barra laterale multi-selezione categoria/parola chiave con traduzione"
+
+#: ../../yacy-config.md:657
+msgid "`htroot/index.html`"
+msgstr "`htroot/index.html`"
+
+#: ../../yacy-config.md:657
+msgid "HTML+JS"
+msgstr "HTML+JS"
+
+#: ../../yacy-config.md:657
+msgid "Home page directory, category tags, admin link"
+msgstr "Directory della pagina iniziale, tag di categoria, link admin"
+
+#: ../../yacy-config.md:657
+msgid "`htroot/condo-admin.html`"
+msgstr "`htroot/condo-admin.html`"
+
+#: ../../yacy-config.md:657
+msgid "Unified admin page on port 8090"
+msgstr "Pagina di amministrazione unificata sulla porta 8090"
+
+#~ msgid "P2P / DHT Disabled"
+#~ msgstr "P2P / DHT disabilitato"

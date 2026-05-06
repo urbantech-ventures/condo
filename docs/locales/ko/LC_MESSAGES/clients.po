@@ -1,0 +1,433 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C)
+# This file is distributed under the same license as the .condo package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 12:15+0900\n"
+"PO-Revision-Date: 2026-05-06 12:15+0900\n"
+"Last-Translator: \n"
+"Language-Team: ko\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../clients.md:2
+msgid "Native Clients"
+msgstr "네이티브 클라이언트"
+
+#: ../../clients.md:4
+msgid "Three first-party clients ship in-tree:"
+msgstr "세 가지 자사 클라이언트가 트리 내에 제공됩니다:"
+
+#: ../../clients.md:0
+msgid "Client"
+msgstr "클라이언트"
+
+#: ../../clients.md:0
+msgid "Path"
+msgstr "경로"
+
+#: ../../clients.md:0
+msgid "Tech"
+msgstr "기술"
+
+#: ../../clients.md:0
+msgid "Auto-discovery?"
+msgstr "자동 검색?"
+
+#: ../../clients.md:0
+#: ../../clients.md:39
+msgid "Android"
+msgstr "Android"
+
+#: ../../clients.md:0
+msgid "`android/`"
+msgstr "`android/`"
+
+#: ../../clients.md:0
+msgid "Kotlin + Jetpack Compose"
+msgstr "Kotlin + Jetpack Compose"
+
+#: ../../clients.md:0
+msgid "Yes (UDP broadcast on first launch)"
+msgstr "예 (첫 실행 시 UDP 브로드캐스트)"
+
+#: ../../clients.md:0
+#: ../../clients.md:74
+msgid "Apple (iOS / macOS / tvOS)"
+msgstr "Apple (iOS / macOS / tvOS)"
+
+#: ../../clients.md:0
+msgid "`apple/`"
+msgstr "`apple/`"
+
+#: ../../clients.md:0
+msgid "Swift Package, SwiftUI"
+msgstr "Swift Package, SwiftUI"
+
+#: ../../clients.md:0
+msgid "No (manual server URL)"
+msgstr "아니요 (수동 서버 URL)"
+
+#: ../../clients.md:0
+msgid "Desktop (Windows / Linux / macOS)"
+msgstr "데스크톱 (Windows / Linux / macOS)"
+
+#: ../../clients.md:0
+msgid "`desktop/`"
+msgstr "`desktop/`"
+
+#: ../../clients.md:0
+msgid "Electron"
+msgstr "Electron"
+
+#: ../../clients.md:12
+msgid "All three connect to the .condo server's HTTP API at port **8787** over the LAN."
+msgstr "세 가지 모두 LAN을 통해 포트 **8787**에서 .condo 서버의 HTTP API에 연결됩니다."
+
+#: ../../clients.md:15
+msgid "UDP auto-discovery"
+msgstr "UDP 자동 검색"
+
+#: ../../clients.md:17
+msgid "On startup, the .condo server binds a UDP responder on port **8788**:"
+msgstr "시작 시 .condo 서버는 포트 **8788**에 UDP 응답기를 바인딩합니다:"
+
+#: ../../clients.md:23
+msgid "A client broadcasts the literal string `CONDO_DISCOVER` to `255.255.255.255:8788`. Any .condo server on the same broadcast domain replies with:"
+msgstr "클라이언트는 `255.255.255.255:8788`에 리터럴 문자열 `CONDO_DISCOVER`를 브로드캐스트합니다. 동일한 브로드캐스트 도메인에 있는 모든 .condo 서버는 다음과 같이 응답합니다:"
+
+#: ../../clients.md:31
+msgid "The client parses the URL out of the response and pre-fills its setup form. If no server replies within ~3 seconds, the client falls back to manual entry."
+msgstr "클라이언트는 응답에서 URL을 파싱하여 설정 양식을 미리 채웁니다. 약 3초 내에 서버가 응답하지 않으면 클라이언트는 수동 입력으로 폴백합니다."
+
+#: ../../clients.md:34
+msgid "Currently only the **Android** client implements the broadcast; iOS and the Electron desktop client always start with a manual URL field. The placeholder in those clients is `http://192.168.x.x:8787` --- replace with whatever your LAN actually shows."
+msgstr "현재 **Android** 클라이언트만 브로드캐스트를 구현합니다. iOS 및 Electron 데스크톱 클라이언트는 항상 수동 URL 필드로 시작합니다. 해당 클라이언트의 플레이스홀더는 `http://192.168.x.x:8787`이며 --- 실제 LAN에 표시되는 값으로 바꾸세요."
+
+#: ../../clients.md:41
+msgid "Path: `android/`"
+msgstr "경로: `android/`"
+
+#: ../../clients.md:43
+msgid "Stack: Kotlin, Jetpack Compose, Material 3, Gson, OkHttp."
+msgstr "스택: Kotlin, Jetpack Compose, Material 3, Gson, OkHttp."
+
+#: ../../clients.md:57
+#: ../../clients.md:107
+#: ../../clients.md:140
+msgid "Build:"
+msgstr "빌드:"
+
+#: ../../clients.md:65
+msgid "Output APK: `android/app/build/outputs/apk/{debug,release}/app-*.apk`."
+msgstr "출력 APK: `android/app/build/outputs/apk/{debug,release}/app-*.apk`."
+
+#: ../../clients.md:67
+msgid "The `SetupScreen` runs the UDP broadcast from a coroutine on `Dispatchers.IO`, 3-second timeout, and pre-fills the URL field on success. Subsequent launches read the URL from the persisted `AppViewModel`."
+msgstr "`SetupScreen`은 `Dispatchers.IO`의 코루틴에서 UDP 브로드캐스트를 실행하고, 3초 타임아웃을 적용하며, 성공 시 URL 필드를 미리 채웁니다. 이후 실행에서는 영구화된 `AppViewModel`에서 URL을 읽습니다."
+
+#: ../../clients.md:71
+msgid "Screens implemented: Setup, Directory, Admin (with Discovery, Sites, Users, Settings tabs)."
+msgstr "구현된 화면: Setup, Directory, Admin (Discovery, Sites, Users, Settings 탭 포함)."
+
+#: ../../clients.md:76
+msgid "Path: `apple/`"
+msgstr "경로: `apple/`"
+
+#: ../../clients.md:78
+msgid "Single Swift Package targets all three platforms:"
+msgstr "단일 Swift Package가 세 플랫폼 모두를 대상으로 합니다:"
+
+#: ../../clients.md:91
+msgid "Source layout:"
+msgstr "소스 레이아웃:"
+
+#: ../../clients.md:116
+msgid "`SetupView` renders the same brand wordmark + a `TextField` for the server URL. Tap \"Test Connection\" to verify; tap \"Connect\" to persist via `AppViewModel.setServerURL`."
+msgstr "`SetupView`는 동일한 브랜드 워드마크와 서버 URL용 `TextField`를 렌더링합니다. \"Test Connection\"을 탭하여 확인하고, \"Connect\"를 탭하여 `AppViewModel.setServerURL`을 통해 영구화합니다."
+
+#: ../../clients.md:120
+msgid "Desktop (Electron)"
+msgstr "데스크톱 (Electron)"
+
+#: ../../clients.md:122
+msgid "Path: `desktop/`"
+msgstr "경로: `desktop/`"
+
+#: ../../clients.md:124
+msgid "Wraps the web UI in a system-tray Electron shell with multi-window support and native keyboard shortcuts."
+msgstr "웹 UI를 다중 창 지원과 네이티브 키보드 단축키가 있는 시스템 트레이 Electron 셸로 래핑합니다."
+
+#: ../../clients.md:153
+msgid "Output goes to `desktop/dist/`."
+msgstr "출력은 `desktop/dist/`로 갑니다."
+
+#: ../../clients.md:155
+msgid "Pages exposed in the navbar (`Ctrl+1` ... `Ctrl+9`):"
+msgstr "내비바에 표시된 페이지 (`Ctrl+1` ... `Ctrl+9`):"
+
+#: ../../clients.md:0
+msgid "#"
+msgstr "#"
+
+#: ../../clients.md:0
+msgid "Label"
+msgstr "라벨"
+
+#: ../../clients.md:0
+msgid "Route"
+msgstr "라우트"
+
+#: ../../clients.md:0
+msgid "1"
+msgstr "1"
+
+#: ../../clients.md:0
+msgid "Search"
+msgstr "Search"
+
+#: ../../clients.md:0
+msgid "`/results`"
+msgstr "`/results`"
+
+#: ../../clients.md:0
+msgid "2"
+msgstr "2"
+
+#: ../../clients.md:0
+msgid "Terminal"
+msgstr "Terminal"
+
+#: ../../clients.md:0
+msgid "`/terminal`"
+msgstr "`/terminal`"
+
+#: ../../clients.md:0
+msgid "3"
+msgstr "3"
+
+#: ../../clients.md:0
+msgid "News"
+msgstr "News"
+
+#: ../../clients.md:0
+msgid "`/news`"
+msgstr "`/news`"
+
+#: ../../clients.md:0
+msgid "4"
+msgstr "4"
+
+#: ../../clients.md:0
+msgid "Compare"
+msgstr "Compare"
+
+#: ../../clients.md:0
+msgid "`/compare`"
+msgstr "`/compare`"
+
+#: ../../clients.md:0
+msgid "5"
+msgstr "5"
+
+#: ../../clients.md:0
+msgid "HeatMap"
+msgstr "HeatMap"
+
+#: ../../clients.md:0
+msgid "`/heatmap`"
+msgstr "`/heatmap`"
+
+#: ../../clients.md:0
+msgid "6"
+msgstr "6"
+
+#: ../../clients.md:0
+msgid "Orbit"
+msgstr "Orbit"
+
+#: ../../clients.md:0
+msgid "`/orbit`"
+msgstr "`/orbit`"
+
+#: ../../clients.md:0
+msgid "7"
+msgstr "7"
+
+#: ../../clients.md:0
+msgid "Dossier"
+msgstr "Dossier"
+
+#: ../../clients.md:0
+msgid "`/dossier`"
+msgstr "`/dossier`"
+
+#: ../../clients.md:0
+msgid "8"
+msgstr "8"
+
+#: ../../clients.md:0
+msgid "Mesh"
+msgstr "Mesh"
+
+#: ../../clients.md:0
+msgid "`/mesh`"
+msgstr "`/mesh`"
+
+#: ../../clients.md:0
+msgid "9"
+msgstr "9"
+
+#: ../../clients.md:0
+msgid "Dispatch"
+msgstr "Dispatch"
+
+#: ../../clients.md:0
+msgid "`/dispatch`"
+msgstr "`/dispatch`"
+
+#: ../../clients.md:0
+msgid "Shortcut"
+msgstr "단축키"
+
+#: ../../clients.md:0
+msgid "Action"
+msgstr "동작"
+
+#: ../../clients.md:0
+msgid "`Ctrl+L`"
+msgstr "`Ctrl+L`"
+
+#: ../../clients.md:0
+msgid "Focus address bar"
+msgstr "주소 표시줄에 포커스"
+
+#: ../../clients.md:0
+msgid "`Ctrl+R`"
+msgstr "`Ctrl+R`"
+
+#: ../../clients.md:0
+msgid "Reload current page"
+msgstr "현재 페이지 다시 로드"
+
+#: ../../clients.md:0
+msgid "`Ctrl+N`"
+msgstr "`Ctrl+N`"
+
+#: ../../clients.md:0
+msgid "New window"
+msgstr "새 창"
+
+#: ../../clients.md:0
+msgid "`Ctrl+Q`"
+msgstr "`Ctrl+Q`"
+
+#: ../../clients.md:0
+msgid "Quit"
+msgstr "종료"
+
+#: ../../clients.md:0
+msgid "`F11`"
+msgstr "`F11`"
+
+#: ../../clients.md:0
+msgid "Toggle fullscreen"
+msgstr "전체 화면 토글"
+
+#: ../../clients.md:0
+msgid "`Alt+←/→`"
+msgstr "`Alt+←/→`"
+
+#: ../../clients.md:0
+msgid "Navigate back / forward"
+msgstr "뒤로 / 앞으로 탐색"
+
+#: ../../clients.md:178
+msgid "The setup screen is `renderer/index.html`. Once a server URL is verified, it is persisted in Electron's `electron-store` and the main window loads `renderer/app.html`, which webviews the .condo server."
+msgstr "설정 화면은 `renderer/index.html`입니다. 서버 URL이 확인되면 Electron의 `electron-store`에 영구화되며 메인 창은 .condo 서버를 webview로 표시하는 `renderer/app.html`을 로드합니다."
+
+#: ../../clients.md:182
+msgid "CORS for native clients"
+msgstr "네이티브 클라이언트용 CORS"
+
+#: ../../clients.md:184
+msgid "The server's CORS allowlist already accepts:"
+msgstr "서버의 CORS 허용 목록은 이미 다음을 수락합니다:"
+
+#: ../../clients.md:186
+msgid "Any `localhost:*` origin"
+msgstr "모든 `localhost:*` 오리진"
+
+#: ../../clients.md:187
+msgid "Any RFC1918 LAN IP (`10.x`, `172.16-31.x`, `192.168.x`)"
+msgstr "모든 RFC1918 LAN IP (`10.x`, `172.16-31.x`, `192.168.x`)"
+
+#: ../../clients.md:188
+msgid "Any origin in the `CONDO_ALLOWED_ORIGINS` environment variable"
+msgstr "`CONDO_ALLOWED_ORIGINS` 환경 변수의 모든 오리진"
+
+#: ../../clients.md:190
+msgid "The Android and iOS clients call the server directly with `Origin` set to `null` or absent, which the server treats as same-origin --- no extra config required. Electron passes its own origin header (`http://localhost:NNN` from the Electron renderer process), which is also allowed by default."
+msgstr "Android와 iOS 클라이언트는 `Origin`이 `null` 또는 없음으로 설정된 상태에서 서버를 직접 호출하며, 서버는 이를 동일 오리진으로 취급합니다 --- 추가 설정이 필요 없습니다. Electron은 자체 오리진 헤더 (Electron 렌더러 프로세스의 `http://localhost:NNN`)를 전달하며, 이 또한 기본적으로 허용됩니다."
+
+#: ../../clients.md:195
+msgid "If you serve the desktop client from a custom origin (e.g. a hosted webview), add it to `CONDO_ALLOWED_ORIGINS`."
+msgstr "사용자 정의 오리진 (예: 호스팅된 webview)에서 데스크톱 클라이언트를 제공하는 경우 `CONDO_ALLOWED_ORIGINS`에 추가하세요."
+
+#: ../../clients.md:198
+msgid "Troubleshooting"
+msgstr "문제 해결"
+
+#: ../../clients.md:200
+msgid "Android cannot find the server"
+msgstr "Android가 서버를 찾을 수 없음"
+
+#: ../../clients.md:202
+msgid "Phone and server must share an L2 broadcast domain. Most home Wi-Fi works, but corporate / hotel Wi-Fi often blocks broadcast --- type the URL manually on the setup screen."
+msgstr "전화기와 서버는 L2 브로드캐스트 도메인을 공유해야 합니다. 대부분의 홈 Wi-Fi는 작동하지만, 회사/호텔 Wi-Fi는 종종 브로드캐스트를 차단합니다 --- 설정 화면에서 URL을 수동으로 입력하세요."
+
+#: ../../clients.md:205
+msgid "The server must be running and `start.sh` must have printed `[DISCOVER] UDP responder on :8788`."
+msgstr "서버가 실행 중이어야 하며 `start.sh`가 `[DISCOVER] UDP responder on :8788`을 출력했어야 합니다."
+
+#: ../../clients.md:207
+msgid "Try the manual fallback: `http://<your-server-ip>:8787`."
+msgstr "수동 폴백을 시도하세요: `http://<your-server-ip>:8787`."
+
+#: ../../clients.md:209
+msgid "\"Connection failed\" when testing the URL"
+msgstr "URL 테스트 시 \"Connection failed\""
+
+#: ../../clients.md:211
+msgid "Verify the URL has the correct scheme and port (`http://<host>:8787`)."
+msgstr "URL에 올바른 스킴과 포트가 있는지 확인하세요 (`http://<host>:8787`)."
+
+#: ../../clients.md:212
+msgid "Confirm the server is reachable from the client's network with `curl`:"
+msgstr "`curl`로 클라이언트 네트워크에서 서버에 접근 가능한지 확인하세요:"
+
+#: ../../clients.md:218
+msgid "If the server runs in a container or behind a firewall, expose port 8787 to the LAN."
+msgstr "서버가 컨테이너 또는 방화벽 뒤에서 실행되는 경우 포트 8787을 LAN에 노출하세요."
+
+#: ../../clients.md:221
+msgid "Desktop installer won't open"
+msgstr "데스크톱 설치 프로그램이 열리지 않음"
+
+#: ../../clients.md:223
+msgid "Windows SmartScreen may flag unsigned NSIS installers --- \"More info\" → \"Run anyway\"."
+msgstr "Windows SmartScreen은 서명되지 않은 NSIS 설치 프로그램을 표시할 수 있습니다 --- \"추가 정보\" → \"실행\"."
+
+#: ../../clients.md:225
+msgid "macOS Gatekeeper: right-click → Open → confirm."
+msgstr "macOS Gatekeeper: 마우스 오른쪽 클릭 → 열기 → 확인."
+
+#: ../../clients.md:226
+msgid "Linux: `chmod +x condo-*.AppImage && ./condo-*.AppImage`."
+msgstr "Linux: `chmod +x condo-*.AppImage && ./condo-*.AppImage`."

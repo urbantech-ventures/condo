@@ -1,0 +1,364 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 12:15+0900\n"
+"PO-Revision-Date: 2026-03-30 15:49+0900\n"
+"Last-Translator: \n"
+"Language-Team: zh\n"
+"Language: zh\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../search-ui.md:2
+msgid "Search Interface"
+msgstr "搜索界面"
+
+#: ../../search-ui.md:4
+msgid ""
+"The search interface runs at `http://localhost:8090`.  It is YaCy's built-in "
+"web UI with custom JavaScript and CSS injected into three files."
+msgstr ""
+"搜索界面运行在 `http://localhost:8090`。它是 YaCy 的内置 Web UI，在三个文件中"
+"注入了自定义 JavaScript 和 CSS。"
+
+#: ../../search-ui.md:7
+msgid "Domain Cards"
+msgstr "域名卡片"
+
+#: ../../search-ui.md:9
+msgid ""
+"Instead of showing individual page results, the search page displays "
+"**domain cards**.  Each card represents one hostname and shows:"
+msgstr ""
+"搜索页面显示**域名卡片**而非单独的页面结果。每张卡片代表一个主机名，并显"
+"示："
+
+#: ../../search-ui.md:12
+msgid "**Title and hostname** --- linked to the site's URL."
+msgstr "**标题和主机名** --- 链接到站点的 URL。"
+
+#: ../../search-ui.md:13
+msgid ""
+"**Category chips** --- colored badges for each category the site scores in. "
+"Colors follow a red-to-green gradient based on the score (0 = red, 5 = "
+"yellow, 10 = green)."
+msgstr ""
+"**类别徽章** --- 每个站点得分的类别的彩色徽章。颜色根据得分遵循红到绿的渐变"
+"（0 = 红色，5 = 黄色，10 = 绿色）。"
+
+#: ../../search-ui.md:16
+msgid "**Keywords** --- small tags showing the site's keywords (up to 15)."
+msgstr "**关键字** --- 小标签显示站点的关键字（最多 15 个）。"
+
+#: ../../search-ui.md:17
+msgid "**Pin button** --- pins the site for comparison."
+msgstr "**固定按钮** --- 固定站点以进行比较。"
+
+#: ../../search-ui.md:19
+msgid ""
+"When a search query is entered, the domain cards are filtered to show only "
+"sites that match ALL query terms (AND logic).  Sites are sorted by query "
+"relevance score."
+msgstr ""
+"当输入搜索查询时，域名卡片将被过滤，仅显示匹配所有查询词（AND 逻辑）的站"
+"点。站点按查询相关性得分排序。"
+
+#: ../../search-ui.md:23
+msgid "Sidebar Filters"
+msgstr "侧边栏过滤器"
+
+#: ../../search-ui.md:25
+msgid "The left sidebar (`yacysearchtrailer.html`) provides two filter modes:"
+msgstr "左侧边栏（`yacysearchtrailer.html`）提供两种过滤模式："
+
+#: ../../search-ui.md:27
+msgid "Categories"
+msgstr "类别"
+
+#: ../../search-ui.md:29
+msgid ""
+"Lists all categories from the .condo admin panel.  Click to toggle.  "
+"Multiple selections use AND logic --- only sites belonging to ALL selected "
+"categories appear.  A count badge shows how many categories are active."
+msgstr ""
+"列出 .condo 管理面板中的所有类别。点击即可切换。多选使用 AND 逻辑 —— 仅显"
+"示属于所有选中类别的站点。计数徽章显示有多少类别处于激活状态。"
+
+#: ../../search-ui.md:33
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../search-ui.md:35
+msgid ""
+"Lists all keywords across sites and categories, sorted by frequency.  Click "
+"to toggle.  Multiple selections use AND logic.  Keywords are sent as a space-"
+"separated query to the `/api/directory` endpoint."
+msgstr ""
+"列出跨站点和类别的所有关键词，按频率排序。点击即可切换。多选使用 AND 逻"
+"辑。关键词以空格分隔的查询形式发送到 `/api/directory` 端点。"
+
+#: ../../search-ui.md:39
+msgid "Both sections have a \"Clear all\" link to reset the selection."
+msgstr "两个部分都有一个 \"Clear all\" 链接来重置选择。"
+
+#: ../../search-ui.md:41
+msgid "Pin & Compare"
+msgstr "固定与比较"
+
+#: ../../search-ui.md:43
+msgid ""
+"Clicking \"Pin\" on a domain card pins it for comparison.  Multiple sites "
+"can be pinned simultaneously."
+msgstr ""
+"在域名卡片上点击 \"Pin\" 会将其固定以便比较。可同时固定多个站点。"
+
+#: ../../search-ui.md:46
+msgid "When one or more sites are pinned:"
+msgstr "当一个或多个站点被固定时："
+
+#: ../../search-ui.md:48
+msgid "Pinned cards appear at the top with a blue highlight."
+msgstr "已固定的卡片显示在顶部，并带有蓝色高亮。"
+
+#: ../../search-ui.md:49
+msgid ""
+"Non-pinned cards show **per-pin match percentages** --- individual badges "
+"for each pinned site showing the similarity score."
+msgstr ""
+"未固定的卡片显示**每个固定项的匹配百分比** --- 每个固定站点的单独徽章，显示"
+"相似度得分。"
+
+#: ../../search-ui.md:51
+msgid ""
+"The **top 3 best matches** (by average similarity across all pins) get a "
+"green \"#1 Best Match\" / \"#2 Best Match\" / \"#3 Best Match\" badge."
+msgstr ""
+"**前 3 名最佳匹配**（按所有固定项的平均相似度）将获得绿色的 \"#1 Best "
+"Match\" / \"#2 Best Match\" / \"#3 Best Match\" 徽章。"
+
+#: ../../search-ui.md:53
+msgid "Non-pinned cards are sorted by match percentage (highest first)."
+msgstr "未固定的卡片按匹配百分比排序（最高优先）。"
+
+#: ../../search-ui.md:55
+msgid "Clicking \"Unpin\" removes a site from the comparison."
+msgstr "点击 \"Unpin\" 会将站点从比较中移除。"
+
+#: ../../search-ui.md:57
+msgid "How Filtering Works"
+msgstr "过滤器工作原理"
+
+#: ../../search-ui.md:59
+msgid "The JavaScript in `yacysearch.html` maintains a `currentFilter` object:"
+msgstr "`yacysearch.html` 中的 JavaScript 维护一个 `currentFilter` 对象："
+
+#: ../../search-ui.md:69
+msgid "On every filter change, the JS calls:"
+msgstr "每次过滤器更改时，JS 都会调用："
+
+#: ../../search-ui.md:75
+msgid ""
+"The admin API computes the filtered, scored, pinned directory and returns "
+"JSON. The JS replaces the `#dir-results` container with rendered domain "
+"cards."
+msgstr ""
+"管理 API 会计算过滤、打分、固定后的目录并返回 JSON。JS 将 `#dir-results` 容"
+"器替换为渲染的域名卡片。"
+
+#: ../../search-ui.md:78
+msgid "Home Page Directory"
+msgstr "主页目录"
+
+#: ../../search-ui.md:80
+msgid ""
+"The home page (`index.html`) shows the same domain card layout but without "
+"search filtering.  It displays all registered sites sorted by rating, with "
+"full pin/compare support.  Category buttons above the directory trigger "
+"searches by submitting the category's keywords to the search form."
+msgstr ""
+"主页（`index.html`）显示相同的域名卡片布局，但没有搜索过滤。它按评分排序显"
+"示所有已注册的站点，并完整支持固定/比较。目录上方的类别按钮通过将该类别的关"
+"键词提交到搜索表单来触发搜索。"
+
+#: ../../search-ui.md:85
+msgid "Language Toggle"
+msgstr "语言切换"
+
+#: ../../search-ui.md:87
+msgid ""
+"A language toggle button appears in the top-right corner of the navigation "
+"bar on every search page.  It cycles through English, Japanese, and Chinese:"
+msgstr ""
+"语言切换按钮出现在每个搜索页面导航栏的右上角。它会在英文、日文和中文之间循"
+"环："
+
+#: ../../search-ui.md:0
+msgid "Click"
+msgstr "点击"
+
+#: ../../search-ui.md:0
+msgid "Transitions From"
+msgstr "从何过渡"
+
+#: ../../search-ui.md:0
+msgid "To"
+msgstr "到"
+
+#: ../../search-ui.md:0
+msgid "1st"
+msgstr "第一次"
+
+#: ../../search-ui.md:0
+msgid "English"
+msgstr "英文"
+
+#: ../../search-ui.md:0
+msgid "Japanese"
+msgstr "日文"
+
+#: ../../search-ui.md:0
+msgid "2nd"
+msgstr "第二次"
+
+#: ../../search-ui.md:0
+msgid "Chinese"
+msgstr "中文"
+
+#: ../../search-ui.md:0
+msgid "3rd"
+msgstr "第三次"
+
+#: ../../search-ui.md:96
+msgid ""
+"When the language changes, the following elements are updated in real time "
+"(no page reload):"
+msgstr "当语言更改时，以下元素会实时更新（无需重新加载页面）："
+
+#: ../../search-ui.md:99
+msgid "The `.condo` logo text (becomes `.コンド` in Japanese)"
+msgstr "`.condo` logo 文本（在日语中变为 `.コンド`）"
+
+#: ../../search-ui.md:100
+msgid "The search button label"
+msgstr "搜索按钮标签"
+
+#: ../../search-ui.md:101
+msgid "Pin / Unpin button labels on all domain cards"
+msgstr "所有域名卡片上的固定 / 取消固定按钮标签"
+
+#: ../../search-ui.md:102
+msgid "\"Best Match\" badge text"
+msgstr "\"Best Match\" 徽章文本"
+
+#: ../../search-ui.md:103
+msgid "\"No Results\" message text"
+msgstr "\"No Results\" 消息文本"
+
+#: ../../search-ui.md:104
+msgid "Sidebar section headers (\"Categories\" / \"Keywords\")"
+msgstr "侧边栏部分标题（\"Categories\" / \"Keywords\"）"
+
+#: ../../search-ui.md:105
+msgid ""
+"Sidebar category names (using cached translations from `/api/translate`)"
+msgstr "侧边栏类别名称（使用来自 `/api/translate` 的缓存翻译）"
+
+#: ../../search-ui.md:106
+msgid ""
+"Sidebar keyword labels (using cached translations from `/api/translate`)"
+msgstr "侧边栏关键词标签（使用来自 `/api/translate` 的缓存翻译）"
+
+#: ../../search-ui.md:107
+msgid "Sidebar \"Clear all\" links"
+msgstr "侧边栏的 \"Clear all\" 链接"
+
+#: ../../search-ui.md:109
+msgid ""
+"The current language is persisted in `localStorage` under the key `condo-"
+"lang`, so it survives page reloads and navigation between pages."
+msgstr ""
+"当前语言被持久化到 `localStorage` 中，键为 `condo-lang`，因此页面重新加载和"
+"页面间导航都不会丢失。"
+
+#: ../../search-ui.md:112
+msgid "Data Flow"
+msgstr "数据流"
+
+#: ../../search-ui.md:114
+msgid "The complete data flow for a search query:"
+msgstr "搜索查询的完整数据流程："
+
+#: ../../search-ui.md:131
+msgid ""
+"When sidebar filters are active, the flow adds category and keyword "
+"parameters:"
+msgstr "当侧边栏过滤器处于激活状态时，流程会添加类别和关键词参数："
+
+#: ../../search-ui.md:137
+msgid "Cross-Origin Architecture"
+msgstr "跨域架构"
+
+#: ../../search-ui.md:139
+msgid ""
+"The search UI runs on port 8090 (YaCy) but fetches data from port 8787 "
+"(.condo console).  This creates a cross-origin request situation.  "
+"The .condo console handles this by:"
+msgstr ""
+"搜索 UI 运行在端口 8090（YaCy），但从端口 8787（.condo 控制台）获取数据。"
+"这会产生跨域请求情况。.condo 控制台通过以下方式处理："
+
+#: ../../search-ui.md:143
+msgid "Checking the `Origin` header on each request."
+msgstr "在每次请求时检查 `Origin` 标头。"
+
+#: ../../search-ui.md:144
+msgid ""
+"Setting `Access-Control-Allow-Origin` to the requesting origin if it is "
+"`localhost:NNNN`, an RFC1918 LAN IP, or listed in `CONDO_ALLOWED_ORIGINS`."
+msgstr ""
+"如果请求来源是 `localhost:NNNN`、RFC1918 局域网 IP 或列在 "
+"`CONDO_ALLOWED_ORIGINS` 中，则将 `Access-Control-Allow-Origin` 设置为请求"
+"来源。"
+
+#: ../../search-ui.md:146
+msgid ""
+"Setting `Access-Control-Allow-Credentials: true` to allow session cookies."
+msgstr "设置 `Access-Control-Allow-Credentials: true` 以允许会话 Cookie。"
+
+#: ../../search-ui.md:147
+msgid ""
+"Responding to `OPTIONS` preflight requests with the appropriate CORS headers."
+msgstr "使用适当的 CORS 标头响应 `OPTIONS` 预检请求。"
+
+#: ../../search-ui.md:149
+msgid ""
+"This means the injected JavaScript in YaCy's pages can fetch from the .condo "
+"API with credentials (for admin-only features) without browser CORS errors, "
+"and a native client running on the LAN gets the same treatment without any "
+"extra config."
+msgstr ""
+"这意味着 YaCy 页面中注入的 JavaScript 可以携带凭据（用于仅管理员功能）从 "
+".condo API 获取数据，而不会出现浏览器 CORS 错误；并且在局域网中运行的原生"
+"客户端在无需任何额外配置的情况下也能得到相同处理。"
+
+#: ../../search-ui.md:154
+msgid "URL hook: `?show=h1,h2,...`"
+msgstr "URL 钩子：`?show=h1,h2,...`"
+
+#: ../../search-ui.md:156
+msgid ""
+"`yacysearch.html` also accepts a `show` query parameter. When present, the "
+"JavaScript filters the directory response to only those hostnames, clears "
+"the search input, and shows a \"Showing N matched sites --- Show all sites\" "
+"banner. The .condo terminal links to `http://localhost:8090/yacysearch.html?"
+"show=...` to deep-link curated subsets. See [YaCy Configuration → URL Hook]"
+"(yacy-config.md)."
+msgstr ""
+"`yacysearch.html` 也接受 `show` 查询参数。当存在该参数时，JavaScript 会将"
+"目录响应过滤为仅这些主机名、清空搜索输入框，并显示 \"Showing N matched "
+"sites --- Show all sites\" 横幅。.condo 终端会链接到 `http://localhost:"
+"8090/yacysearch.html?show=...` 以深度链接到精选子集。请参阅 "
+"[YaCy 配置 → URL 钩子](yacy-config.md)。"

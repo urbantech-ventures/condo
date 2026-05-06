@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';">
+  <title>.condo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="app-body">
+  <!-- Toolbar -->
+  <div class="toolbar" id="toolbar">
+    <div class="toolbar-left">
+      <div class="toolbar-brand">.condo</div>
+      <div class="toolbar-nav">
+        <button class="nav-btn" id="btn-back" title="Back (Alt+Left)">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11 1L4 8l7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="nav-btn" id="btn-forward" title="Forward (Alt+Right)">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M5 1l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="nav-btn" id="btn-reload" title="Reload (Ctrl+R)">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M13.65 2.35A7 7 0 1 0 15 8h-2a5 5 0 1 1-1.05-3.05L9 8h6V2l-1.35.35z" fill="currentColor"/></svg>
+        </button>
+        <button class="nav-btn" id="btn-home" title="Home">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1L1 7h2v7h4v-4h2v4h4V7h2L8 1z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="toolbar-center">
+      <div class="address-bar" id="address-bar">
+        <input type="text" id="address-input" class="address-input" spellcheck="false" readonly>
+      </div>
+    </div>
+
+    <div class="toolbar-right">
+      <div class="toolbar-pages" id="toolbar-pages">
+        <!-- Page buttons injected by JS -->
+      </div>
+      <div class="toolbar-actions">
+        <button class="nav-btn" id="btn-settings" title="Settings">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm6.32-2.94l-1.46-.24a4.93 4.93 0 0 0-.42-1.02l.86-1.2a.5.5 0 0 0-.06-.63l-.71-.71a.5.5 0 0 0-.63-.06l-1.2.86a4.93 4.93 0 0 0-1.02-.42l-.24-1.46A.5.5 0 0 0 9 3H7a.5.5 0 0 0-.48.38l-.24 1.46a4.93 4.93 0 0 0-1.02.42l-1.2-.86a.5.5 0 0 0-.63.06l-.71.71a.5.5 0 0 0-.06.63l.86 1.2a4.93 4.93 0 0 0-.42 1.02l-1.46.24A.5.5 0 0 0 1 7.5v1a.5.5 0 0 0 .38.48l1.46.24c.1.36.24.7.42 1.02l-.86 1.2a.5.5 0 0 0 .06.63l.71.71a.5.5 0 0 0 .63.06l1.2-.86c.32.18.66.32 1.02.42l.24 1.46A.5.5 0 0 0 7 13h2a.5.5 0 0 0 .48-.38l.24-1.46c.36-.1.7-.24 1.02-.42l1.2.86a.5.5 0 0 0 .63-.06l.71-.71a.5.5 0 0 0 .06-.63l-.86-1.2c.18-.32.32-.66.42-1.02l1.46-.24A.5.5 0 0 0 15 8.5v-1a.5.5 0 0 0-.38-.48l-.3.04z" fill="currentColor"/></svg>
+        </button>
+        <button class="nav-btn notification-btn" id="btn-notifications" title="Notifications">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 14.5c.83 0 1.5-.67 1.5-1.5h-3c0 .83.67 1.5 1.5 1.5zm5-3.5V7c0-2.57-1.73-4.72-4-5.28V1a1 1 0 0 0-2 0v.72C4.73 2.28 3 4.43 3 7v4l-1 1v1h12v-1l-1-1z" fill="currentColor"/></svg>
+          <span class="notification-badge" id="notification-badge" hidden>0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Webview container -->
+  <div class="webview-container" id="webview-container">
+    <webview id="webview" class="webview" partition="persist:condo" allowpopups></webview>
+  </div>
+
+  <!-- Loading overlay -->
+  <div class="loading-overlay" id="loading-overlay">
+    <div class="loading-spinner"></div>
+    <p class="loading-text">Loading .condo...</p>
+  </div>
+
+  <script src="renderer.js"></script>
+  <script>
+    (async () => {
+      const webview = document.getElementById("webview");
+      const addressInput = document.getElementById("address-input");
+      const loadingOverlay = document.getElementById("loading-overlay");
+      const toolbarPages = document.getElementById("toolbar-pages");
+      const badge = document.getElementById("notification-badge");
+
+      const serverUrl = await window.condo.getServerUrl();
+      if (!serverUrl) {
+        window.location.href = "index.html";
+        return;
+      }
+
+      // Build page buttons
+      const pages = await window.condo.getPages();
+      pages.forEach((page, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "page-btn";
+        btn.textContent = page.label;
+        btn.title = `${page.label} (Ctrl+${idx + 1})`;
+        btn.dataset.path = page.path;
+        btn.addEventListener("click", () => {
+          webview.loadURL(serverUrl + page.path);
+        });
+        toolbarPages.appendChild(btn);
+      });
+
+      // Load the home page
+      webview.src = serverUrl + "/";
+
+      // Update address bar and active page on navigation
+      webview.addEventListener("did-navigate", (e) => {
+        addressInput.value = e.url;
+        updateActivePageButton(e.url);
+      });
+      webview.addEventListener("did-navigate-in-page", (e) => {
+        addressInput.value = e.url;
+        updateActivePageButton(e.url);
+      });
+
+      // Loading states
+      webview.addEventListener("did-start-loading", () => {
+        loadingOverlay.classList.add("visible");
+      });
+      webview.addEventListener("did-stop-loading", () => {
+        loadingOverlay.classList.remove("visible");
+      });
+      webview.addEventListener("dom-ready", () => {
+        loadingOverlay.classList.remove("visible");
+      });
+
+      // Handle load errors
+      webview.addEventListener("did-fail-load", (e) => {
+        if (e.errorCode === -3) return; // Aborted, ignore
+        loadingOverlay.classList.remove("visible");
+      });
+
+      function updateActivePageButton(url) {
+        try {
+          const urlPath = new URL(url).pathname;
+          document.querySelectorAll(".page-btn").forEach((btn) => {
+            btn.classList.toggle("active", urlPath === btn.dataset.path || urlPath.startsWith(btn.dataset.path + "/"));
+          });
+        } catch {}
+      }
+
+      // Navigation buttons
+      document.getElementById("btn-back").addEventListener("click", () => {
+        if (webview.canGoBack()) webview.goBack();
+      });
+      document.getElementById("btn-forward").addEventListener("click", () => {
+        if (webview.canGoForward()) webview.goForward();
+      });
+      document.getElementById("btn-reload").addEventListener("click", () => {
+        webview.reload();
+      });
+      document.getElementById("btn-home").addEventListener("click", () => {
+        webview.loadURL(serverUrl + "/");
+      });
+
+      // Settings button
+      document.getElementById("btn-settings").addEventListener("click", () => {
+        window.location.href = "index.html";
+      });
+
+      // Notification badge polling
+      async function updateNotifications() {
+        try {
+          const data = await window.condo.getNotifications();
+          const count = data.count || 0;
+          if (count > 0) {
+            badge.textContent = count > 99 ? "99+" : count;
+            badge.hidden = false;
+          } else {
+            badge.hidden = true;
+          }
+        } catch {}
+      }
+      updateNotifications();
+      setInterval(updateNotifications, 60000);
+
+      // Notification button opens notifications in webview
+      document.getElementById("btn-notifications").addEventListener("click", () => {
+        webview.loadURL(serverUrl + "/notifications");
+      });
+
+      // Listen for navigation events from main process (tray menu)
+      window.condo.onNavigate((pagePath) => {
+        webview.loadURL(serverUrl + pagePath);
+      });
+
+      // Keyboard shortcuts
+      document.addEventListener("keydown", (e) => {
+        // Ctrl+1 through Ctrl+9: switch pages
+        if (e.ctrlKey && !e.shiftKey && !e.altKey) {
+          const num = parseInt(e.key);
+          if (num >= 1 && num <= 9 && num <= pages.length) {
+            e.preventDefault();
+            webview.loadURL(serverUrl + pages[num - 1].path);
+            return;
+          }
+        }
+
+        // Ctrl+L: focus address bar
+        if (e.ctrlKey && e.key === "l") {
+          e.preventDefault();
+          addressInput.readOnly = false;
+          addressInput.focus();
+          addressInput.select();
+          return;
+        }
+
+        // Ctrl+R: reload
+        if (e.ctrlKey && e.key === "r") {
+          e.preventDefault();
+          webview.reload();
+          return;
+        }
+
+        // F11: toggle fullscreen via IPC
+        if (e.key === "F11") {
+          e.preventDefault();
+          window.condo.toggleFullscreen();
+          return;
+        }
+
+        // Ctrl+Q: quit
+        if (e.ctrlKey && e.key === "q") {
+          e.preventDefault();
+          window.close();
+          return;
+        }
+
+        // Ctrl+N: new window
+        if (e.ctrlKey && e.key === "n") {
+          e.preventDefault();
+          window.condo.openNewWindow();
+          return;
+        }
+
+        // Escape: exit address bar edit mode
+        if (e.key === "Escape" && document.activeElement === addressInput) {
+          addressInput.readOnly = true;
+          addressInput.blur();
+          return;
+        }
+      });
+
+      // Address bar: allow editing and navigation on Enter
+      addressInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          let val = addressInput.value.trim();
+          if (val && !val.startsWith("http")) {
+            val = serverUrl + (val.startsWith("/") ? val : "/" + val);
+          }
+          webview.loadURL(val);
+          addressInput.readOnly = true;
+          addressInput.blur();
+        }
+      });
+      addressInput.addEventListener("blur", () => {
+        addressInput.readOnly = true;
+      });
+    })();
+  </script>
+</body>
+</html>

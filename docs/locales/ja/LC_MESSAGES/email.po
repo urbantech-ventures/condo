@@ -1,0 +1,434 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C)
+# This file is distributed under the same license as the .condo package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 12:15+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <noreply@example.invalid>\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../email.md:2
+msgid "Email & Notifications"
+msgstr "メールと通知"
+
+#: ../../email.md:4
+msgid "The email subsystem covers three flows:"
+msgstr "メールサブシステムは 3 つのフローをカバーします:"
+
+#: ../../email.md:6
+msgid "**Verification** during registration (a 6-digit code)."
+msgstr "登録時の **認証** (6 桁のコード)。"
+
+#: ../../email.md:7
+msgid "**Welcome** message right after the user picks their first interests."
+msgstr "ユーザーが最初の関心カテゴリを選択した直後に送信される **ウェルカム** メッセージ。"
+
+#: ../../email.md:8
+msgid "**Periodic digests** of new directory sites in the user's interests."
+msgstr "ユーザーの関心領域における新しいディレクトリサイトの **定期ダイジェスト**。"
+
+#: ../../email.md:10
+msgid "All three are sent by `mailer.py`, which renders an HTML template and hands the message to whatever SMTP server you have configured in the admin UI."
+msgstr "3 つはいずれも `mailer.py` から送信されます。これは HTML テンプレートをレンダリングし、管理 UI で設定した SMTP サーバーにメッセージを渡します。"
+
+#: ../../email.md:13
+msgid "SMTP configuration"
+msgstr "SMTP の設定"
+
+#: ../../email.md:15
+msgid "The admin UI at `/admin → Users → Email Settings` writes to the `email_config` table in `users.db`. Defaults if the table is empty:"
+msgstr "`/admin → Users → Email Settings` の管理 UI は、`users.db` 内の `email_config` テーブルに書き込みます。テーブルが空の場合のデフォルト値:"
+
+#: ../../email.md:0
+msgid "Key"
+msgstr "キー"
+
+#: ../../email.md:0
+msgid "Default"
+msgstr "デフォルト"
+
+#: ../../email.md:0
+msgid "Notes"
+msgstr "備考"
+
+#: ../../email.md:0
+msgid "`smtp_host`"
+msgstr "`smtp_host`"
+
+#: ../../email.md:0
+msgid "`127.0.0.1`"
+msgstr "`127.0.0.1`"
+
+#: ../../email.md:0
+msgid "local test SMTP"
+msgstr "ローカルのテスト用 SMTP"
+
+#: ../../email.md:0
+msgid "`smtp_port`"
+msgstr "`smtp_port`"
+
+#: ../../email.md:0
+msgid "`2525`"
+msgstr "`2525`"
+
+#: ../../email.md:0
+msgid "matches `aiosmtpd` defaults"
+msgstr "`aiosmtpd` のデフォルトに合わせています"
+
+#: ../../email.md:0
+msgid "`smtp_user`"
+msgstr "`smtp_user`"
+
+#: ../../email.md:0
+msgid "(empty)"
+msgstr "(空)"
+
+#: ../../email.md:0
+msgid "optional"
+msgstr "省略可能"
+
+#: ../../email.md:0
+msgid "`smtp_pass`"
+msgstr "`smtp_pass`"
+
+#: ../../email.md:0
+msgid "`smtp_tls`"
+msgstr "`smtp_tls`"
+
+#: ../../email.md:0
+msgid "`false`"
+msgstr "`false`"
+
+#: ../../email.md:0
+msgid "set `true` for SMTPS"
+msgstr "SMTPS の場合は `true` を設定"
+
+#: ../../email.md:0
+msgid "`from_addr`"
+msgstr "`from_addr`"
+
+#: ../../email.md:0
+msgid "`noreply@example.invalid`"
+msgstr "`noreply@example.invalid`"
+
+#: ../../email.md:0
+msgid "shown as the `From` header"
+msgstr "`From` ヘッダーとして表示されます"
+
+#: ../../email.md:0
+msgid "`enabled`"
+msgstr "`enabled`"
+
+#: ../../email.md:0
+msgid "**must be `true` for any email to actually send**"
+msgstr "**メールを実際に送信するには `true` にする必要があります**"
+
+#: ../../email.md:28
+msgid "If `enabled` is `false`, `mailer.send_email()` logs the would-be send and returns `False` without touching the network."
+msgstr "`enabled` が `false` の場合、`mailer.send_email()` は本来送信されるはずだった内容をログに記録し、ネットワークに触れずに `False` を返します。"
+
+#: ../../email.md:31
+msgid "Local test SMTP"
+msgstr "ローカルのテスト用 SMTP"
+
+#: ../../email.md:33
+msgid "For development, run a sink with no auth on 127.0.0.1:2525:"
+msgstr "開発時は、認証なしのシンクを 127.0.0.1:2525 で起動します:"
+
+#: ../../email.md:39
+msgid "Configure `enabled=true`, `smtp_host=127.0.0.1`, `smtp_port=2525` and you can inspect every outgoing message in the terminal without delivering anything to the real internet."
+msgstr "`enabled=true`、`smtp_host=127.0.0.1`、`smtp_port=2525` を設定すれば、実際のインターネットに何も送信せずに、ターミナル上で送信メッセージを確認できます。"
+
+#: ../../email.md:43
+msgid "API for SMTP config"
+msgstr "SMTP 設定用 API"
+
+#: ../../email.md:51
+msgid "`/api/email/test` renders the welcome template and tries to send it; the response is `{\"ok\": true}` on success, otherwise `{\"ok\": false}` with the error in the server log."
+msgstr "`/api/email/test` はウェルカムテンプレートをレンダリングして送信を試みます。レスポンスは成功時 `{\"ok\": true}`、それ以外の場合は `{\"ok\": false}` で、エラーはサーバーログに記録されます。"
+
+#: ../../email.md:55
+msgid "Verification flow (registration)"
+msgstr "認証フロー (登録)"
+
+#: ../../email.md:57
+msgid "`/register` is a 4-step wizard:"
+msgstr "`/register` は 4 ステップのウィザードです:"
+
+#: ../../email.md:59
+msgid "Username, password, email."
+msgstr "ユーザー名、パスワード、メールアドレス。"
+
+#: ../../email.md:60
+msgid "Verification code (6 digits, sent by email)."
+msgstr "認証コード (6 桁、メールで送信)。"
+
+#: ../../email.md:61
+msgid "Pick interest categories."
+msgstr "関心カテゴリを選択。"
+
+#: ../../email.md:62
+msgid "Pick digest frequency (daily / weekly / monthly)."
+msgstr "ダイジェスト頻度を選択 (daily / weekly / monthly)。"
+
+#: ../../email.md:64
+msgid "The flow uses two endpoints:"
+msgstr "このフローでは 2 つのエンドポイントを使用します:"
+
+#: ../../email.md:66
+msgid "`POST /api/auth/send-code`"
+msgstr "`POST /api/auth/send-code`"
+
+#: ../../email.md:68
+#: ../../email.md:94
+msgid "Body:"
+msgstr "ボディ:"
+
+#: ../../email.md:80
+msgid "The server validates the username, password length (≥ 8 chars), and email, generates a random 6-digit code, stashes it in an in-memory `_pending_verifications` dict keyed by email, and emails the code via `mailer.verification_email()`. The pending record expires after 600 seconds (10 minutes)."
+msgstr "サーバーはユーザー名、パスワードの長さ (8 文字以上)、メールアドレスを検証し、ランダムな 6 桁のコードを生成し、メールアドレスをキーとするインメモリの `_pending_verifications` ディクショナリに保存し、`mailer.verification_email()` 経由でコードをメール送信します。保留レコードは 600 秒 (10 分) で期限切れになります。"
+
+#: ../../email.md:86
+msgid "Response: `{\"ok\": true, \"message\": \"Verification code sent\"}`."
+msgstr "レスポンス: `{\"ok\": true, \"message\": \"Verification code sent\"}`。"
+
+#: ../../email.md:88
+msgid "The frontend enforces a **30-second cooldown** before allowing the user to request another code. There is no server-side cooldown enforcement; the limit is purely UI."
+msgstr "フロントエンドは、ユーザーが次のコードを要求できるようになるまで **30 秒のクールダウン** を強制します。サーバー側ではクールダウンを強制しておらず、この制限はあくまで UI 上のものです。"
+
+#: ../../email.md:92
+msgid "`POST /api/auth/register`"
+msgstr "`POST /api/auth/register`"
+
+#: ../../email.md:103
+msgid "The server looks up the pending record by email, checks that:"
+msgstr "サーバーはメールアドレスで保留レコードを検索し、次の点を確認します:"
+
+#: ../../email.md:105
+msgid "A record exists (else \"No pending verification. Request a new code.\")."
+msgstr "レコードが存在すること (存在しない場合「No pending verification. Request a new code.」)。"
+
+#: ../../email.md:106
+msgid "It has not expired (else \"Code expired. Request a new one.\")."
+msgstr "期限切れでないこと (期限切れの場合「Code expired. Request a new one.」)。"
+
+#: ../../email.md:107
+msgid "The code matches (else \"Invalid code\")."
+msgstr "コードが一致すること (一致しない場合「Invalid code」)。"
+
+#: ../../email.md:109
+msgid "If all three pass, the account is created (`user_mgmt.create_user`), a session cookie is issued, the profile is saved (`save_profile(email, interests, email_freq)`), and the pending record is removed. Response includes `Set-Cookie: session=...; Max-Age=604800` (7 days)."
+msgstr "3 つすべてが通過すると、アカウントが作成され (`user_mgmt.create_user`)、セッションクッキーが発行され、プロフィールが保存され (`save_profile(email, interests, email_freq)`)、保留レコードが削除されます。レスポンスには `Set-Cookie: session=...; Max-Age=604800` (7 日間) が含まれます。"
+
+#: ../../email.md:114
+msgid "Welcome email"
+msgstr "ウェルカムメール"
+
+#: ../../email.md:116
+msgid "Triggered the first time the user saves a profile with non-empty interests (`POST /api/profile`). The template (`mailer.welcome_email()`) renders the selected interests as colored pills:"
+msgstr "ユーザーが空でない関心カテゴリでプロフィールを初めて保存したとき (`POST /api/profile`) にトリガーされます。テンプレート (`mailer.welcome_email()`) は、選択された関心カテゴリを色付きのピル形式でレンダリングします:"
+
+#: ../../email.md:126
+msgid "The send happens in a daemon thread so the API response does not block on SMTP."
+msgstr "送信はデーモンスレッドで行われるため、API レスポンスは SMTP でブロックされません。"
+
+#: ../../email.md:128
+msgid "Digest emails"
+msgstr "ダイジェストメール"
+
+#: ../../email.md:130
+msgid "A second background thread (`mailer.email_worker()`) wakes once an hour:"
+msgstr "もう 1 つのバックグラウンドスレッド (`mailer.email_worker()`) が 1 時間ごとに起動します:"
+
+#: ../../email.md:145
+msgid "`get_users_due_for_email` returns users whose `last_email` timestamp is older than their selected frequency:"
+msgstr "`get_users_due_for_email` は、`last_email` のタイムスタンプが選択された頻度より古いユーザーを返します:"
+
+#: ../../email.md:0
+msgid "Frequency"
+msgstr "頻度"
+
+#: ../../email.md:0
+msgid "Interval"
+msgstr "間隔"
+
+#: ../../email.md:0
+msgid "`daily`"
+msgstr "`daily`"
+
+#: ../../email.md:0
+msgid "86 400 s"
+msgstr "86,400 秒"
+
+#: ../../email.md:0
+msgid "`weekly`"
+msgstr "`weekly`"
+
+#: ../../email.md:0
+msgid "604 800 s"
+msgstr "604,800 秒"
+
+#: ../../email.md:0
+msgid "`monthly`"
+msgstr "`monthly`"
+
+#: ../../email.md:0
+msgid "2 592 000 s"
+msgstr "2,592,000 秒"
+
+#: ../../email.md:154
+msgid "Users with empty `interests` or empty `email` are skipped."
+msgstr "`interests` または `email` が空のユーザーはスキップされます。"
+
+#: ../../email.md:156
+msgid "The digest body (`mailer.update_email`) lists up to 20 new sites that match the user's interests. Each row shows a 3-letter abbreviation, title, hostname, and top-3 categories. If more than 20 match, the trailer reads \"and N more...\"."
+msgstr "ダイジェスト本文 (`mailer.update_email`) は、ユーザーの関心と一致する新しいサイトを最大 20 件リストアップします。各行には 3 文字の略称、タイトル、ホスト名、上位 3 カテゴリが表示されます。20 件を超えてマッチした場合、末尾に「and N more...」と表示されます。"
+
+#: ../../email.md:160
+msgid "If no sites match this period, the digest still goes out with a \"no new sites were found\" body --- this confirms the digest pipeline is alive."
+msgstr "この期間に一致するサイトがない場合でも、「no new sites were found」というボディでダイジェストは送信されます。これによりダイジェストパイプラインが動作していることが確認できます。"
+
+#: ../../email.md:163
+msgid "Templates"
+msgstr "テンプレート"
+
+#: ../../email.md:165
+msgid "All three templates share a wrapper (`mailer._base_template`) with:"
+msgstr "3 つのテンプレートは共通のラッパー (`mailer._base_template`) を共有しています:"
+
+#: ../../email.md:167
+msgid "Black header bar (`#171717`) carrying the `.condo` wordmark."
+msgstr "`.condo` ワードマークが入った黒のヘッダーバー (`#171717`)。"
+
+#: ../../email.md:168
+msgid "White rounded card body."
+msgstr "角丸の白いカード本体。"
+
+#: ../../email.md:169
+msgid "Footer \"The Internet's Business Directory\"."
+msgstr "「The Internet's Business Directory」というフッター。"
+
+#: ../../email.md:171
+msgid "Verification card: large monospace 6-digit code on a soft gray background."
+msgstr "認証カード: 柔らかい灰色の背景に、大きな等幅フォントの 6 桁コード。"
+
+#: ../../email.md:173
+msgid "Welcome card: greeting + colored interest pills + \"update from your profile\" hint."
+msgstr "ウェルカムカード: 挨拶 + 色付きの関心ピル +「プロフィールから更新」というヒント。"
+
+#: ../../email.md:175
+msgid "Digest card: numbered list of new-site rows, colored chip per row, optional \"and N more\" trailer."
+msgstr "ダイジェストカード: 新しいサイトの行を番号付きリストにし、行ごとに色付きチップを表示し、必要に応じて「and N more」の末尾を付けます。"
+
+#: ../../email.md:178
+msgid "Files"
+msgstr "ファイル"
+
+#: ../../email.md:0
+msgid "File"
+msgstr "ファイル"
+
+#: ../../email.md:0
+msgid "Purpose"
+msgstr "用途"
+
+#: ../../email.md:0
+msgid "`mailer.py`"
+msgstr "`mailer.py`"
+
+#: ../../email.md:0
+msgid "Templates + `send_email` + `email_worker`"
+msgstr "テンプレート、`send_email`、`email_worker`"
+
+#: ../../email.md:0
+msgid "`users.py`"
+msgstr "`users.py`"
+
+#: ../../email.md:0
+msgid "`email_config` table + `get_users_due_for_email` + `save_profile` + `update_last_email`"
+msgstr "`email_config` テーブル、`get_users_due_for_email`、`save_profile`、`update_last_email`"
+
+#: ../../email.md:0
+msgid "`server.py` (verification routes)"
+msgstr "`server.py` (認証ルート)"
+
+#: ../../email.md:0
+msgid "`/api/auth/send-code` + `/api/auth/register`"
+msgstr "`/api/auth/send-code` と `/api/auth/register`"
+
+#: ../../email.md:186
+msgid "Endpoints"
+msgstr "エンドポイント"
+
+#: ../../email.md:0
+msgid "Endpoint"
+msgstr "エンドポイント"
+
+#: ../../email.md:0
+msgid "Method"
+msgstr "メソッド"
+
+#: ../../email.md:0
+msgid "Auth"
+msgstr "認証"
+
+#: ../../email.md:0
+msgid "`/api/auth/send-code`"
+msgstr "`/api/auth/send-code`"
+
+#: ../../email.md:0
+msgid "POST"
+msgstr "POST"
+
+#: ../../email.md:0
+msgid "none"
+msgstr "なし"
+
+#: ../../email.md:0
+msgid "Step 1: stash registration + email code"
+msgstr "ステップ 1: 登録情報を保留し、メールでコードを送信"
+
+#: ../../email.md:0
+msgid "`/api/auth/register`"
+msgstr "`/api/auth/register`"
+
+#: ../../email.md:0
+msgid "Step 2: verify code + create account + session"
+msgstr "ステップ 2: コードを検証し、アカウントとセッションを作成"
+
+#: ../../email.md:0
+msgid "`/api/email/config`"
+msgstr "`/api/email/config`"
+
+#: ../../email.md:0
+msgid "GET / POST"
+msgstr "GET / POST"
+
+#: ../../email.md:0
+msgid "admin"
+msgstr "管理者"
+
+#: ../../email.md:0
+msgid "Read or update SMTP settings"
+msgstr "SMTP 設定の読み取りまたは更新"
+
+#: ../../email.md:0
+msgid "`/api/email/test`"
+msgstr "`/api/email/test`"
+
+#: ../../email.md:0
+msgid "Render + send the welcome template"
+msgstr "ウェルカムテンプレートをレンダリングし送信"
+
+#: ../../email.md:195
+msgid "See [API reference](api.md) for the full schemas."
+msgstr "完全なスキーマについては [API リファレンス](api.md) を参照してください。"

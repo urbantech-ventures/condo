@@ -1,0 +1,433 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C)
+# This file is distributed under the same license as the .condo package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 12:15+0900\n"
+"PO-Revision-Date: 2026-05-06 12:15+0900\n"
+"Last-Translator: \n"
+"Language-Team: it\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../clients.md:2
+msgid "Native Clients"
+msgstr "Client nativi"
+
+#: ../../clients.md:4
+msgid "Three first-party clients ship in-tree:"
+msgstr "Tre client first-party sono distribuiti nel repository:"
+
+#: ../../clients.md:0
+msgid "Client"
+msgstr "Client"
+
+#: ../../clients.md:0
+msgid "Path"
+msgstr "Percorso"
+
+#: ../../clients.md:0
+msgid "Tech"
+msgstr "Tecnologia"
+
+#: ../../clients.md:0
+msgid "Auto-discovery?"
+msgstr "Auto-scoperta?"
+
+#: ../../clients.md:0
+#: ../../clients.md:39
+msgid "Android"
+msgstr "Android"
+
+#: ../../clients.md:0
+msgid "`android/`"
+msgstr "`android/`"
+
+#: ../../clients.md:0
+msgid "Kotlin + Jetpack Compose"
+msgstr "Kotlin + Jetpack Compose"
+
+#: ../../clients.md:0
+msgid "Yes (UDP broadcast on first launch)"
+msgstr "Sì (broadcast UDP al primo avvio)"
+
+#: ../../clients.md:0
+#: ../../clients.md:74
+msgid "Apple (iOS / macOS / tvOS)"
+msgstr "Apple (iOS / macOS / tvOS)"
+
+#: ../../clients.md:0
+msgid "`apple/`"
+msgstr "`apple/`"
+
+#: ../../clients.md:0
+msgid "Swift Package, SwiftUI"
+msgstr "Swift Package, SwiftUI"
+
+#: ../../clients.md:0
+msgid "No (manual server URL)"
+msgstr "No (URL del server manuale)"
+
+#: ../../clients.md:0
+msgid "Desktop (Windows / Linux / macOS)"
+msgstr "Desktop (Windows / Linux / macOS)"
+
+#: ../../clients.md:0
+msgid "`desktop/`"
+msgstr "`desktop/`"
+
+#: ../../clients.md:0
+msgid "Electron"
+msgstr "Electron"
+
+#: ../../clients.md:12
+msgid "All three connect to the .condo server's HTTP API at port **8787** over the LAN."
+msgstr "Tutti e tre si collegano all'API HTTP del server .condo sulla porta **8787** tramite la LAN."
+
+#: ../../clients.md:15
+msgid "UDP auto-discovery"
+msgstr "Auto-scoperta UDP"
+
+#: ../../clients.md:17
+msgid "On startup, the .condo server binds a UDP responder on port **8788**:"
+msgstr "All'avvio, il server .condo si lega a un responder UDP sulla porta **8788**:"
+
+#: ../../clients.md:23
+msgid "A client broadcasts the literal string `CONDO_DISCOVER` to `255.255.255.255:8788`. Any .condo server on the same broadcast domain replies with:"
+msgstr "Un client trasmette in broadcast la stringa letterale `CONDO_DISCOVER` a `255.255.255.255:8788`. Qualsiasi server .condo sullo stesso dominio di broadcast risponde con:"
+
+#: ../../clients.md:31
+msgid "The client parses the URL out of the response and pre-fills its setup form. If no server replies within ~3 seconds, the client falls back to manual entry."
+msgstr "Il client estrae l'URL dalla risposta e precompila il modulo di configurazione. Se nessun server risponde entro ~3 secondi, il client passa all'inserimento manuale."
+
+#: ../../clients.md:34
+msgid "Currently only the **Android** client implements the broadcast; iOS and the Electron desktop client always start with a manual URL field. The placeholder in those clients is `http://192.168.x.x:8787` --- replace with whatever your LAN actually shows."
+msgstr "Attualmente solo il client **Android** implementa il broadcast; iOS e il client desktop Electron iniziano sempre con un campo URL manuale. Il placeholder in quei client è `http://192.168.x.x:8787` --- sostituirlo con l'indirizzo effettivo della propria LAN."
+
+#: ../../clients.md:41
+msgid "Path: `android/`"
+msgstr "Percorso: `android/`"
+
+#: ../../clients.md:43
+msgid "Stack: Kotlin, Jetpack Compose, Material 3, Gson, OkHttp."
+msgstr "Stack: Kotlin, Jetpack Compose, Material 3, Gson, OkHttp."
+
+#: ../../clients.md:57
+#: ../../clients.md:107
+#: ../../clients.md:140
+msgid "Build:"
+msgstr "Build:"
+
+#: ../../clients.md:65
+msgid "Output APK: `android/app/build/outputs/apk/{debug,release}/app-*.apk`."
+msgstr "APK di output: `android/app/build/outputs/apk/{debug,release}/app-*.apk`."
+
+#: ../../clients.md:67
+msgid "The `SetupScreen` runs the UDP broadcast from a coroutine on `Dispatchers.IO`, 3-second timeout, and pre-fills the URL field on success. Subsequent launches read the URL from the persisted `AppViewModel`."
+msgstr "La `SetupScreen` esegue il broadcast UDP da una coroutine su `Dispatchers.IO`, con timeout di 3 secondi, e precompila il campo URL in caso di successo. Gli avvii successivi leggono l'URL dall'`AppViewModel` persistito."
+
+#: ../../clients.md:71
+msgid "Screens implemented: Setup, Directory, Admin (with Discovery, Sites, Users, Settings tabs)."
+msgstr "Schermate implementate: Setup, Directory, Admin (con schede Discovery, Sites, Users, Settings)."
+
+#: ../../clients.md:76
+msgid "Path: `apple/`"
+msgstr "Percorso: `apple/`"
+
+#: ../../clients.md:78
+msgid "Single Swift Package targets all three platforms:"
+msgstr "Un singolo Swift Package supporta tutte e tre le piattaforme:"
+
+#: ../../clients.md:91
+msgid "Source layout:"
+msgstr "Layout dei sorgenti:"
+
+#: ../../clients.md:116
+msgid "`SetupView` renders the same brand wordmark + a `TextField` for the server URL. Tap \"Test Connection\" to verify; tap \"Connect\" to persist via `AppViewModel.setServerURL`."
+msgstr "`SetupView` mostra lo stesso wordmark del brand + un `TextField` per l'URL del server. Toccare \"Test Connection\" per verificare; toccare \"Connect\" per persistere tramite `AppViewModel.setServerURL`."
+
+#: ../../clients.md:120
+msgid "Desktop (Electron)"
+msgstr "Desktop (Electron)"
+
+#: ../../clients.md:122
+msgid "Path: `desktop/`"
+msgstr "Percorso: `desktop/`"
+
+#: ../../clients.md:124
+msgid "Wraps the web UI in a system-tray Electron shell with multi-window support and native keyboard shortcuts."
+msgstr "Avvolge l'interfaccia web in una shell Electron in system-tray con supporto multi-finestra e scorciatoie da tastiera native."
+
+#: ../../clients.md:153
+msgid "Output goes to `desktop/dist/`."
+msgstr "L'output va in `desktop/dist/`."
+
+#: ../../clients.md:155
+msgid "Pages exposed in the navbar (`Ctrl+1` ... `Ctrl+9`):"
+msgstr "Pagine esposte nella barra di navigazione (`Ctrl+1` ... `Ctrl+9`):"
+
+#: ../../clients.md:0
+msgid "#"
+msgstr "#"
+
+#: ../../clients.md:0
+msgid "Label"
+msgstr "Etichetta"
+
+#: ../../clients.md:0
+msgid "Route"
+msgstr "Route"
+
+#: ../../clients.md:0
+msgid "1"
+msgstr "1"
+
+#: ../../clients.md:0
+msgid "Search"
+msgstr "Search"
+
+#: ../../clients.md:0
+msgid "`/results`"
+msgstr "`/results`"
+
+#: ../../clients.md:0
+msgid "2"
+msgstr "2"
+
+#: ../../clients.md:0
+msgid "Terminal"
+msgstr "Terminal"
+
+#: ../../clients.md:0
+msgid "`/terminal`"
+msgstr "`/terminal`"
+
+#: ../../clients.md:0
+msgid "3"
+msgstr "3"
+
+#: ../../clients.md:0
+msgid "News"
+msgstr "News"
+
+#: ../../clients.md:0
+msgid "`/news`"
+msgstr "`/news`"
+
+#: ../../clients.md:0
+msgid "4"
+msgstr "4"
+
+#: ../../clients.md:0
+msgid "Compare"
+msgstr "Compare"
+
+#: ../../clients.md:0
+msgid "`/compare`"
+msgstr "`/compare`"
+
+#: ../../clients.md:0
+msgid "5"
+msgstr "5"
+
+#: ../../clients.md:0
+msgid "HeatMap"
+msgstr "HeatMap"
+
+#: ../../clients.md:0
+msgid "`/heatmap`"
+msgstr "`/heatmap`"
+
+#: ../../clients.md:0
+msgid "6"
+msgstr "6"
+
+#: ../../clients.md:0
+msgid "Orbit"
+msgstr "Orbit"
+
+#: ../../clients.md:0
+msgid "`/orbit`"
+msgstr "`/orbit`"
+
+#: ../../clients.md:0
+msgid "7"
+msgstr "7"
+
+#: ../../clients.md:0
+msgid "Dossier"
+msgstr "Dossier"
+
+#: ../../clients.md:0
+msgid "`/dossier`"
+msgstr "`/dossier`"
+
+#: ../../clients.md:0
+msgid "8"
+msgstr "8"
+
+#: ../../clients.md:0
+msgid "Mesh"
+msgstr "Mesh"
+
+#: ../../clients.md:0
+msgid "`/mesh`"
+msgstr "`/mesh`"
+
+#: ../../clients.md:0
+msgid "9"
+msgstr "9"
+
+#: ../../clients.md:0
+msgid "Dispatch"
+msgstr "Dispatch"
+
+#: ../../clients.md:0
+msgid "`/dispatch`"
+msgstr "`/dispatch`"
+
+#: ../../clients.md:0
+msgid "Shortcut"
+msgstr "Scorciatoia"
+
+#: ../../clients.md:0
+msgid "Action"
+msgstr "Azione"
+
+#: ../../clients.md:0
+msgid "`Ctrl+L`"
+msgstr "`Ctrl+L`"
+
+#: ../../clients.md:0
+msgid "Focus address bar"
+msgstr "Mette il fuoco sulla barra degli indirizzi"
+
+#: ../../clients.md:0
+msgid "`Ctrl+R`"
+msgstr "`Ctrl+R`"
+
+#: ../../clients.md:0
+msgid "Reload current page"
+msgstr "Ricarica la pagina corrente"
+
+#: ../../clients.md:0
+msgid "`Ctrl+N`"
+msgstr "`Ctrl+N`"
+
+#: ../../clients.md:0
+msgid "New window"
+msgstr "Nuova finestra"
+
+#: ../../clients.md:0
+msgid "`Ctrl+Q`"
+msgstr "`Ctrl+Q`"
+
+#: ../../clients.md:0
+msgid "Quit"
+msgstr "Esci"
+
+#: ../../clients.md:0
+msgid "`F11`"
+msgstr "`F11`"
+
+#: ../../clients.md:0
+msgid "Toggle fullscreen"
+msgstr "Attiva/disattiva schermo intero"
+
+#: ../../clients.md:0
+msgid "`Alt+←/→`"
+msgstr "`Alt+←/→`"
+
+#: ../../clients.md:0
+msgid "Navigate back / forward"
+msgstr "Naviga indietro / avanti"
+
+#: ../../clients.md:178
+msgid "The setup screen is `renderer/index.html`. Once a server URL is verified, it is persisted in Electron's `electron-store` and the main window loads `renderer/app.html`, which webviews the .condo server."
+msgstr "La schermata di configurazione è `renderer/index.html`. Una volta verificato un URL del server, viene persistito nell'`electron-store` di Electron e la finestra principale carica `renderer/app.html`, che incorpora il server .condo tramite webview."
+
+#: ../../clients.md:182
+msgid "CORS for native clients"
+msgstr "CORS per i client nativi"
+
+#: ../../clients.md:184
+msgid "The server's CORS allowlist already accepts:"
+msgstr "L'allowlist CORS del server accetta già:"
+
+#: ../../clients.md:186
+msgid "Any `localhost:*` origin"
+msgstr "Qualsiasi origine `localhost:*`"
+
+#: ../../clients.md:187
+msgid "Any RFC1918 LAN IP (`10.x`, `172.16-31.x`, `192.168.x`)"
+msgstr "Qualsiasi IP LAN RFC1918 (`10.x`, `172.16-31.x`, `192.168.x`)"
+
+#: ../../clients.md:188
+msgid "Any origin in the `CONDO_ALLOWED_ORIGINS` environment variable"
+msgstr "Qualsiasi origine nella variabile d'ambiente `CONDO_ALLOWED_ORIGINS`"
+
+#: ../../clients.md:190
+msgid "The Android and iOS clients call the server directly with `Origin` set to `null` or absent, which the server treats as same-origin --- no extra config required. Electron passes its own origin header (`http://localhost:NNN` from the Electron renderer process), which is also allowed by default."
+msgstr "I client Android e iOS chiamano il server direttamente con `Origin` impostato a `null` o assente, che il server tratta come same-origin --- nessuna configurazione aggiuntiva richiesta. Electron passa il proprio header origin (`http://localhost:NNN` dal processo renderer di Electron), anch'esso consentito per impostazione predefinita."
+
+#: ../../clients.md:195
+msgid "If you serve the desktop client from a custom origin (e.g. a hosted webview), add it to `CONDO_ALLOWED_ORIGINS`."
+msgstr "Se si serve il client desktop da un'origine personalizzata (ad es. un webview ospitato), aggiungerla a `CONDO_ALLOWED_ORIGINS`."
+
+#: ../../clients.md:198
+msgid "Troubleshooting"
+msgstr "Risoluzione dei problemi"
+
+#: ../../clients.md:200
+msgid "Android cannot find the server"
+msgstr "Android non riesce a trovare il server"
+
+#: ../../clients.md:202
+msgid "Phone and server must share an L2 broadcast domain. Most home Wi-Fi works, but corporate / hotel Wi-Fi often blocks broadcast --- type the URL manually on the setup screen."
+msgstr "Telefono e server devono condividere un dominio broadcast L2. La maggior parte delle reti Wi-Fi domestiche funziona, ma le Wi-Fi aziendali / di hotel spesso bloccano il broadcast --- digitare l'URL manualmente nella schermata di configurazione."
+
+#: ../../clients.md:205
+msgid "The server must be running and `start.sh` must have printed `[DISCOVER] UDP responder on :8788`."
+msgstr "Il server deve essere in esecuzione e `start.sh` deve aver stampato `[DISCOVER] UDP responder on :8788`."
+
+#: ../../clients.md:207
+msgid "Try the manual fallback: `http://<your-server-ip>:8787`."
+msgstr "Provare il fallback manuale: `http://<your-server-ip>:8787`."
+
+#: ../../clients.md:209
+msgid "\"Connection failed\" when testing the URL"
+msgstr "\"Connection failed\" durante il test dell'URL"
+
+#: ../../clients.md:211
+msgid "Verify the URL has the correct scheme and port (`http://<host>:8787`)."
+msgstr "Verificare che l'URL abbia lo schema e la porta corretti (`http://<host>:8787`)."
+
+#: ../../clients.md:212
+msgid "Confirm the server is reachable from the client's network with `curl`:"
+msgstr "Confermare che il server sia raggiungibile dalla rete del client con `curl`:"
+
+#: ../../clients.md:218
+msgid "If the server runs in a container or behind a firewall, expose port 8787 to the LAN."
+msgstr "Se il server è in esecuzione in un container o dietro un firewall, esporre la porta 8787 alla LAN."
+
+#: ../../clients.md:221
+msgid "Desktop installer won't open"
+msgstr "L'installer desktop non si apre"
+
+#: ../../clients.md:223
+msgid "Windows SmartScreen may flag unsigned NSIS installers --- \"More info\" → \"Run anyway\"."
+msgstr "Windows SmartScreen potrebbe segnalare gli installer NSIS non firmati --- \"More info\" → \"Run anyway\"."
+
+#: ../../clients.md:225
+msgid "macOS Gatekeeper: right-click → Open → confirm."
+msgstr "macOS Gatekeeper: tasto destro → Apri → confermare."
+
+#: ../../clients.md:226
+msgid "Linux: `chmod +x condo-*.AppImage && ./condo-*.AppImage`."
+msgstr "Linux: `chmod +x condo-*.AppImage && ./condo-*.AppImage`."

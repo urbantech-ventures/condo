@@ -1,0 +1,560 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 12:15+0900\n"
+"PO-Revision-Date: 2026-03-30 15:49+0900\n"
+"Last-Translator: \n"
+"Language-Team: zh\n"
+"Language: zh\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../index.md:151
+msgid "Guide"
+msgstr "指南"
+
+#: ../../index.md:171
+msgid "Reference"
+msgstr "参考"
+
+#: ../../index.md:5
+msgid ".condo"
+msgstr ".condo"
+
+#: ../../index.md:7
+msgid ""
+".condo is a local-first business directory, search engine, and finance "
+"terminal. It runs entirely on your own machine: a Python admin/API server on "
+"port 8787 and a YaCy P2P search node on port 8090. Nothing is shipped with "
+"API keys, user accounts, or test data --- the source tree includes only "
+"three Wikipedia seed sites and twelve seed categories, just enough to "
+"exercise the pipeline."
+msgstr ""
+".condo 是一款本地优先的企业目录、搜索引擎和金融终端。它完全运行在您自己的"
+"机器上：一个端口为 8787 的 Python 管理/API 服务器，以及一个端口为 8090 的 "
+"YaCy P2P 搜索节点。它不附带任何 API 密钥、用户账户或测试数据 —— 源码树仅"
+"包含三个 Wikipedia 种子站点和十二个种子类别，恰好足以让流水线运转起来。"
+
+#: ../../index.md:13
+msgid ""
+"Out of the box you get domain-level grouping with quadratic scoring, "
+"category and keyword filters, a Bloomberg-style finance terminal backed by "
+"Yahoo Finance (no key needed), an automatic discovery worker that pulls "
+"hostnames from the YaCy P2P network and categorizes them with batched AI "
+"calls, optional email digests for new sites in your interest categories, "
+"trilingual UI (EN/JA/ZH), and native clients for Android, Apple platforms, "
+"and the Windows/macOS/Linux desktop. Every external service (Groq, Alpaca, J-"
+"Quants, gBizINFO, EDINET, WorkOS, SMTP) is optional; missing keys disable "
+"the related feature instead of crashing the server."
+msgstr ""
+"开箱即用，您将获得：带二次评分的域级分组、类别和关键词过滤器、一个由 "
+"Yahoo Finance 支持的 Bloomberg 风格金融终端（无需密钥）、一个自动发现工作"
+"线程（从 YaCy P2P 网络拉取主机名并通过批量 AI 调用进行分类）、针对您兴趣类别"
+"中新站点的可选邮件摘要、三语 UI（EN/JA/ZH）、以及面向 Android、Apple 平台和 "
+"Windows/macOS/Linux 桌面的原生客户端。所有外部服务（Groq、Alpaca、J-Quants、"
+"gBizINFO、EDINET、WorkOS、SMTP）都是可选的；缺失密钥仅禁用相关功能，而不会"
+"导致服务器崩溃。"
+
+#: ../../index.md:23
+msgid "Architecture"
+msgstr "架构"
+
+#: ../../index.md:53
+msgid "Two background workers run inside `server.py`:"
+msgstr "`server.py` 内部运行两个后台工作线程："
+
+#: ../../index.md:55
+msgid ""
+"**Discovery worker** (`discovery.py`) --- every 10 min pulls new hostnames "
+"out of YaCy's Solr index, runs local TF-IDF for keywords, every 1 hr batches "
+"up to 50 sites per Groq call for category + JA/ZH translation, every 2 hr "
+"refreshes keywords for existing sites and \"wakes\" dormant sites whose "
+"extracted keywords match their assigned category."
+msgstr ""
+"**发现工作线程**（`discovery.py`）—— 每 10 分钟从 YaCy 的 Solr 索引中拉取"
+"新主机名，对关键词运行本地 TF-IDF；每 1 小时将最多 50 个站点批量提交到 "
+"Groq 调用中，进行类别 + JA/ZH 翻译；每 2 小时刷新现有站点的关键词，并\"唤"
+"醒\"提取关键词与其指定类别匹配的休眠站点。"
+
+#: ../../index.md:60
+msgid ""
+"**Email worker** (`mailer.py`) --- once an hour checks `user_profiles` for "
+"users due a digest by their selected frequency (daily / weekly / monthly) "
+"and sends an HTML email of new sites in their interests."
+msgstr ""
+"**邮件工作线程**（`mailer.py`）—— 每小时检查一次 `user_profiles`，根据用户"
+"所选频率（每日 / 每周 / 每月）找出应发送摘要的用户，并为其兴趣类别中的新站"
+"点发送 HTML 邮件。"
+
+#: ../../index.md:64
+msgid ""
+"A UDP discovery responder on port 8788 lets native clients on the same LAN "
+"auto-detect the server: they broadcast `CONDO_DISCOVER` and the server "
+"replies `CONDO_SERVER:http://<lan-ip>:8787`."
+msgstr ""
+"端口 8788 上的 UDP 发现响应器使同一局域网中的原生客户端能够自动检测服务"
+"器：它们广播 `CONDO_DISCOVER`，服务器回复 `CONDO_SERVER:http://<lan-ip>:"
+"8787`。"
+
+#: ../../index.md:68
+msgid "Pages"
+msgstr "页面"
+
+#: ../../index.md:0
+msgid "Route"
+msgstr "路由"
+
+#: ../../index.md:0
+msgid "Purpose"
+msgstr "用途"
+
+#: ../../index.md:0
+msgid "`/`"
+msgstr "`/`"
+
+#: ../../index.md:0
+msgid "Animated landing page (`landing.html`)"
+msgstr "动画着陆页（`landing.html`）"
+
+#: ../../index.md:0
+msgid "`/login`"
+msgstr "`/login`"
+
+#: ../../index.md:0
+msgid "User sign-in"
+msgstr "用户登录"
+
+#: ../../index.md:0
+msgid "`/admin/login`"
+msgstr "`/admin/login`"
+
+#: ../../index.md:0
+msgid "Separate admin sign-in (red banner)"
+msgstr "独立的管理员登录（红色横幅）"
+
+#: ../../index.md:0
+msgid "`/admin`"
+msgstr "`/admin`"
+
+#: ../../index.md:0
+msgid "Admin panel: Sites, Categories, Discover, Users tabs"
+msgstr "管理面板：Sites、Categories、Discover、Users 选项卡"
+
+#: ../../index.md:0
+msgid "`/register`"
+msgstr "`/register`"
+
+#: ../../index.md:0
+msgid "4-step wizard: account → verify email code → interests → frequency"
+msgstr "4 步向导：账号 → 验证邮箱代码 → 兴趣 → 频率"
+
+#: ../../index.md:0
+msgid "`/profile`"
+msgstr "`/profile`"
+
+#: ../../index.md:0
+msgid ""
+"Searchable interests, frequency, top-5 recs per interest, finance insights"
+msgstr "可搜索的兴趣、频率、每个兴趣的前 5 个推荐、财务洞察"
+
+#: ../../index.md:0
+msgid "`/terminal`"
+msgstr "`/terminal`"
+
+#: ../../index.md:0
+msgid ""
+"Bloomberg-style finance terminal (search, quote, chart, watchlist, related)"
+msgstr "Bloomberg 风格的金融 Terminal（搜索、报价、图表、watchlist、相关项）"
+
+#: ../../index.md:0
+msgid "`/results?hosts=h1,h2`"
+msgstr "`/results?hosts=h1,h2`"
+
+#: ../../index.md:0
+msgid "Clean rendered list of specific directory hostnames"
+msgstr "特定目录主机名的整洁渲染列表"
+
+#: ../../index.md:0
+msgid ""
+"`/news`, `/heatmap`, `/compare`, `/orbit`, `/xray`, `/watcher`, `/dossier`, "
+"`/dispatch`, `/mesh`, `/topology`"
+msgstr ""
+"`/news`、`/heatmap`、`/compare`、`/orbit`、`/xray`、`/watcher`、`/dossier`、"
+"`/dispatch`、`/mesh`、`/topology`"
+
+#: ../../index.md:0
+msgid "Terminal sub-modules"
+msgstr "Terminal 子模块"
+
+#: ../../index.md:0
+msgid "`/api/*`"
+msgstr "`/api/*`"
+
+#: ../../index.md:0
+msgid "JSON API (see [API reference](api.md))"
+msgstr "JSON API（参阅 [API 参考](api.md)）"
+
+#: ../../index.md:0
+msgid "`/docs/{en,ja,zh,...}/...`"
+msgstr "`/docs/{en,ja,zh,...}/...`"
+
+#: ../../index.md:0
+msgid "This documentation"
+msgstr "此文档"
+
+#: ../../index.md:84
+msgid "Components"
+msgstr "组件"
+
+#: ../../index.md:86
+msgid ""
+"**YaCy** (port 8090, Java) --- Solr-based crawler/index, DHT enabled "
+"(`crawlOrder=on`, `indexReceiveBlockBlacklist=false`) so peer index updates "
+"flow into the local Solr automatically. See [YaCy Configuration](yacy-"
+"config.md)."
+msgstr ""
+"**YaCy**（端口 8090，Java）—— 基于 Solr 的爬虫/索引，已启用 DHT"
+"（`crawlOrder=on`、`indexReceiveBlockBlacklist=false`），因此节点的索引更新"
+"会自动流入本地 Solr。请参阅 [YaCy 配置](yacy-config.md)。"
+
+#: ../../index.md:90
+msgid ""
+"**.condo server** (port 8787, Python `server.py`) --- HTTP server, admin "
+"panel, API, all HTML, scoring logic, finance proxy, discovery & email "
+"workers."
+msgstr ""
+"**.condo 服务器**（端口 8787，Python `server.py`）—— HTTP 服务器、管理面"
+"板、API、所有 HTML、评分逻辑、金融代理、发现与邮件工作线程。"
+
+#: ../../index.md:94
+msgid ""
+"**Discovery worker** (`discovery.py`) --- TF-IDF keyword extraction, batched "
+"AI categorization, peer index sync, dormant-site activation. See [Discovery "
+"Pipeline](discover.md)."
+msgstr ""
+"**发现工作线程**（`discovery.py`）—— TF-IDF 关键词提取、批量 AI 分类、"
+"节点索引同步、休眠站点激活。请参阅 [发现流水线](discover.md)。"
+
+#: ../../index.md:98
+msgid ""
+"**Mailer** (`mailer.py`) --- verification codes, welcome email, periodic "
+"digests. See [Email & Notifications](email.md)."
+msgstr ""
+"**邮件器**（`mailer.py`）—— 验证码、欢迎邮件、定期摘要。请参阅 [电子邮件与"
+"通知](email.md)。"
+
+#: ../../index.md:101
+msgid ""
+"**Finance** (`finance.py`) --- Yahoo Finance quote/chart/search; optional J-"
+"Quants, gBizINFO, Corporate Number, EDINET adapters."
+msgstr ""
+"**Finance**（`finance.py`）—— Yahoo Finance 报价/图表/搜索；可选的 J-Quants、"
+"gBizINFO、法人编号、EDINET 适配器。"
+
+#: ../../index.md:104
+msgid ""
+"**User management** (`users.py`) --- SQLite-backed auth, sessions, profiles, "
+"saved comparisons, invite codes, feature gates, notifications."
+msgstr ""
+"**用户管理**（`users.py`）—— 基于 SQLite 的认证、会话、用户配置、已保存的"
+"比较、邀请码、功能开关、通知。"
+
+#: ../../index.md:107
+msgid ""
+"**Native clients** (`android/`, `apple/`, `desktop/`) --- Kotlin+Compose, "
+"Swift Package, Electron. UDP auto-discovery on first launch. See [Native "
+"Clients](clients.md)."
+msgstr ""
+"**原生客户端**（`android/`、`apple/`、`desktop/`）—— Kotlin+Compose、Swift "
+"Package、Electron。首次启动时进行 UDP 自动发现。请参阅 [原生客户端]"
+"(clients.md)。"
+
+#: ../../index.md:111
+msgid ""
+"**i18n** (`locales.json`) --- EN/JA/ZH UI strings; `dictionary.db` provides "
+"JMdict + CC-CEDICT for query expansion. See [Internationalization](i18n.md)."
+msgstr ""
+"**i18n**（`locales.json`）—— EN/JA/ZH UI 字符串；`dictionary.db` 提供 JMdict "
+"+ CC-CEDICT 用于查询扩展。请参阅 [国际化](i18n.md)。"
+
+#: ../../index.md:114
+msgid "Key Files"
+msgstr "关键文件"
+
+#: ../../index.md:0
+msgid "File"
+msgstr "文件"
+
+#: ../../index.md:0
+msgid "`server.py`"
+msgstr "`server.py`"
+
+#: ../../index.md:0
+msgid "Main HTTP server, admin/API/HTML, scoring, all page routes"
+msgstr "主 HTTP 服务器、管理/API/HTML、评分、所有页面路由"
+
+#: ../../index.md:0
+msgid "`discovery.py`"
+msgstr "`discovery.py`"
+
+#: ../../index.md:0
+msgid "TF-IDF keyword extraction, batched AI categorization, P2P sync"
+msgstr "TF-IDF 关键词提取、批量 AI 分类、P2P 同步"
+
+#: ../../index.md:0
+msgid "`finance.py`"
+msgstr "`finance.py`"
+
+#: ../../index.md:0
+msgid "Yahoo Finance + J-Quants/gBiz/CorpNum/EDINET adapters"
+msgstr "Yahoo Finance + J-Quants/gBiz/CorpNum/EDINET 适配器"
+
+#: ../../index.md:0
+msgid "`mailer.py`"
+msgstr "`mailer.py`"
+
+#: ../../index.md:0
+msgid "SMTP sender, verification/welcome/digest templates, email worker"
+msgstr "SMTP 发送器、验证/欢迎/摘要模板、邮件工作线程"
+
+#: ../../index.md:0
+msgid "`users.py`"
+msgstr "`users.py`"
+
+#: ../../index.md:0
+msgid "Auth, sessions, profiles, comparisons, invites, features, notifications"
+msgstr "认证、会话、用户配置、比较、邀请、功能开关、通知"
+
+#: ../../index.md:0
+msgid "`trading.py`"
+msgstr "`trading.py`"
+
+#: ../../index.md:0
+msgid "Optional Alpaca trading (paper or live)"
+msgstr "可选的 Alpaca 交易（模拟或实盘）"
+
+#: ../../index.md:0
+msgid "`landing.html`"
+msgstr "`landing.html`"
+
+#: ../../index.md:0
+msgid "Animated landing page"
+msgstr "动画着陆页"
+
+#: ../../index.md:0
+msgid "`sites.json`"
+msgstr "`sites.json`"
+
+#: ../../index.md:0
+msgid "Seed registry (3 Wikipedia entry points + 12 categories)"
+msgstr "种子注册表（3 个 Wikipedia 入口点 + 12 个类别）"
+
+#: ../../index.md:0
+msgid "`locales.json`"
+msgstr "`locales.json`"
+
+#: ../../index.md:0
+msgid "EN / JA / ZH UI strings"
+msgstr "EN / JA / ZH UI 字符串"
+
+#: ../../index.md:0
+msgid "`build_dict.py`"
+msgstr "`build_dict.py`"
+
+#: ../../index.md:0
+msgid "Builds `dictionary.db` from JMdict + CC-CEDICT (one-time, ~5 min)"
+msgstr "从 JMdict + CC-CEDICT 构建 `dictionary.db`（一次性，约 5 分钟）"
+
+#: ../../index.md:0
+msgid "`dictionary.db`"
+msgstr "`dictionary.db`"
+
+#: ../../index.md:0
+msgid "EN↔JA / EN↔ZH translation dictionary (built locally)"
+msgstr "EN↔JA / EN↔ZH 翻译字典（在本地构建）"
+
+#: ../../index.md:0
+msgid "`users.db`"
+msgstr "`users.db`"
+
+#: ../../index.md:0
+msgid "SQLite: users, sessions, profiles, comparisons, invites, etc."
+msgstr "SQLite：用户、会话、用户配置、比较、邀请等。"
+
+#: ../../index.md:0
+msgid "`start.sh`"
+msgstr "`start.sh`"
+
+#: ../../index.md:0
+msgid "Launcher: starts both .condo and YaCy; `./start.sh --stop` to halt"
+msgstr "启动器：同时启动 .condo 和 YaCy；`./start.sh --stop` 停止"
+
+#: ../../index.md:0
+msgid "`.env.example`"
+msgstr "`.env.example`"
+
+#: ../../index.md:0
+msgid "All optional API key slots, with notes on what each enables"
+msgstr "所有可选的 API 密钥槽位，附有各自启用功能的说明"
+
+#: ../../index.md:0
+msgid "`android/`"
+msgstr "`android/`"
+
+#: ../../index.md:0
+msgid "Kotlin + Jetpack Compose Android client"
+msgstr "Kotlin + Jetpack Compose Android 客户端"
+
+#: ../../index.md:0
+msgid "`apple/`"
+msgstr "`apple/`"
+
+#: ../../index.md:0
+msgid "iOS / macOS / tvOS Swift Package"
+msgstr "iOS / macOS / tvOS Swift Package"
+
+#: ../../index.md:0
+msgid "`desktop/`"
+msgstr "`desktop/`"
+
+#: ../../index.md:0
+msgid "Electron desktop wrapper"
+msgstr "Electron 桌面包装器"
+
+#: ../../index.md:0
+msgid "`docs/`"
+msgstr "`docs/`"
+
+#: ../../index.md:0
+msgid "Sphinx documentation source"
+msgstr "Sphinx 文档源码"
+
+#: ../../index.md:137
+msgid "Quick Start"
+msgstr "快速开始"
+
+#: ../../index.md:146
+msgid ""
+"First admin account is auto-seeded as `admin / admin` the moment `users.db` "
+"is touched. Change it immediately from `/admin → Users`."
+msgstr ""
+"首次访问 `users.db` 时会自动创建管理员账号 `admin / admin`。请立即从 "
+"`/admin → Users` 中修改它。"
+
+#: ../../index.md:149
+msgid ""
+"See [Setup](setup.md) for full installation, configuration, and "
+"troubleshooting."
+msgstr "完整的安装、配置和故障排除请参阅 [安装](setup.md)。"
+
+#~ msgid ""
+#~ ".condo is a personal web directory built on top of the YaCy search "
+#~ "engine.  It adds domain-level grouping, quadratic keyword scoring, "
+#~ "category filtering, a pin-and-compare workflow, user authentication, "
+#~ "trilingual i18n (EN/JA/ZH), and saved comparisons to YaCy's full-text "
+#~ "search."
+#~ msgstr ""
+#~ ".condo 是基于 YaCy 搜索引擎构建的个人网站目录。它添加了域级分组、二次关键"
+#~ "词评分、类别过滤、固定和比较工作流、用户身份验证、三语言 i18n（EN/JA/ZH）"
+#~ "以及保存的比较到 YaCy 的全文搜索。"
+
+#~ msgid ""
+#~ "Users log in and manage sites, categories, and other users through an "
+#~ "admin panel.  The search interface is YaCy's own web UI, extended with "
+#~ "injected JavaScript that fetches directory data from the admin API.  All "
+#~ "UI strings are available in English, Japanese, and Chinese via a locale "
+#~ "toggle that cycles through the three languages.  Adding a new language "
+#~ "requires only editing `locales.json` and three JavaScript files --- see "
+#~ "the [i18n page](i18n.md)."
+#~ msgstr ""
+#~ "用户通过管理面板登录并管理站点、类别和其他用户。搜索界面是 YaCy 自身的 "
+#~ "Web UI，通过注入的 JavaScript 扩展，从管理 API 获取目录数据。所有 UI 字符"
+#~ "串通过语言切换按钮提供英语、日语和中文三种语言，循环切换。添加新语言只需编"
+#~ "辑 `locales.json` 和三个 JavaScript 文件 —— 请参阅 [i18n 页面](i18n.md)。"
+
+#~ msgid ""
+#~ "**YaCy** (port 8090) --- the Java-based search engine.  Runs in local-"
+#~ "only mode with P2P/DHT disabled.  Provides crawling, Solr-based full-text "
+#~ "indexing, and the web search interface."
+#~ msgstr ""
+#~ "**YaCy** (port 8090) --- 基于 Java 的搜索引擎。在仅本地模式下运行，禁用 "
+#~ "P2P/DHT。提供爬取、基于 Solr 的全文索引以及网页搜索界面。"
+
+#~ msgid ""
+#~ "**.condo Console** (port 8787) --- a Python HTTP server (`server.py`). "
+#~ "Manages the site registry (`sites.json`), computes the domain directory "
+#~ "with quadratic scores, handles user authentication and sessions "
+#~ "(`users.py` / `users.db`), provides bilingual UI via `locales.json`, and "
+#~ "serves the API that the search page JavaScript calls."
+#~ msgstr ""
+#~ "**.condo Console** (port 8787) --- Python HTTP 服务器（`server.py`）。管理"
+#~ "站点注册表（`sites.json`），计算带有二次评分的域名目录，处理用户身份验证和"
+#~ "会话（`users.py` / `users.db`），通过 `locales.json` 提供双语 UI，并提供搜"
+#~ "索页面 JavaScript 调用的 API。"
+
+#~ msgid ""
+#~ "**Injected JavaScript** --- custom `<script>` blocks appended to YaCy's "
+#~ "`yacysearch.html`, `yacysearchtrailer.html`, and `index.html`.  These "
+#~ "fetch from the admin API and render domain cards, category chips, and the "
+#~ "pin/compare UI."
+#~ msgstr ""
+#~ "**Injected JavaScript** --- 追加到 YaCy 的 `yacysearch.html`、"
+#~ "`yacysearchtrailer.html` 和 `index.html` 的自定义 `<script>` 块。这些从管"
+#~ "理 API 获取数据并渲染域名卡片、类别标签以及固定/比较 UI。"
+
+#~ msgid ""
+#~ "**i18n** (`locales.json`) --- all UI strings in English, Japanese, and "
+#~ "Chinese, cycled via a language toggle button.  Search queries are also "
+#~ "expanded with EN/JA translations from a JMdict-based dictionary "
+#~ "(`dictionary.db`).  The system is designed to make adding new languages "
+#~ "trivial --- see the [i18n page](i18n.md)."
+#~ msgstr ""
+#~ "**i18n** (`locales.json`) --- 所有 UI 字符串提供英语、日语和中文，通过语言"
+#~ "切换按钮循环。搜索查询也会根据基于 JMdict 的词典扩展 EN/JA 翻译。"
+
+#~ msgid ".condo console --- HTTP server, API, HTML, scoring logic"
+#~ msgstr ".condo 控制台 --- HTTP 服务器、API、HTML、评分逻辑"
+
+#~ msgid "Site registry --- URLs, titles, categories, keywords, priorities"
+#~ msgstr "站点注册表 --- URLs、标题、类别、关键词、优先级"
+
+#~ msgid "User management --- auth, sessions, saved comparisons"
+#~ msgstr "用户管理 --- 认证、会话、已保存的比较"
+
+#~ msgid "UI strings in English and Japanese"
+#~ msgstr "英文和日文的 UI 字符串"
+
+#~ msgid "JMdict-based EN/JA translation dictionary"
+#~ msgstr "基于 JMdict 的 EN/JA 翻译词典"
+
+#~ msgid "Script to rebuild `dictionary.db` from JMdict"
+#~ msgstr "从 JMdict 重建 dictionary.db 的脚本"
+
+#~ msgid "Modified search results page"
+#~ msgstr "修改后的搜索结果页面"
+
+#~ msgid "Sidebar with category/keyword filters"
+#~ msgstr "带有类别/关键词过滤器的侧边栏"
+
+#~ msgid "Modified home page with directory"
+#~ msgstr "带目录的修改后主页"
+
+#~ msgid "YaCy configuration (P2P disabled, greeting cleared)"
+#~ msgstr "YaCy 配置（P2P 已禁用，问候已清除）"
+
+#~ msgid "Starting the System"
+#~ msgstr "启动系统"
+
+#~ msgid "Both services must be running:"
+#~ msgstr "两个服务必须都在运行："
+
+#~ msgid ""
+#~ "YaCy's built-in launcher script (`/opt/yacy/yacy`) has a quoting bug that "
+#~ "passes `\"-\"` as a Java argument.  Always start YaCy with the explicit "
+#~ "`java` command above."
+#~ msgstr ""
+#~ "YaCy 的内置启动脚本 (`/opt/yacy/yacy`) 存在引用错误，会将 `\"-\"` 传递为 "
+#~ "Java 参数。请始终使用上面显式的 `java` 命令启动 YaCy。"

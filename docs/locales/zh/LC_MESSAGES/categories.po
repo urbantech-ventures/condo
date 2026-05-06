@@ -1,0 +1,390 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 12:15+0900\n"
+"PO-Revision-Date: 2026-03-30 15:49+0900\n"
+"Last-Translator: \n"
+"Language-Team: zh\n"
+"Language: zh\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../categories.md:2
+msgid "Categories & Keywords"
+msgstr "类别 & 关键词"
+
+#: ../../categories.md:4
+msgid ""
+"The .condo admin panel at `http://localhost:8787` manages two things: "
+"**categories** (high-level groups) and **sites** (individual URLs with "
+"keywords)."
+msgstr ""
+".condo 管理面板位于 `http://localhost:8787` 管理两件事： **类别**（高级分组）"
+"和 **站点**（带关键词的单个 URL）。"
+
+#: ../../categories.md:7 ../../categories.md:41
+msgid "Categories"
+msgstr "类别"
+
+#: ../../categories.md:9
+msgid "Each category has:"
+msgstr "每个类别具有："
+
+#: ../../categories.md:11
+msgid ""
+"**Slug** --- URL-friendly identifier (e.g. `documentation`, `tools`). Auto-"
+"generated from the name: lowercased, spaces replaced with hyphens."
+msgstr ""
+"**Slug** --- URL 友好标识符（例如 `documentation`, `tools`）。 从名称自动生"
+"成：小写，空格替换为连字符。"
+
+#: ../../categories.md:13
+msgid "**Description** --- free text explaining what the category covers."
+msgstr "**Description** --- 免费文本，解释该类别涵盖的内容。"
+
+#: ../../categories.md:14
+msgid ""
+"**Keywords** --- terms associated with this category.  These are matched "
+"against site keywords to compute per-category scores."
+msgstr ""
+"**Keywords** --- 与此类别关联的术语。这些术语会与站点关键词匹配以计算每个类别"
+"的得分。"
+
+#: ../../categories.md:17
+msgid ""
+"Categories appear in the sidebar of the search page.  Clicking one or more "
+"filters the directory to show only matching sites (AND logic)."
+msgstr ""
+"类别出现在搜索页面的侧边栏。点击一个或多个会过滤目录，仅显示匹配的站点（AND "
+"逻辑）。"
+
+#: ../../categories.md:20
+msgid "Sites"
+msgstr "站点"
+
+#: ../../categories.md:22
+msgid "Each site has:"
+msgstr "每个站点具有："
+
+#: ../../categories.md:24
+msgid ""
+"**URL** --- the root URL.  The hostname is extracted for domain grouping."
+msgstr "**URL** --- 根 URL。主机名会被提取用于域分组。"
+
+#: ../../categories.md:25
+msgid "**Title** --- display name shown in the directory card."
+msgstr "**Title** --- 在目录卡片中显示的名称。"
+
+#: ../../categories.md:26
+msgid "**Priority** --- 1--10, used as a tiebreaker when scores are equal."
+msgstr "**Priority** --- 1--10，在得分相同时用作平局决胜因素。"
+
+#: ../../categories.md:27
+msgid "**Categories** --- which categories this site belongs to (checkboxes)."
+msgstr "**Categories** --- 此站点所属的类别（复选框）。"
+
+#: ../../categories.md:28
+msgid "**Keywords** --- free-form tags describing the site's content."
+msgstr "**Keywords** --- 描述站点内容的自由形式标签。"
+
+#: ../../categories.md:30
+msgid "How They Interact"
+msgstr "它们如何交互"
+
+#: ../../categories.md:32
+msgid "A site's score in a given category depends on three factors:"
+msgstr "站点在给定类别中的得分取决于三个因素："
+
+#: ../../categories.md:34
+msgid ""
+"**Keyword overlap** --- how many of the site's keywords match the category's "
+"keywords, weighted by the quadratic formula."
+msgstr ""
+"**关键词重叠** --- 站点的关键词与该类别关键词匹配的数量，按二次公式加权。"
+
+#: ../../categories.md:36
+msgid ""
+"**Explicit membership** --- whether the site is directly assigned to the "
+"category (adds a bonus)."
+msgstr "**显式成员资格** --- 站点是否直接分配到该类别（会加分）。"
+
+#: ../../categories.md:38
+msgid ""
+"**Keyword rarity** --- keywords shared by many sites contribute less "
+"(quadratic diminishing returns)."
+msgstr "**关键词稀有性** --- 被许多站点共享的关键词贡献较小（二次递减回报）。"
+
+#: ../../categories.md:42
+msgid ""
+"For best results, give each site 3--8 specific keywords.  Generic keywords "
+"like \"website\" add noise.  Specific keywords like \"billing\", \"crm\", or "
+"\"kanban\" produce sharper category distinctions."
+msgstr ""
+"为了获得最佳效果，为每个站点提供 3–8 个特定关键词。像 \"website\" 这样的通用"
+"关键词会增加噪声。特定关键词如 \"billing\"、\"crm\" 或 \"kanban\" 能产生更清"
+"晰的类别区分。"
+
+#: ../../categories.md:47
+msgid "Managing via the .condo Admin Panel"
+msgstr "通过 .condo 管理面板管理"
+
+#: ../../categories.md:49
+msgid "Adding a site"
+msgstr "添加站点"
+
+#: ../../categories.md:51
+msgid "Open `http://localhost:8787`"
+msgstr "打开 `http://localhost:8787`"
+
+#: ../../categories.md:52
+msgid "Fill in URL, Title, and Priority"
+msgstr "填写 URL、标题和优先级"
+
+#: ../../categories.md:53
+msgid "Check the relevant categories"
+msgstr "勾选相关类别"
+
+#: ../../categories.md:54
+msgid "Type keywords one at a time, pressing Enter after each"
+msgstr "逐个输入关键词，每输入后按 Enter"
+
+#: ../../categories.md:55
+msgid "Click \"Save Site\""
+msgstr "点击 \"Save Site\""
+
+#: ../../categories.md:57
+msgid "The site is automatically submitted to YaCy for crawling."
+msgstr "该站点会自动提交到 YaCy 进行爬取。"
+
+#: ../../categories.md:59
+msgid "Adding a category"
+msgstr "添加类别"
+
+#: ../../categories.md:61
+msgid "Switch to the \"Categories\" tab"
+msgstr "切换到 \"Categories\" 选项卡"
+
+#: ../../categories.md:62
+msgid "Enter a slug (e.g. `infrastructure`) and description"
+msgstr "输入一个 slug（例如 `infrastructure`）和描述"
+
+#: ../../categories.md:63
+msgid "Add keywords that define this category"
+msgstr "添加定义此类别的关键词"
+
+#: ../../categories.md:64
+msgid "Click \"Add Category\""
+msgstr "点击 \"Add Category\""
+
+#: ../../categories.md:66
+msgid "Crawling"
+msgstr "爬取"
+
+#: ../../categories.md:68
+msgid ""
+"Click \"Crawl All Sites in YaCy\" on the Sites tab to resubmit all "
+"registered sites to YaCy's crawler.  For individual crawls, use YaCy's built-"
+"in crawler at `http://localhost:8090/Crawler_p.html`."
+msgstr ""
+"在 Sites 选项卡上点击 \"Crawl All Sites in YaCy\"，可将所有已注册站点重新提"
+"交到 YaCy 的爬虫。对于单独的爬取，请使用 YaCy 内置的爬虫，地址为 "
+"`http://localhost:8090/Crawler_p.html`。"
+
+#: ../../categories.md:72
+msgid "Data Storage"
+msgstr "数据存储"
+
+#: ../../categories.md:74
+msgid ""
+"All site and category data is stored in `sites.json` in the project "
+"directory. The file is plain JSON and can be edited directly if needed.  "
+"The .condo console reads and writes it on every request --- no caching, no "
+"database."
+msgstr ""
+"所有站点和类别数据都存储在项目目录中的 `sites.json` 中。该文件是纯 JSON 格"
+"式，需要时可直接编辑。.condo 控制台在每次请求时都会读取和写入它 —— 无缓存，"
+"无数据库。"
+
+#: ../../categories.md:78
+msgid ""
+"Sites added by the [discovery pipeline](discover.md) carry an extra "
+"`_dormant: true` flag until their TF-IDF keywords confirm a category match; "
+"the search/home page hides dormant sites. Discovered entries also carry "
+"`_discovered: true` and `_source: 'wikidata' | 'realestate' | 'yacy'`."
+msgstr ""
+"由[发现流水线](discover.md)添加的站点会带有额外的 `_dormant: true` 标志，"
+"直到其 TF-IDF 关键词确认类别匹配为止；搜索/主页会隐藏休眠站点。发现的条目"
+"还带有 `_discovered: true` 和 `_source: 'wikidata' | 'realestate' | "
+"'yacy'`。"
+
+#: ../../categories.md:107
+msgid "Auto-Translation Fields"
+msgstr "自动翻译字段"
+
+#: ../../categories.md:109
+msgid ""
+"When a site or category is created through the admin panel API, several "
+"additional fields are automatically populated using the JMdict dictionary:"
+msgstr ""
+"当站点或类别通过管理面板 API 创建时，若干额外字段会使用 JMdict 词典自动填充："
+
+#: ../../categories.md:41
+msgid "Field"
+msgstr "字段"
+
+#: ../../categories.md:41
+msgid "Stored On"
+msgstr "存储位置"
+
+#: ../../categories.md:41
+msgid "Description"
+msgstr "描述"
+
+#: ../../categories.md:41
+msgid "`keywords_ja`"
+msgstr "`keywords_ja`"
+
+#: ../../categories.md:41
+msgid "Sites and categories"
+msgstr "站点和类别"
+
+#: ../../categories.md:41
+msgid "Map of English keyword to its best Japanese translation"
+msgstr "英文关键词到其最佳日文翻译的映射"
+
+#: ../../categories.md:41
+msgid "`slug_ja`"
+msgstr "`slug_ja`"
+
+#: ../../categories.md:41
+msgid "Japanese translation of the category slug"
+msgstr "类别 slug 的日文翻译"
+
+#: ../../categories.md:41
+msgid "`description_ja`"
+msgstr "`description_ja`"
+
+#: ../../categories.md:41
+msgid "Japanese translation of the category description"
+msgstr "类别描述的日文翻译"
+
+#: ../../categories.md:118
+msgid ""
+"These translations are returned in the `/api/directory` response and used by "
+"the search page JavaScript to display Japanese labels when the language is "
+"set to JA.  See [Internationalization](i18n.md) for details on how "
+"translations are used at render time."
+msgstr ""
+"这些翻译在 `/api/directory` 响应中返回，并在语言设置为 JA 时由搜索页面的 "
+"JavaScript 使用以显示日文标签。有关翻译在呈现时如何使用的详细信息，请参阅 "
+"[Internationalization](i18n.md)。"
+
+#: ../../categories.md:123
+msgid "Best Practices"
+msgstr "最佳实践"
+
+#: ../../categories.md:125
+msgid "Keyword Selection"
+msgstr "关键词选择"
+
+#: ../../categories.md:127
+msgid ""
+"Use 3--8 specific keywords per site.  Too few means the site scores poorly; "
+"too many dilutes each keyword's contribution via the per-site quadratic "
+"penalty."
+msgstr ""
+"每个站点使用 3--8 个特定关键词。关键词太少会导致站点得分低；关键词太多会因每"
+"站点的二次惩罚而稀释每个关键词的贡献。"
+
+#: ../../categories.md:130
+msgid ""
+"Avoid generic keywords like \"website\" or \"page\" --- they match too "
+"broadly and add noise."
+msgstr ""
+"避免使用如 \"website\" 或 \"page\" 这样的通用关键词 —— 它们匹配范围过广并增加"
+"噪声。"
+
+#: ../../categories.md:132
+msgid ""
+"Use domain-specific terms like \"billing\", \"crm\", \"kanban\", \"dns\" "
+"that sharply distinguish what a site is about."
+msgstr ""
+"使用如 \"billing\"、\"crm\"、\"kanban\"、\"dns\" 这样的领域特定术语，以清晰区"
+"分站点的内容。"
+
+#: ../../categories.md:135
+msgid "Category Design"
+msgstr "类别设计"
+
+#: ../../categories.md:137
+msgid ""
+"Define categories around broad functional areas (e.g., \"tools\", "
+"\"documentation\", \"infrastructure\") rather than individual technologies."
+msgstr ""
+"围绕广泛的功能领域（例如 \"tools\"、\"documentation\"、\"infrastructure\"）定"
+"义类别，而不是单一技术。"
+
+#: ../../categories.md:139
+msgid "Give each category 4--8 keywords that capture the essence of the group."
+msgstr "为每个类别提供 4--8 个能够捕捉群体核心的关键词。"
+
+#: ../../categories.md:140
+msgid ""
+"A site can belong to multiple categories.  This is useful for tools that "
+"span domains (e.g., a CI system that is both \"development\" and "
+"\"infrastructure\")."
+msgstr ""
+"一个站点可以属于多个类别。这对于跨领域的工具非常有用（例如，既是 "
+"\"development\" 又是 \"infrastructure\" 的 CI 系统）。"
+
+#: ../../categories.md:144
+msgid "Priority Guidance"
+msgstr "优先级指南"
+
+#: ../../categories.md:146
+msgid ""
+"Priority (1--10) is used as a tiebreaker when two sites have equal scores."
+msgstr "优先级（1--10）用于在两个站点得分相同时作为决胜因素。"
+
+#: ../../categories.md:41
+msgid "Priority Range"
+msgstr "优先级范围"
+
+#: ../../categories.md:41
+msgid "Guidance"
+msgstr "指南"
+
+#: ../../categories.md:41
+msgid "9--10"
+msgstr "9--10"
+
+#: ../../categories.md:41
+msgid "Core tools used daily (main portal, documentation)"
+msgstr "日常使用的核心工具（主门户、文档）"
+
+#: ../../categories.md:41
+msgid "6--8"
+msgstr "6--8"
+
+#: ../../categories.md:41
+msgid "Important but not primary (task boards, monitoring)"
+msgstr "重要但非主要（任务看板、监控）"
+
+#: ../../categories.md:41
+msgid "3--5"
+msgstr "3--5"
+
+#: ../../categories.md:41
+msgid "Supplementary or rarely used tools"
+msgstr "补充或很少使用的工具"
+
+#: ../../categories.md:41
+msgid "1--2"
+msgstr "1--2"
+
+#: ../../categories.md:41
+msgid "Archived or deprecated sites kept for reference"
+msgstr "保留作参考的已存档或已弃用站点"

@@ -1,0 +1,396 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 12:15+0900\n"
+"PO-Revision-Date: 2026-04-14 12:00+0900\n"
+"Last-Translator: \n"
+"Language-Team: es\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../search-ui.md:2
+msgid "Search Interface"
+msgstr "Interfaz de búsqueda"
+
+#: ../../search-ui.md:4
+msgid ""
+"The search interface runs at `http://localhost:8090`.  It is YaCy's built-in "
+"web UI with custom JavaScript and CSS injected into three files."
+msgstr ""
+"La interfaz de búsqueda se ejecuta en `http://localhost:8090`. Es la UI web "
+"integrada de YaCy con JavaScript y CSS personalizados inyectados en tres "
+"archivos."
+
+#: ../../search-ui.md:7
+msgid "Domain Cards"
+msgstr "Tarjetas de dominio"
+
+#: ../../search-ui.md:9
+msgid ""
+"Instead of showing individual page results, the search page displays "
+"**domain cards**.  Each card represents one hostname and shows:"
+msgstr ""
+"En lugar de mostrar resultados de páginas individuales, la página de "
+"búsqueda muestra **tarjetas de dominio**. Cada tarjeta representa un nombre "
+"de host y muestra:"
+
+#: ../../search-ui.md:12
+msgid "**Title and hostname** --- linked to the site's URL."
+msgstr "**Título y nombre de host** --- enlazado a la URL del sitio."
+
+#: ../../search-ui.md:13
+msgid ""
+"**Category chips** --- colored badges for each category the site scores in. "
+"Colors follow a red-to-green gradient based on the score (0 = red, 5 = "
+"yellow, 10 = green)."
+msgstr ""
+"**Etiquetas de categoría** --- distintivos de color para cada categoría en "
+"la que el sitio obtiene puntuación. Los colores siguen un gradiente de rojo a "
+"verde basado en la puntuación (0 = rojo, 5 = amarillo, 10 = verde)."
+
+#: ../../search-ui.md:16
+msgid "**Keywords** --- small tags showing the site's keywords (up to 15)."
+msgstr "**Palabras clave** --- etiquetas pequeñas que muestran las palabras clave del sitio (hasta 15)."
+
+#: ../../search-ui.md:17
+msgid "**Pin button** --- pins the site for comparison."
+msgstr "**Botón de fijar** --- fija el sitio para compararlo."
+
+#: ../../search-ui.md:19
+msgid ""
+"When a search query is entered, the domain cards are filtered to show only "
+"sites that match ALL query terms (AND logic).  Sites are sorted by query "
+"relevance score."
+msgstr ""
+"Cuando se introduce una consulta de búsqueda, las tarjetas de dominio se "
+"filtran para mostrar solo los sitios que coinciden con TODOS los términos de "
+"la consulta (lógica AND). Los sitios se ordenan por puntuación de relevancia "
+"de la consulta."
+
+#: ../../search-ui.md:23
+msgid "Sidebar Filters"
+msgstr "Filtros de la barra lateral"
+
+#: ../../search-ui.md:25
+msgid "The left sidebar (`yacysearchtrailer.html`) provides two filter modes:"
+msgstr "La barra lateral izquierda (`yacysearchtrailer.html`) ofrece dos modos de filtrado:"
+
+#: ../../search-ui.md:27
+msgid "Categories"
+msgstr "Categorías"
+
+#: ../../search-ui.md:29
+msgid ""
+"Lists all categories from the .condo admin panel.  Click to toggle.  "
+"Multiple selections use AND logic --- only sites belonging to ALL selected "
+"categories appear.  A count badge shows how many categories are active."
+msgstr ""
+"Lista todas las categorías del panel de administración de .condo. Haz clic "
+"para activar/desactivar. Las selecciones múltiples usan lógica AND --- solo "
+"aparecen los sitios que pertenecen a TODAS las categorías seleccionadas. Una "
+"insignia con un número muestra cuántas categorías están activas."
+
+#: ../../search-ui.md:33
+msgid "Keywords"
+msgstr "Palabras clave"
+
+#: ../../search-ui.md:35
+msgid ""
+"Lists all keywords across sites and categories, sorted by frequency.  Click "
+"to toggle.  Multiple selections use AND logic.  Keywords are sent as a space-"
+"separated query to the `/api/directory` endpoint."
+msgstr ""
+"Lista todas las palabras clave de los sitios y categorías, ordenadas por "
+"frecuencia. Haz clic para activar/desactivar. Las selecciones múltiples usan "
+"lógica AND. Las palabras clave se envían como una consulta separada por "
+"espacios al endpoint `/api/directory`."
+
+#: ../../search-ui.md:39
+msgid "Both sections have a \"Clear all\" link to reset the selection."
+msgstr "Ambas secciones tienen un enlace \"Clear all\" para reiniciar la selección."
+
+#: ../../search-ui.md:41
+msgid "Pin & Compare"
+msgstr "Fijar y comparar"
+
+#: ../../search-ui.md:43
+msgid ""
+"Clicking \"Pin\" on a domain card pins it for comparison.  Multiple sites "
+"can be pinned simultaneously."
+msgstr ""
+"Hacer clic en \"Pin\" en una tarjeta de dominio la fija para compararla. Se "
+"pueden fijar varios sitios al mismo tiempo."
+
+#: ../../search-ui.md:46
+msgid "When one or more sites are pinned:"
+msgstr "Cuando hay uno o más sitios fijados:"
+
+#: ../../search-ui.md:48
+msgid "Pinned cards appear at the top with a blue highlight."
+msgstr "Las tarjetas fijadas aparecen en la parte superior resaltadas en azul."
+
+#: ../../search-ui.md:49
+msgid ""
+"Non-pinned cards show **per-pin match percentages** --- individual badges "
+"for each pinned site showing the similarity score."
+msgstr ""
+"Las tarjetas no fijadas muestran **porcentajes de coincidencia por sitio "
+"fijado** --- distintivos individuales para cada sitio fijado que muestran "
+"la puntuación de similitud."
+
+#: ../../search-ui.md:51
+msgid ""
+"The **top 3 best matches** (by average similarity across all pins) get a "
+"green \"#1 Best Match\" / \"#2 Best Match\" / \"#3 Best Match\" badge."
+msgstr ""
+"Las **3 mejores coincidencias** (por similitud promedio entre todos los "
+"sitios fijados) obtienen un distintivo verde \"#1 Best Match\" / \"#2 Best "
+"Match\" / \"#3 Best Match\"."
+
+#: ../../search-ui.md:53
+msgid "Non-pinned cards are sorted by match percentage (highest first)."
+msgstr "Las tarjetas no fijadas se ordenan por porcentaje de coincidencia (de mayor a menor)."
+
+#: ../../search-ui.md:55
+msgid "Clicking \"Unpin\" removes a site from the comparison."
+msgstr "Hacer clic en \"Unpin\" elimina un sitio de la comparación."
+
+#: ../../search-ui.md:57
+msgid "How Filtering Works"
+msgstr "Cómo funciona el filtrado"
+
+#: ../../search-ui.md:59
+msgid "The JavaScript in `yacysearch.html` maintains a `currentFilter` object:"
+msgstr "El JavaScript en `yacysearch.html` mantiene un objeto `currentFilter`:"
+
+#: ../../search-ui.md:69
+msgid "On every filter change, the JS calls:"
+msgstr "En cada cambio de filtro, el JS llama a:"
+
+#: ../../search-ui.md:75
+msgid ""
+"The admin API computes the filtered, scored, pinned directory and returns "
+"JSON. The JS replaces the `#dir-results` container with rendered domain "
+"cards."
+msgstr ""
+"La API de administración calcula el directorio filtrado, puntuado y con "
+"fijados, y devuelve JSON. El JS reemplaza el contenedor `#dir-results` con "
+"las tarjetas de dominio renderizadas."
+
+#: ../../search-ui.md:78
+msgid "Home Page Directory"
+msgstr "Directorio de la página de inicio"
+
+#: ../../search-ui.md:80
+msgid ""
+"The home page (`index.html`) shows the same domain card layout but without "
+"search filtering.  It displays all registered sites sorted by rating, with "
+"full pin/compare support.  Category buttons above the directory trigger "
+"searches by submitting the category's keywords to the search form."
+msgstr ""
+"La página de inicio (`index.html`) muestra el mismo diseño de tarjetas de "
+"dominio pero sin filtrado por búsqueda. Muestra todos los sitios registrados "
+"ordenados por calificación, con compatibilidad completa para fijar/comparar. "
+"Los botones de categoría sobre el directorio activan búsquedas enviando las "
+"palabras clave de la categoría al formulario de búsqueda."
+
+#: ../../search-ui.md:85
+msgid "Language Toggle"
+msgstr "Selector de idioma"
+
+#: ../../search-ui.md:87
+msgid ""
+"A language toggle button appears in the top-right corner of the navigation "
+"bar on every search page.  It cycles through English, Japanese, and Chinese:"
+msgstr ""
+"Aparece un botón de selección de idioma en la esquina superior derecha de la "
+"barra de navegación en cada página de búsqueda. Alterna entre inglés, "
+"japonés y chino:"
+
+#: ../../search-ui.md:0
+msgid "Click"
+msgstr "Clic"
+
+#: ../../search-ui.md:0
+msgid "Transitions From"
+msgstr "Pasa de"
+
+#: ../../search-ui.md:0
+msgid "To"
+msgstr "A"
+
+#: ../../search-ui.md:0
+msgid "1st"
+msgstr "1.º"
+
+#: ../../search-ui.md:0
+msgid "English"
+msgstr "Inglés"
+
+#: ../../search-ui.md:0
+msgid "Japanese"
+msgstr "Japonés"
+
+#: ../../search-ui.md:0
+msgid "2nd"
+msgstr "2.º"
+
+#: ../../search-ui.md:0
+msgid "Chinese"
+msgstr "Chino"
+
+#: ../../search-ui.md:0
+msgid "3rd"
+msgstr "3.º"
+
+#: ../../search-ui.md:96
+msgid ""
+"When the language changes, the following elements are updated in real time "
+"(no page reload):"
+msgstr ""
+"Cuando cambia el idioma, los siguientes elementos se actualizan en tiempo "
+"real (sin recargar la página):"
+
+#: ../../search-ui.md:99
+msgid "The `.condo` logo text (becomes `.コンド` in Japanese)"
+msgstr "El texto del logotipo `.condo` (pasa a ser `.コンド` en japonés)"
+
+#: ../../search-ui.md:100
+msgid "The search button label"
+msgstr "La etiqueta del botón de búsqueda"
+
+#: ../../search-ui.md:101
+msgid "Pin / Unpin button labels on all domain cards"
+msgstr "Las etiquetas de los botones Pin / Unpin en todas las tarjetas de dominio"
+
+#: ../../search-ui.md:102
+msgid "\"Best Match\" badge text"
+msgstr "El texto del distintivo \"Best Match\""
+
+#: ../../search-ui.md:103
+msgid "\"No Results\" message text"
+msgstr "El texto del mensaje \"No Results\""
+
+#: ../../search-ui.md:104
+msgid "Sidebar section headers (\"Categories\" / \"Keywords\")"
+msgstr "Las cabeceras de las secciones de la barra lateral (\"Categories\" / \"Keywords\")"
+
+#: ../../search-ui.md:105
+msgid ""
+"Sidebar category names (using cached translations from `/api/translate`)"
+msgstr ""
+"Los nombres de categoría de la barra lateral (usando las traducciones en "
+"caché de `/api/translate`)"
+
+#: ../../search-ui.md:106
+msgid ""
+"Sidebar keyword labels (using cached translations from `/api/translate`)"
+msgstr ""
+"Las etiquetas de palabras clave de la barra lateral (usando las traducciones "
+"en caché de `/api/translate`)"
+
+#: ../../search-ui.md:107
+msgid "Sidebar \"Clear all\" links"
+msgstr "Los enlaces \"Clear all\" de la barra lateral"
+
+#: ../../search-ui.md:109
+msgid ""
+"The current language is persisted in `localStorage` under the key `condo-"
+"lang`, so it survives page reloads and navigation between pages."
+msgstr ""
+"El idioma actual se persiste en `localStorage` bajo la clave `condo-lang`, "
+"por lo que sobrevive a las recargas de página y a la navegación entre "
+"páginas."
+
+#: ../../search-ui.md:112
+msgid "Data Flow"
+msgstr "Flujo de datos"
+
+#: ../../search-ui.md:114
+msgid "The complete data flow for a search query:"
+msgstr "El flujo completo de datos para una consulta de búsqueda:"
+
+#: ../../search-ui.md:131
+msgid ""
+"When sidebar filters are active, the flow adds category and keyword "
+"parameters:"
+msgstr ""
+"Cuando los filtros de la barra lateral están activos, el flujo añade "
+"parámetros de categoría y palabra clave:"
+
+#: ../../search-ui.md:137
+msgid "Cross-Origin Architecture"
+msgstr "Arquitectura entre orígenes"
+
+#: ../../search-ui.md:139
+msgid ""
+"The search UI runs on port 8090 (YaCy) but fetches data from port 8787 "
+"(.condo console).  This creates a cross-origin request situation.  "
+"The .condo console handles this by:"
+msgstr ""
+"La interfaz de búsqueda se ejecuta en el puerto 8090 (YaCy), pero obtiene "
+"datos del puerto 8787 (consola de .condo). Esto genera una situación de "
+"petición entre orígenes. La consola de .condo lo gestiona así:"
+
+#: ../../search-ui.md:143
+msgid "Checking the `Origin` header on each request."
+msgstr "Comprobando la cabecera `Origin` en cada petición."
+
+#: ../../search-ui.md:144
+msgid ""
+"Setting `Access-Control-Allow-Origin` to the requesting origin if it is "
+"`localhost:NNNN`, an RFC1918 LAN IP, or listed in `CONDO_ALLOWED_ORIGINS`."
+msgstr ""
+"Estableciendo `Access-Control-Allow-Origin` al origen solicitante si es "
+"`localhost:NNNN`, una IP LAN RFC1918 o aparece en `CONDO_ALLOWED_ORIGINS`."
+
+#: ../../search-ui.md:146
+msgid ""
+"Setting `Access-Control-Allow-Credentials: true` to allow session cookies."
+msgstr ""
+"Estableciendo `Access-Control-Allow-Credentials: true` para permitir cookies "
+"de sesión."
+
+#: ../../search-ui.md:147
+msgid ""
+"Responding to `OPTIONS` preflight requests with the appropriate CORS headers."
+msgstr ""
+"Respondiendo a las peticiones preliminares `OPTIONS` con las cabeceras CORS "
+"apropiadas."
+
+#: ../../search-ui.md:149
+msgid ""
+"This means the injected JavaScript in YaCy's pages can fetch from the .condo "
+"API with credentials (for admin-only features) without browser CORS errors, "
+"and a native client running on the LAN gets the same treatment without any "
+"extra config."
+msgstr ""
+"Esto significa que el JavaScript inyectado en las páginas de YaCy puede "
+"hacer peticiones a la API de .condo con credenciales (para funciones de "
+"solo administrador) sin errores CORS del navegador, y un cliente nativo que "
+"se ejecute en la LAN recibe el mismo trato sin configuración adicional."
+
+#: ../../search-ui.md:154
+msgid "URL hook: `?show=h1,h2,...`"
+msgstr "Gancho de URL: `?show=h1,h2,...`"
+
+#: ../../search-ui.md:156
+msgid ""
+"`yacysearch.html` also accepts a `show` query parameter. When present, the "
+"JavaScript filters the directory response to only those hostnames, clears "
+"the search input, and shows a \"Showing N matched sites --- Show all sites\" "
+"banner. The .condo terminal links to `http://localhost:8090/yacysearch.html?"
+"show=...` to deep-link curated subsets. See [YaCy Configuration → URL Hook]"
+"(yacy-config.md)."
+msgstr ""
+"`yacysearch.html` también acepta un parámetro de consulta `show`. Cuando "
+"está presente, el JavaScript filtra la respuesta del directorio para mostrar "
+"solo esos nombres de host, vacía el campo de búsqueda y muestra un banner "
+"\"Showing N matched sites --- Show all sites\". La terminal de .condo enlaza "
+"a `http://localhost:8090/yacysearch.html?show=...` para hacer enlaces "
+"profundos a subconjuntos curados. Consulta [Configuración de YaCy → Gancho "
+"de URL](yacy-config.md)."

@@ -1,0 +1,357 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C)
+# This file is distributed under the same license as the .condo package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 12:15+0900\n"
+"PO-Revision-Date: 2026-05-06 12:15+0900\n"
+"Last-Translator: \n"
+"Language-Team: ko\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../terminal.md:2
+msgid "Terminal"
+msgstr "터미널"
+
+#: ../../terminal.md:4
+msgid "`/terminal` is a Bloomberg-style dark-theme finance dashboard. It shares the same data layer as the rest of `.condo` and pairs every quote with cross-links back into the directory."
+msgstr "`/terminal`은 Bloomberg 스타일의 다크 테마 금융 대시보드입니다. `.condo`의 나머지 부분과 동일한 데이터 레이어를 공유하며 모든 시세를 디렉토리로 다시 연결하는 크로스 링크와 짝지웁니다."
+
+#: ../../terminal.md:8
+msgid "Layout"
+msgstr "레이아웃"
+
+#: ../../terminal.md:10
+msgid "The page is one search bar and a 2-column grid of panels:"
+msgstr "페이지는 하나의 검색 바와 패널의 2컬럼 그리드로 구성됩니다:"
+
+#: ../../terminal.md:0
+msgid "Panel"
+msgstr "패널"
+
+#: ../../terminal.md:0
+msgid "What it shows"
+msgstr "표시 내용"
+
+#: ../../terminal.md:0
+msgid "**Quote**"
+msgstr "**Quote**"
+
+#: ../../terminal.md:0
+msgid "Symbol, company name, price, change, volume, 52-week high/low, exchange, currency"
+msgstr "심볼, 회사 이름, 가격, 변화, 거래량, 52주 최고/최저, 거래소, 통화"
+
+#: ../../terminal.md:0
+msgid "**Chart**"
+msgstr "**Chart**"
+
+#: ../../terminal.md:0
+msgid "Price chart with period buttons (5D / 1M / 6M / 1Y / 5Y)"
+msgstr "기간 버튼이 있는 가격 차트 (5D / 1M / 6M / 1Y / 5Y)"
+
+#: ../../terminal.md:0
+msgid "**Watchlist**"
+msgstr "**Watchlist**"
+
+#: ../../terminal.md:0
+msgid "Saved tickers (in `localStorage`); click any to load, click X to remove"
+msgstr "저장된 티커 (`localStorage`에 저장). 클릭하여 로드하고, X를 클릭하여 제거"
+
+#: ../../terminal.md:0
+msgid "**Rising from 52-week low**"
+msgstr "**52주 최저에서 상승**"
+
+#: ../../terminal.md:0
+msgid "Watchlist tickers sorted by gain off their 52-week low"
+msgstr "52주 최저로부터의 상승률에 따라 정렬된 워치리스트 티커"
+
+#: ../../terminal.md:0
+msgid "**Related in .condo**"
+msgstr "**.condo의 관련 항목**"
+
+#: ../../terminal.md:0
+msgid "Directory sites whose hostname/keywords match the loaded ticker's company name"
+msgstr "호스트명/키워드가 로드된 티커의 회사 이름과 일치하는 디렉토리 사이트"
+
+#: ../../terminal.md:0
+msgid "**Similar companies**"
+msgstr "**유사한 회사**"
+
+#: ../../terminal.md:0
+msgid "Other tickers sharing words with the loaded company's name"
+msgstr "로드된 회사 이름과 단어를 공유하는 다른 티커"
+
+#: ../../terminal.md:0
+msgid "**Compare**"
+msgstr "**Compare**"
+
+#: ../../terminal.md:0
+msgid "Multi-ticker overlay chart + per-ticker quote cards (full row)"
+msgstr "다중 티커 오버레이 차트 + 티커별 시세 카드 (전체 행)"
+
+#: ../../terminal.md:22
+msgid "Sub-modules"
+msgstr "서브 모듈"
+
+#: ../../terminal.md:24
+msgid "The top nav bar exposes the related dashboards as colored pills:"
+msgstr "상단 내비 바는 관련 대시보드를 색상이 있는 알약으로 노출합니다:"
+
+#: ../../terminal.md:0
+msgid "Pill"
+msgstr "알약"
+
+#: ../../terminal.md:0
+msgid "Route"
+msgstr "라우트"
+
+#: ../../terminal.md:0
+msgid "Purpose"
+msgstr "목적"
+
+#: ../../terminal.md:0
+msgid "`.search`"
+msgstr "`.search`"
+
+#: ../../terminal.md:0
+msgid "`/search`"
+msgstr "`/search`"
+
+#: ../../terminal.md:0
+msgid "Free-text site search"
+msgstr "자유 텍스트 사이트 검색"
+
+#: ../../terminal.md:0
+msgid "`.terminal`"
+msgstr "`.terminal`"
+
+#: ../../terminal.md:0
+msgid "`/terminal`"
+msgstr "`/terminal`"
+
+#: ../../terminal.md:0
+msgid "This page"
+msgstr "이 페이지"
+
+#: ../../terminal.md:0
+msgid "`.news`"
+msgstr "`.news`"
+
+#: ../../terminal.md:0
+msgid "`/news`"
+msgstr "`/news`"
+
+#: ../../terminal.md:0
+msgid "Briefing for watchlist tickers (uses Groq)"
+msgstr "워치리스트 티커에 대한 브리핑 (Groq 사용)"
+
+#: ../../terminal.md:0
+msgid "`.heatmap`"
+msgstr "`.heatmap`"
+
+#: ../../terminal.md:0
+msgid "`/heatmap`"
+msgstr "`/heatmap`"
+
+#: ../../terminal.md:0
+msgid "Sector heatmap"
+msgstr "섹터 히트맵"
+
+#: ../../terminal.md:0
+msgid "`.compare`"
+msgstr "`.compare`"
+
+#: ../../terminal.md:0
+msgid "`/compare`"
+msgstr "`/compare`"
+
+#: ../../terminal.md:0
+msgid "Multi-ticker comparison view"
+msgstr "다중 티커 비교 뷰"
+
+#: ../../terminal.md:0
+msgid "`.orbit`"
+msgstr "`.orbit`"
+
+#: ../../terminal.md:0
+msgid "`/orbit`"
+msgstr "`/orbit`"
+
+#: ../../terminal.md:0
+msgid "Visualisation of related sites"
+msgstr "관련 사이트의 시각화"
+
+#: ../../terminal.md:0
+msgid "`.xray`"
+msgstr "`.xray`"
+
+#: ../../terminal.md:0
+msgid "`/xray`"
+msgstr "`/xray`"
+
+#: ../../terminal.md:0
+msgid "Per-site analyzer"
+msgstr "사이트별 분석기"
+
+#: ../../terminal.md:0
+msgid "`.watcher`"
+msgstr "`.watcher`"
+
+#: ../../terminal.md:0
+msgid "`/watchdog`"
+msgstr "`/watchdog`"
+
+#: ../../terminal.md:0
+msgid "Site change watcher"
+msgstr "사이트 변경 감시자"
+
+#: ../../terminal.md:0
+msgid "`.dossier`"
+msgstr "`.dossier`"
+
+#: ../../terminal.md:0
+msgid "`/dossier`"
+msgstr "`/dossier`"
+
+#: ../../terminal.md:0
+msgid "Auto-generated company dossier"
+msgstr "자동 생성된 회사 도시에"
+
+#: ../../terminal.md:0
+msgid "`.dispatch`"
+msgstr "`.dispatch`"
+
+#: ../../terminal.md:0
+msgid "`/dispatch`"
+msgstr "`/dispatch`"
+
+#: ../../terminal.md:0
+msgid "AI-generated newsletter"
+msgstr "AI 생성 뉴스레터"
+
+#: ../../terminal.md:0
+msgid "`.mesh`"
+msgstr "`.mesh`"
+
+#: ../../terminal.md:0
+msgid "`/mesh`"
+msgstr "`/mesh`"
+
+#: ../../terminal.md:0
+msgid "Site graph view"
+msgstr "사이트 그래프 뷰"
+
+#: ../../terminal.md:40
+msgid "Data source"
+msgstr "데이터 소스"
+
+#: ../../terminal.md:42
+msgid "Yahoo Finance is the primary feed. **No API key is needed.** The server proxies three Yahoo endpoints:"
+msgstr "Yahoo Finance가 주요 피드입니다. **API 키가 필요하지 않습니다.** 서버는 세 개의 Yahoo 엔드포인트를 프록시합니다:"
+
+#: ../../terminal.md:51
+msgid "Responses are cached in-memory for **5 minutes** (`CACHE_TTL = 300` in `finance.py`). The same cache backs `/api/finance/search`, `/quote`, `/chart`, and `/compare`."
+msgstr "응답은 **5분** 동안 인메모리에 캐시됩니다 (`finance.py`의 `CACHE_TTL = 300`). 동일한 캐시가 `/api/finance/search`, `/quote`, `/chart`, `/compare`를 지원합니다."
+
+#: ../../terminal.md:55
+msgid "For Japanese-market data the server can also call J-Quants (12-week-delayed free tier), gBizINFO, NTA Corporate Number, and EDINET. These each need their own API key set in `.env`. Cache TTL for SMB/corporate data is 1 hour (`CACHE_TTL_LONG = 3600`)."
+msgstr "일본 시장 데이터의 경우 서버는 J-Quants (12주 지연 무료 티어), gBizINFO, NTA 법인 번호 및 EDINET를 호출할 수도 있습니다. 각각 `.env`에 자체 API 키가 설정되어야 합니다. 중소기업/법인 데이터의 캐시 TTL은 1시간입니다 (`CACHE_TTL_LONG = 3600`)."
+
+#: ../../terminal.md:60
+msgid "Watchlist"
+msgstr "워치리스트"
+
+#: ../../terminal.md:62
+msgid "The watchlist is **client-side only** --- it lives in `localStorage` under the key `condo-watchlist`. There is no server-side watchlist storage. Pressing **GO** on a ticker adds it; the X button removes it. The list survives reloads and is unique per browser/profile."
+msgstr "워치리스트는 **클라이언트 측 전용**입니다 --- `condo-watchlist` 키로 `localStorage`에 저장됩니다. 서버 측 워치리스트 저장소는 없습니다. 티커에서 **GO**를 누르면 추가되고, X 버튼은 제거합니다. 목록은 다시 로드해도 유지되며 브라우저/프로필별로 고유합니다."
+
+#: ../../terminal.md:67
+msgid "Rising panel"
+msgstr "상승 패널"
+
+#: ../../terminal.md:69
+msgid "Sorts watchlist quotes by `(price - low52) / (high52 - low52) * 100` --- i.e. how far each ticker has climbed from its 52-week low towards its 52-week high. Higher = closer to the top of the range."
+msgstr "워치리스트 시세를 `(price - low52) / (high52 - low52) * 100`으로 정렬합니다 --- 즉, 각 티커가 52주 최저에서 52주 최고까지 얼마나 상승했는지를 나타냅니다. 더 높을수록 = 범위의 상단에 더 가깝습니다."
+
+#: ../../terminal.md:73
+msgid "Related in .condo"
+msgstr ".condo의 관련 항목"
+
+#: ../../terminal.md:75
+msgid "Calls `GET /api/finance/related?symbol=...`. The server pulls the company name from Yahoo, splits it into words (dropping `inc`, `ltd`, `corp`), and:"
+msgstr "`GET /api/finance/related?symbol=...`을 호출합니다. 서버는 Yahoo에서 회사 이름을 가져와 단어로 분할하고 (`inc`, `ltd`, `corp` 제거):"
+
+#: ../../terminal.md:78
+msgid "Finds directory sites whose keywords or hostname share any of those words."
+msgstr "키워드나 호스트명이 해당 단어 중 어느 것이라도 공유하는 디렉토리 사이트를 찾습니다."
+
+#: ../../terminal.md:79
+msgid "Searches Yahoo for similar tickers using the longest 2 name words and returns up to 4 quotes."
+msgstr "가장 긴 2개의 이름 단어를 사용하여 Yahoo에서 유사한 티커를 검색하고 최대 4개의 시세를 반환합니다."
+
+#: ../../terminal.md:82
+msgid "Results render as compact cards with hostname, title, matched terms, and the top-3 categories."
+msgstr "결과는 호스트명, 제목, 일치하는 용어, 상위 3개 카테고리를 포함한 컴팩트 카드로 렌더링됩니다."
+
+#: ../../terminal.md:85
+msgid "Multi-ticker compare"
+msgstr "다중 티커 비교"
+
+#: ../../terminal.md:87
+msgid "The bottom-row Compare panel takes 2+ tickers from the watchlist (or use the add field) and overlays their normalized 6-month charts. Each line is colored per ticker; per-ticker quote cards sit above the canvas."
+msgstr "하단 행의 Compare 패널은 워치리스트 (또는 추가 필드 사용)에서 2개 이상의 티커를 가져와 정규화된 6개월 차트를 오버레이합니다. 각 선은 티커별로 색상이 지정되며, 티커별 시세 카드는 캔버스 위에 위치합니다."
+
+#: ../../terminal.md:91
+msgid "The endpoint is `GET /api/finance/compare?symbols=AAPL,MSFT,TSLA` (max 5). Returns quotes + 6-month daily chart for each."
+msgstr "엔드포인트는 `GET /api/finance/compare?symbols=AAPL,MSFT,TSLA` (최대 5개)입니다. 각각에 대해 시세 + 6개월 일별 차트를 반환합니다."
+
+#: ../../terminal.md:94
+msgid "Match sites to tickers"
+msgstr "사이트와 티커 매칭"
+
+#: ../../terminal.md:96
+msgid "Logged-in users get an extra panel on `/profile` (and via `GET /api/finance/match-sites`) that walks the user's interest-matched sites, extracts a probable company name from each hostname, and looks up the ticker on Yahoo. Equity matches are returned with a `matched_host` field so the UI can show which directory site each card came from."
+msgstr "로그인한 사용자는 `/profile` (및 `GET /api/finance/match-sites`를 통해)에서 추가 패널을 가지게 됩니다. 이는 사용자의 관심사 일치 사이트를 탐색하여 각 호스트명에서 가능한 회사 이름을 추출하고 Yahoo에서 티커를 조회합니다. Equity 매치는 `matched_host` 필드와 함께 반환되어 UI가 각 카드가 어느 디렉토리 사이트에서 왔는지 표시할 수 있습니다."
+
+#: ../../terminal.md:102
+msgid "Endpoints used by the page"
+msgstr "페이지에서 사용하는 엔드포인트"
+
+#: ../../terminal.md:104
+msgid "`/api/finance/search?q=...`"
+msgstr "`/api/finance/search?q=...`"
+
+#: ../../terminal.md:105
+msgid "`/api/finance/quote?symbol=...`"
+msgstr "`/api/finance/quote?symbol=...`"
+
+#: ../../terminal.md:106
+msgid "`/api/finance/chart?symbol=...&period=...&interval=...`"
+msgstr "`/api/finance/chart?symbol=...&period=...&interval=...`"
+
+#: ../../terminal.md:107
+msgid "`/api/finance/compare?symbols=...`"
+msgstr "`/api/finance/compare?symbols=...`"
+
+#: ../../terminal.md:108
+msgid "`/api/finance/related?symbol=...`"
+msgstr "`/api/finance/related?symbol=...`"
+
+#: ../../terminal.md:109
+msgid "`/api/finance/match-sites`"
+msgstr "`/api/finance/match-sites`"
+
+#: ../../terminal.md:111
+msgid "See [API reference](api.md) for response shapes."
+msgstr "응답 형태는 [API 참조](api.md)를 참조하세요."
+
+#: ../../terminal.md:114
+msgid "The terminal page is keyboard-friendly: type a ticker or company name in the top bar, hit Enter, and press the period buttons (5D / 1M / 6M / 1Y / 5Y) to flip the chart. The watchlist sticks around even after closing the browser."
+msgstr "터미널 페이지는 키보드 친화적입니다: 상단 바에 티커나 회사 이름을 입력하고 Enter를 누른 다음 기간 버튼 (5D / 1M / 6M / 1Y / 5Y)을 눌러 차트를 전환합니다. 워치리스트는 브라우저를 닫은 후에도 유지됩니다."

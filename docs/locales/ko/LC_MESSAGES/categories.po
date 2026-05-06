@@ -1,0 +1,396 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 12:15+0900\n"
+"PO-Revision-Date: 2026-04-14 12:00+0900\n"
+"Last-Translator: \n"
+"Language-Team: ko\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../categories.md:2
+msgid "Categories & Keywords"
+msgstr "카테고리 & 키워드"
+
+#: ../../categories.md:4
+msgid ""
+"The .condo admin panel at `http://localhost:8787` manages two things: "
+"**categories** (high-level groups) and **sites** (individual URLs with "
+"keywords)."
+msgstr ""
+".condo 관리 패널 `http://localhost:8787`에서는 두 가지를 관리합니다: **카테고"
+"리** (상위 수준 그룹)와 **사이트** (키워드가 있는 개별 URL)."
+
+#: ../../categories.md:7 ../../categories.md:41
+msgid "Categories"
+msgstr "카테고리"
+
+#: ../../categories.md:9
+msgid "Each category has:"
+msgstr "각 카테고리에는 다음이 있습니다:"
+
+#: ../../categories.md:11
+msgid ""
+"**Slug** --- URL-friendly identifier (e.g. `documentation`, `tools`). Auto-"
+"generated from the name: lowercased, spaces replaced with hyphens."
+msgstr ""
+"**Slug** --- URL 친화적 식별자 (예: `documentation`, `tools`). 이름에서 자동 "
+"생성됩니다: 소문자로 변환, 공백을 하이픈으로 대체."
+
+#: ../../categories.md:13
+msgid "**Description** --- free text explaining what the category covers."
+msgstr "**Description** --- 카테고리가 다루는 내용을 설명하는 자유 텍스트."
+
+#: ../../categories.md:14
+msgid ""
+"**Keywords** --- terms associated with this category.  These are matched "
+"against site keywords to compute per-category scores."
+msgstr ""
+"**Keywords** --- 이 카테고리와 연관된 용어. 사이트 키워드와 매칭하여 카테고리"
+"별 점수를 계산합니다."
+
+#: ../../categories.md:17
+msgid ""
+"Categories appear in the sidebar of the search page.  Clicking one or more "
+"filters the directory to show only matching sites (AND logic)."
+msgstr ""
+"카테고리는 검색 페이지 사이드바에 표시됩니다. 하나 이상을 클릭하면 일치하는 "
+"사이트만 표시하도록 디렉토리가 필터링됩니다 (AND 로직)."
+
+#: ../../categories.md:20
+msgid "Sites"
+msgstr "사이트"
+
+#: ../../categories.md:22
+msgid "Each site has:"
+msgstr "각 사이트에는 다음이 있습니다:"
+
+#: ../../categories.md:24
+msgid ""
+"**URL** --- the root URL.  The hostname is extracted for domain grouping."
+msgstr "**URL** --- 루트 URL. 호스트명이 추출되어 도메인 그룹화에 사용됩니다."
+
+#: ../../categories.md:25
+msgid "**Title** --- display name shown in the directory card."
+msgstr "**Title** --- 디렉토리 카드에 표시되는 표시명."
+
+#: ../../categories.md:26
+msgid "**Priority** --- 1--10, used as a tiebreaker when scores are equal."
+msgstr "**Priority** --- 1--10. 점수가 같을 때 타이브레이커로 사용됩니다."
+
+#: ../../categories.md:27
+msgid "**Categories** --- which categories this site belongs to (checkboxes)."
+msgstr "**Categories** --- 이 사이트가 속한 카테고리 (체크박스)."
+
+#: ../../categories.md:28
+msgid "**Keywords** --- free-form tags describing the site's content."
+msgstr "**Keywords** --- 사이트 콘텐츠를 설명하는 자유 형식 태그."
+
+#: ../../categories.md:30
+msgid "How They Interact"
+msgstr "상호 작용 방식"
+
+#: ../../categories.md:32
+msgid "A site's score in a given category depends on three factors:"
+msgstr "주어진 카테고리에서 사이트의 점수는 세 가지 요소에 따라 결정됩니다:"
+
+#: ../../categories.md:34
+msgid ""
+"**Keyword overlap** --- how many of the site's keywords match the category's "
+"keywords, weighted by the quadratic formula."
+msgstr ""
+"**키워드 중첩** --- 사이트의 키워드 중 카테고리의 키워드와 일치하는 수. 이차 "
+"공식에 의해 가중됩니다."
+
+#: ../../categories.md:36
+msgid ""
+"**Explicit membership** --- whether the site is directly assigned to the "
+"category (adds a bonus)."
+msgstr ""
+"**명시적 소속** --- 사이트가 카테고리에 직접 할당되었는지 여부 (보너스 추가)."
+
+#: ../../categories.md:38
+msgid ""
+"**Keyword rarity** --- keywords shared by many sites contribute less "
+"(quadratic diminishing returns)."
+msgstr ""
+"**키워드 희소성** --- 많은 사이트에서 공유되는 키워드는 기여도가 감소합니다 "
+"(이차 체감 수익)."
+
+#: ../../categories.md:42
+msgid ""
+"For best results, give each site 3--8 specific keywords.  Generic keywords "
+"like \"website\" add noise.  Specific keywords like \"billing\", \"crm\", or "
+"\"kanban\" produce sharper category distinctions."
+msgstr ""
+"최상의 결과를 위해 각 사이트에 3--8개의 구체적인 키워드를 지정하세요. "
+"\"website\" 같은 일반적인 키워드는 노이즈가 됩니다. \"billing\", \"crm\" 또"
+"는 \"kanban\" 같은 구체적인 키워드가 더 명확한 카테고리 구분을 만들어 냅니다."
+
+#: ../../categories.md:47
+msgid "Managing via the .condo Admin Panel"
+msgstr ".condo 관리 패널을 통한 관리"
+
+#: ../../categories.md:49
+msgid "Adding a site"
+msgstr "사이트 추가"
+
+#: ../../categories.md:51
+msgid "Open `http://localhost:8787`"
+msgstr "`http://localhost:8787`을 엽니다"
+
+#: ../../categories.md:52
+msgid "Fill in URL, Title, and Priority"
+msgstr "URL, 제목, 우선순위를 입력합니다"
+
+#: ../../categories.md:53
+msgid "Check the relevant categories"
+msgstr "관련 카테고리에 체크합니다"
+
+#: ../../categories.md:54
+msgid "Type keywords one at a time, pressing Enter after each"
+msgstr "키워드를 하나씩 입력하고 각각 Enter 키를 누릅니다"
+
+#: ../../categories.md:55
+msgid "Click \"Save Site\""
+msgstr "\"Save Site\"를 클릭합니다"
+
+#: ../../categories.md:57
+msgid "The site is automatically submitted to YaCy for crawling."
+msgstr "사이트는 자동으로 YaCy에 제출되어 크롤링됩니다."
+
+#: ../../categories.md:59
+msgid "Adding a category"
+msgstr "카테고리 추가"
+
+#: ../../categories.md:61
+msgid "Switch to the \"Categories\" tab"
+msgstr "\"Categories\" 탭으로 전환합니다"
+
+#: ../../categories.md:62
+msgid "Enter a slug (e.g. `infrastructure`) and description"
+msgstr "슬러그 (예: `infrastructure`)와 설명을 입력합니다"
+
+#: ../../categories.md:63
+msgid "Add keywords that define this category"
+msgstr "이 카테고리를 정의하는 키워드를 추가합니다"
+
+#: ../../categories.md:64
+msgid "Click \"Add Category\""
+msgstr "\"Add Category\"를 클릭합니다"
+
+#: ../../categories.md:66
+msgid "Crawling"
+msgstr "크롤링"
+
+#: ../../categories.md:68
+msgid ""
+"Click \"Crawl All Sites in YaCy\" on the Sites tab to resubmit all "
+"registered sites to YaCy's crawler.  For individual crawls, use YaCy's built-"
+"in crawler at `http://localhost:8090/Crawler_p.html`."
+msgstr ""
+"사이트 탭에서 \"Crawl All Sites in YaCy\"를 클릭하여 등록된 모든 사이트를 "
+"YaCy 크롤러에 다시 제출합니다. 개별 크롤링은 `http://localhost:8090/"
+"Crawler_p.html`에서 YaCy의 내장 크롤러를 사용하세요."
+
+#: ../../categories.md:72
+msgid "Data Storage"
+msgstr "데이터 저장"
+
+#: ../../categories.md:74
+msgid ""
+"All site and category data is stored in `sites.json` in the project "
+"directory. The file is plain JSON and can be edited directly if needed.  "
+"The .condo console reads and writes it on every request --- no caching, no "
+"database."
+msgstr ""
+"모든 사이트 및 카테고리 데이터는 프로젝트 디렉토리의 `sites.json`에 저장됩니"
+"다. 이 파일은 일반 JSON이며 필요시 직접 편집할 수 있습니다. .condo 콘솔은 매 "
+"요청마다 이 파일을 읽고 씁니다 --- 캐싱 없음, 데이터베이스 없음."
+
+#: ../../categories.md:78
+msgid ""
+"Sites added by the [discovery pipeline](discover.md) carry an extra "
+"`_dormant: true` flag until their TF-IDF keywords confirm a category match; "
+"the search/home page hides dormant sites. Discovered entries also carry "
+"`_discovered: true` and `_source: 'wikidata' | 'realestate' | 'yacy'`."
+msgstr ""
+"[디스커버리 파이프라인](discover.md)에 의해 추가된 사이트는 TF-IDF 키워드가 카테고리 일치를 "
+"확인할 때까지 추가 `_dormant: true` 플래그를 가집니다. 검색/홈 페이지는 휴면 사이트를 숨깁니다. "
+"발견된 항목은 또한 `_discovered: true`와 `_source: 'wikidata' | 'realestate' | 'yacy'`를 가집니다."
+
+#: ../../categories.md:107
+msgid "Auto-Translation Fields"
+msgstr "자동 번역 필드"
+
+#: ../../categories.md:109
+msgid ""
+"When a site or category is created through the admin panel API, several "
+"additional fields are automatically populated using the JMdict dictionary:"
+msgstr ""
+"관리 패널 API를 통해 사이트 또는 카테고리가 생성되면, JMdict 사전을 사용하여 "
+"여러 추가 필드가 자동으로 채워집니다:"
+
+#: ../../categories.md:41
+msgid "Field"
+msgstr "필드"
+
+#: ../../categories.md:41
+msgid "Stored On"
+msgstr "저장 위치"
+
+#: ../../categories.md:41
+msgid "Description"
+msgstr "설명"
+
+#: ../../categories.md:41
+msgid "`keywords_ja`"
+msgstr "`keywords_ja`"
+
+#: ../../categories.md:41
+msgid "Sites and categories"
+msgstr "사이트 및 카테고리"
+
+#: ../../categories.md:41
+msgid "Map of English keyword to its best Japanese translation"
+msgstr "영어 키워드에서 최적의 일본어 번역으로의 매핑"
+
+#: ../../categories.md:41
+msgid "`slug_ja`"
+msgstr "`slug_ja`"
+
+#: ../../categories.md:41
+msgid "Japanese translation of the category slug"
+msgstr "카테고리 슬러그의 일본어 번역"
+
+#: ../../categories.md:41
+msgid "`description_ja`"
+msgstr "`description_ja`"
+
+#: ../../categories.md:41
+msgid "Japanese translation of the category description"
+msgstr "카테고리 설명의 일본어 번역"
+
+#: ../../categories.md:118
+msgid ""
+"These translations are returned in the `/api/directory` response and used by "
+"the search page JavaScript to display Japanese labels when the language is "
+"set to JA.  See [Internationalization](i18n.md) for details on how "
+"translations are used at render time."
+msgstr ""
+"이러한 번역은 `/api/directory` 응답에서 반환되며, 언어가 JA로 설정되었을 때 "
+"검색 페이지 JavaScript에서 일본어 라벨을 표시하는 데 사용됩니다. 렌더링 시 번"
+"역이 사용되는 방법에 대한 자세한 내용은 [국제화](i18n.md)를 참조하세요."
+
+#: ../../categories.md:123
+msgid "Best Practices"
+msgstr "모범 사례"
+
+#: ../../categories.md:125
+msgid "Keyword Selection"
+msgstr "키워드 선택"
+
+#: ../../categories.md:127
+msgid ""
+"Use 3--8 specific keywords per site.  Too few means the site scores poorly; "
+"too many dilutes each keyword's contribution via the per-site quadratic "
+"penalty."
+msgstr ""
+"사이트당 3--8개의 구체적인 키워드를 사용하세요. 너무 적으면 사이트 점수가 낮"
+"아지고, 너무 많으면 사이트별 이차 페널티를 통해 각 키워드의 기여도가 희석됩니"
+"다."
+
+#: ../../categories.md:130
+msgid ""
+"Avoid generic keywords like \"website\" or \"page\" --- they match too "
+"broadly and add noise."
+msgstr ""
+"\"website\"나 \"page\" 같은 일반적인 키워드는 피하세요 --- 너무 넓게 매칭되"
+"어 노이즈가 됩니다."
+
+#: ../../categories.md:132
+msgid ""
+"Use domain-specific terms like \"billing\", \"crm\", \"kanban\", \"dns\" "
+"that sharply distinguish what a site is about."
+msgstr ""
+"\"billing\", \"crm\", \"kanban\", \"dns\"와 같은 도메인 특정 용어를 사용하여 "
+"사이트의 주제를 명확히 구분하세요."
+
+#: ../../categories.md:135
+msgid "Category Design"
+msgstr "카테고리 설계"
+
+#: ../../categories.md:137
+msgid ""
+"Define categories around broad functional areas (e.g., \"tools\", "
+"\"documentation\", \"infrastructure\") rather than individual technologies."
+msgstr ""
+"개별 기술이 아닌 광범위한 기능 영역 (예: \"tools\", \"documentation\", "
+"\"infrastructure\")을 중심으로 카테고리를 정의하세요."
+
+#: ../../categories.md:139
+msgid "Give each category 4--8 keywords that capture the essence of the group."
+msgstr "각 카테고리에 그룹의 본질을 담는 4--8개의 키워드를 부여하세요."
+
+#: ../../categories.md:140
+msgid ""
+"A site can belong to multiple categories.  This is useful for tools that "
+"span domains (e.g., a CI system that is both \"development\" and "
+"\"infrastructure\")."
+msgstr ""
+"사이트는 여러 카테고리에 속할 수 있습니다. 이는 여러 영역에 걸친 도구에 유용"
+"합니다 (예: \"development\"와 \"infrastructure\" 모두에 해당하는 CI 시스템)."
+
+#: ../../categories.md:144
+msgid "Priority Guidance"
+msgstr "우선순위 가이드"
+
+#: ../../categories.md:146
+msgid ""
+"Priority (1--10) is used as a tiebreaker when two sites have equal scores."
+msgstr ""
+"우선순위 (1--10)는 두 사이트의 점수가 같을 때 타이브레이커로 사용됩니다."
+
+#: ../../categories.md:41
+msgid "Priority Range"
+msgstr "우선순위 범위"
+
+#: ../../categories.md:41
+msgid "Guidance"
+msgstr "가이드"
+
+#: ../../categories.md:41
+msgid "9--10"
+msgstr "9--10"
+
+#: ../../categories.md:41
+msgid "Core tools used daily (main portal, documentation)"
+msgstr "매일 사용하는 핵심 도구 (메인 포털, 문서)"
+
+#: ../../categories.md:41
+msgid "6--8"
+msgstr "6--8"
+
+#: ../../categories.md:41
+msgid "Important but not primary (task boards, monitoring)"
+msgstr "중요하지만 주요하지 않은 도구 (태스크 보드, 모니터링)"
+
+#: ../../categories.md:41
+msgid "3--5"
+msgstr "3--5"
+
+#: ../../categories.md:41
+msgid "Supplementary or rarely used tools"
+msgstr "보조적이거나 거의 사용하지 않는 도구"
+
+#: ../../categories.md:41
+msgid "1--2"
+msgstr "1--2"
+
+#: ../../categories.md:41
+msgid "Archived or deprecated sites kept for reference"
+msgstr "참고용으로 보관 중인 아카이브되거나 지원 종료된 사이트"

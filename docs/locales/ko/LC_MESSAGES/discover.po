@@ -1,0 +1,285 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C)
+# This file is distributed under the same license as the .condo package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 12:15+0900\n"
+"PO-Revision-Date: 2026-05-06 12:15+0900\n"
+"Last-Translator: \n"
+"Language-Team: ko\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../discover.md:2
+msgid "Discovery Pipeline"
+msgstr "디스커버리 파이프라인"
+
+#: ../../discover.md:4
+msgid "The discovery pipeline grows the directory automatically. Admins seed a category with a few keywords; the pipeline searches the YaCy P2P network for matching sites, imports them as dormant entries, lets YaCy peers crawl them in the background, then runs local TF-IDF and batched AI categorization to fill in keywords, categories, and translations."
+msgstr "디스커버리 파이프라인은 디렉토리를 자동으로 확장합니다. 관리자는 몇 개의 키워드로 카테고리에 시드를 제공합니다. 파이프라인은 일치하는 사이트를 YaCy P2P 네트워크에서 검색하고, 휴면 항목으로 가져와서, YaCy 피어가 백그라운드에서 크롤링하도록 한 다음, 로컬 TF-IDF와 일괄 AI 카테고라이제이션을 실행하여 키워드, 카테고리 및 번역을 채웁니다."
+
+#: ../../discover.md:10
+msgid "The whole flow runs as a background worker (`discovery.py`) inside `server.py`. You can also drive it manually from the admin UI or the JSON API."
+msgstr "전체 흐름은 `server.py` 내부의 백그라운드 워커 (`discovery.py`)로 실행됩니다. 관리 UI 또는 JSON API에서 수동으로 실행할 수도 있습니다."
+
+#: ../../discover.md:13
+msgid "Stages"
+msgstr "단계"
+
+#: ../../discover.md:15
+msgid "**Pick a category and seed keywords** in `/admin → Discover`. The category may already exist or be brand new."
+msgstr "`/admin → Discover`에서 **카테고리와 시드 키워드를 선택**합니다. 카테고리는 이미 존재하거나 새로 만들 수 있습니다."
+
+#: ../../discover.md:18
+msgid "**AI keyword expansion** *(optional, requires `GROQ_KEY`)*. Click \"Expand with AI\" and Groq returns ~20 single-word lowercase keywords related to your seeds. They are merged into the category."
+msgstr "**AI 키워드 확장** *(선택 사항, `GROQ_KEY` 필요)*. \"Expand with AI\"를 클릭하면 Groq가 시드와 관련된 약 20개의 단일 단어 소문자 키워드를 반환합니다. 이들은 카테고리에 병합됩니다."
+
+#: ../../discover.md:22
+msgid "**Pick a target site count**: 100 / 500 / 1 000 / 2 000 / 5 000."
+msgstr "**목표 사이트 수를 선택**: 100 / 500 / 1 000 / 2 000 / 5 000."
+
+#: ../../discover.md:24
+msgid "**Source selection**. Any combination of:"
+msgstr "**소스 선택**. 다음의 임의의 조합:"
+
+#: ../../discover.md:25
+msgid "**YaCy P2P** --- live search of the YaCy peer network."
+msgstr "**YaCy P2P** --- YaCy 피어 네트워크의 라이브 검색."
+
+#: ../../discover.md:26
+msgid "**Wikidata** --- SPARQL + Wikidata entity API for verified companies."
+msgstr "**Wikidata** --- 검증된 회사를 위한 SPARQL + Wikidata 엔티티 API."
+
+#: ../../discover.md:27
+msgid "**Real-estate DB** --- a local curated list of ~5 500 property/REIT/ capital-firm sites (`real_estate_db.json`)."
+msgstr "**Real-estate DB** --- 약 5,500개의 부동산/REIT/캐피털 회사 사이트의 로컬 큐레이트 목록 (`real_estate_db.json`)."
+
+#: ../../discover.md:30
+msgid "**Import as dormant**. Matching hosts are appended to `sites.json` with `_dormant: true` and `_discovered: true`. Dormant sites do not appear on the search/home page."
+msgstr "**휴면으로 가져오기**. 일치하는 호스트는 `_dormant: true`와 `_discovered: true`로 `sites.json`에 추가됩니다. 휴면 사이트는 검색/홈 페이지에 표시되지 않습니다."
+
+#: ../../discover.md:34
+msgid "**YaCy crawls them** in the background. Because `crawlOrder=on` is set in `yacy.conf`, peers also help index the URLs and push the resulting Solr docs back via DHT receive."
+msgstr "**YaCy가 백그라운드에서 크롤링**합니다. `yacy.conf`에 `crawlOrder=on`이 설정되어 있어서, 피어도 URL을 인덱싱하고 결과 Solr 문서를 DHT 수신을 통해 다시 푸시하는 데 도움을 줍니다."
+
+#: ../../discover.md:38
+msgid "**Local TF-IDF keyword extraction**. Every 10 minutes the discovery worker pulls all hostnames out of YaCy's Solr index, finds new ones, and runs TF-IDF over their indexed content (`extract_keywords_tfidf`) to produce up to 30 keywords per site. No AI calls per site --- this step is free."
+msgstr "**로컬 TF-IDF 키워드 추출**. 10분마다 디스커버리 워커가 YaCy의 Solr 인덱스에서 모든 호스트명을 가져오고, 새 것을 찾아내며, 인덱싱된 콘텐츠에서 TF-IDF를 실행하여 (`extract_keywords_tfidf`) 사이트당 최대 30개의 키워드를 생성합니다. 사이트별 AI 호출 없음 --- 이 단계는 무료입니다."
+
+#: ../../discover.md:43
+msgid "**Batched AI categorization**. Every 1 hour, up to 50 queued sites are sent to Groq in a single call (`batch_categorize`) which returns categories, `keywords_ja`, `keywords_zh`, plus FR/IT/DE/KO/ES translations. This is ~50× cheaper than per-site calls."
+msgstr "**일괄 AI 카테고라이제이션**. 1시간마다 최대 50개의 대기 중인 사이트가 단일 호출 (`batch_categorize`)로 Groq에 전송되어 카테고리, `keywords_ja`, `keywords_zh` 및 FR/IT/DE/KO/ES 번역을 반환합니다. 이는 사이트별 호출보다 약 50배 저렴합니다."
+
+#: ../../discover.md:48
+msgid "**Keyword refresh + dormant wake**. Every 2 hours the worker:"
+msgstr "**키워드 갱신 + 휴면 활성화**. 2시간마다 워커는:"
+
+#: ../../discover.md:49
+msgid "Re-extracts TF-IDF keywords for existing sites whose Solr content has changed (peer index pushes update the local Solr automatically)."
+msgstr "Solr 콘텐츠가 변경된 기존 사이트에 대해 TF-IDF 키워드를 재추출합니다 (피어 인덱스 푸시는 로컬 Solr을 자동으로 업데이트합니다)."
+
+#: ../../discover.md:51
+msgid "Looks at every site marked `_dormant`. If its extracted keywords overlap with its assigned category's keywords, the dormant flag is removed and the site joins the live directory."
+msgstr "`_dormant`로 표시된 모든 사이트를 확인합니다. 추출된 키워드가 할당된 카테고리의 키워드와 중복되면 휴면 플래그가 제거되고 사이트는 라이브 디렉토리에 합류합니다."
+
+#: ../../discover.md:55
+msgid "**Site cap**. Discovery stops once `sites.json` reaches **20 000 sites** (`SITE_CAP` in `discovery.py`). The worker logs a \"site cap reached\" message and skips further imports until you delete sites or raise the cap."
+msgstr "**사이트 상한**. `sites.json`이 **20,000 사이트**에 도달하면 디스커버리가 중단됩니다 (`discovery.py`의 `SITE_CAP`). 워커는 \"site cap reached\" 메시지를 로깅하고 사이트를 삭제하거나 상한을 높일 때까지 추가 가져오기를 건너뜁니다."
+
+#: ../../discover.md:59
+msgid "Worker timing"
+msgstr "워커 타이밍"
+
+#: ../../discover.md:0
+msgid "Constant"
+msgstr "상수"
+
+#: ../../discover.md:0
+msgid "Value"
+msgstr "값"
+
+#: ../../discover.md:0
+msgid "What runs"
+msgstr "실행 내용"
+
+#: ../../discover.md:0
+msgid "`P2P_INTERVAL`"
+msgstr "`P2P_INTERVAL`"
+
+#: ../../discover.md:0
+msgid "1800 s (30 min)"
+msgstr "1800초 (30분)"
+
+#: ../../discover.md:0
+msgid "`run_p2p_discovery()` --- search peers using category keywords, submit found URLs for local crawl"
+msgstr "`run_p2p_discovery()` --- 카테고리 키워드를 사용하여 피어를 검색하고, 찾은 URL을 로컬 크롤로 제출합니다"
+
+#: ../../discover.md:0
+msgid "`DISCOVERY_INTERVAL`"
+msgstr "`DISCOVERY_INTERVAL`"
+
+#: ../../discover.md:0
+msgid "600 s (10 min)"
+msgstr "600초 (10분)"
+
+#: ../../discover.md:0
+msgid "`run_discovery_cycle()` --- pull new hosts from Solr, TF-IDF, queue for AI"
+msgstr "`run_discovery_cycle()` --- Solr에서 새 호스트를 가져와서 TF-IDF를 실행하고 AI 큐에 추가합니다"
+
+#: ../../discover.md:0
+msgid "`BATCH_INTERVAL`"
+msgstr "`BATCH_INTERVAL`"
+
+#: ../../discover.md:0
+msgid "3600 s (1 hr)"
+msgstr "3600초 (1시간)"
+
+#: ../../discover.md:0
+msgid "`run_batch_cycle()` --- send up to `BATCH_SIZE = 50` queued sites to Groq"
+msgstr "`run_batch_cycle()` --- 최대 `BATCH_SIZE = 50`개의 대기 중인 사이트를 Groq에 전송합니다"
+
+#: ../../discover.md:0
+msgid "`REFRESH_INTERVAL`"
+msgstr "`REFRESH_INTERVAL`"
+
+#: ../../discover.md:0
+msgid "7200 s (2 hr)"
+msgstr "7200초 (2시간)"
+
+#: ../../discover.md:0
+msgid "`refresh_keywords_from_solr()` + `wake_dormant_sites()`"
+msgstr "`refresh_keywords_from_solr()` + `wake_dormant_sites()`"
+
+#: ../../discover.md:68
+msgid "These run inside a single daemon thread started by `discovery.start_worker()` when `server.py` boots."
+msgstr "이들은 `server.py`가 부팅될 때 `discovery.start_worker()`에 의해 시작된 단일 데몬 스레드 내부에서 실행됩니다."
+
+#: ../../discover.md:71
+msgid "Manual seed crawl"
+msgstr "수동 시드 크롤"
+
+#: ../../discover.md:73
+msgid "Skip the P2P step and submit a specific URL for a deep crawl:"
+msgstr "P2P 단계를 건너뛰고 특정 URL을 딥 크롤에 제출합니다:"
+
+#: ../../discover.md:81
+msgid "Or from the CLI:"
+msgstr "또는 CLI에서:"
+
+#: ../../discover.md:87
+msgid "`depth` is 1-5. The crawl follows external links (`crawlingQ=true`) but stays local-only (`crawlOrder=off` for seeds)."
+msgstr "`depth`는 1-5입니다. 크롤은 외부 링크를 따라가지만 (`crawlingQ=true`) 로컬 전용으로 유지됩니다 (시드에 대해 `crawlOrder=off`)."
+
+#: ../../discover.md:90
+msgid "Manual cycles"
+msgstr "수동 사이클"
+
+#: ../../discover.md:105
+msgid "Status dashboard"
+msgstr "상태 대시보드"
+
+#: ../../discover.md:107
+msgid "`GET /api/discovery/status` (admin-only) returns:"
+msgstr "`GET /api/discovery/status` (관리자 전용)는 다음을 반환합니다:"
+
+#: ../../discover.md:120
+msgid "The admin Discover tab polls this every few seconds and renders progress."
+msgstr "관리 Discover 탭은 몇 초마다 이를 폴링하여 진행 상황을 렌더링합니다."
+
+#: ../../discover.md:122
+msgid "Queue file"
+msgstr "큐 파일"
+
+#: ../../discover.md:124
+msgid "The categorization queue is persisted to `discovery_queue.json` in the project directory. Each entry looks like:"
+msgstr "카테고라이제이션 큐는 프로젝트 디렉토리의 `discovery_queue.json`에 저장됩니다. 각 항목은 다음과 같이 보입니다:"
+
+#: ../../discover.md:136
+msgid "Discovery workers append; batch workers consume. You can edit or empty the file between cycles --- the worker reloads it each pass."
+msgstr "디스커버리 워커는 추가하고, 배치 워커는 소비합니다. 사이클 사이에 파일을 편집하거나 비울 수 있습니다 --- 워커는 매 패스마다 다시 로드합니다."
+
+#: ../../discover.md:139
+msgid "How matches are accepted"
+msgstr "일치 수락 방법"
+
+#: ../../discover.md:141
+msgid "Not every site that turns up in P2P or Wikidata gets imported. The `/api/discover/auto` endpoint (the \"Run Discovery\" button) applies a relevance gate per site:"
+msgstr "P2P나 Wikidata에서 나타나는 모든 사이트가 가져와지는 것은 아닙니다. `/api/discover/auto` 엔드포인트 (\"Run Discovery\" 버튼)는 사이트별로 관련성 게이트를 적용합니다:"
+
+#: ../../discover.md:145
+msgid "**Wikidata / real-estate sources** pass if any of these holds:"
+msgstr "**Wikidata / 부동산 소스**는 다음 중 하나가 충족되면 통과합니다:"
+
+#: ../../discover.md:146
+msgid "The site already carries a category tag matching your category, or"
+msgstr "사이트가 이미 귀하의 카테고리와 일치하는 카테고리 태그를 가지고 있거나,"
+
+#: ../../discover.md:147
+msgid "2+ category keywords appear in its TF-IDF top words, or"
+msgstr "2개 이상의 카테고리 키워드가 TF-IDF 상위 단어에 나타나거나,"
+
+#: ../../discover.md:148
+msgid "2+ category keywords (length ≥ 5) appear in its title, or"
+msgstr "2개 이상의 카테고리 키워드 (길이 ≥ 5)가 제목에 나타나거나,"
+
+#: ../../discover.md:149
+msgid "1 title hit + 1 description hit, or"
+msgstr "1개의 제목 적중 + 1개의 설명 적중, 또는"
+
+#: ../../discover.md:150
+msgid "1 title hit + 1 keyword overlap."
+msgstr "1개의 제목 적중 + 1개의 키워드 중복."
+
+#: ../../discover.md:152
+msgid "**Raw YaCy P2P** is stricter --- it needs 2+ TF-IDF keyword overlap **or** 2+ title word hits."
+msgstr "**Raw YaCy P2P**는 더 엄격합니다 --- 2개 이상의 TF-IDF 키워드 중복 **또는** 2개 이상의 제목 단어 적중이 필요합니다."
+
+#: ../../discover.md:155
+msgid "Sites that fail the gate are dropped silently; nothing pollutes `sites.json`."
+msgstr "게이트를 통과하지 못한 사이트는 조용히 삭제됩니다. `sites.json`을 오염시키지 않습니다."
+
+#: ../../discover.md:157
+msgid "P2P discovery details"
+msgstr "P2P 디스커버리 세부사항"
+
+#: ../../discover.md:159
+msgid "`run_p2p_discovery()` builds a search-term set from every category's slug and top 5 keywords, queries YaCy with `resource=global&maximumRecords=20`, and collects new hostnames. Up to 50 URLs per cycle are submitted back to local YaCy for indexing (`crawlingDepth=0`, `directDocByURL=true`, `crawlOrder=off`) so the indexing happens on your node, not a peer's."
+msgstr "`run_p2p_discovery()`는 모든 카테고리의 슬러그와 상위 5개 키워드로 검색어 집합을 구성하고, `resource=global&maximumRecords=20`으로 YaCy를 쿼리하며, 새 호스트명을 수집합니다. 사이클당 최대 50개의 URL이 인덱싱을 위해 로컬 YaCy로 다시 제출되어 (`crawlingDepth=0`, `directDocByURL=true`, `crawlOrder=off`) 인덱싱이 피어가 아닌 사용자의 노드에서 발생합니다."
+
+#: ../../discover.md:165
+msgid "Peer index pushes also flow in passively because YaCy is configured with `indexReceiveBlockBlacklist=false` --- see [YaCy Configuration](yacy-config.md)."
+msgstr "YaCy가 `indexReceiveBlockBlacklist=false`로 구성되어 있어 피어 인덱스 푸시도 수동적으로 유입됩니다 --- [YaCy 구성](yacy-config.md)을 참조하세요."
+
+#: ../../discover.md:168
+msgid "Translations"
+msgstr "번역"
+
+#: ../../discover.md:170
+msgid "When the batch worker (`batch_categorize`) hands a site batch to Groq, the prompt asks for translations in JA / ZH / FR / IT / DE / KO / ES, all in a single call. Results are merged into each site as `keywords_ja`, `keywords_zh`, etc., and into newly-suggested categories under their `slug_ja`, `slug_zh`, ... fields."
+msgstr "배치 워커 (`batch_categorize`)가 사이트 배치를 Groq에 전달할 때, 프롬프트는 JA / ZH / FR / IT / DE / KO / ES의 번역을 단일 호출로 요청합니다. 결과는 각 사이트에 `keywords_ja`, `keywords_zh` 등으로 병합되며, 새로 제안된 카테고리에는 `slug_ja`, `slug_zh`, ... 필드에 병합됩니다."
+
+#: ../../discover.md:176
+msgid "Categories can also be re-translated by themselves:"
+msgstr "카테고리는 자체적으로 다시 번역될 수도 있습니다:"
+
+#: ../../discover.md:184
+msgid "CLI reference"
+msgstr "CLI 참조"
+
+#: ../../discover.md:194
+msgid "Tuning"
+msgstr "튜닝"
+
+#: ../../discover.md:196
+msgid "Edit `discovery.py` at the top of the file:"
+msgstr "`discovery.py` 파일 상단을 편집합니다:"
+
+#: ../../discover.md:207
+msgid "Restart `server.py` to pick up changes."
+msgstr "변경 사항을 적용하려면 `server.py`를 재시작합니다."

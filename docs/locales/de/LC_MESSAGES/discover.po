@@ -1,0 +1,285 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C)
+# This file is distributed under the same license as the .condo package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 12:15+0900\n"
+"PO-Revision-Date: 2026-05-06 12:15+0900\n"
+"Last-Translator: \n"
+"Language-Team: de\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../discover.md:2
+msgid "Discovery Pipeline"
+msgstr "Discovery-Pipeline"
+
+#: ../../discover.md:4
+msgid "The discovery pipeline grows the directory automatically. Admins seed a category with a few keywords; the pipeline searches the YaCy P2P network for matching sites, imports them as dormant entries, lets YaCy peers crawl them in the background, then runs local TF-IDF and batched AI categorization to fill in keywords, categories, and translations."
+msgstr "Die Discovery-Pipeline lässt das Verzeichnis automatisch wachsen. Administratoren initialisieren eine Kategorie mit ein paar Schlüsselwörtern; die Pipeline durchsucht das YaCy-P2P-Netzwerk nach passenden Seiten, importiert sie als schlafende Einträge, lässt YaCy-Peers sie im Hintergrund crawlen und führt dann lokales TF-IDF und gebündelte KI-Kategorisierung aus, um Schlüsselwörter, Kategorien und Übersetzungen zu ergänzen."
+
+#: ../../discover.md:10
+msgid "The whole flow runs as a background worker (`discovery.py`) inside `server.py`. You can also drive it manually from the admin UI or the JSON API."
+msgstr "Der gesamte Ablauf läuft als Hintergrund-Worker (`discovery.py`) innerhalb von `server.py`. Sie können ihn auch manuell über die Admin-UI oder die JSON-API steuern."
+
+#: ../../discover.md:13
+msgid "Stages"
+msgstr "Phasen"
+
+#: ../../discover.md:15
+msgid "**Pick a category and seed keywords** in `/admin → Discover`. The category may already exist or be brand new."
+msgstr "**Wählen Sie eine Kategorie und Seed-Schlüsselwörter** in `/admin → Discover`. Die Kategorie kann bereits existieren oder ganz neu sein."
+
+#: ../../discover.md:18
+msgid "**AI keyword expansion** *(optional, requires `GROQ_KEY`)*. Click \"Expand with AI\" and Groq returns ~20 single-word lowercase keywords related to your seeds. They are merged into the category."
+msgstr "**KI-Schlüsselwort-Erweiterung** *(optional, benötigt `GROQ_KEY`)*. Klicken Sie auf \"Expand with AI\", und Groq gibt ~20 Schlüsselwörter aus einzelnen Wörtern in Kleinbuchstaben zurück, die mit Ihren Seeds in Beziehung stehen. Sie werden in die Kategorie eingefügt."
+
+#: ../../discover.md:22
+msgid "**Pick a target site count**: 100 / 500 / 1 000 / 2 000 / 5 000."
+msgstr "**Wählen Sie eine Ziel-Seitenanzahl**: 100 / 500 / 1.000 / 2.000 / 5.000."
+
+#: ../../discover.md:24
+msgid "**Source selection**. Any combination of:"
+msgstr "**Quellenauswahl**. Beliebige Kombination aus:"
+
+#: ../../discover.md:25
+msgid "**YaCy P2P** --- live search of the YaCy peer network."
+msgstr "**YaCy P2P** --- Live-Suche im YaCy-Peer-Netzwerk."
+
+#: ../../discover.md:26
+msgid "**Wikidata** --- SPARQL + Wikidata entity API for verified companies."
+msgstr "**Wikidata** --- SPARQL + Wikidata-Entitäts-API für verifizierte Unternehmen."
+
+#: ../../discover.md:27
+msgid "**Real-estate DB** --- a local curated list of ~5 500 property/REIT/ capital-firm sites (`real_estate_db.json`)."
+msgstr "**Real-Estate-DB** --- eine lokal kuratierte Liste von ~5.500 Immobilien-/REIT-/Kapitalgesellschafts-Seiten (`real_estate_db.json`)."
+
+#: ../../discover.md:30
+msgid "**Import as dormant**. Matching hosts are appended to `sites.json` with `_dormant: true` and `_discovered: true`. Dormant sites do not appear on the search/home page."
+msgstr "**Als schlafend importieren**. Übereinstimmende Hosts werden mit `_dormant: true` und `_discovered: true` an `sites.json` angehängt. Schlafende Seiten erscheinen nicht auf der Such-/Startseite."
+
+#: ../../discover.md:34
+msgid "**YaCy crawls them** in the background. Because `crawlOrder=on` is set in `yacy.conf`, peers also help index the URLs and push the resulting Solr docs back via DHT receive."
+msgstr "**YaCy crawlt sie** im Hintergrund. Da `crawlOrder=on` in `yacy.conf` gesetzt ist, helfen Peers auch beim Indizieren der URLs und schicken die resultierenden Solr-Dokumente per DHT-Receive zurück."
+
+#: ../../discover.md:38
+msgid "**Local TF-IDF keyword extraction**. Every 10 minutes the discovery worker pulls all hostnames out of YaCy's Solr index, finds new ones, and runs TF-IDF over their indexed content (`extract_keywords_tfidf`) to produce up to 30 keywords per site. No AI calls per site --- this step is free."
+msgstr "**Lokale TF-IDF-Schlüsselwort-Extraktion**. Alle 10 Minuten zieht der Discovery-Worker alle Hostnamen aus dem Solr-Index von YaCy, findet neue und führt TF-IDF über ihren indizierten Inhalt aus (`extract_keywords_tfidf`), um bis zu 30 Schlüsselwörter pro Seite zu erzeugen. Keine KI-Aufrufe pro Seite --- dieser Schritt ist kostenlos."
+
+#: ../../discover.md:43
+msgid "**Batched AI categorization**. Every 1 hour, up to 50 queued sites are sent to Groq in a single call (`batch_categorize`) which returns categories, `keywords_ja`, `keywords_zh`, plus FR/IT/DE/KO/ES translations. This is ~50× cheaper than per-site calls."
+msgstr "**Gebündelte KI-Kategorisierung**. Stündlich werden bis zu 50 in der Warteschlange befindliche Seiten in einem einzigen Aufruf an Groq gesendet (`batch_categorize`), der Kategorien, `keywords_ja`, `keywords_zh` sowie FR/IT/DE/KO/ES-Übersetzungen zurückgibt. Das ist ~50× günstiger als Aufrufe pro Seite."
+
+#: ../../discover.md:48
+msgid "**Keyword refresh + dormant wake**. Every 2 hours the worker:"
+msgstr "**Schlüsselwort-Aktualisierung + Aufwecken schlafender Seiten**. Alle 2 Stunden tut der Worker Folgendes:"
+
+#: ../../discover.md:49
+msgid "Re-extracts TF-IDF keywords for existing sites whose Solr content has changed (peer index pushes update the local Solr automatically)."
+msgstr "Extrahiert TF-IDF-Schlüsselwörter für bestehende Seiten, deren Solr-Inhalt sich geändert hat, neu (Peer-Index-Pushes aktualisieren das lokale Solr automatisch)."
+
+#: ../../discover.md:51
+msgid "Looks at every site marked `_dormant`. If its extracted keywords overlap with its assigned category's keywords, the dormant flag is removed and the site joins the live directory."
+msgstr "Schaut sich jede als `_dormant` markierte Seite an. Wenn ihre extrahierten Schlüsselwörter mit den Schlüsselwörtern ihrer zugewiesenen Kategorie überlappen, wird das Dormant-Flag entfernt, und die Seite tritt dem aktiven Verzeichnis bei."
+
+#: ../../discover.md:55
+msgid "**Site cap**. Discovery stops once `sites.json` reaches **20 000 sites** (`SITE_CAP` in `discovery.py`). The worker logs a \"site cap reached\" message and skips further imports until you delete sites or raise the cap."
+msgstr "**Site-Cap**. Discovery stoppt, sobald `sites.json` **20.000 Seiten** erreicht (`SITE_CAP` in `discovery.py`). Der Worker protokolliert eine Nachricht \"site cap reached\" und überspringt weitere Importe, bis Sie Seiten löschen oder die Obergrenze anheben."
+
+#: ../../discover.md:59
+msgid "Worker timing"
+msgstr "Worker-Timing"
+
+#: ../../discover.md:0
+msgid "Constant"
+msgstr "Konstante"
+
+#: ../../discover.md:0
+msgid "Value"
+msgstr "Wert"
+
+#: ../../discover.md:0
+msgid "What runs"
+msgstr "Was läuft"
+
+#: ../../discover.md:0
+msgid "`P2P_INTERVAL`"
+msgstr "`P2P_INTERVAL`"
+
+#: ../../discover.md:0
+msgid "1800 s (30 min)"
+msgstr "1800 s (30 Min.)"
+
+#: ../../discover.md:0
+msgid "`run_p2p_discovery()` --- search peers using category keywords, submit found URLs for local crawl"
+msgstr "`run_p2p_discovery()` --- Peers mit Kategorie-Schlüsselwörtern durchsuchen, gefundene URLs für lokales Crawling einreichen"
+
+#: ../../discover.md:0
+msgid "`DISCOVERY_INTERVAL`"
+msgstr "`DISCOVERY_INTERVAL`"
+
+#: ../../discover.md:0
+msgid "600 s (10 min)"
+msgstr "600 s (10 Min.)"
+
+#: ../../discover.md:0
+msgid "`run_discovery_cycle()` --- pull new hosts from Solr, TF-IDF, queue for AI"
+msgstr "`run_discovery_cycle()` --- neue Hosts aus Solr ziehen, TF-IDF, in die Warteschlange für KI einreihen"
+
+#: ../../discover.md:0
+msgid "`BATCH_INTERVAL`"
+msgstr "`BATCH_INTERVAL`"
+
+#: ../../discover.md:0
+msgid "3600 s (1 hr)"
+msgstr "3600 s (1 Std.)"
+
+#: ../../discover.md:0
+msgid "`run_batch_cycle()` --- send up to `BATCH_SIZE = 50` queued sites to Groq"
+msgstr "`run_batch_cycle()` --- bis zu `BATCH_SIZE = 50` in der Warteschlange befindliche Seiten an Groq senden"
+
+#: ../../discover.md:0
+msgid "`REFRESH_INTERVAL`"
+msgstr "`REFRESH_INTERVAL`"
+
+#: ../../discover.md:0
+msgid "7200 s (2 hr)"
+msgstr "7200 s (2 Std.)"
+
+#: ../../discover.md:0
+msgid "`refresh_keywords_from_solr()` + `wake_dormant_sites()`"
+msgstr "`refresh_keywords_from_solr()` + `wake_dormant_sites()`"
+
+#: ../../discover.md:68
+msgid "These run inside a single daemon thread started by `discovery.start_worker()` when `server.py` boots."
+msgstr "Diese laufen in einem einzigen Daemon-Thread, der von `discovery.start_worker()` gestartet wird, wenn `server.py` hochfährt."
+
+#: ../../discover.md:71
+msgid "Manual seed crawl"
+msgstr "Manueller Seed-Crawl"
+
+#: ../../discover.md:73
+msgid "Skip the P2P step and submit a specific URL for a deep crawl:"
+msgstr "Überspringen Sie den P2P-Schritt und reichen Sie eine bestimmte URL für einen tiefen Crawl ein:"
+
+#: ../../discover.md:81
+msgid "Or from the CLI:"
+msgstr "Oder von der CLI:"
+
+#: ../../discover.md:87
+msgid "`depth` is 1-5. The crawl follows external links (`crawlingQ=true`) but stays local-only (`crawlOrder=off` for seeds)."
+msgstr "`depth` ist 1-5. Der Crawl folgt externen Links (`crawlingQ=true`), bleibt aber nur lokal (`crawlOrder=off` für Seeds)."
+
+#: ../../discover.md:90
+msgid "Manual cycles"
+msgstr "Manuelle Zyklen"
+
+#: ../../discover.md:105
+msgid "Status dashboard"
+msgstr "Status-Dashboard"
+
+#: ../../discover.md:107
+msgid "`GET /api/discovery/status` (admin-only) returns:"
+msgstr "`GET /api/discovery/status` (nur Admin) gibt zurück:"
+
+#: ../../discover.md:120
+msgid "The admin Discover tab polls this every few seconds and renders progress."
+msgstr "Der Admin-Discover-Tab pollt dies alle paar Sekunden und rendert den Fortschritt."
+
+#: ../../discover.md:122
+msgid "Queue file"
+msgstr "Warteschlangen-Datei"
+
+#: ../../discover.md:124
+msgid "The categorization queue is persisted to `discovery_queue.json` in the project directory. Each entry looks like:"
+msgstr "Die Kategorisierungs-Warteschlange wird in `discovery_queue.json` im Projektverzeichnis persistiert. Jeder Eintrag sieht so aus:"
+
+#: ../../discover.md:136
+msgid "Discovery workers append; batch workers consume. You can edit or empty the file between cycles --- the worker reloads it each pass."
+msgstr "Discovery-Worker hängen an; Batch-Worker konsumieren. Sie können die Datei zwischen Zyklen bearbeiten oder leeren --- der Worker lädt sie bei jedem Durchlauf neu."
+
+#: ../../discover.md:139
+msgid "How matches are accepted"
+msgstr "Wie Übereinstimmungen akzeptiert werden"
+
+#: ../../discover.md:141
+msgid "Not every site that turns up in P2P or Wikidata gets imported. The `/api/discover/auto` endpoint (the \"Run Discovery\" button) applies a relevance gate per site:"
+msgstr "Nicht jede Seite, die in P2P oder Wikidata auftaucht, wird importiert. Der Endpunkt `/api/discover/auto` (der Button \"Run Discovery\") wendet pro Seite ein Relevanzkriterium an:"
+
+#: ../../discover.md:145
+msgid "**Wikidata / real-estate sources** pass if any of these holds:"
+msgstr "**Wikidata-/Real-Estate-Quellen** bestehen, wenn eines davon zutrifft:"
+
+#: ../../discover.md:146
+msgid "The site already carries a category tag matching your category, or"
+msgstr "Die Seite trägt bereits einen Kategorie-Tag, der Ihrer Kategorie entspricht, oder"
+
+#: ../../discover.md:147
+msgid "2+ category keywords appear in its TF-IDF top words, or"
+msgstr "2+ Kategorie-Schlüsselwörter erscheinen in ihren TF-IDF-Top-Wörtern, oder"
+
+#: ../../discover.md:148
+msgid "2+ category keywords (length ≥ 5) appear in its title, or"
+msgstr "2+ Kategorie-Schlüsselwörter (Länge ≥ 5) erscheinen in ihrem Titel, oder"
+
+#: ../../discover.md:149
+msgid "1 title hit + 1 description hit, or"
+msgstr "1 Titel-Treffer + 1 Beschreibungs-Treffer, oder"
+
+#: ../../discover.md:150
+msgid "1 title hit + 1 keyword overlap."
+msgstr "1 Titel-Treffer + 1 Schlüsselwort-Überschneidung."
+
+#: ../../discover.md:152
+msgid "**Raw YaCy P2P** is stricter --- it needs 2+ TF-IDF keyword overlap **or** 2+ title word hits."
+msgstr "**Reines YaCy P2P** ist strenger --- es benötigt 2+ TF-IDF-Schlüsselwort-Überschneidung **oder** 2+ Titel-Wort-Treffer."
+
+#: ../../discover.md:155
+msgid "Sites that fail the gate are dropped silently; nothing pollutes `sites.json`."
+msgstr "Seiten, die das Gate nicht bestehen, werden stillschweigend verworfen; nichts verschmutzt `sites.json`."
+
+#: ../../discover.md:157
+msgid "P2P discovery details"
+msgstr "P2P-Discovery-Details"
+
+#: ../../discover.md:159
+msgid "`run_p2p_discovery()` builds a search-term set from every category's slug and top 5 keywords, queries YaCy with `resource=global&maximumRecords=20`, and collects new hostnames. Up to 50 URLs per cycle are submitted back to local YaCy for indexing (`crawlingDepth=0`, `directDocByURL=true`, `crawlOrder=off`) so the indexing happens on your node, not a peer's."
+msgstr "`run_p2p_discovery()` baut ein Suchbegriffs-Set aus dem Slug und den Top-5-Schlüsselwörtern jeder Kategorie, fragt YaCy mit `resource=global&maximumRecords=20` ab und sammelt neue Hostnamen. Bis zu 50 URLs pro Zyklus werden an das lokale YaCy zur Indizierung zurückgesendet (`crawlingDepth=0`, `directDocByURL=true`, `crawlOrder=off`), sodass die Indizierung auf Ihrem Knoten und nicht auf einem Peer stattfindet."
+
+#: ../../discover.md:165
+msgid "Peer index pushes also flow in passively because YaCy is configured with `indexReceiveBlockBlacklist=false` --- see [YaCy Configuration](yacy-config.md)."
+msgstr "Peer-Index-Pushes fließen ebenfalls passiv ein, da YaCy mit `indexReceiveBlockBlacklist=false` konfiguriert ist --- siehe [YaCy-Konfiguration](yacy-config.md)."
+
+#: ../../discover.md:168
+msgid "Translations"
+msgstr "Übersetzungen"
+
+#: ../../discover.md:170
+msgid "When the batch worker (`batch_categorize`) hands a site batch to Groq, the prompt asks for translations in JA / ZH / FR / IT / DE / KO / ES, all in a single call. Results are merged into each site as `keywords_ja`, `keywords_zh`, etc., and into newly-suggested categories under their `slug_ja`, `slug_zh`, ... fields."
+msgstr "Wenn der Batch-Worker (`batch_categorize`) einen Site-Batch an Groq übergibt, fordert der Prompt Übersetzungen in JA / ZH / FR / IT / DE / KO / ES an, alles in einem einzigen Aufruf. Die Ergebnisse werden in jede Seite als `keywords_ja`, `keywords_zh` usw. eingefügt und in neu vorgeschlagene Kategorien unter ihren Feldern `slug_ja`, `slug_zh`, ... übernommen."
+
+#: ../../discover.md:176
+msgid "Categories can also be re-translated by themselves:"
+msgstr "Kategorien können auch eigenständig erneut übersetzt werden:"
+
+#: ../../discover.md:184
+msgid "CLI reference"
+msgstr "CLI-Referenz"
+
+#: ../../discover.md:194
+msgid "Tuning"
+msgstr "Tuning"
+
+#: ../../discover.md:196
+msgid "Edit `discovery.py` at the top of the file:"
+msgstr "Bearbeiten Sie `discovery.py` am Anfang der Datei:"
+
+#: ../../discover.md:207
+msgid "Restart `server.py` to pick up changes."
+msgstr "Starten Sie `server.py` neu, um Änderungen zu übernehmen."

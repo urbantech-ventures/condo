@@ -1,0 +1,1764 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 12:15+0900\n"
+"PO-Revision-Date: 2026-03-30 15:49+0900\n"
+"Last-Translator: \n"
+"Language-Team: zh\n"
+"Language: zh\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../api.md:2
+msgid ".condo API"
+msgstr ".condo API"
+
+#: ../../api.md:4
+msgid ""
+"The .condo console at `http://localhost:8787` exposes a JSON API used by the "
+"admin panel, the public pages (terminal, profile, register), the injected "
+"JavaScript on YaCy's search pages, and the native clients."
+msgstr ""
+"位于 `http://localhost:8787` 的 .condo 控制台公开了一个 JSON API，供管理面"
+"板、公共页面（terminal、profile、register）、YaCy 搜索页面中注入的 "
+"JavaScript 以及原生客户端使用。"
+
+#: ../../api.md:8
+msgid ""
+"All JSON endpoints respond with `Access-Control-Allow-Credentials: true` and "
+"`Access-Control-Allow-Origin` set to the request `Origin` if it is "
+"`localhost`, an RFC1918 LAN IP, or listed in `CONDO_ALLOWED_ORIGINS`. See "
+"[Setup → Extra CORS origins](setup.md)."
+msgstr ""
+"所有 JSON 端点都会返回 `Access-Control-Allow-Credentials: true`，并在请求的 "
+"`Origin` 是 `localhost`、RFC1918 局域网 IP 或列在 `CONDO_ALLOWED_ORIGINS` "
+"中时，将 `Access-Control-Allow-Origin` 设置为该来源。请参阅 [安装 → 额外的 "
+"CORS 来源](setup.md)。"
+
+#: ../../api.md:13
+msgid ""
+"Endpoints requiring authentication look for the `session` cookie. Endpoints "
+"marked **admin** additionally require `role == 'admin'`."
+msgstr ""
+"需要身份验证的端点会查找 `session` Cookie。标记为 **admin** 的端点还要求 "
+"`role == 'admin'`。"
+
+#: ../../api.md:16
+msgid "Directory"
+msgstr "目录"
+
+#: ../../api.md:18
+msgid "`GET /api/directory`"
+msgstr "`GET /api/directory`"
+
+#: ../../api.md:20
+msgid "Returns all registered domains with computed scores."
+msgstr "返回所有已注册的域名及其计算得到的分数。"
+
+#: ../../api.md:22
+msgid "**Parameters:**"
+msgstr "**参数：**"
+
+#: ../../api.md:0
+msgid "Name"
+msgstr "名称"
+
+#: ../../api.md:0
+msgid "Type"
+msgstr "类型"
+
+#: ../../api.md:0
+msgid "Description"
+msgstr "描述"
+
+#: ../../api.md:0
+msgid "`q`"
+msgstr "`q`"
+
+#: ../../api.md:0
+msgid "string"
+msgstr "string"
+
+#: ../../api.md:0
+msgid "Keyword query (AND logic across terms)"
+msgstr "关键词查询（词条之间使用 AND 逻辑）"
+
+#: ../../api.md:0
+msgid "`category`"
+msgstr "`category`"
+
+#: ../../api.md:0
+msgid "Comma-separated category slugs (AND logic)"
+msgstr "以逗号分隔的类别 slug（AND 逻辑）"
+
+#: ../../api.md:0
+msgid "`pin`"
+msgstr "`pin`"
+
+#: ../../api.md:0
+msgid "Comma-separated hostnames to pin for comparison"
+msgstr "以逗号分隔的主机名，用于固定以进行比较"
+
+#: ../../api.md:30
+msgid "**Response:**"
+msgstr "**响应：**"
+
+#: ../../api.md:54
+msgid ""
+"`query_score`, `pinned`, `match_pct`, `match_per_pin`, `best_match` only "
+"appear when the relevant params are used."
+msgstr ""
+"`query_score`、`pinned`、`match_pct`、`match_per_pin`、`best_match` 仅在使"
+"用相关参数时出现。"
+
+#: ../../api.md:57
+msgid "`GET /api/search`"
+msgstr "`GET /api/search`"
+
+#: ../../api.md:59
+msgid ""
+"Same as `/api/directory` but returns a flatter shape used by the desktop "
+"client and the simple `/search` page."
+msgstr ""
+"与 `/api/directory` 相同，但返回更扁平的结构，供桌面客户端和简洁的 `/search` "
+"页面使用。"
+
+#: ../../api.md:0
+msgid "Free-text query"
+msgstr "自由文本查询"
+
+#: ../../api.md:0
+msgid "Single category slug"
+msgstr "单个类别 slug"
+
+#: ../../api.md:67
+msgid "Sites"
+msgstr "站点"
+
+#: ../../api.md:0
+msgid "Endpoint"
+msgstr "端点"
+
+#: ../../api.md:0
+msgid "Method"
+msgstr "方法"
+
+#: ../../api.md:0
+msgid "Auth"
+msgstr "认证"
+
+#: ../../api.md:0
+msgid "Body"
+msgstr "请求体"
+
+#: ../../api.md:0
+msgid "Purpose"
+msgstr "用途"
+
+#: ../../api.md:0
+msgid "`/api/sites`"
+msgstr "`/api/sites`"
+
+#: ../../api.md:0
+msgid "GET"
+msgstr "GET"
+
+#: ../../api.md:0
+msgid "none"
+msgstr "none"
+
+#: ../../api.md:0
+msgid "---"
+msgstr "---"
+
+#: ../../api.md:0
+msgid "Full `sites.json` (sites + categories)"
+msgstr "完整的 `sites.json`（站点 + 类别）"
+
+#: ../../api.md:0
+msgid "`/api/sites/add`"
+msgstr "`/api/sites/add`"
+
+#: ../../api.md:0
+msgid "POST"
+msgstr "POST"
+
+#: ../../api.md:0
+msgid "session"
+msgstr "session"
+
+#: ../../api.md:0
+msgid "site object"
+msgstr "site 对象"
+
+#: ../../api.md:0
+msgid "Append a site, submit to YaCy"
+msgstr "追加一个站点，提交到 YaCy"
+
+#: ../../api.md:0
+msgid "`/api/sites/update`"
+msgstr "`/api/sites/update`"
+
+#: ../../api.md:0
+msgid "`{index, site}`"
+msgstr "`{index, site}`"
+
+#: ../../api.md:0
+msgid "Replace site at index"
+msgstr "替换索引位置的站点"
+
+#: ../../api.md:0
+msgid "`/api/sites/delete`"
+msgstr "`/api/sites/delete`"
+
+#: ../../api.md:0
+msgid "`{index}`"
+msgstr "`{index}`"
+
+#: ../../api.md:0
+msgid "Delete site at index"
+msgstr "删除索引位置的站点"
+
+#: ../../api.md:76
+msgid "Categories"
+msgstr "类别"
+
+#: ../../api.md:0
+msgid "`/api/categories`"
+msgstr "`/api/categories`"
+
+#: ../../api.md:0
+msgid "Full categories dict (slug → object)"
+msgstr "完整的类别字典（slug → 对象）"
+
+#: ../../api.md:0
+msgid "`/api/categories/add`"
+msgstr "`/api/categories/add`"
+
+#: ../../api.md:0
+msgid "`{slug, description, keywords}`"
+msgstr "`{slug, description, keywords}`"
+
+#: ../../api.md:0
+msgid "Add or update"
+msgstr "添加或更新"
+
+#: ../../api.md:0
+msgid "`/api/categories/delete`"
+msgstr "`/api/categories/delete`"
+
+#: ../../api.md:0
+msgid "`{slug}`"
+msgstr "`{slug}`"
+
+#: ../../api.md:0
+msgid "Delete"
+msgstr "删除"
+
+#: ../../api.md:0
+msgid "`/api/categories/realestate-db`"
+msgstr "`/api/categories/realestate-db`"
+
+#: ../../api.md:0
+msgid "Curated real-estate seed categories"
+msgstr "精选的房产种子类别"
+
+#: ../../api.md:0
+msgid "`/api/user/categories`"
+msgstr "`/api/user/categories`"
+
+#: ../../api.md:0
+msgid "Current user's custom categories"
+msgstr "当前用户的自定义类别"
+
+#: ../../api.md:0
+msgid "`/api/user/categories/save`"
+msgstr "`/api/user/categories/save`"
+
+#: ../../api.md:0
+msgid "`{name, keywords}`"
+msgstr "`{name, keywords}`"
+
+#: ../../api.md:0
+msgid "Save user category"
+msgstr "保存用户类别"
+
+#: ../../api.md:0
+msgid "`/api/user/categories/update`"
+msgstr "`/api/user/categories/update`"
+
+#: ../../api.md:0
+msgid "`{id, name, keywords}`"
+msgstr "`{id, name, keywords}`"
+
+#: ../../api.md:0
+msgid "Update"
+msgstr "更新"
+
+#: ../../api.md:0
+msgid "`/api/user/categories/delete`"
+msgstr "`/api/user/categories/delete`"
+
+#: ../../api.md:0
+msgid "`{id}`"
+msgstr "`{id}`"
+
+#: ../../api.md:89
+msgid "Crawling"
+msgstr "爬取"
+
+#: ../../api.md:0
+msgid "`/api/crawl-all`"
+msgstr "`/api/crawl-all`"
+
+#: ../../api.md:0
+msgid "Resubmit every site to YaCy"
+msgstr "将每个站点重新提交到 YaCy"
+
+#: ../../api.md:0
+msgid "`/api/crawl`"
+msgstr "`/api/crawl`"
+
+#: ../../api.md:0
+msgid "`{url, depth}`"
+msgstr "`{url, depth}`"
+
+#: ../../api.md:0
+msgid "Submit one URL"
+msgstr "提交一个 URL"
+
+#: ../../api.md:0
+msgid "`/api/crawl-status`"
+msgstr "`/api/crawl-status`"
+
+#: ../../api.md:0
+msgid "Active crawl jobs in YaCy"
+msgstr "YaCy 中活动的爬取作业"
+
+#: ../../api.md:0
+msgid "`/api/crawl-stop`"
+msgstr "`/api/crawl-stop`"
+
+#: ../../api.md:0
+msgid "Terminate all active crawls"
+msgstr "终止所有活动的爬取"
+
+#: ../../api.md:98
+msgid "Discovery (admin)"
+msgstr "Discovery（管理员）"
+
+#: ../../api.md:100
+msgid "All discovery endpoints require `role == 'admin'`."
+msgstr "所有 Discovery 端点都要求 `role == 'admin'`。"
+
+#: ../../api.md:0
+msgid "`/api/discovery/status`"
+msgstr "`/api/discovery/status`"
+
+#: ../../api.md:0
+msgid "Pipeline counts (Solr hosts, queue, cap)"
+msgstr "流水线计数（Solr 主机、队列、上限）"
+
+#: ../../api.md:0
+msgid "`/api/discovery/seed`"
+msgstr "`/api/discovery/seed`"
+
+#: ../../api.md:0
+msgid "Submit seed URL for deep crawl (depth 1-5)"
+msgstr "提交种子 URL 进行深度爬取（深度 1-5）"
+
+#: ../../api.md:0
+msgid "`/api/discovery/run`"
+msgstr "`/api/discovery/run`"
+
+#: ../../api.md:0
+msgid "Force one `run_discovery_cycle()`"
+msgstr "强制执行一次 `run_discovery_cycle()`"
+
+#: ../../api.md:0
+msgid "`/api/discovery/batch`"
+msgstr "`/api/discovery/batch`"
+
+#: ../../api.md:0
+msgid "Force one `run_batch_cycle()`"
+msgstr "强制执行一次 `run_batch_cycle()`"
+
+#: ../../api.md:0
+msgid "`/api/discover/auto`"
+msgstr "`/api/discover/auto`"
+
+#: ../../api.md:0
+msgid "see below"
+msgstr "见下文"
+
+#: ../../api.md:0
+msgid "Full automated pipeline (UI button)"
+msgstr "完整的自动化流水线（UI 按钮）"
+
+#: ../../api.md:0
+msgid "`/api/discover/search`"
+msgstr "`/api/discover/search`"
+
+#: ../../api.md:0
+msgid "`{keywords, max_results}`"
+msgstr "`{keywords, max_results}`"
+
+#: ../../api.md:0
+msgid "YaCy P2P search only"
+msgstr "仅 YaCy P2P 搜索"
+
+#: ../../api.md:0
+msgid "`/api/discover/import`"
+msgstr "`/api/discover/import`"
+
+#: ../../api.md:0
+msgid "`{urls, sites, category, keywords, depth, use_peers}`"
+msgstr "`{urls, sites, category, keywords, depth, use_peers}`"
+
+#: ../../api.md:0
+msgid "Import + crawl"
+msgstr "导入 + 爬取"
+
+#: ../../api.md:0
+msgid "`/api/discover/sync`"
+msgstr "`/api/discover/sync`"
+
+#: ../../api.md:0
+msgid "`{keywords, count}`"
+msgstr "`{keywords, count}`"
+
+#: ../../api.md:0
+msgid "Pull peer index into local cache"
+msgstr "将节点索引拉取到本地缓存"
+
+#: ../../api.md:0
+msgid "`/api/discover/translate`"
+msgstr "`/api/discover/translate`"
+
+#: ../../api.md:0
+msgid "`{category, keywords}`"
+msgstr "`{category, keywords}`"
+
+#: ../../api.md:0
+msgid "AI translate one category"
+msgstr "AI 翻译一个类别"
+
+#: ../../api.md:0
+msgid "`/api/discover/save-translations`"
+msgstr "`/api/discover/save-translations`"
+
+#: ../../api.md:0
+msgid "`{category, translations}`"
+msgstr "`{category, translations}`"
+
+#: ../../api.md:0
+msgid "Persist reviewed translations"
+msgstr "持久化已审核的翻译"
+
+#: ../../api.md:0
+msgid "`/api/discover/ai-keywords`"
+msgstr "`/api/discover/ai-keywords`"
+
+#: ../../api.md:0
+msgid "Suggest 20 more keywords (Groq)"
+msgstr "推荐另外 20 个关键词（Groq）"
+
+#: ../../api.md:0
+msgid "`/api/discover/status`"
+msgstr "`/api/discover/status`"
+
+#: ../../api.md:0
+msgid "`?category=...`"
+msgstr "`?category=...`"
+
+#: ../../api.md:0
+msgid "Queue + crawl status for a category"
+msgstr "某个类别的队列 + 爬取状态"
+
+#: ../../api.md:117
+msgid "`/api/discover/auto` body:"
+msgstr "`/api/discover/auto` 请求体："
+
+#: ../../api.md:128
+msgid ""
+"Response includes `category`, `seed_keywords`, `ai_keywords`, "
+"`all_keywords`, `sites_found`, `sites_added`, `sources_used`, "
+"`source_counts`, and current `translations`."
+msgstr ""
+"响应包含 `category`、`seed_keywords`、`ai_keywords`、`all_keywords`、"
+"`sites_found`、`sites_added`、`sources_used`、`source_counts` 以及当前的 "
+"`translations`。"
+
+#: ../../api.md:132
+msgid "Staging (admin-only manual approval queue)"
+msgstr "Staging（仅管理员的手动审批队列）"
+
+#: ../../api.md:0
+msgid "`/api/staging`"
+msgstr "`/api/staging`"
+
+#: ../../api.md:0
+msgid "List staged sites pending review"
+msgstr "列出待审核的已暂存站点"
+
+#: ../../api.md:0
+msgid "`/api/staging/add`"
+msgstr "`/api/staging/add`"
+
+#: ../../api.md:0
+msgid "`{url}`"
+msgstr "`{url}`"
+
+#: ../../api.md:0
+msgid "Stage one URL (background analysis)"
+msgstr "暂存一个 URL（后台分析）"
+
+#: ../../api.md:0
+msgid "`/api/staging/approve`"
+msgstr "`/api/staging/approve`"
+
+#: ../../api.md:0
+msgid "`{hostname}`"
+msgstr "`{hostname}`"
+
+#: ../../api.md:0
+msgid "Promote staged → directory"
+msgstr "将暂存项提升 → 目录"
+
+#: ../../api.md:0
+msgid "`/api/staging/reject`"
+msgstr "`/api/staging/reject`"
+
+#: ../../api.md:0
+msgid "Drop staged entry"
+msgstr "丢弃暂存条目"
+
+#: ../../api.md:0
+msgid "`/api/staging/reanalyze`"
+msgstr "`/api/staging/reanalyze`"
+
+#: ../../api.md:0
+msgid "Re-run analysis on staged entry"
+msgstr "对暂存条目重新运行分析"
+
+#: ../../api.md:142
+msgid "Authentication"
+msgstr "身份验证"
+
+#: ../../api.md:144
+msgid "`POST /api/auth/login`"
+msgstr "`POST /api/auth/login`"
+
+#: ../../api.md:146
+msgid ""
+"Body: `{username, password, remember?}`. On success returns `{ok: true, "
+"user: {...}}` and sets the `session` cookie. Default lifetime is 7 days; "
+"`remember: true` extends it."
+msgstr ""
+"请求体：`{username, password, remember?}`。成功时返回 `{ok: true, user: "
+"{...}}` 并设置 `session` Cookie。默认有效期为 7 天；`remember: true` 可延"
+"长有效期。"
+
+#: ../../api.md:150
+msgid "`POST /api/auth/logout`"
+msgstr "`POST /api/auth/logout`"
+
+#: ../../api.md:152
+msgid "Invalidates the current session, clears the cookie."
+msgstr "使当前会话失效，清除 Cookie。"
+
+#: ../../api.md:154
+msgid "`GET /api/auth/me`"
+msgstr "`GET /api/auth/me`"
+
+#: ../../api.md:156
+msgid "Returns `{id, username, role}` for the current user, or 401."
+msgstr "为当前用户返回 `{id, username, role}`，否则返回 401。"
+
+#: ../../api.md:158
+msgid "`GET /api/auth/provider`"
+msgstr "`GET /api/auth/provider`"
+
+#: ../../api.md:160
+msgid "Returns the auth provider name (`local` or `workos`)."
+msgstr "返回认证提供商名称（`local` 或 `workos`）。"
+
+#: ../../api.md:162
+msgid "Email-verified registration"
+msgstr "邮箱验证注册"
+
+#: ../../api.md:164
+msgid "Two-step flow used by `/register`."
+msgstr "`/register` 使用的两步流程。"
+
+#: ../../api.md:166
+msgid "`POST /api/auth/send-code`"
+msgstr "`POST /api/auth/send-code`"
+
+#: ../../api.md:168
+msgid "Body:"
+msgstr "请求体："
+
+#: ../../api.md:180
+msgid "Validates username unused, password ≥ 8 chars, email present."
+msgstr "验证用户名未被使用、密码 ≥ 8 个字符、邮箱已提供。"
+
+#: ../../api.md:181
+msgid "Generates 6-digit code, stashes in-memory with 10-minute expiry."
+msgstr "生成 6 位代码，在内存中存储 10 分钟有效期。"
+
+#: ../../api.md:182
+msgid "Emails the code via `mailer.verification_email()`."
+msgstr "通过 `mailer.verification_email()` 邮寄代码。"
+
+#: ../../api.md:184
+msgid "Response: `{\"ok\": true, \"message\": \"Verification code sent\"}`."
+msgstr "响应：`{\"ok\": true, \"message\": \"Verification code sent\"}`。"
+
+#: ../../api.md:186
+msgid "The frontend self-imposes a 30-second cooldown before allowing resend."
+msgstr "前端自行强制执行 30 秒冷却期，然后才允许重新发送。"
+
+#: ../../api.md:188
+msgid "`POST /api/auth/register`"
+msgstr "`POST /api/auth/register`"
+
+#: ../../api.md:190
+msgid "Body: `{email, code}`."
+msgstr "请求体：`{email, code}`。"
+
+#: ../../api.md:192
+msgid ""
+"Verifies the code matches the pending record and has not expired. On success "
+"creates the user (`user_mgmt.create_user`), saves the profile (interests + "
+"`email_freq`), issues a session cookie, and clears the pending record."
+msgstr ""
+"验证代码与待处理记录匹配且尚未过期。成功时会创建用户（`user_mgmt."
+"create_user`）、保存用户配置（兴趣 + `email_freq`）、签发会话 Cookie，并清"
+"除待处理记录。"
+
+#: ../../api.md:196
+msgid ""
+"Response: `{ok: true, user: {...}}` + `Set-Cookie: session=...; Max-"
+"Age=604800`."
+msgstr ""
+"响应：`{ok: true, user: {...}}` + `Set-Cookie: session=...; Max-"
+"Age=604800`。"
+
+#: ../../api.md:198
+msgid "Users (admin)"
+msgstr "Users（管理员）"
+
+#: ../../api.md:0
+msgid "`/api/users`"
+msgstr "`/api/users`"
+
+#: ../../api.md:0
+msgid "List users (id, username, role, created_at)"
+msgstr "列出用户（id、username、role、created_at）"
+
+#: ../../api.md:0
+msgid "`/api/users/add`"
+msgstr "`/api/users/add`"
+
+#: ../../api.md:0
+msgid "`{username, password, role}`"
+msgstr "`{username, password, role}`"
+
+#: ../../api.md:0
+msgid "Create"
+msgstr "创建"
+
+#: ../../api.md:0
+msgid "`/api/users/update`"
+msgstr "`/api/users/update`"
+
+#: ../../api.md:0
+msgid "`{id, username, role}`"
+msgstr "`{id, username, role}`"
+
+#: ../../api.md:0
+msgid "`/api/users/password`"
+msgstr "`/api/users/password`"
+
+#: ../../api.md:0
+msgid "`{id, password}`"
+msgstr "`{id, password}`"
+
+#: ../../api.md:0
+msgid "Change password"
+msgstr "修改密码"
+
+#: ../../api.md:0
+msgid "`/api/users/delete`"
+msgstr "`/api/users/delete`"
+
+#: ../../api.md:0
+msgid "Delete (cascades)"
+msgstr "删除（级联）"
+
+#: ../../api.md:208
+msgid "Invite Codes & Feature Gates (admin)"
+msgstr "邀请码与功能开关（管理员）"
+
+#: ../../api.md:0
+msgid "`/api/invites`"
+msgstr "`/api/invites`"
+
+#: ../../api.md:0
+msgid "`?all=1`"
+msgstr "`?all=1`"
+
+#: ../../api.md:0
+msgid "List invite codes"
+msgstr "列出邀请码"
+
+#: ../../api.md:0
+msgid "`/api/invites/create`"
+msgstr "`/api/invites/create`"
+
+#: ../../api.md:0
+msgid "`{features, max_uses, expires_days}`"
+msgstr "`{features, max_uses, expires_days}`"
+
+#: ../../api.md:0
+msgid "`/api/invites/delete`"
+msgstr "`/api/invites/delete`"
+
+#: ../../api.md:0
+msgid "`/api/invites/validate`"
+msgstr "`/api/invites/validate`"
+
+#: ../../api.md:0
+msgid "`?code=...`"
+msgstr "`?code=...`"
+
+#: ../../api.md:0
+msgid "Validate (public)"
+msgstr "验证（公开）"
+
+#: ../../api.md:0
+msgid "`/api/invites/redeem`"
+msgstr "`/api/invites/redeem`"
+
+#: ../../api.md:0
+msgid "`{code}`"
+msgstr "`{code}`"
+
+#: ../../api.md:0
+msgid "Redeem for current user"
+msgstr "为当前用户兑换"
+
+#: ../../api.md:0
+msgid "`/api/features`"
+msgstr "`/api/features`"
+
+#: ../../api.md:0
+msgid "Current user's features + all available"
+msgstr "当前用户的功能 + 所有可用的功能"
+
+#: ../../api.md:0
+msgid "`/api/features/user`"
+msgstr "`/api/features/user`"
+
+#: ../../api.md:0
+msgid "`?user_id=N`"
+msgstr "`?user_id=N`"
+
+#: ../../api.md:0
+msgid "Specific user's features (admin)"
+msgstr "特定用户的功能（管理员）"
+
+#: ../../api.md:0
+msgid "`/api/features/set`"
+msgstr "`/api/features/set`"
+
+#: ../../api.md:0
+msgid "`{user_id, features}`"
+msgstr "`{user_id, features}`"
+
+#: ../../api.md:0
+msgid "Replace feature set (admin)"
+msgstr "替换功能集（管理员）"
+
+#: ../../api.md:221
+msgid ""
+"Available features: `search`, `finance`, `comparisons`, `discovery`, "
+"`email`, `categories`. See [User Management](users.md)."
+msgstr ""
+"可用功能：`search`、`finance`、`comparisons`、`discovery`、`email`、"
+"`categories`。请参阅 [用户管理](users.md)。"
+
+#: ../../api.md:224
+msgid "Profile"
+msgstr "Profile"
+
+#: ../../api.md:0
+msgid "`/api/profile`"
+msgstr "`/api/profile`"
+
+#: ../../api.md:0
+msgid "Current user's profile + top-5 recs per interest"
+msgstr "当前用户的个人资料 + 每个兴趣的前 5 条推荐"
+
+#: ../../api.md:0
+msgid "`{email, interests, email_freq}`"
+msgstr "`{email, interests, email_freq}`"
+
+#: ../../api.md:0
+msgid "Save profile"
+msgstr "保存个人资料"
+
+#: ../../api.md:231
+msgid "`GET` response shape:"
+msgstr "`GET` 响应格式："
+
+#: ../../api.md:248
+msgid "Email (admin)"
+msgstr "Email（管理员）"
+
+#: ../../api.md:0
+msgid "`/api/email/config`"
+msgstr "`/api/email/config`"
+
+#: ../../api.md:0
+msgid "Current SMTP settings"
+msgstr "当前 SMTP 设置"
+
+#: ../../api.md:0
+msgid "partial settings dict"
+msgstr "部分设置字典"
+
+#: ../../api.md:0
+msgid "Save SMTP settings"
+msgstr "保存 SMTP 设置"
+
+#: ../../api.md:0
+msgid "`/api/email/test`"
+msgstr "`/api/email/test`"
+
+#: ../../api.md:0
+msgid "`{to}`"
+msgstr "`{to}`"
+
+#: ../../api.md:0
+msgid "Send the welcome template to a test address"
+msgstr "向测试地址发送欢迎模板"
+
+#: ../../api.md:256
+msgid ""
+"Config keys: `smtp_host`, `smtp_port`, `smtp_user`, `smtp_pass`, `smtp_tls`, "
+"`from_addr`, `enabled`. See [Email & Notifications](email.md)."
+msgstr ""
+"配置键：`smtp_host`、`smtp_port`、`smtp_user`、`smtp_pass`、`smtp_tls`、"
+"`from_addr`、`enabled`。请参阅 [电子邮件与通知](email.md)。"
+
+#: ../../api.md:259
+msgid "Saved Comparisons"
+msgstr "已保存的比较"
+
+#: ../../api.md:0
+msgid "`/api/comparisons`"
+msgstr "`/api/comparisons`"
+
+#: ../../api.md:0
+msgid "List user's comparisons"
+msgstr "列出用户的比较"
+
+#: ../../api.md:0
+msgid "`/api/comparisons/save`"
+msgstr "`/api/comparisons/save`"
+
+#: ../../api.md:0
+msgid "`{name, pinned_hosts}`"
+msgstr "`{name, pinned_hosts}`"
+
+#: ../../api.md:0
+msgid "Save + initial snapshot"
+msgstr "保存 + 初始快照"
+
+#: ../../api.md:0
+msgid "`/api/comparisons/snapshot`"
+msgstr "`/api/comparisons/snapshot`"
+
+#: ../../api.md:0
+msgid "Take a fresh snapshot"
+msgstr "拍摄新的快照"
+
+#: ../../api.md:0
+msgid "`/api/comparisons/interval`"
+msgstr "`/api/comparisons/interval`"
+
+#: ../../api.md:0
+msgid "`{id, interval_days}`"
+msgstr "`{id, interval_days}`"
+
+#: ../../api.md:0
+msgid "Schedule snapshots"
+msgstr "调度快照"
+
+#: ../../api.md:0
+msgid "`/api/comparisons/delete`"
+msgstr "`/api/comparisons/delete`"
+
+#: ../../api.md:0
+msgid "`/api/comparisons/history`"
+msgstr "`/api/comparisons/history`"
+
+#: ../../api.md:0
+msgid "`?id=N`"
+msgstr "`?id=N`"
+
+#: ../../api.md:0
+msgid "All snapshots for a comparison"
+msgstr "比较的所有快照"
+
+#: ../../api.md:270
+msgid "Notifications"
+msgstr "通知"
+
+#: ../../api.md:0
+msgid "`/api/notifications`"
+msgstr "`/api/notifications`"
+
+#: ../../api.md:0
+msgid "Recent notifications (most-recent-first)"
+msgstr "近期通知（最近的优先）"
+
+#: ../../api.md:0
+msgid "`/api/notifications/count`"
+msgstr "`/api/notifications/count`"
+
+#: ../../api.md:0
+msgid "`{unread: N}`"
+msgstr "`{unread: N}`"
+
+#: ../../api.md:0
+msgid "`/api/notifications/read`"
+msgstr "`/api/notifications/read`"
+
+#: ../../api.md:0
+msgid "`{id}` or `{all: true}`"
+msgstr "`{id}` 或 `{all: true}`"
+
+#: ../../api.md:0
+msgid "Mark read"
+msgstr "标为已读"
+
+#: ../../api.md:278
+msgid "Locales & Translation"
+msgstr "本地化与翻译"
+
+#: ../../api.md:280
+msgid "`GET /api/locales`"
+msgstr "`GET /api/locales`"
+
+#: ../../api.md:282
+msgid ""
+"Returns the entire `locales.json` (EN/JA/ZH UI strings; FR/IT/DE/KO/ES "
+"partial)."
+msgstr ""
+"返回完整的 `locales.json`（EN/JA/ZH UI 字符串；FR/IT/DE/KO/ES 部分）。"
+
+#: ../../api.md:284
+msgid "`GET /api/translate?q=term`"
+msgstr "`GET /api/translate?q=term`"
+
+#: ../../api.md:286
+msgid "Returns EN/JA translations from `dictionary.db`:"
+msgstr "从 `dictionary.db` 返回 EN/JA 翻译："
+
+#: ../../api.md:292
+msgid "CSV Export / Import"
+msgstr "CSV 导出 / 导入"
+
+#: ../../api.md:0
+msgid "`/api/export`"
+msgstr "`/api/export`"
+
+#: ../../api.md:0
+msgid "Download `sites.csv` (url, title, categories, keywords, priority)"
+msgstr "下载 `sites.csv`（url、title、categories、keywords、priority）"
+
+#: ../../api.md:0
+msgid "`/api/import`"
+msgstr "`/api/import`"
+
+#: ../../api.md:0
+msgid "`{csv, mode}`"
+msgstr "`{csv, mode}`"
+
+#: ../../api.md:0
+msgid "`mode = \"add\"` or `\"replace\"`"
+msgstr "`mode = \"add\"` 或 `\"replace\"`"
+
+#: ../../api.md:299
+msgid "Finance"
+msgstr "Finance"
+
+#: ../../api.md:301
+msgid ""
+"Yahoo Finance is always available (no key). Japanese providers (J-Quants, "
+"gBizINFO, Corporate Number, EDINET) require keys in `.env`. Quotes/charts "
+"are cached for 5 minutes; SMB/corporate data for 1 hour."
+msgstr ""
+"Yahoo Finance 始终可用（无需密钥）。日本提供商（J-Quants、gBizINFO、法人编"
+"号、EDINET）需要在 `.env` 中配置密钥。报价/图表会缓存 5 分钟；中小企业/公司"
+"数据缓存 1 小时。"
+
+#: ../../api.md:305
+msgid "`GET /api/finance/providers`"
+msgstr "`GET /api/finance/providers`"
+
+#: ../../api.md:311
+msgid "Yahoo Finance (global)"
+msgstr "Yahoo Finance（全球）"
+
+#: ../../api.md:313
+msgid "`GET /api/finance/search?q=...`"
+msgstr "`GET /api/finance/search?q=...`"
+
+#: ../../api.md:315
+msgid "Search tickers by name or symbol."
+msgstr "按名称或代码搜索股票代码。"
+
+#: ../../api.md:317
+msgid "`GET /api/finance/quote?symbol=...`"
+msgstr "`GET /api/finance/quote?symbol=...`"
+
+#: ../../api.md:319
+msgid "Single quote."
+msgstr "单个报价。"
+
+#: ../../api.md:330
+msgid "`GET /api/finance/chart?symbol=...&period=...&interval=...`"
+msgstr "`GET /api/finance/chart?symbol=...&period=...&interval=...`"
+
+#: ../../api.md:332
+msgid ""
+"Periods: `5d`, `1mo`, `3mo`, `6mo`, `1y`, `5y`. Intervals: `15m`, `1d`, "
+"`1wk`, `1mo`. Returns OHLCV array of `{t, c, v}`."
+msgstr ""
+"时段：`5d`、`1mo`、`3mo`、`6mo`、`1y`、`5y`。间隔：`15m`、`1d`、`1wk`、"
+"`1mo`。返回 `{t, c, v}` 的 OHLCV 数组。"
+
+#: ../../api.md:335
+msgid "`GET /api/finance/compare?symbols=AAPL,MSFT,TSLA`"
+msgstr "`GET /api/finance/compare?symbols=AAPL,MSFT,TSLA`"
+
+#: ../../api.md:337
+msgid "Comma-separated, max 5. Returns quotes + 6-month daily charts for each."
+msgstr "逗号分隔，最多 5 个。为每个代码返回报价 + 6 个月每日图表。"
+
+#: ../../api.md:339
+msgid "`GET /api/finance/match-sites`"
+msgstr "`GET /api/finance/match-sites`"
+
+#: ../../api.md:341
+msgid ""
+"**Auth required.** Walks the user's interest-matched, non-dormant sites and "
+"returns Yahoo equity quotes for each, tagged with `matched_host`. Optional `?"
+"hosts=h1,h2` overrides the auto-pick."
+msgstr ""
+"**需要身份验证。**遍历用户兴趣匹配且非休眠的站点，并为每个站点返回 Yahoo "
+"股票报价，带 `matched_host` 标记。可选的 `?hosts=h1,h2` 可覆盖自动选取。"
+
+#: ../../api.md:345
+msgid "`GET /api/finance/related?symbol=...`"
+msgstr "`GET /api/finance/related?symbol=...`"
+
+#: ../../api.md:347
+msgid "Returns:"
+msgstr "返回："
+
+#: ../../api.md:359
+msgid "Unified multi-provider"
+msgstr "统一多提供商"
+
+#: ../../api.md:361
+msgid ""
+"`GET /api/finance/unified-search?"
+"q=...&providers=yahoo,jquants,gbiz,corpnum&max_results=10`"
+msgstr ""
+"`GET /api/finance/unified-search?"
+"q=...&providers=yahoo,jquants,gbiz,corpnum&max_results=10`"
+
+#: ../../api.md:363
+msgid "Returns results grouped by provider:"
+msgstr "返回按提供商分组的结果："
+
+#: ../../api.md:374
+msgid "`GET /api/finance/profile?q=...&provider=...`"
+msgstr "`GET /api/finance/profile?q=...&provider=...`"
+
+#: ../../api.md:376
+msgid "Aggregates across all available providers for one company."
+msgstr "为一家公司聚合所有可用提供商的数据。"
+
+#: ../../api.md:378
+msgid "J-Quants"
+msgstr "J-Quants"
+
+#: ../../api.md:0
+msgid "Params"
+msgstr "参数"
+
+#: ../../api.md:0
+msgid "`/api/finance/jquants/search`"
+msgstr "`/api/finance/jquants/search`"
+
+#: ../../api.md:0
+msgid "Search by name or 4-5 digit stock code"
+msgstr "按名称或 4-5 位股票代码搜索"
+
+#: ../../api.md:0
+msgid "`/api/finance/jquants/quote`"
+msgstr "`/api/finance/jquants/quote`"
+
+#: ../../api.md:0
+msgid "`code`"
+msgstr "`code`"
+
+#: ../../api.md:0
+msgid "Latest daily quote"
+msgstr "最新每日报价"
+
+#: ../../api.md:0
+msgid "`/api/finance/jquants/financials`"
+msgstr "`/api/finance/jquants/financials`"
+
+#: ../../api.md:0
+msgid "Up to 4 most recent statements"
+msgstr "最多 4 份最新报表"
+
+#: ../../api.md:386
+msgid "gBizINFO"
+msgstr "gBizINFO"
+
+#: ../../api.md:0
+msgid "`/api/finance/gbiz/search`"
+msgstr "`/api/finance/gbiz/search`"
+
+#: ../../api.md:0
+msgid "Search by name"
+msgstr "按名称搜索"
+
+#: ../../api.md:0
+msgid "`/api/finance/gbiz/company`"
+msgstr "`/api/finance/gbiz/company`"
+
+#: ../../api.md:0
+msgid "`corporate_number`"
+msgstr "`corporate_number`"
+
+#: ../../api.md:0
+msgid "Lookup by 13-digit number"
+msgstr "按 13 位编号查询"
+
+#: ../../api.md:393
+msgid "Corporate Number (NTA)"
+msgstr "法人编号（NTA）"
+
+#: ../../api.md:0
+msgid "`/api/finance/corpnum/search`"
+msgstr "`/api/finance/corpnum/search`"
+
+#: ../../api.md:0
+msgid "Partial-name search"
+msgstr "部分名称搜索"
+
+#: ../../api.md:0
+msgid "`/api/finance/corpnum/lookup`"
+msgstr "`/api/finance/corpnum/lookup`"
+
+#: ../../api.md:0
+msgid "`number`"
+msgstr "`number`"
+
+#: ../../api.md:0
+msgid "Exact 13-digit lookup"
+msgstr "精确的 13 位查询"
+
+#: ../../api.md:400
+msgid "EDINET"
+msgstr "EDINET"
+
+#: ../../api.md:0
+msgid "`/api/finance/edinet/filings`"
+msgstr "`/api/finance/edinet/filings`"
+
+#: ../../api.md:0
+msgid "`date`, `doc_type`"
+msgstr "`date`、`doc_type`"
+
+#: ../../api.md:0
+msgid "Filings on a date (`120` annual, `140` quarterly)"
+msgstr "某日的申报文件（`120` 年度，`140` 季度）"
+
+#: ../../api.md:0
+msgid "`/api/finance/edinet/company`"
+msgstr "`/api/finance/edinet/company`"
+
+#: ../../api.md:0
+msgid "`edinet_code`"
+msgstr "`edinet_code`"
+
+#: ../../api.md:0
+msgid "Recent filings for one filer"
+msgstr "单个申报方的近期申报"
+
+#: ../../api.md:407
+msgid "Trading (Alpaca)"
+msgstr "交易（Alpaca）"
+
+#: ../../api.md:409
+msgid ""
+"Optional, requires `ALPACA_API_KEY`, `ALPACA_SECRET_KEY`, `ALPACA_BASE_URL`."
+msgstr ""
+"可选，需要 `ALPACA_API_KEY`、`ALPACA_SECRET_KEY`、`ALPACA_BASE_URL`。"
+
+#: ../../api.md:0
+msgid "`/api/trading/status`"
+msgstr "`/api/trading/status`"
+
+#: ../../api.md:0
+msgid "Whether Alpaca keys are configured"
+msgstr "Alpaca 密钥是否已配置"
+
+#: ../../api.md:0
+msgid "`/api/trading/account`"
+msgstr "`/api/trading/account`"
+
+#: ../../api.md:0
+msgid "Account info (cash, buying power)"
+msgstr "账户信息（现金、购买力）"
+
+#: ../../api.md:0
+msgid "`/api/trading/positions`"
+msgstr "`/api/trading/positions`"
+
+#: ../../api.md:0
+msgid "Current positions"
+msgstr "当前持仓"
+
+#: ../../api.md:0
+msgid "`/api/trading/orders`"
+msgstr "`/api/trading/orders`"
+
+#: ../../api.md:0
+msgid "Open + recent orders"
+msgstr "未结 + 近期订单"
+
+#: ../../api.md:0
+msgid "`/api/trading/place-order`"
+msgstr "`/api/trading/place-order`"
+
+#: ../../api.md:0
+msgid "`{symbol, qty, side, type, time_in_force}`"
+msgstr "`{symbol, qty, side, type, time_in_force}`"
+
+#: ../../api.md:0
+msgid "`/api/trading/cancel-order`"
+msgstr "`/api/trading/cancel-order`"
+
+#: ../../api.md:0
+msgid "`{order_id}`"
+msgstr "`{order_id}`"
+
+#: ../../api.md:0
+msgid "`/api/trading/configure`"
+msgstr "`/api/trading/configure`"
+
+#: ../../api.md:0
+msgid "admin"
+msgstr "admin"
+
+#: ../../api.md:0
+msgid "Update Alpaca credentials"
+msgstr "更新 Alpaca 凭据"
+
+#: ../../api.md:421
+msgid "News, Watchdog, Topology, Dossier, Dispatch, X-ray"
+msgstr "News、Watchdog、Topology、Dossier、Dispatch、X-ray"
+
+#: ../../api.md:423
+msgid "These power the terminal sub-modules. Most are admin-or-session gated."
+msgstr "这些为 terminal 子模块提供支持。大多数需要管理员或会话身份验证。"
+
+#: ../../api.md:0
+msgid "`/api/news/briefing?symbols=...`"
+msgstr "`/api/news/briefing?symbols=...`"
+
+#: ../../api.md:0
+msgid "Groq-generated briefing for a watchlist"
+msgstr "为 watchlist 生成的 Groq 简报"
+
+#: ../../api.md:0
+msgid "`/api/watchdog/check?url=...&hostname=...&hash=...`"
+msgstr "`/api/watchdog/check?url=...&hostname=...&hash=...`"
+
+#: ../../api.md:0
+msgid "Snapshot a single site"
+msgstr "为单个站点拍快照"
+
+#: ../../api.md:0
+msgid "`/api/watchdog/check-all`"
+msgstr "`/api/watchdog/check-all`"
+
+#: ../../api.md:0
+msgid "Snapshot every directory site (admin)"
+msgstr "为每个目录站点拍快照（管理员）"
+
+#: ../../api.md:0
+msgid "`/api/watchdog/history`"
+msgstr "`/api/watchdog/history`"
+
+#: ../../api.md:0
+msgid "Watcher history"
+msgstr "观察器历史"
+
+#: ../../api.md:0
+msgid "`/api/watchdog/trends?hosts=...`"
+msgstr "`/api/watchdog/trends?hosts=...`"
+
+#: ../../api.md:0
+msgid "Trends across given hosts"
+msgstr "给定主机的趋势"
+
+#: ../../api.md:0
+msgid "`/api/topology`"
+msgstr "`/api/topology`"
+
+#: ../../api.md:0
+msgid "Directory + Solr topology graph (admin)"
+msgstr "目录 + Solr 拓扑图（管理员）"
+
+#: ../../api.md:0
+msgid "`/api/xray/analyze`"
+msgstr "`/api/xray/analyze`"
+
+#: ../../api.md:0
+msgid "`{url}` --- per-site analysis"
+msgstr "`{url}` —— 单站点分析"
+
+#: ../../api.md:0
+msgid "`/api/dispatch/generate`"
+msgstr "`/api/dispatch/generate`"
+
+#: ../../api.md:0
+msgid "AI-generated newsletter"
+msgstr "AI 生成的简报"
+
+#: ../../api.md:0
+msgid "`/api/dossier/build`"
+msgstr "`/api/dossier/build`"
+
+#: ../../api.md:0
+msgid "`{symbol or hostname}` --- multi-source dossier"
+msgstr "`{symbol or hostname}` —— 多源档案"
+
+#: ../../api.md:437
+msgid "Documentation"
+msgstr "文档"
+
+#: ../../api.md:439
+msgid "`GET /docs`"
+msgstr "`GET /docs`"
+
+#: ../../api.md:441
+msgid "Redirects to `/docs/en/`."
+msgstr "重定向到 `/docs/en/`。"
+
+#: ../../api.md:443
+msgid "`GET /docs/{lang}/{page}`"
+msgstr "`GET /docs/{lang}/{page}`"
+
+#: ../../api.md:445
+msgid ""
+"Serves a Sphinx-built page. Languages: `en`, `ja`, `zh`, `fr`, `it`, `de`, "
+"`ko`, `es`. Sphinx static assets at `/_static/`, `/_sources/` are also "
+"served."
+msgstr ""
+"提供 Sphinx 构建的页面。语言：`en`、`ja`、`zh`、`fr`、`it`、`de`、`ko`、"
+"`es`。Sphinx 静态资源 `/_static/`、`/_sources/` 也会被提供。"
+
+#: ../../api.md:448
+msgid "Pages (HTML)"
+msgstr "页面（HTML）"
+
+#: ../../api.md:0
+msgid "Route"
+msgstr "路由"
+
+#: ../../api.md:0
+msgid "Page"
+msgstr "页面"
+
+#: ../../api.md:0
+msgid "`/`"
+msgstr "`/`"
+
+#: ../../api.md:0
+msgid "Animated landing"
+msgstr "动画着陆页"
+
+#: ../../api.md:0
+msgid "`/login`"
+msgstr "`/login`"
+
+#: ../../api.md:0
+msgid "User sign-in"
+msgstr "用户登录"
+
+#: ../../api.md:0
+msgid "`/admin/login`"
+msgstr "`/admin/login`"
+
+#: ../../api.md:0
+msgid "Admin sign-in (red banner)"
+msgstr "管理员登录（红色横幅）"
+
+#: ../../api.md:0
+msgid "`/admin`"
+msgstr "`/admin`"
+
+#: ../../api.md:0
+msgid "Admin panel"
+msgstr "管理面板"
+
+#: ../../api.md:0
+msgid "`/register`"
+msgstr "`/register`"
+
+#: ../../api.md:0
+msgid "4-step registration wizard"
+msgstr "4 步注册向导"
+
+#: ../../api.md:0
+msgid "`/profile`"
+msgstr "`/profile`"
+
+#: ../../api.md:0
+msgid "User dashboard"
+msgstr "用户仪表盘"
+
+#: ../../api.md:0
+msgid "`/terminal`"
+msgstr "`/terminal`"
+
+#: ../../api.md:0
+msgid "Finance terminal"
+msgstr "金融 Terminal"
+
+#: ../../api.md:0
+msgid "`/results?hosts=h1,h2`"
+msgstr "`/results?hosts=h1,h2`"
+
+#: ../../api.md:0
+msgid "Render specific hostnames as cards"
+msgstr "将特定主机名渲染为卡片"
+
+#: ../../api.md:0
+msgid ""
+"`/search`, `/news`, `/heatmap`, `/compare`, `/orbit`, `/xray`, `/watchdog`, "
+"`/dossier`, `/dispatch`, `/mesh`, `/topology`"
+msgstr ""
+"`/search`、`/news`、`/heatmap`、`/compare`、`/orbit`、`/xray`、`/watchdog`、"
+"`/dossier`、`/dispatch`、`/mesh`、`/topology`"
+
+#: ../../api.md:0
+msgid "varies"
+msgstr "视情况而定"
+
+#: ../../api.md:0
+msgid "Terminal sub-modules"
+msgstr "Terminal 子模块"
+
+#: ../../api.md:0
+msgid "`/whitepaper`"
+msgstr "`/whitepaper`"
+
+#: ../../api.md:0
+msgid "`whitepaper.pdf` if present"
+msgstr "若存在则提供 `whitepaper.pdf`"
+
+#: ../../api.md:0
+msgid "`/favicon.ico`, `/favicon.svg`"
+msgstr "`/favicon.ico`、`/favicon.svg`"
+
+#: ../../api.md:0
+msgid "Inline SVG favicon"
+msgstr "内联的 SVG favicon"
+
+#: ../../api.md:464
+msgid "Error responses"
+msgstr "错误响应"
+
+#: ../../api.md:0
+msgid "Status"
+msgstr "状态码"
+
+#: ../../api.md:0
+msgid "Meaning"
+msgstr "含义"
+
+#: ../../api.md:0
+msgid "`200`"
+msgstr "`200`"
+
+#: ../../api.md:0
+msgid "Success"
+msgstr "成功"
+
+#: ../../api.md:0
+msgid "`400`"
+msgstr "`400`"
+
+#: ../../api.md:0
+msgid "Bad request (invalid JSON, missing required fields)"
+msgstr "错误请求（无效 JSON，缺少必需字段）"
+
+#: ../../api.md:0
+msgid "`401`"
+msgstr "`401`"
+
+#: ../../api.md:0
+msgid "Not authenticated"
+msgstr "未通过身份验证"
+
+#: ../../api.md:0
+msgid "`403`"
+msgstr "`403`"
+
+#: ../../api.md:0
+msgid "Forbidden (non-admin on admin endpoint, feature-gated)"
+msgstr "禁止访问（非管理员访问管理员端点，或功能受限）"
+
+#: ../../api.md:0
+msgid "`404`"
+msgstr "`404`"
+
+#: ../../api.md:0
+msgid "Endpoint or page not found"
+msgstr "端点或页面未找到"
+
+#: ../../api.md:0
+msgid "`500`"
+msgstr "`500`"
+
+#: ../../api.md:0
+msgid "Server error (logged to stderr)"
+msgstr "服务器错误（记录到 stderr）"
+
+#: ../../api.md:479
+msgid "CORS"
+msgstr "CORS"
+
+#: ../../api.md:481
+msgid "Origin is allowed if any of:"
+msgstr "如果满足以下任一项，则允许该来源："
+
+#: ../../api.md:483
+msgid "`http://localhost:NNNN` or `http://127.0.0.1:NNNN`"
+msgstr "`http://localhost:NNNN` 或 `http://127.0.0.1:NNNN`"
+
+#: ../../api.md:484
+msgid ""
+"RFC1918: `10.x.x.x`, `172.16-31.x.x`, `192.168.x.x` (with or without port)"
+msgstr ""
+"RFC1918：`10.x.x.x`、`172.16-31.x.x`、`192.168.x.x`（带或不带端口）"
+
+#: ../../api.md:485
+msgid "Exact match against `CONDO_ALLOWED_ORIGINS` (comma-separated env var)"
+msgstr "与 `CONDO_ALLOWED_ORIGINS`（逗号分隔的环境变量）精确匹配"
+
+#: ../../api.md:487
+msgid ""
+"Otherwise the response carries `Access-Control-Allow-Origin: http://"
+"localhost:8787`."
+msgstr ""
+"否则响应会携带 `Access-Control-Allow-Origin: http://localhost:8787`。"
+
+#: ../../api.md:489
+msgid ""
+"`OPTIONS` preflight returns `204` with `Allow-Methods: GET, POST, OPTIONS`, "
+"`Allow-Headers: Content-Type`, `Allow-Credentials: true`."
+msgstr ""
+"`OPTIONS` 预检请求返回 `204`，并附带 `Allow-Methods: GET, POST, OPTIONS`、"
+"`Allow-Headers: Content-Type`、`Allow-Credentials: true`。"
+
+#: ../../api.md:492
+msgid "Auto-discovery"
+msgstr "Auto-discovery"
+
+#: ../../api.md:494
+msgid ""
+"Outside of HTTP, the server binds **UDP port 8788** and replies "
+"`CONDO_SERVER:http://<lan-ip>:8787` to any datagram containing "
+"`CONDO_DISCOVER`. This lets native clients pre-fill their setup screen. See "
+"[Native Clients](clients.md)."
+msgstr ""
+"在 HTTP 之外，服务器还会绑定 **UDP 端口 8788**，并对任何包含 "
+"`CONDO_DISCOVER` 的数据报回复 `CONDO_SERVER:http://<lan-ip>:8787`。这使得原"
+"生客户端可以预填充其设置界面。请参阅 [原生客户端](clients.md)。"
+
+#~ msgid ""
+#~ "Endpoints set `Access-Control-Allow-Origin` to allow cross-origin "
+#~ "requests from `localhost:8090` and `localhost:8787`.  Credentials "
+#~ "(session cookies) are supported via `Access-Control-Allow-Credentials: "
+#~ "true`."
+#~ msgstr "目录"
+
+#~ msgid ""
+#~ "Add a new site.  Body: JSON site object.  Also submits the URL to YaCy "
+#~ "for crawling."
+#~ msgstr ""
+#~ "添加新站点。请求体：JSON 站点对象。同时会将 URL 提交给 YaCy 进行爬取。"
+
+#~ msgid "Update an existing site.  Body: `{\"index\": 0, \"site\": {...}}`."
+#~ msgstr "更新现有站点。请求体：`{\"index\": 0, \"site\": {...}}`。"
+
+#~ msgid "Delete a site by index.  Body: `{\"index\": 0}`."
+#~ msgstr "按索引删除站点。请求体：`{\"index\": 0}`。"
+
+#~ msgid ""
+#~ "Add or update a category.  Body: `{\"slug\": \"...\", \"description\": "
+#~ "\"...\", \"keywords\": [...]}`."
+#~ msgstr ""
+#~ "添加或更新类别。请求体：`{\"slug\": \"...\", \"description\": \"...\", "
+#~ "\"keywords\": [...]}`。"
+
+#~ msgid "Delete a category.  Body: `{\"slug\": \"...\"}`."
+#~ msgstr "删除类别。请求体：`{\"slug\": \"...\"}`。"
+
+#~ msgid ""
+#~ "Submits all registered sites to YaCy's crawler.  Returns status for each "
+#~ "URL."
+#~ msgstr "将所有已注册站点提交给 YaCy 的爬取程序。返回每个 URL 的状态。"
+
+#~ msgid "Submit a single URL.  Body: `{\"url\": \"...\", \"depth\": 1}`."
+#~ msgstr "提交单个 URL。请求体：`{\"url\": \"...\", \"depth\": 1}`。"
+
+#~ msgid ""
+#~ "All mutating endpoints (POST) and the admin panel (`/`) require a valid "
+#~ "session cookie.  Admin-only endpoints return `403` for non-admin users."
+#~ msgstr ""
+#~ "所有修改型端点（POST）和管理面板（`/`）需要有效的会话 cookie。仅限管理员的"
+#~ "端点对非管理员用户返回 `403`。"
+
+#~ msgid ""
+#~ "Authenticate and receive a session cookie.  Body: `{\"username\": \"..."
+#~ "\", \"password\": \"...\"}`.  On success, sets an `HttpOnly` cookie named "
+#~ "`session` (7-day lifetime) and returns `{\"ok\": true, \"user\": {...}}`."
+#~ msgstr ""
+#~ "进行身份验证并获取会话 cookie。请求体：`{\"username\": \"...\", "
+#~ "\"password\": \"...\"}`。成功后，会设置一个名为 `session` 的 `HttpOnly` "
+#~ "cookie（有效期 7 天），并返回 `{\"ok\": true, \"user\": {...}}`。"
+
+#~ msgid ""
+#~ "Returns the currently authenticated user: `{\"id\": 1, \"username\": "
+#~ "\"admin\", \"role\": \"admin\"}`.  Returns `401` if not authenticated."
+#~ msgstr "返回当前已认证的用户：`{\"id\": 1, \"username\": \"admin\",`"
+
+#~ msgid ""
+#~ "Create a user.  Body: `{\"username\": \"...\", \"password\": \"...\", "
+#~ "\"role\": \"user\"}`."
+#~ msgstr ""
+#~ "创建用户。请求体：`{\"username\": \"...\", \"password\": \"...\", "
+#~ "\"role\": \"user\"}`。"
+
+#~ msgid ""
+#~ "Update username and role.  Body: `{\"id\": 1, \"username\": \"...\", "
+#~ "\"role\": \"...\"}`."
+#~ msgstr ""
+#~ "更新用户名和角色。请求体：`{\"id\": 1, \"username\": \"...\", \"role\": "
+#~ "\"...\"}`。"
+
+#~ msgid ""
+#~ "Change a user's password.  Body: `{\"id\": 1, \"password\": \"...\"}`."
+#~ msgstr "更改用户密码。请求体：`{\"id\": 1, \"password\": \"...\"}`。"
+
+#~ msgid ""
+#~ "Delete a user (cascades to sessions and saved comparisons).  Body: "
+#~ "`{\"id\": 1}`."
+#~ msgstr "删除用户（级联删除会话和已保存的比较）。请求体：`{\"id\": 1}`。"
+
+#~ msgid ""
+#~ "Authenticated users can save pin-and-compare configurations with point-in-"
+#~ "time snapshots."
+#~ msgstr "已通过身份验证的用户可以保存带有时点快照的固定和比较配置。"
+
+#~ msgid "List all saved comparisons for the current user."
+#~ msgstr "列出当前用户的所有已保存比较。"
+
+#~ msgid ""
+#~ "Save a new comparison.  Body: `{\"name\": \"...\", \"pinned_hosts\": "
+#~ "[\"host1\", \"host2\"]}`. Automatically takes an initial directory "
+#~ "snapshot."
+#~ msgstr ""
+#~ "保存新的比较。请求体：`{\"name\": \"...\", \"pinned_hosts\": [\"host1\", "
+#~ "\"host2\"]}`。自动获取初始目录快照。"
+
+#~ msgid "Delete a saved comparison.  Body: `{\"id\": 1}`."
+#~ msgstr "删除已保存的比较。请求体：`{\"id\": 1}`。"
+
+#~ msgid ""
+#~ "Returns the full site registry as a CSV download.  The `Content-"
+#~ "Disposition` header triggers a file download named `sites.csv`."
+#~ msgstr ""
+#~ "返回完整的站点注册表作为 CSV 下载。`Content-Disposition` 头触发名为 "
+#~ "`sites.csv` 的文件下载。"
+
+#~ msgid ""
+#~ "Columns: `url`, `title`, `categories` (semicolon-separated), `keywords` "
+#~ "(semicolon-separated), `priority`."
+#~ msgstr ""
+#~ "列：`url`、`title`、`categories`（分号分隔）、`keywords`（分号分隔）、"
+#~ "`priority`。"
+
+#~ msgid "Import sites from CSV data."
+#~ msgstr "从 CSV 数据导入站点。"
+
+#~ msgid "Field"
+#~ msgstr "字段"
+
+#~ msgid "Raw CSV text with header row"
+#~ msgstr "包含标题行的原始 CSV 文本"
+
+#~ msgid ""
+#~ "`\"add\"` (append, skip duplicates) or `\"replace\"` (wipe and reload)"
+#~ msgstr "`\"add\"`（追加，跳过重复）或 `\"replace\"`（清除并重新加载）"
+
+#~ msgid "Serves the Sphinx-built documentation index page."
+#~ msgstr "提供 Sphinx 构建的文档索引页面。"
+
+#~ msgid "Error Handling"
+#~ msgstr "错误处理"
+
+#~ msgid ""
+#~ "All endpoints return JSON error responses with appropriate HTTP status "
+#~ "codes:"
+#~ msgstr "所有端点返回适当 HTTP 状态码的 JSON 错误响应："
+
+#~ msgid "Not authenticated (no valid session cookie)"
+#~ msgstr "未经过身份验证（无有效会话 Cookie）"
+
+#~ msgid "The server sets CORS headers on every JSON response:"
+#~ msgstr ""
+#~ "这使得注入到 YaCy 搜索页面（端口 8090）的 JavaScript 能够调用 .condo API"
+#~ "（端口 8787），而不会出现浏览器 CORS 错误。"
+
+#~ msgid ""
+#~ "`Access-Control-Allow-Origin` matches the request `Origin` if it is "
+#~ "`http://localhost:8090` or `http://localhost:8787`."
+#~ msgstr "`Access-Control-Allow-Credentials: true` 允许跨源发送会话 cookie。"
+
+#~ msgid ""
+#~ "`Access-Control-Allow-Credentials: true` allows session cookies to be "
+#~ "sent cross-origin."
+#~ msgstr ""
+#~ "`OPTIONS` 预检请求返回 `204`，并带有 `Allow-Methods: GET, POST, OPTIONS` "
+#~ "和 `Allow-Headers: Content-Type`。"

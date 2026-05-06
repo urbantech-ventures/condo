@@ -1,0 +1,292 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C)
+# This file is distributed under the same license as the .condo package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 12:15+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <noreply@example.invalid>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../profile.md:2
+msgid "Profile"
+msgstr "个人资料"
+
+#: ../../profile.md:4
+msgid "`/profile` is the user-facing dashboard. It shows the signed-in user's email, their selected interest categories, the digest frequency, top recommendations per interest, financial insights for matched companies, saved comparisons, notifications, and a floating bubble visualization of all interests."
+msgstr ""
+"`/profile` 是面向用户的仪表盘。它会显示已登录用户的电子邮件、所选兴趣类别、"
+"摘要频率、各兴趣的热门推荐、匹配公司的财务洞察、已保存的比较、通知，以及所"
+"有兴趣的浮动气泡可视化。"
+
+#: ../../profile.md:9
+msgid "Layout"
+msgstr "布局"
+
+#: ../../profile.md:11
+msgid "The page is split into two columns:"
+msgstr "页面分为两栏："
+
+#: ../../profile.md:13
+msgid "**Left** --- vertical stack of sections (interests, digest frequency, recommendations, financial insights, saved comparisons, notifications, log-out)."
+msgstr ""
+"**左侧** —— 垂直堆叠的分区（兴趣、摘要频率、推荐、财务洞察、已保存的比较、"
+"通知、登出）。"
+
+#: ../../profile.md:16
+msgid "**Right** --- the floating bubble map."
+msgstr "**右侧** —— 浮动气泡图。"
+
+#: ../../profile.md:18
+msgid "Interests"
+msgstr "兴趣"
+
+#: ../../profile.md:20
+msgid "Searchable list of all categories defined in `sites.json`. Type into the search box to filter; click a category to add it; click the X chip to remove it. Selected interests are shown as colored pills."
+msgstr ""
+"`sites.json` 中定义的所有类别的可搜索列表。在搜索框中输入以过滤；点击类别添"
+"加；点击 X 标签移除。所选兴趣显示为彩色胶囊。"
+
+#: ../../profile.md:24
+msgid "The list is saved server-side (`POST /api/profile`) keyed to the user. Saving also fires a toast and refreshes the recommendation list."
+msgstr ""
+"列表以用户为键保存在服务器端（`POST /api/profile`）。保存还会触发一个提示并"
+"刷新推荐列表。"
+
+#: ../../profile.md:27
+msgid "If this is the user's **first** time setting interests (i.e. their profile has empty interests), a welcome email is sent in a background thread:"
+msgstr ""
+"如果这是用户**首次**设置兴趣（即其配置文件中兴趣为空），则会在后台线程中发"
+"送欢迎邮件："
+
+#: ../../profile.md:36
+msgid "Email digest frequency"
+msgstr "邮件摘要频率"
+
+#: ../../profile.md:38
+msgid "A row of three pills: **Daily / Weekly / Monthly**. Click to switch."
+msgstr "一行三个胶囊：**每日 / 每周 / 每月**。点击即可切换。"
+
+#: ../../profile.md:40
+msgid "**Auto-saves** on click --- no separate save button."
+msgstr "点击时**自动保存** —— 没有单独的保存按钮。"
+
+#: ../../profile.md:41
+msgid "The same `POST /api/profile` payload carries `email_freq`."
+msgstr "同样的 `POST /api/profile` 载荷会携带 `email_freq`。"
+
+#: ../../profile.md:43
+msgid "The mailer worker (`mailer.py`) checks the user's `last_email` timestamp every hour and sends a digest if the frequency interval has passed."
+msgstr ""
+"邮件工作线程（`mailer.py`）每小时检查用户的 `last_email` 时间戳，如果频率间"
+"隔已过，则发送摘要。"
+
+#: ../../profile.md:46
+msgid "Recommendations per interest"
+msgstr "每个兴趣的推荐"
+
+#: ../../profile.md:48
+msgid "For each interest category, the server (`/api/profile` on `GET`) builds a top-5 list of matching directory sites:"
+msgstr ""
+"对于每个兴趣类别，服务器（`GET` 请求 `/api/profile`）会构建一个匹配目录站点"
+"的前 5 名列表："
+
+#: ../../profile.md:66
+msgid "Dormant sites (`_dormant: true`) are skipped --- they have not been validated yet by the discovery pipeline."
+msgstr ""
+"休眠站点（`_dormant: true`）会被跳过 —— 它们尚未被发现流水线验证。"
+
+#: ../../profile.md:69
+msgid "Each interest renders as its own card with up to 5 site rows."
+msgstr "每个兴趣渲染为自己的卡片，最多 5 行站点。"
+
+#: ../../profile.md:71
+msgid "Financial insights"
+msgstr "财务洞察"
+
+#: ../../profile.md:73
+msgid "If any of the user's interest sites map to a public company, financial cards appear under \"Financial Insights\". The mapping is computed by `GET /api/finance/match-sites` (auth-required):"
+msgstr ""
+"如果用户的兴趣站点中有任何一个映射到上市公司，财务卡片就会出现在 \"Financial "
+"Insights\" 下。映射由 `GET /api/finance/match-sites`（需身份验证）计算："
+
+#: ../../profile.md:77
+msgid "Pull every interest-matched, non-dormant site from `sites.json`."
+msgstr "从 `sites.json` 中拉取每个兴趣匹配且非休眠的站点。"
+
+#: ../../profile.md:78
+msgid "For each hostname, strip `www.` and the TLD to guess the company name."
+msgstr "对每个主机名，去掉 `www.` 和 TLD 以推测公司名称。"
+
+#: ../../profile.md:79
+msgid "Search Yahoo Finance for that name via `finance.search_ticker(name)`."
+msgstr "通过 `finance.search_ticker(name)` 在 Yahoo Finance 中搜索该名称。"
+
+#: ../../profile.md:80
+msgid "If the top result is an `EQUITY`, fetch its quote and tag the result with `matched_host`."
+msgstr ""
+"如果顶部结果是 `EQUITY`，则获取其报价并用 `matched_host` 标记结果。"
+
+#: ../../profile.md:83
+msgid "Up to 20 hosts are checked per call. Each card shows symbol, name, price, change, volume, 52w high/low, exchange, and a link to `/terminal` for the full view."
+msgstr ""
+"每次调用最多检查 20 个主机。每张卡片显示代码、名称、价格、涨跌、成交量、52 "
+"周高低、交易所，以及指向 `/terminal` 的完整视图链接。"
+
+#: ../../profile.md:87
+msgid "Saved comparisons"
+msgstr "已保存的比较"
+
+#: ../../profile.md:89
+msgid "Lists comparisons the user has saved from the search/compare pages. Each row shows the comparison name, pinned hostnames, and a \"View history\" link (`GET /api/comparisons/history?id=...`). See [User Management → Saved Comparisons](users.md)."
+msgstr ""
+"列出用户在搜索/比较页面已保存的比较。每行显示比较名称、固定的主机名，以及一"
+"个 \"View history\" 链接（`GET /api/comparisons/history?id=...`）。请参阅 "
+"[用户管理 → 已保存的比较](users.md)。"
+
+#: ../../profile.md:94
+msgid "Notifications"
+msgstr "通知"
+
+#: ../../profile.md:96
+msgid "Inbox for snapshot-driven alerts (\"a new site `host.example.com` matched your saved comparison X\"). The badge in the navbar shows the unread count (`/api/notifications/count`); the list is `/api/notifications`. Mark-all-read calls `POST /api/notifications/read` with `{\"all\": true}`."
+msgstr ""
+"基于快照的提醒收件箱（\"a new site `host.example.com` matched your saved "
+"comparison X\"）。导航栏中的徽章显示未读计数（`/api/notifications/count`）；"
+"列表为 `/api/notifications`。\"全部标为已读\" 调用 `POST /api/notifications/"
+"read`，参数为 `{\"all\": true}`。"
+
+#: ../../profile.md:101
+msgid "Floating bubble visualization"
+msgstr "浮动气泡可视化"
+
+#: ../../profile.md:103
+msgid "The right column renders every selected interest as a colored circle in a physics simulation. Each bubble:"
+msgstr "右栏在物理模拟中将每个所选兴趣渲染为一个彩色圆圈。每个气泡："
+
+#: ../../profile.md:106
+msgid "Is sized by the number of recommendations in that interest."
+msgstr "大小取决于该兴趣中的推荐数量。"
+
+#: ../../profile.md:107
+msgid "Is colored from a fixed palette (red, blue, green, amber, violet, pink, teal, orange)."
+msgstr "颜色取自固定调色板（红、蓝、绿、琥珀、紫罗兰、粉红、青、橙）。"
+
+#: ../../profile.md:109
+msgid "Floats with a soft repulsion so they do not overlap."
+msgstr "带有柔和的排斥力浮动，因此不会重叠。"
+
+#: ../../profile.md:110
+msgid "**Click** scrolls the page to that interest's recommendation card."
+msgstr "**点击**会将页面滚动到该兴趣的推荐卡片。"
+
+#: ../../profile.md:111
+msgid "Empty interests render a \"Add interests to see them here\" placeholder."
+msgstr "空的兴趣会渲染一个 \"Add interests to see them here\" 占位符。"
+
+#: ../../profile.md:113
+msgid "The simulation is plain canvas + 2D vector math --- no external library."
+msgstr "该模拟是纯 canvas + 2D 向量数学 —— 没有外部库。"
+
+#: ../../profile.md:115
+msgid "API"
+msgstr "API"
+
+#: ../../profile.md:0
+msgid "Endpoint"
+msgstr "端点"
+
+#: ../../profile.md:0
+msgid "Method"
+msgstr "方法"
+
+#: ../../profile.md:0
+msgid "Body"
+msgstr "请求体"
+
+#: ../../profile.md:0
+msgid "Returns"
+msgstr "返回值"
+
+#: ../../profile.md:0
+msgid "`/api/profile`"
+msgstr "`/api/profile`"
+
+#: ../../profile.md:0
+msgid "GET"
+msgstr "GET"
+
+#: ../../profile.md:0
+msgid "---"
+msgstr "---"
+
+#: ../../profile.md:0
+msgid "`{email, interests, email_freq, last_email, recommendations: {cat: [...]}}`"
+msgstr "`{email, interests, email_freq, last_email, recommendations: {cat: [...]}}`"
+
+#: ../../profile.md:0
+msgid "POST"
+msgstr "POST"
+
+#: ../../profile.md:0
+msgid "`{email, interests, email_freq}`"
+msgstr "`{email, interests, email_freq}`"
+
+#: ../../profile.md:0
+msgid "`{ok: true}`"
+msgstr "`{ok: true}`"
+
+#: ../../profile.md:0
+msgid "`/api/finance/match-sites`"
+msgstr "`/api/finance/match-sites`"
+
+#: ../../profile.md:0
+msgid "optional `?hosts=h1,h2`"
+msgstr "可选 `?hosts=h1,h2`"
+
+#: ../../profile.md:0
+msgid "`[{symbol, name, price, ..., matched_host}]`"
+msgstr "`[{symbol, name, price, ..., matched_host}]`"
+
+#: ../../profile.md:0
+msgid "`/api/notifications`"
+msgstr "`/api/notifications`"
+
+#: ../../profile.md:0
+msgid "recent notification rows"
+msgstr "近期通知行"
+
+#: ../../profile.md:0
+msgid "`/api/notifications/count`"
+msgstr "`/api/notifications/count`"
+
+#: ../../profile.md:0
+msgid "`{unread: N}`"
+msgstr "`{unread: N}`"
+
+#: ../../profile.md:0
+msgid "`/api/notifications/read`"
+msgstr "`/api/notifications/read`"
+
+#: ../../profile.md:0
+msgid "`{id: N}` or `{all: true}`"
+msgstr "`{id: N}` 或 `{all: true}`"
+
+#: ../../profile.md:0
+msgid "`/api/comparisons`"
+msgstr "`/api/comparisons`"
+
+#: ../../profile.md:0
+msgid "saved comparisons for current user"
+msgstr "当前用户已保存的比较"
+
+#: ../../profile.md:127
+msgid "See [API reference](api.md) for full schemas."
+msgstr "完整的 schema 请参阅 [API 参考](api.md)。"

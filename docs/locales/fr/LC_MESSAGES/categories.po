@@ -1,0 +1,419 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 12:15+0900\n"
+"PO-Revision-Date: 2026-04-14 12:00+0900\n"
+"Last-Translator: \n"
+"Language-Team: fr\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../categories.md:2
+msgid "Categories & Keywords"
+msgstr "Catégories et mots-clés"
+
+#: ../../categories.md:4
+msgid ""
+"The .condo admin panel at `http://localhost:8787` manages two things: "
+"**categories** (high-level groups) and **sites** (individual URLs with "
+"keywords)."
+msgstr ""
+"Le panneau d'administration .condo à `http://localhost:8787` gère deux "
+"choses : les **catégories** (groupes de haut niveau) et les **sites** (URLs "
+"individuelles avec mots-clés)."
+
+#: ../../categories.md:7 ../../categories.md:41
+msgid "Categories"
+msgstr "Catégories"
+
+#: ../../categories.md:9
+msgid "Each category has:"
+msgstr "Chaque catégorie possède :"
+
+#: ../../categories.md:11
+msgid ""
+"**Slug** --- URL-friendly identifier (e.g. `documentation`, `tools`). Auto-"
+"generated from the name: lowercased, spaces replaced with hyphens."
+msgstr ""
+"**Slug** --- identifiant compatible URL (p. ex. `documentation`, `tools`). "
+"Généré automatiquement à partir du nom : en minuscules, les espaces sont "
+"remplacés par des tirets."
+
+#: ../../categories.md:13
+msgid "**Description** --- free text explaining what the category covers."
+msgstr "**Description** --- texte libre expliquant ce que la catégorie couvre."
+
+#: ../../categories.md:14
+msgid ""
+"**Keywords** --- terms associated with this category.  These are matched "
+"against site keywords to compute per-category scores."
+msgstr ""
+"**Keywords** --- termes associés à cette catégorie. Ils sont comparés aux "
+"mots-clés des sites pour calculer les scores par catégorie."
+
+#: ../../categories.md:17
+msgid ""
+"Categories appear in the sidebar of the search page.  Clicking one or more "
+"filters the directory to show only matching sites (AND logic)."
+msgstr ""
+"Les catégories apparaissent dans la barre latérale de la page de recherche. "
+"Cliquer sur une ou plusieurs filtre le répertoire pour n'afficher que les "
+"sites correspondants (logique ET)."
+
+#: ../../categories.md:20
+msgid "Sites"
+msgstr "Sites"
+
+#: ../../categories.md:22
+msgid "Each site has:"
+msgstr "Chaque site possède :"
+
+#: ../../categories.md:24
+msgid ""
+"**URL** --- the root URL.  The hostname is extracted for domain grouping."
+msgstr ""
+"**URL** --- l'URL racine. Le nom d'hôte est extrait pour le regroupement par "
+"domaine."
+
+#: ../../categories.md:25
+msgid "**Title** --- display name shown in the directory card."
+msgstr "**Title** --- nom d'affichage montré dans la carte du répertoire."
+
+#: ../../categories.md:26
+msgid "**Priority** --- 1--10, used as a tiebreaker when scores are equal."
+msgstr ""
+"**Priority** --- 1--10, utilisé comme départage lorsque les scores sont "
+"égaux."
+
+#: ../../categories.md:27
+msgid "**Categories** --- which categories this site belongs to (checkboxes)."
+msgstr ""
+"**Categories** --- à quelles catégories ce site appartient (cases à cocher)."
+
+#: ../../categories.md:28
+msgid "**Keywords** --- free-form tags describing the site's content."
+msgstr "**Keywords** --- tags libres décrivant le contenu du site."
+
+#: ../../categories.md:30
+msgid "How They Interact"
+msgstr "Comment ils interagissent"
+
+#: ../../categories.md:32
+msgid "A site's score in a given category depends on three factors:"
+msgstr "Le score d'un site dans une catégorie donnée dépend de trois facteurs :"
+
+#: ../../categories.md:34
+msgid ""
+"**Keyword overlap** --- how many of the site's keywords match the category's "
+"keywords, weighted by the quadratic formula."
+msgstr ""
+"**Chevauchement de mots-clés** --- combien des mots-clés du site "
+"correspondent à ceux de la catégorie, pondérés par la formule quadratique."
+
+#: ../../categories.md:36
+msgid ""
+"**Explicit membership** --- whether the site is directly assigned to the "
+"category (adds a bonus)."
+msgstr ""
+"**Appartenance explicite** --- si le site est directement assigné à la "
+"catégorie (ajoute un bonus)."
+
+#: ../../categories.md:38
+msgid ""
+"**Keyword rarity** --- keywords shared by many sites contribute less "
+"(quadratic diminishing returns)."
+msgstr ""
+"**Rareté des mots-clés** --- les mots-clés partagés par de nombreux sites "
+"contribuent moins (rendements décroissants quadratiques)."
+
+#: ../../categories.md:42
+msgid ""
+"For best results, give each site 3--8 specific keywords.  Generic keywords "
+"like \"website\" add noise.  Specific keywords like \"billing\", \"crm\", or "
+"\"kanban\" produce sharper category distinctions."
+msgstr ""
+"Pour de meilleurs résultats, donnez à chaque site 3 à 8 mots-clés "
+"spécifiques. Les mots-clés génériques comme « website » ajoutent du bruit. "
+"Les mots-clés spécifiques comme « billing », « crm » ou « kanban » "
+"produisent des distinctions de catégorie plus nettes."
+
+#: ../../categories.md:47
+msgid "Managing via the .condo Admin Panel"
+msgstr "Gestion via le panneau d'administration .condo"
+
+#: ../../categories.md:49
+msgid "Adding a site"
+msgstr "Ajout d'un site"
+
+#: ../../categories.md:51
+msgid "Open `http://localhost:8787`"
+msgstr "Ouvrir `http://localhost:8787`"
+
+#: ../../categories.md:52
+msgid "Fill in URL, Title, and Priority"
+msgstr "Remplir URL, Titre et Priorité"
+
+#: ../../categories.md:53
+msgid "Check the relevant categories"
+msgstr "Cocher les catégories pertinentes"
+
+#: ../../categories.md:54
+msgid "Type keywords one at a time, pressing Enter after each"
+msgstr "Tapez les mots-clés un par un, en appuyant sur Entrée après chacun"
+
+#: ../../categories.md:55
+msgid "Click \"Save Site\""
+msgstr "Cliquer sur \"Save Site\""
+
+#: ../../categories.md:57
+msgid "The site is automatically submitted to YaCy for crawling."
+msgstr "Le site est automatiquement soumis à YaCy pour l'exploration."
+
+#: ../../categories.md:59
+msgid "Adding a category"
+msgstr "Ajout d'une catégorie"
+
+#: ../../categories.md:61
+msgid "Switch to the \"Categories\" tab"
+msgstr "Basculez vers l'onglet « Categories »"
+
+#: ../../categories.md:62
+msgid "Enter a slug (e.g. `infrastructure`) and description"
+msgstr "Saisissez un slug (par ex. `infrastructure`) et une description"
+
+#: ../../categories.md:63
+msgid "Add keywords that define this category"
+msgstr "Ajoutez les mots-clés qui définissent cette catégorie"
+
+#: ../../categories.md:64
+msgid "Click \"Add Category\""
+msgstr "Cliquez sur « Add Category »"
+
+#: ../../categories.md:66
+msgid "Crawling"
+msgstr "Exploration"
+
+#: ../../categories.md:68
+msgid ""
+"Click \"Crawl All Sites in YaCy\" on the Sites tab to resubmit all "
+"registered sites to YaCy's crawler.  For individual crawls, use YaCy's built-"
+"in crawler at `http://localhost:8090/Crawler_p.html`."
+msgstr ""
+"Cliquez sur « Crawl All Sites in YaCy » dans l'onglet Sites pour resoumettre "
+"tous les sites enregistrés au crawler de YaCy. Pour des explorations "
+"individuelles, utilisez le crawler intégré de YaCy à "
+"`http://localhost:8090/Crawler_p.html`."
+
+#: ../../categories.md:72
+msgid "Data Storage"
+msgstr "Stockage des données"
+
+#: ../../categories.md:74
+msgid ""
+"All site and category data is stored in `sites.json` in the project "
+"directory. The file is plain JSON and can be edited directly if needed.  "
+"The .condo console reads and writes it on every request --- no caching, no "
+"database."
+msgstr ""
+"Toutes les données de sites et de catégories sont stockées dans `sites.json` "
+"dans le répertoire du projet. Le fichier est en JSON brut et peut être "
+"modifié directement si nécessaire. La console .condo le lit et l'écrit à "
+"chaque requête --- pas de cache, pas de base de données."
+
+#: ../../categories.md:78
+msgid ""
+"Sites added by the [discovery pipeline](discover.md) carry an extra "
+"`_dormant: true` flag until their TF-IDF keywords confirm a category match; "
+"the search/home page hides dormant sites. Discovered entries also carry "
+"`_discovered: true` and `_source: 'wikidata' | 'realestate' | 'yacy'`."
+msgstr ""
+"Les sites ajoutés par le [pipeline de découverte](discover.md) portent un "
+"drapeau supplémentaire `_dormant: true` jusqu'à ce que leurs mots-clés "
+"TF-IDF confirment une correspondance de catégorie ; la page de "
+"recherche/d'accueil masque les sites dormants. Les entrées découvertes "
+"portent aussi `_discovered: true` et `_source: 'wikidata' | 'realestate' | "
+"'yacy'`."
+
+#: ../../categories.md:107
+msgid "Auto-Translation Fields"
+msgstr "Champs de traduction automatique"
+
+#: ../../categories.md:109
+msgid ""
+"When a site or category is created through the admin panel API, several "
+"additional fields are automatically populated using the JMdict dictionary:"
+msgstr ""
+"Lorsqu'un site ou une catégorie est créé via l'API du panneau "
+"d'administration, plusieurs champs supplémentaires sont automatiquement "
+"renseignés à l'aide du dictionnaire JMdict :"
+
+#: ../../categories.md:41
+msgid "Field"
+msgstr "Champ"
+
+#: ../../categories.md:41
+msgid "Stored On"
+msgstr "Stocké sur"
+
+#: ../../categories.md:41
+msgid "Description"
+msgstr "Description"
+
+#: ../../categories.md:41
+msgid "`keywords_ja`"
+msgstr "`keywords_ja`"
+
+#: ../../categories.md:41
+msgid "Sites and categories"
+msgstr "Sites et catégories"
+
+#: ../../categories.md:41
+msgid "Map of English keyword to its best Japanese translation"
+msgstr ""
+"Correspondance du mot-clé anglais vers sa meilleure traduction japonaise"
+
+#: ../../categories.md:41
+msgid "`slug_ja`"
+msgstr "`slug_ja`"
+
+#: ../../categories.md:41
+msgid "Japanese translation of the category slug"
+msgstr "Traduction japonaise du slug de catégorie"
+
+#: ../../categories.md:41
+msgid "`description_ja`"
+msgstr "`description_ja`"
+
+#: ../../categories.md:41
+msgid "Japanese translation of the category description"
+msgstr "Traduction japonaise de la description de la catégorie"
+
+#: ../../categories.md:118
+msgid ""
+"These translations are returned in the `/api/directory` response and used by "
+"the search page JavaScript to display Japanese labels when the language is "
+"set to JA.  See [Internationalization](i18n.md) for details on how "
+"translations are used at render time."
+msgstr ""
+"Ces traductions sont renvoyées dans la réponse de `/api/directory` et "
+"utilisées par le JavaScript de la page de recherche pour afficher les "
+"libellés japonais lorsque la langue est définie sur JA. Voir "
+"[Internationalisation](i18n.md) pour plus de détails sur la manière dont les "
+"traductions sont utilisées au moment du rendu."
+
+#: ../../categories.md:123
+msgid "Best Practices"
+msgstr "Bonnes pratiques"
+
+#: ../../categories.md:125
+msgid "Keyword Selection"
+msgstr "Sélection de mots-clés"
+
+#: ../../categories.md:127
+msgid ""
+"Use 3--8 specific keywords per site.  Too few means the site scores poorly; "
+"too many dilutes each keyword's contribution via the per-site quadratic "
+"penalty."
+msgstr ""
+"Utilisez 3 à 8 mots-clés spécifiques par site. Trop peu signifie que le site "
+"obtient un mauvais score ; trop dilue la contribution de chaque mot-clé via "
+"la pénalité quadratique par site."
+
+#: ../../categories.md:130
+msgid ""
+"Avoid generic keywords like \"website\" or \"page\" --- they match too "
+"broadly and add noise."
+msgstr ""
+"Évitez les mots-clés génériques comme « website » ou « page » --- ils "
+"correspondent à trop de choses et ajoutent du bruit."
+
+#: ../../categories.md:132
+msgid ""
+"Use domain-specific terms like \"billing\", \"crm\", \"kanban\", \"dns\" "
+"that sharply distinguish what a site is about."
+msgstr ""
+"Utilisez des termes spécifiques au domaine comme « billing », « crm », "
+"« kanban », « dns » qui distinguent nettement ce dont parle un site."
+
+#: ../../categories.md:135
+msgid "Category Design"
+msgstr "Conception des catégories"
+
+#: ../../categories.md:137
+msgid ""
+"Define categories around broad functional areas (e.g., \"tools\", "
+"\"documentation\", \"infrastructure\") rather than individual technologies."
+msgstr ""
+"Définissez les catégories autour de domaines fonctionnels larges (par ex. "
+"« tools », « documentation », « infrastructure ») plutôt que de technologies "
+"individuelles."
+
+#: ../../categories.md:139
+msgid "Give each category 4--8 keywords that capture the essence of the group."
+msgstr "Donnez à chaque catégorie 4 à 8 mots-clés qui capturent l'essence du groupe."
+
+#: ../../categories.md:140
+msgid ""
+"A site can belong to multiple categories.  This is useful for tools that "
+"span domains (e.g., a CI system that is both \"development\" and "
+"\"infrastructure\")."
+msgstr ""
+"Un site peut appartenir à plusieurs catégories. C'est utile pour les outils "
+"qui couvrent plusieurs domaines (par ex. un système de CI qui relève à la "
+"fois de « development » et de « infrastructure »)."
+
+#: ../../categories.md:144
+msgid "Priority Guidance"
+msgstr "Guide des priorités"
+
+#: ../../categories.md:146
+msgid ""
+"Priority (1--10) is used as a tiebreaker when two sites have equal scores."
+msgstr ""
+"La priorité (1 à 10) sert de départage lorsque deux sites ont des scores "
+"égaux."
+
+#: ../../categories.md:41
+msgid "Priority Range"
+msgstr "Plage de priorité"
+
+#: ../../categories.md:41
+msgid "Guidance"
+msgstr "Indication"
+
+#: ../../categories.md:41
+msgid "9--10"
+msgstr "9--10"
+
+#: ../../categories.md:41
+msgid "Core tools used daily (main portal, documentation)"
+msgstr ""
+"Outils principaux utilisés quotidiennement (portail principal, documentation)"
+
+#: ../../categories.md:41
+msgid "6--8"
+msgstr "6--8"
+
+#: ../../categories.md:41
+msgid "Important but not primary (task boards, monitoring)"
+msgstr "Importants mais pas principaux (tableaux de tâches, surveillance)"
+
+#: ../../categories.md:41
+msgid "3--5"
+msgstr "3--5"
+
+#: ../../categories.md:41
+msgid "Supplementary or rarely used tools"
+msgstr "Outils complémentaires ou rarement utilisés"
+
+#: ../../categories.md:41
+msgid "1--2"
+msgstr "1--2"
+
+#: ../../categories.md:41
+msgid "Archived or deprecated sites kept for reference"
+msgstr "Sites archivés ou dépréciés conservés pour référence"

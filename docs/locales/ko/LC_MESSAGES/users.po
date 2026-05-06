@@ -1,0 +1,1138 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 12:15+0900\n"
+"PO-Revision-Date: 2026-04-14 12:00+0900\n"
+"Last-Translator: \n"
+"Language-Team: ko\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../users.md:2
+msgid "User Management"
+msgstr "사용자 관리"
+
+#: ../../users.md:4
+msgid ""
+".condo includes a local user system backed by SQLite (`users.db`). It "
+"provides authentication, sessions, role-based access control, per-user "
+"profiles (interests + email digest), saved comparisons with snapshots, "
+"notifications, invite codes, and feature gates. Optional WorkOS SSO is wired "
+"in but disabled unless `WORKOS_API_KEY`/`WORKOS_CLIENT_ID` are present."
+msgstr ".condo에는 SQLite (`users.db`)를 백엔드로 하는 로컬 사용자 시스템이 포함되어 있습니다. 인증, 세션, 역할 기반 접근 제어, 사용자별 프로필 (관심사 + 이메일 다이제스트), 스냅샷이 포함된 저장된 비교, 알림, 초대 코드 및 기능 게이트를 제공합니다. 선택적 WorkOS SSO가 연결되어 있지만 `WORKOS_API_KEY`/`WORKOS_CLIENT_ID`가 없으면 비활성화됩니다."
+
+#: ../../users.md:10
+msgid "The implementation lives in `users.py`; routes live in `server.py`."
+msgstr "구현은 `users.py`에 있고, 라우트는 `server.py`에 있습니다."
+
+#: ../../users.md:12
+msgid "Database Schema"
+msgstr "데이터베이스 스키마"
+
+#: ../../users.md:14
+msgid "`users.db` contains the following tables:"
+msgstr "`users.db`에는 다음 테이블이 포함되어 있습니다:"
+
+#: ../../users.md:16
+msgid "`users`"
+msgstr "`users`"
+
+#: ../../users.md:0
+msgid "Column"
+msgstr "컬럼"
+
+#: ../../users.md:0
+msgid "Type"
+msgstr "유형"
+
+#: ../../users.md:0 ../../users.md:142
+msgid "Description"
+msgstr "설명"
+
+#: ../../users.md:0
+msgid "`id`"
+msgstr "`id`"
+
+#: ../../users.md:0
+msgid "INTEGER"
+msgstr "INTEGER"
+
+#: ../../users.md:0
+msgid "Primary key (auto-increment)"
+msgstr "기본 키 (자동 증가)"
+
+#: ../../users.md:0
+msgid "`username`"
+msgstr "`username`"
+
+#: ../../users.md:0
+msgid "TEXT"
+msgstr "TEXT"
+
+#: ../../users.md:0
+msgid "Unique username"
+msgstr "고유한 사용자명"
+
+#: ../../users.md:0
+msgid "`password_hash`"
+msgstr "`password_hash`"
+
+#: ../../users.md:0
+msgid "SHA-256 hex digest of `salt + password`"
+msgstr "`salt + password`의 SHA-256 16진수 다이제스트"
+
+#: ../../users.md:0
+msgid "`salt`"
+msgstr "`salt`"
+
+#: ../../users.md:0
+msgid "16-byte random hex (per user)"
+msgstr "사용자별 16바이트 랜덤 16진수"
+
+#: ../../users.md:0
+msgid "`role`"
+msgstr "`role`"
+
+#: ../../users.md:0
+msgid "`admin` or `user`"
+msgstr "`admin` 또는 `user`"
+
+#: ../../users.md:0
+msgid "`created_at`"
+msgstr "`created_at`"
+
+#: ../../users.md:0
+msgid "ISO 8601 UTC timestamp"
+msgstr "ISO 8601 UTC 타임스탬프"
+
+#: ../../users.md:27
+msgid "`sessions`"
+msgstr "`sessions`"
+
+#: ../../users.md:0
+msgid "`token`"
+msgstr "`token`"
+
+#: ../../users.md:0
+msgid "Primary key --- 64-char random hex"
+msgstr "기본 키 --- 64자 랜덤 16진수"
+
+#: ../../users.md:0
+msgid "`user_id`"
+msgstr "`user_id`"
+
+#: ../../users.md:0
+msgid "FK → `users(id)` (CASCADE)"
+msgstr "FK → `users(id)` (CASCADE)"
+
+#: ../../users.md:0
+msgid "ISO 8601"
+msgstr "ISO 8601"
+
+#: ../../users.md:0
+msgid "`expires_at`"
+msgstr "`expires_at`"
+
+#: ../../users.md:0
+msgid "ISO 8601 (default 7 days; 30 days when \"remember\")"
+msgstr "ISO 8601 (기본 7일. \"remember\"일 때는 30일)"
+
+#: ../../users.md:36
+msgid "`user_profiles`"
+msgstr "`user_profiles`"
+
+#: ../../users.md:0
+msgid "PK + FK → `users(id)` (CASCADE)"
+msgstr "PK + FK → `users(id)` (CASCADE)"
+
+#: ../../users.md:0 ../../users.md:142
+msgid "`email`"
+msgstr "`email`"
+
+#: ../../users.md:0
+msgid "Default `''`"
+msgstr "기본값 `''`"
+
+#: ../../users.md:0
+msgid "`interests`"
+msgstr "`interests`"
+
+#: ../../users.md:0
+msgid "JSON array of category slugs"
+msgstr "카테고리 슬러그의 JSON 배열"
+
+#: ../../users.md:0
+msgid "`email_freq`"
+msgstr "`email_freq`"
+
+#: ../../users.md:0
+msgid "`daily` / `weekly` / `monthly` (default `weekly`)"
+msgstr "`daily` / `weekly` / `monthly` (기본값 `weekly`)"
+
+#: ../../users.md:0
+msgid "`last_email`"
+msgstr "`last_email`"
+
+#: ../../users.md:0
+msgid "Last digest send timestamp"
+msgstr "마지막 다이제스트 전송 타임스탬프"
+
+#: ../../users.md:46
+msgid ""
+"Profile rows are upserted by `user_mgmt.save_profile()`. Used by `/profile` "
+"and the email worker."
+msgstr "프로필 행은 `user_mgmt.save_profile()`에 의해 upsert됩니다. `/profile`과 이메일 워커에서 사용됩니다."
+
+#: ../../users.md:49
+msgid "`email_config`"
+msgstr "`email_config`"
+
+#: ../../users.md:0
+msgid "`key`"
+msgstr "`key`"
+
+#: ../../users.md:0
+msgid "PK"
+msgstr "PK"
+
+#: ../../users.md:0
+msgid "`value`"
+msgstr "`value`"
+
+#: ../../users.md:0
+msgid "Setting value"
+msgstr "설정 값"
+
+#: ../../users.md:56
+msgid ""
+"Keys: `smtp_host`, `smtp_port`, `smtp_user`, `smtp_pass`, `smtp_tls`, "
+"`from_addr`, `enabled`. See [Email & Notifications](email.md)."
+msgstr "키: `smtp_host`, `smtp_port`, `smtp_user`, `smtp_pass`, `smtp_tls`, `from_addr`, `enabled`. [이메일 & 알림](email.md)을 참조하세요."
+
+#: ../../users.md:59
+msgid "`saved_comparisons`"
+msgstr "`saved_comparisons`"
+
+#: ../../users.md:0
+msgid "FK (CASCADE)"
+msgstr "FK (CASCADE)"
+
+#: ../../users.md:0
+msgid "`name`"
+msgstr "`name`"
+
+#: ../../users.md:0
+msgid "User-given name"
+msgstr "사용자가 부여한 이름"
+
+#: ../../users.md:0
+msgid "`pinned_hosts`"
+msgstr "`pinned_hosts`"
+
+#: ../../users.md:0
+msgid "JSON array"
+msgstr "JSON 배열"
+
+#: ../../users.md:69
+msgid "`comparison_snapshots`"
+msgstr "`comparison_snapshots`"
+
+#: ../../users.md:0
+msgid "`comparison_id`"
+msgstr "`comparison_id`"
+
+#: ../../users.md:0
+msgid "`snapshot_at`"
+msgstr "`snapshot_at`"
+
+#: ../../users.md:0
+msgid "`data`"
+msgstr "`data`"
+
+#: ../../users.md:0
+msgid "JSON dump of the directory at snapshot time"
+msgstr "스냅샷 시점의 디렉토리 JSON 덤프"
+
+#: ../../users.md:78
+msgid "`user_categories`"
+msgstr "`user_categories`"
+
+#: ../../users.md:80
+msgid ""
+"Per-user custom categories (separate from the global ones in `sites.json`)."
+msgstr "사용자별 사용자 정의 카테고리 (`sites.json`의 전역 카테고리와 별개)."
+
+#: ../../users.md:0
+msgid "---"
+msgstr "---"
+
+#: ../../users.md:0
+msgid "`keywords`"
+msgstr "`keywords`"
+
+#: ../../users.md:90
+msgid "`notifications`"
+msgstr "`notifications`"
+
+#: ../../users.md:0
+msgid "optional FK (CASCADE)"
+msgstr "선택적 FK (CASCADE)"
+
+#: ../../users.md:0
+msgid "`type`"
+msgstr "`type`"
+
+#: ../../users.md:0
+msgid "event type tag"
+msgstr "이벤트 유형 태그"
+
+#: ../../users.md:0
+msgid "`message`"
+msgstr "`message`"
+
+#: ../../users.md:0
+msgid "rendered text"
+msgstr "렌더링된 텍스트"
+
+#: ../../users.md:0
+msgid "JSON payload"
+msgstr "JSON 페이로드"
+
+#: ../../users.md:0
+msgid "`read`"
+msgstr "`read`"
+
+#: ../../users.md:0
+msgid "0 or 1"
+msgstr "0 또는 1"
+
+#: ../../users.md:103
+msgid "`invite_codes`"
+msgstr "`invite_codes`"
+
+#: ../../users.md:0
+msgid "`code`"
+msgstr "`code`"
+
+#: ../../users.md:0
+msgid "UNIQUE invite token"
+msgstr "UNIQUE 초대 토큰"
+
+#: ../../users.md:0
+msgid "`features`"
+msgstr "`features`"
+
+#: ../../users.md:0
+msgid "JSON array of feature names"
+msgstr "기능 이름의 JSON 배열"
+
+#: ../../users.md:0
+msgid "`created_by`"
+msgstr "`created_by`"
+
+#: ../../users.md:0
+msgid "admin FK"
+msgstr "관리자 FK"
+
+#: ../../users.md:0
+msgid "`redeemed_by`"
+msgstr "`redeemed_by`"
+
+#: ../../users.md:0
+msgid "user FK (nullable)"
+msgstr "사용자 FK (null 허용)"
+
+#: ../../users.md:0
+msgid "`created_at` / `redeemed_at` / `expires_at`"
+msgstr "`created_at` / `redeemed_at` / `expires_at`"
+
+#: ../../users.md:0
+msgid "`max_uses`"
+msgstr "`max_uses`"
+
+#: ../../users.md:0
+msgid "default 1"
+msgstr "기본값 1"
+
+#: ../../users.md:0
+msgid "`use_count`"
+msgstr "`use_count`"
+
+#: ../../users.md:0
+msgid "default 0"
+msgstr "기본값 0"
+
+#: ../../users.md:116
+msgid "`user_features`"
+msgstr "`user_features`"
+
+#: ../../users.md:0
+msgid "`feature`"
+msgstr "`feature`"
+
+#: ../../users.md:0
+msgid "feature name"
+msgstr "기능 이름"
+
+#: ../../users.md:0
+msgid "`granted_at`"
+msgstr "`granted_at`"
+
+#: ../../users.md:0
+msgid "`granted_via`"
+msgstr "`granted_via`"
+
+#: ../../users.md:0
+msgid "optional FK to `invite_codes(id)`"
+msgstr "`invite_codes(id)`에 대한 선택적 FK"
+
+#: ../../users.md:126
+msgid "`UNIQUE(user_id, feature)`."
+msgstr "`UNIQUE(user_id, feature)`."
+
+#: ../../users.md:128
+msgid "Bootstrap"
+msgstr "부트스트랩"
+
+#: ../../users.md:130
+msgid ""
+"`init_db()` runs on every server start. It is safe to call repeatedly "
+"because every `CREATE TABLE` is `IF NOT EXISTS`."
+msgstr "`init_db()`는 모든 서버 시작 시 실행됩니다. 모든 `CREATE TABLE`이 `IF NOT EXISTS`이기 때문에 반복적으로 호출해도 안전합니다."
+
+#: ../../users.md:133
+msgid ""
+"If the `users` table is empty after creating the schema, a default admin is "
+"seeded:"
+msgstr "스키마를 생성한 후 `users` 테이블이 비어 있으면 기본 관리자가 시드됩니다:"
+
+#: ../../users.md:0
+msgid "Field"
+msgstr "필드"
+
+#: ../../users.md:0
+msgid "Value"
+msgstr "값"
+
+#: ../../users.md:0
+msgid "Username"
+msgstr "사용자명"
+
+#: ../../users.md:0
+msgid "`admin`"
+msgstr "`admin`"
+
+#: ../../users.md:0
+msgid "Password"
+msgstr "비밀번호"
+
+#: ../../users.md:0
+msgid "Role"
+msgstr "역할"
+
+#: ../../users.md:143
+msgid ""
+"Change the default admin password the first time you log in. The credentials "
+"are seeded only when `users.db` is brand new --- if you delete the file, the "
+"seed runs again on next launch."
+msgstr "처음 로그인할 때 기본 관리자 비밀번호를 변경하세요. 자격 증명은 `users.db`가 새로 생성될 때만 시드됩니다 --- 파일을 삭제하면 다음 실행 시 시드가 다시 실행됩니다."
+
+#: ../../users.md:148
+msgid "Authentication Flow"
+msgstr "인증 흐름"
+
+#: ../../users.md:150
+msgid "The user navigates to `/admin/login` or `/login`."
+msgstr "사용자가 `/admin/login` 또는 `/login`으로 이동합니다."
+
+#: ../../users.md:151
+msgid "The page calls `POST /api/auth/login` with `{username, password}`."
+msgstr "페이지가 `{username, password}`와 함께 `POST /api/auth/login`을 호출합니다."
+
+#: ../../users.md:152
+msgid ""
+"On success the server creates a session token (64 hex chars), stores it with "
+"a 7-day expiry (30-day if `remember: true`), and sets `Set-Cookie: "
+"session=<token>; Path=/; HttpOnly; SameSite=Lax`."
+msgstr "성공 시 서버는 세션 토큰 (64자 16진수)을 생성하여 7일 만료 (`remember: true`인 경우 30일)로 저장하고 `Set-Cookie: session=<token>; Path=/; HttpOnly; SameSite=Lax`를 설정합니다."
+
+#: ../../users.md:155
+msgid ""
+"Subsequent requests carry the cookie. `_get_session_user()` parses it and "
+"`users.get_session()` validates expiry."
+msgstr "이후 요청은 쿠키를 전달합니다. `_get_session_user()`가 이를 파싱하고 `users.get_session()`이 만료를 검증합니다."
+
+#: ../../users.md:157
+msgid "`POST /api/auth/logout` deletes the row and clears the cookie."
+msgstr "`POST /api/auth/logout`은 행을 삭제하고 쿠키를 지웁니다."
+
+#: ../../users.md:159
+msgid ""
+"For self-registration the flow is two-step (`send-code` then `register`); "
+"see [Email & Notifications](email.md)."
+msgstr "자가 등록의 경우 흐름은 2단계입니다 (`send-code`, `register`). [이메일 & 알림](email.md)을 참조하세요."
+
+#: ../../users.md:162
+msgid "Role enforcement"
+msgstr "역할 강제"
+
+#: ../../users.md:164
+msgid ""
+"The helper `_require_admin()` in `server.py` is called at the top of every "
+"admin route:"
+msgstr "`server.py`의 헬퍼 `_require_admin()`은 모든 관리자 라우트의 맨 위에서 호출됩니다:"
+
+#: ../../users.md:172
+msgid ""
+"It returns the user dict on success, or `None` on failure (and the route is "
+"expected to write the 403 response itself). Non-admin users hit any of these "
+"endpoints and get back `{\"error\": \"admin required\"}` with status `403`."
+msgstr ""
+"성공 시 사용자 딕셔너리를 반환하거나 실패 시 `None`을 반환합니다 (그리고 라우트는 "
+"자체적으로 403 응답을 작성해야 합니다). 비관리자 사용자가 이러한 엔드포인트 중 어느 것에라도 "
+"접근하면 상태 `403`과 함께 `{\"error\": \"admin required\"}`를 받습니다."
+
+#: ../../users.md:176
+msgid "The full admin-only list:"
+msgstr "전체 관리자 전용 목록:"
+
+#: ../../users.md:178
+msgid "All `/api/users/*` (except `/api/auth/me`)"
+msgstr "모든 `/api/users/*` (`/api/auth/me` 제외)"
+
+#: ../../users.md:179
+msgid "All `/api/discovery/*` and `/api/discover/*`"
+msgstr "모든 `/api/discovery/*` 및 `/api/discover/*`"
+
+#: ../../users.md:180
+msgid "All `/api/staging/*`"
+msgstr "모든 `/api/staging/*`"
+
+#: ../../users.md:181
+msgid "`/api/email/config`, `/api/email/test`"
+msgstr "`/api/email/config`, `/api/email/test`"
+
+#: ../../users.md:182
+msgid "`/api/invites/*` (except `/validate`)"
+msgstr "`/api/invites/*` (`/validate` 제외)"
+
+#: ../../users.md:183
+msgid "`/api/features/user`, `/api/features/set`"
+msgstr "`/api/features/user`, `/api/features/set`"
+
+#: ../../users.md:184
+msgid "`/api/topology`"
+msgstr "`/api/topology`"
+
+#: ../../users.md:185
+msgid ""
+"`/api/categories/realestate-db` is public, but `/api/categories/add|delete` "
+"require any session."
+msgstr "`/api/categories/realestate-db`는 공개이지만 `/api/categories/add|delete`는 세션이 필요합니다."
+
+#: ../../users.md:188
+msgid "Password Hashing"
+msgstr "비밀번호 해싱"
+
+#: ../../users.md:195
+msgid ""
+"This is fine for a personal LAN tool but **not** suitable for an internet-"
+"facing deployment --- swap to bcrypt/scrypt/argon2 if you ever expose the "
+"server."
+msgstr "이것은 개인 LAN 도구에는 괜찮지만 인터넷 노출 배포에는 **적합하지 않습니다** --- 서버를 노출하는 경우 bcrypt/scrypt/argon2로 교체하세요."
+
+#: ../../users.md:198
+msgid "Saved Comparisons"
+msgstr "저장된 비교"
+
+#: ../../users.md:200
+msgid ""
+"The pin-and-compare workflow on the search page can save its current state "
+"for later review:"
+msgstr "검색 페이지의 핀 및 비교 워크플로는 나중에 검토할 수 있도록 현재 상태를 저장할 수 있습니다:"
+
+#: ../../users.md:203
+msgid "User pins one or more domains in the search UI."
+msgstr "사용자가 검색 UI에서 하나 이상의 도메인을 핀으로 고정합니다."
+
+#: ../../users.md:204
+msgid ""
+"Click \"Save Comparison\" → `POST /api/comparisons/save` with `{name, "
+"pinned_hosts}`."
+msgstr ""
+"\"Save Comparison\"을 클릭 → `{name, pinned_hosts}`와 함께 "
+"`POST /api/comparisons/save`."
+
+#: ../../users.md:206
+msgid ""
+"Server takes an immediate snapshot (`add_snapshot`) and returns the new id."
+msgstr "서버는 즉시 스냅샷 (`add_snapshot`)을 생성하고 새 id를 반환합니다."
+
+#: ../../users.md:207
+msgid ""
+"`/api/comparisons` lists comparisons, `/api/comparisons/history?id=N` "
+"returns every snapshot, `/api/comparisons/snapshot` adds a fresh one, `/api/"
+"comparisons/interval` schedules automatic snapshots every N days."
+msgstr "`/api/comparisons`는 비교를 나열하고, `/api/comparisons/history?id=N`은 모든 스냅샷을 반환하며, `/api/comparisons/snapshot`은 새 스냅샷을 추가하고, `/api/comparisons/interval`은 N일마다 자동 스냅샷을 예약합니다."
+
+#: ../../users.md:211
+msgid ""
+"A background snapshot thread runs hourly and takes a snapshot of any "
+"comparison whose interval is due. New host matches against pinned hosts "
+"generate notifications for the owning user."
+msgstr "백그라운드 스냅샷 스레드가 매시간 실행되어 간격이 도래한 모든 비교의 스냅샷을 생성합니다. 핀된 호스트와 일치하는 새 호스트는 소유 사용자에게 알림을 생성합니다."
+
+#: ../../users.md:215
+msgid "Invite Codes & Feature Gates"
+msgstr "초대 코드 & 기능 게이트"
+
+#: ../../users.md:217
+msgid ""
+"Every API/UI feature that costs CPU or external calls can be gated by a "
+"feature flag. Available features:"
+msgstr "CPU나 외부 호출이 드는 모든 API/UI 기능은 기능 플래그로 게이트할 수 있습니다. 사용 가능한 기능:"
+
+#: ../../users.md:142
+msgid "Slug"
+msgstr "슬러그"
+
+#: ../../users.md:142
+msgid "`search`"
+msgstr "`search`"
+
+#: ../../users.md:142
+msgid "Search & Pin"
+msgstr "검색 & 핀"
+
+#: ../../users.md:142
+msgid "`finance`"
+msgstr "`finance`"
+
+#: ../../users.md:142
+msgid "Financial Data & Terminal"
+msgstr "금융 데이터 & 터미널"
+
+#: ../../users.md:142
+msgid "`comparisons`"
+msgstr "`comparisons`"
+
+#: ../../users.md:142
+msgid "Saved Comparisons & Snapshots"
+msgstr "저장된 비교 & 스냅샷"
+
+#: ../../users.md:142
+msgid "`discovery`"
+msgstr "`discovery`"
+
+#: ../../users.md:142
+msgid "Site Discovery & AI"
+msgstr "사이트 디스커버리 & AI"
+
+#: ../../users.md:142
+msgid "Email Digest & Notifications"
+msgstr "이메일 다이제스트 & 알림"
+
+#: ../../users.md:142
+msgid "`categories`"
+msgstr "`categories`"
+
+#: ../../users.md:142
+msgid "Custom Categories"
+msgstr "사용자 정의 카테고리"
+
+#: ../../users.md:229
+msgid ""
+"Admins generate invite codes (`/api/invites/create`) tied to a feature "
+"subset plus optional `max_uses` and `expires_days`. New users land at `/"
+"register?invite=CODE`; the code is validated (`/api/invites/validate`) and "
+"redeemed (`/api/invites/redeem`) to grant the listed features."
+msgstr "관리자는 기능 하위 집합에 연결된 초대 코드 (`/api/invites/create`)와 선택적 `max_uses`, `expires_days`를 생성합니다. 새 사용자는 `/register?invite=CODE`에 도달하며, 코드가 검증되고 (`/api/invites/validate`) 사용되어 (`/api/invites/redeem`) 나열된 기능이 부여됩니다."
+
+#: ../../users.md:234
+msgid ""
+"Existing users' features can be edited directly with `POST /api/features/set "
+"{user_id, features}` (admin)."
+msgstr "기존 사용자의 기능은 `POST /api/features/set {user_id, features}` (관리자)로 직접 편집할 수 있습니다."
+
+#: ../../users.md:237
+msgid ""
+"The dispatcher `_check_feature(user, feature)` runs before any gated route. "
+"If the user lacks the feature, the request returns 403."
+msgstr "디스패처 `_check_feature(user, feature)`는 게이트된 라우트 전에 실행됩니다. 사용자에게 기능이 없는 경우 요청은 403을 반환합니다."
+
+#: ../../users.md:240
+msgid "Notifications"
+msgstr "알림"
+
+#: ../../users.md:242
+msgid "The `notifications` table is filled by:"
+msgstr "`notifications` 테이블은 다음에 의해 채워집니다:"
+
+#: ../../users.md:244
+msgid ""
+"The hourly snapshot worker, when a comparison gains a new high-match host."
+msgstr "비교가 새로운 고일치 호스트를 얻을 때 시간별 스냅샷 워커."
+
+#: ../../users.md:245
+msgid ""
+"The discovery worker (planned), when new sites match a user's interests."
+msgstr "디스커버리 워커 (계획됨), 새 사이트가 사용자의 관심사와 일치할 때."
+
+#: ../../users.md:247
+msgid ""
+"The badge in the top-right of the navbar polls `/api/notifications/count` "
+"and shows the unread number. The list is shown on `/profile` under the "
+"\"Notifications\" section."
+msgstr ""
+"내비바 오른쪽 상단의 배지는 `/api/notifications/count`를 폴링하여 읽지 않은 수를 표시합니다. "
+"목록은 `/profile`의 \"Notifications\" 섹션에 표시됩니다."
+
+#: ../../users.md:251
+msgid "SSO (optional)"
+msgstr "SSO (선택 사항)"
+
+#: ../../users.md:253
+msgid ""
+"If `WORKOS_API_KEY` and `WORKOS_CLIENT_ID` are set in `.env`, the login page "
+"swaps to a \"Sign in with WorkOS\" button. The OAuth callback is handled by "
+"`users.handle_workos_callback`; on success a local row is created (or "
+"matched by email) and a normal session cookie is issued."
+msgstr ""
+"`.env`에 `WORKOS_API_KEY`와 `WORKOS_CLIENT_ID`가 설정되어 있으면 로그인 페이지가 "
+"\"Sign in with WorkOS\" 버튼으로 전환됩니다. OAuth 콜백은 "
+"`users.handle_workos_callback`에서 처리됩니다. 성공 시 로컬 행이 생성되거나 "
+"(또는 이메일로 일치) 일반 세션 쿠키가 발급됩니다."
+
+#: ../../users.md:258
+msgid ""
+"`get_auth_provider()` returns `'workos'` or `'local'` so the login page can "
+"adjust the UI."
+msgstr "`get_auth_provider()`는 `'workos'` 또는 `'local'`을 반환하여 로그인 페이지가 UI를 조정할 수 있도록 합니다."
+
+#: ../../users.md:261
+msgid "API Endpoints"
+msgstr "API 엔드포인트"
+
+#: ../../users.md:263
+msgid ""
+"See the [API reference](api.md) for the full list. Key user-related "
+"endpoints:"
+msgstr "전체 목록은 [API 참조](api.md)를 참조하세요. 주요 사용자 관련 엔드포인트:"
+
+#: ../../users.md:142
+msgid "Endpoint"
+msgstr "엔드포인트"
+
+#: ../../users.md:142
+msgid "Method"
+msgstr "메서드"
+
+#: ../../users.md:142
+msgid "Auth"
+msgstr "인증"
+
+#: ../../users.md:142
+msgid "Purpose"
+msgstr "목적"
+
+#: ../../users.md:142
+msgid "`/api/auth/login`"
+msgstr "`/api/auth/login`"
+
+#: ../../users.md:142
+msgid "POST"
+msgstr "POST"
+
+#: ../../users.md:142
+msgid "none"
+msgstr "없음"
+
+#: ../../users.md:142
+msgid "Sign in (sets cookie)"
+msgstr "로그인 (쿠키 설정)"
+
+#: ../../users.md:142
+msgid "`/api/auth/logout`"
+msgstr "`/api/auth/logout`"
+
+#: ../../users.md:142
+msgid "session"
+msgstr "세션"
+
+#: ../../users.md:142
+msgid "Sign out"
+msgstr "로그아웃"
+
+#: ../../users.md:142
+msgid "`/api/auth/me`"
+msgstr "`/api/auth/me`"
+
+#: ../../users.md:142
+msgid "GET"
+msgstr "GET"
+
+#: ../../users.md:142
+msgid "Current user"
+msgstr "현재 사용자"
+
+#: ../../users.md:142
+msgid "`/api/auth/send-code`"
+msgstr "`/api/auth/send-code`"
+
+#: ../../users.md:142
+msgid "Step 1 of registration"
+msgstr "등록 1단계"
+
+#: ../../users.md:142
+msgid "`/api/auth/register`"
+msgstr "`/api/auth/register`"
+
+#: ../../users.md:142
+msgid "Step 2 of registration"
+msgstr "등록 2단계"
+
+#: ../../users.md:142
+msgid "`/api/auth/provider`"
+msgstr "`/api/auth/provider`"
+
+#: ../../users.md:142
+msgid "Auth backend in use"
+msgstr "사용 중인 인증 백엔드"
+
+#: ../../users.md:142
+msgid "`/api/users`"
+msgstr "`/api/users`"
+
+#: ../../users.md:142
+msgid "admin"
+msgstr "admin"
+
+#: ../../users.md:142
+msgid "List users"
+msgstr "사용자 목록"
+
+#: ../../users.md:142
+msgid "`/api/users/add|update|password|delete`"
+msgstr "`/api/users/add|update|password|delete`"
+
+#: ../../users.md:142
+msgid "CRUD"
+msgstr "CRUD"
+
+#: ../../users.md:142
+msgid "`/api/profile`"
+msgstr "`/api/profile`"
+
+#: ../../users.md:142
+msgid "GET / POST"
+msgstr "GET / POST"
+
+#: ../../users.md:142
+msgid "Read / save profile"
+msgstr "프로필 읽기 / 저장"
+
+#: ../../users.md:142
+msgid "`/api/comparisons*`"
+msgstr "`/api/comparisons*`"
+
+#: ../../users.md:142
+msgid "various"
+msgstr "다양함"
+
+#: ../../users.md:142
+msgid "Saved comparisons"
+msgstr "저장된 비교"
+
+#: ../../users.md:142
+msgid "`/api/notifications*`"
+msgstr "`/api/notifications*`"
+
+#: ../../users.md:142
+msgid "Inbox"
+msgstr "받은편지함"
+
+#: ../../users.md:142
+msgid "`/api/invites*`"
+msgstr "`/api/invites*`"
+
+#: ../../users.md:142
+msgid "admin (mostly)"
+msgstr "admin (대부분)"
+
+#: ../../users.md:142
+msgid "Invite code lifecycle"
+msgstr "초대 코드 수명 주기"
+
+#: ../../users.md:142
+msgid "`/api/features|/api/features/user|/api/features/set`"
+msgstr "`/api/features|/api/features/user|/api/features/set`"
+
+#: ../../users.md:142
+msgid "session / admin"
+msgstr "세션 / admin"
+
+#: ../../users.md:142
+msgid "Feature flags"
+msgstr "기능 플래그"
+
+#: ../../users.md:281
+msgid "Implementation Details"
+msgstr "구현 세부 사항"
+
+#: ../../users.md:283
+msgid "SQLite configuration"
+msgstr "SQLite 구성"
+
+#: ../../users.md:290
+msgid ""
+"WAL allows concurrent reads while a write is in flight (the server is multi-"
+"threaded). `foreign_keys=ON` ensures `ON DELETE CASCADE` actually fires."
+msgstr "WAL은 쓰기가 진행 중인 동안 동시 읽기를 허용합니다 (서버는 다중 스레드). `foreign_keys=ON`은 `ON DELETE CASCADE`가 실제로 발생하도록 보장합니다."
+
+#: ../../users.md:294
+msgid "Snapshot storage"
+msgstr "스냅샷 저장소"
+
+#: ../../users.md:296
+msgid ""
+"Each `comparison_snapshots.data` row is the full directory state as JSON. "
+"Append-only; never updated. This makes diffing across snapshots trivial at "
+"the cost of disk space (~MB per snapshot once the directory grows)."
+msgstr "각 `comparison_snapshots.data` 행은 JSON 형식의 전체 디렉토리 상태입니다. 추가 전용이며 업데이트되지 않습니다. 이는 디스크 공간 (디렉토리가 커지면 스냅샷당 ~MB)을 대가로 스냅샷 간 차이 계산을 간단하게 만듭니다."
+
+#: ../../users.md:300
+msgid "Session cleanup"
+msgstr "세션 정리"
+
+#: ../../users.md:302
+msgid ""
+"`get_session(token)` runs `_cleanup_expired(conn)` as a side effect on every "
+"call, deleting any session whose `expires_at` has passed."
+msgstr "`get_session(token)`은 매 호출의 부수 효과로 `_cleanup_expired(conn)`를 실행하여 `expires_at`이 지난 모든 세션을 삭제합니다."
+
+#~ msgid "ISO 8601 timestamp (UTC)"
+#~ msgstr "ISO 8601 타임스탬프 (UTC)"
+
+#~ msgid "ISO 8601 timestamp (7 days after creation)"
+#~ msgstr "ISO 8601 타임스탬프 (생성 후 7일)"
+
+#~ msgid "Primary key"
+#~ msgstr "기본 키"
+
+#~ msgid "Foreign key to `saved_comparisons(id)` (CASCADE delete)"
+#~ msgstr "`saved_comparisons(id)`에 대한 외래 키 (CASCADE 삭제)"
+
+#~ msgid ""
+#~ "On first startup, `init_db()` creates all tables and seeds a default "
+#~ "admin account:"
+#~ msgstr ""
+#~ "최초 시작 시 `init_db()`가 모든 테이블을 생성하고 기본 관리자 계정을 시드"
+#~ "합니다:"
+
+#~ msgid "**Username:** `admin`"
+#~ msgstr "**사용자 이름:** `admin`"
+
+#~ msgid "**Password:** `admin`"
+#~ msgstr "**비밀번호:** `admin`"
+
+#~ msgid "Change the default admin password immediately after first login."
+#~ msgstr "최초 로그인 후 즉시 기본 관리자 비밀번호를 변경하세요."
+
+#~ msgid ""
+#~ "The user visits `http://localhost:8787/`.  If there is no valid session "
+#~ "cookie, the server responds with a `302` redirect to `/login`."
+#~ msgstr ""
+#~ "사용자가 `http://localhost:8787/`에 접속합니다. 유효한 세션 쿠키가 없으면 "
+#~ "서버는 `/login`으로 `302` 리다이렉트를 응답합니다."
+
+#~ msgid ""
+#~ "Subsequent requests include the cookie automatically.  The server "
+#~ "validates the session on each request by looking up the token and "
+#~ "checking the expiry."
+#~ msgstr ""
+#~ "이후 요청에는 쿠키가 자동으로 포함됩니다. 서버는 각 요청에서 토큰을 조회하"
+#~ "고 만료 여부를 확인하여 세션을 검증합니다."
+
+#~ msgid "Passwords are hashed with SHA-256 using a per-user random salt:"
+#~ msgstr "비밀번호는 사용자별 랜덤 솔트를 사용하여 SHA-256으로 해싱됩니다:"
+
+#~ msgid ""
+#~ "The salt is a 16-byte random hex string generated by "
+#~ "`secrets.token_hex(16)`. Password verification uses "
+#~ "`secrets.compare_digest()` for constant-time comparison."
+#~ msgstr ""
+#~ "솔트는 `secrets.token_hex(16)`으로 생성된 16바이트 랜덤 16진수 문자열입니"
+#~ "다. 비밀번호 검증은 상수 시간 비교를 위해 `secrets.compare_digest()`를 사"
+#~ "용합니다."
+
+#~ msgid "Two roles exist:"
+#~ msgstr "두 가지 역할이 있습니다:"
+
+#~ msgid ""
+#~ "**admin** --- full access to the admin panel, user management, site/"
+#~ "category CRUD, and all API endpoints."
+#~ msgstr ""
+#~ "**admin** --- 관리 패널, 사용자 관리, 사이트/카테고리 CRUD, 모든 API 엔드"
+#~ "포인트에 대한 전체 접근 권한."
+
+#~ msgid ""
+#~ "**user** --- can log in, view the admin panel (read-only), save "
+#~ "comparisons, and access the search API.  Cannot manage users or modify "
+#~ "sites/categories."
+#~ msgstr ""
+#~ "**user** --- 로그인, 관리 패널 보기 (읽기 전용), 비교 저장, 검색 API 접근"
+#~ "이 가능합니다. 사용자 관리나 사이트/카테고리 수정은 할 수 없습니다."
+
+#~ msgid ""
+#~ "The `_require_admin()` helper in `server.py` gates admin-only endpoints. "
+#~ "Non-admin users receive a `403` response."
+#~ msgstr ""
+#~ "`server.py`의 `_require_admin()` 헬퍼가 관리자 전용 엔드포인트를 게이트합"
+#~ "니다. 관리자가 아닌 사용자는 `403` 응답을 받습니다."
+
+#~ msgid "Authenticated users can save pin-and-compare configurations:"
+#~ msgstr "인증된 사용자는 핀 및 비교 구성을 저장할 수 있습니다:"
+
+#~ msgid "Click \"Save Comparison\" and provide a name."
+#~ msgstr "\"Save Comparison\" (비교 저장)을 클릭하고 이름을 입력합니다."
+
+#~ msgid ""
+#~ "The server stores the comparison (`POST /api/comparisons/save`) and "
+#~ "automatically takes an initial directory snapshot."
+#~ msgstr ""
+#~ "서버가 비교를 저장하고 (`POST /api/comparisons/save`) 자동으로 초기 디렉토"
+#~ "리 스냅샷을 촬영합니다."
+
+#~ msgid ""
+#~ "Snapshots capture the full directory state (all domains, scores, "
+#~ "categories) at that moment."
+#~ msgstr ""
+#~ "스냅샷은 해당 시점의 전체 디렉토리 상태 (모든 도메인, 점수, 카테고리)를 캡"
+#~ "처합니다."
+
+#~ msgid ""
+#~ "Saved comparisons can be listed (`GET /api/comparisons`), their history "
+#~ "retrieved (`GET /api/comparisons/history?id=N`), or deleted (`POST /api/"
+#~ "comparisons/delete`)."
+#~ msgstr ""
+#~ "저장된 비교는 목록 조회 (`GET /api/comparisons`), 이력 조회 (`GET /api/"
+#~ "comparisons/history?id=N`), 삭제 (`POST /api/comparisons/delete`)가 가능합"
+#~ "니다."
+
+#~ msgid ""
+#~ "Comparisons and their snapshots are scoped to the owning user.  Ownership "
+#~ "is enforced on every query --- a user cannot read or delete another "
+#~ "user's comparisons."
+#~ msgstr ""
+#~ "비교와 스냅샷은 소유 사용자에게 범위가 지정됩니다. 소유권은 모든 쿼리에서 "
+#~ "적용됩니다 --- 사용자는 다른 사용자의 비교를 읽거나 삭제할 수 없습니다."
+
+#~ msgid ""
+#~ "**Creation:** `create_session(user_id)` generates a token and stores it "
+#~ "with a 7-day expiry."
+#~ msgstr ""
+#~ "**생성:** `create_session(user_id)`는 토큰을 생성하고 7일 만료로 저장합니"
+#~ "다."
+
+#~ msgid ""
+#~ "**Validation:** `get_session(token)` looks up the token, verifies it has "
+#~ "not expired, and returns the user info.  As a side-effect, all globally "
+#~ "expired sessions are cleaned up."
+#~ msgstr ""
+#~ "**검증:** `get_session(token)`은 토큰을 조회하고, 만료되지 않았는지 확인하"
+#~ "며, 사용자 정보를 반환합니다. 부수 효과로 전역적으로 만료된 모든 세션이 정"
+#~ "리됩니다."
+
+#~ msgid "**Deletion:** `delete_session(token)` removes a specific session."
+#~ msgstr "**삭제:** `delete_session(token)`은 특정 세션을 제거합니다."
+
+#~ msgid ""
+#~ "**Cascade:** Deleting a user cascades to all their sessions, comparisons, "
+#~ "and snapshots via SQLite foreign key constraints (`ON DELETE CASCADE`)."
+#~ msgstr ""
+#~ "**캐스케이드:** 사용자를 삭제하면 SQLite 외래 키 제약 조건 (`ON DELETE "
+#~ "CASCADE`)을 통해 해당 사용자의 모든 세션, 비교, 스냅샷으로 캐스케이드됩니"
+#~ "다."
+
+#~ msgid "Authenticate and receive session cookie"
+#~ msgstr "인증 후 세션 쿠키 수신"
+
+#~ msgid "Invalidate session"
+#~ msgstr "세션 무효화"
+
+#~ msgid "Create user"
+#~ msgstr "사용자 생성"
+
+#~ msgid "Update username/role"
+#~ msgstr "사용자 이름/역할 업데이트"
+
+#~ msgid "Change password"
+#~ msgstr "비밀번호 변경"
+
+#~ msgid "Delete user"
+#~ msgstr "사용자 삭제"
+
+#~ msgid "List saved comparisons"
+#~ msgstr "저장된 비교 목록"
+
+#~ msgid "Delete comparison"
+#~ msgstr "비교 삭제"
+
+#~ msgid "Get comparison snapshots"
+#~ msgstr "비교 스냅샷 조회"
+
+#~ msgid "The `users.db` database uses two PRAGMA settings:"
+#~ msgstr "`users.db` 데이터베이스는 두 가지 PRAGMA 설정을 사용합니다:"
+
+#~ msgid ""
+#~ "**`journal_mode=WAL`** --- Write-Ahead Logging mode.  This allows "
+#~ "concurrent reads while a write is in progress, which prevents the "
+#~ "database from being locked when the server handles simultaneous API "
+#~ "requests."
+#~ msgstr ""
+#~ "**`journal_mode=WAL`** --- Write-Ahead Logging 모드. 쓰기가 진행 중일 때 "
+#~ "동시 읽기를 허용하여, 서버가 동시 API 요청을 처리할 때 데이터베이스가 잠기"
+#~ "는 것을 방지합니다."
+
+#~ msgid ""
+#~ "**`foreign_keys=ON`** --- Enables SQLite's foreign key enforcement.  "
+#~ "Without this, `ON DELETE CASCADE` clauses in the schema would be silently "
+#~ "ignored."
+#~ msgstr ""
+#~ "**`foreign_keys=ON`** --- SQLite의 외래 키 적용을 활성화합니다. 이것이 없"
+#~ "으면 스키마의 `ON DELETE CASCADE` 절이 조용히 무시됩니다."
+
+#~ msgid "Password Security Notes"
+#~ msgstr "비밀번호 보안 참고"
+
+#~ msgid ""
+#~ "The current implementation uses SHA-256 with a random salt.  While this "
+#~ "is adequate for a personal directory behind a local network, it is not "
+#~ "considered best practice for production systems (which should use bcrypt, "
+#~ "scrypt, or argon2 for password hashing).  The per-user salt prevents "
+#~ "rainbow table attacks, and `secrets.compare_digest()` prevents timing "
+#~ "attacks during verification."
+#~ msgstr ""
+#~ "현재 구현은 랜덤 솔트와 함께 SHA-256을 사용합니다. 로컬 네트워크 뒤의 개"
+#~ "인 디렉토리에는 충분하지만, 프로덕션 시스템의 모범 사례로는 간주되지 않습"
+#~ "니다 (프로덕션 시스템에서는 bcrypt, scrypt 또는 argon2를 사용해야 합니"
+#~ "다). 사용자별 솔트는 레인보우 테이블 공격을 방지하고, "
+#~ "`secrets.compare_digest()`는 검증 중 타이밍 공격을 방지합니다."
+
+#~ msgid ""
+#~ "Comparison snapshots store the **entire directory state** as a JSON "
+#~ "blob.  This means each snapshot captures all domains, their scores across "
+#~ "all categories, their keywords, and their ratings at that point in time.  "
+#~ "Snapshots are append-only --- there is no mechanism to update a past "
+#~ "snapshot.  This design makes it easy to see how a domain's scores change "
+#~ "over time as keywords and categories are modified."
+#~ msgstr ""
+#~ "비교 스냅샷은 **전체 디렉토리 상태**를 JSON blob으로 저장합니다. 이는 각 "
+#~ "스냅샷이 해당 시점의 모든 도메인, 모든 카테고리에 걸친 점수, 키워드, 평점"
+#~ "을 캡처함을 의미합니다. 스냅샷은 추가 전용입니다 --- 과거 스냅샷을 업데이"
+#~ "트하는 메커니즘은 없습니다. 이 설계를 통해 키워드와 카테고리가 수정됨에 따"
+#~ "라 도메인의 점수가 시간에 따라 어떻게 변하는지 쉽게 확인할 수 있습니다."

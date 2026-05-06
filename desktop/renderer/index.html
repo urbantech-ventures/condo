@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src *;">
+  <title>.condo - Setup</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="setup-body">
+  <div class="setup-container">
+    <div class="setup-logo">
+      <div class="logo-dot"></div>
+      <span class="logo-text">.condo</span>
+    </div>
+    <p class="setup-subtitle">Web Directory - Desktop Client</p>
+
+    <form id="setup-form" class="setup-form">
+      <label for="server-url" class="setup-label">Server URL</label>
+      <input
+        type="url"
+        id="server-url"
+        class="setup-input"
+        placeholder="http://192.168.x.x:8787"
+        spellcheck="false"
+        autocomplete="off"
+        required
+      >
+      <p class="setup-hint">Enter the address of your .condo server</p>
+
+      <div id="status-message" class="status-message"></div>
+
+      <button type="submit" id="connect-btn" class="setup-button">
+        <span class="btn-text">Connect</span>
+        <span class="btn-spinner" hidden></span>
+      </button>
+    </form>
+
+    <div class="setup-footer">
+      <span class="version">v1.0.0</span>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+  <script>
+    (async () => {
+      const urlInput = document.getElementById("server-url");
+      const form = document.getElementById("setup-form");
+      const connectBtn = document.getElementById("connect-btn");
+      const btnText = connectBtn.querySelector(".btn-text");
+      const btnSpinner = connectBtn.querySelector(".btn-spinner");
+      const statusMsg = document.getElementById("status-message");
+
+      // Pre-fill saved URL
+      const savedUrl = await window.condo.getServerUrl();
+      if (savedUrl) urlInput.value = savedUrl;
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        let url = urlInput.value.trim();
+
+        // Strip trailing slash
+        url = url.replace(/\/+$/, "");
+
+        if (!url) return;
+
+        // Show loading state
+        connectBtn.disabled = true;
+        btnText.textContent = "Connecting...";
+        btnSpinner.hidden = false;
+        statusMsg.className = "status-message";
+        statusMsg.textContent = "";
+
+        try {
+          const result = await window.condo.testConnection(url);
+
+          if (result.ok) {
+            statusMsg.className = "status-message success";
+            statusMsg.textContent = "Connected successfully!";
+            await window.condo.setServerUrl(url);
+
+            // Brief delay to show success, then navigate
+            setTimeout(() => {
+              window.location.href = "app.html";
+            }, 600);
+          } else {
+            statusMsg.className = "status-message error";
+            statusMsg.textContent = `Connection failed: ${result.error || "Server unreachable"}`;
+            connectBtn.disabled = false;
+            btnText.textContent = "Connect";
+            btnSpinner.hidden = true;
+          }
+        } catch (err) {
+          statusMsg.className = "status-message error";
+          statusMsg.textContent = `Error: ${err.message}`;
+          connectBtn.disabled = false;
+          btnText.textContent = "Connect";
+          btnSpinner.hidden = true;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

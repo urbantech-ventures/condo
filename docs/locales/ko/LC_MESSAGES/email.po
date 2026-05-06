@@ -1,0 +1,434 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C)
+# This file is distributed under the same license as the .condo package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 12:15+0900\n"
+"PO-Revision-Date: 2026-05-06 12:15+0900\n"
+"Last-Translator: \n"
+"Language-Team: ko\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../email.md:2
+msgid "Email & Notifications"
+msgstr "이메일 & 알림"
+
+#: ../../email.md:4
+msgid "The email subsystem covers three flows:"
+msgstr "이메일 서브시스템은 세 가지 흐름을 다룹니다:"
+
+#: ../../email.md:6
+msgid "**Verification** during registration (a 6-digit code)."
+msgstr "등록 중의 **인증** (6자리 코드)."
+
+#: ../../email.md:7
+msgid "**Welcome** message right after the user picks their first interests."
+msgstr "사용자가 첫 관심사를 선택한 직후의 **환영** 메시지."
+
+#: ../../email.md:8
+msgid "**Periodic digests** of new directory sites in the user's interests."
+msgstr "사용자의 관심사에 있는 새 디렉토리 사이트의 **정기 다이제스트**."
+
+#: ../../email.md:10
+msgid "All three are sent by `mailer.py`, which renders an HTML template and hands the message to whatever SMTP server you have configured in the admin UI."
+msgstr "세 가지 모두 `mailer.py`에 의해 전송되며, HTML 템플릿을 렌더링하여 관리 UI에서 구성한 SMTP 서버로 메시지를 전달합니다."
+
+#: ../../email.md:13
+msgid "SMTP configuration"
+msgstr "SMTP 구성"
+
+#: ../../email.md:15
+msgid "The admin UI at `/admin → Users → Email Settings` writes to the `email_config` table in `users.db`. Defaults if the table is empty:"
+msgstr "`/admin → Users → Email Settings`에 있는 관리 UI는 `users.db`의 `email_config` 테이블에 기록합니다. 테이블이 비어 있는 경우 기본값:"
+
+#: ../../email.md:0
+msgid "Key"
+msgstr "키"
+
+#: ../../email.md:0
+msgid "Default"
+msgstr "기본값"
+
+#: ../../email.md:0
+msgid "Notes"
+msgstr "비고"
+
+#: ../../email.md:0
+msgid "`smtp_host`"
+msgstr "`smtp_host`"
+
+#: ../../email.md:0
+msgid "`127.0.0.1`"
+msgstr "`127.0.0.1`"
+
+#: ../../email.md:0
+msgid "local test SMTP"
+msgstr "로컬 테스트 SMTP"
+
+#: ../../email.md:0
+msgid "`smtp_port`"
+msgstr "`smtp_port`"
+
+#: ../../email.md:0
+msgid "`2525`"
+msgstr "`2525`"
+
+#: ../../email.md:0
+msgid "matches `aiosmtpd` defaults"
+msgstr "`aiosmtpd` 기본값과 일치"
+
+#: ../../email.md:0
+msgid "`smtp_user`"
+msgstr "`smtp_user`"
+
+#: ../../email.md:0
+msgid "(empty)"
+msgstr "(비어 있음)"
+
+#: ../../email.md:0
+msgid "optional"
+msgstr "선택 사항"
+
+#: ../../email.md:0
+msgid "`smtp_pass`"
+msgstr "`smtp_pass`"
+
+#: ../../email.md:0
+msgid "`smtp_tls`"
+msgstr "`smtp_tls`"
+
+#: ../../email.md:0
+msgid "`false`"
+msgstr "`false`"
+
+#: ../../email.md:0
+msgid "set `true` for SMTPS"
+msgstr "SMTPS의 경우 `true`로 설정"
+
+#: ../../email.md:0
+msgid "`from_addr`"
+msgstr "`from_addr`"
+
+#: ../../email.md:0
+msgid "`noreply@example.invalid`"
+msgstr "`noreply@example.invalid`"
+
+#: ../../email.md:0
+msgid "shown as the `From` header"
+msgstr "`From` 헤더로 표시됨"
+
+#: ../../email.md:0
+msgid "`enabled`"
+msgstr "`enabled`"
+
+#: ../../email.md:0
+msgid "**must be `true` for any email to actually send**"
+msgstr "**이메일이 실제로 전송되려면 `true`여야 합니다**"
+
+#: ../../email.md:28
+msgid "If `enabled` is `false`, `mailer.send_email()` logs the would-be send and returns `False` without touching the network."
+msgstr "`enabled`가 `false`이면 `mailer.send_email()`은 보낼 수 있는 항목을 로깅하고 네트워크를 건드리지 않고 `False`를 반환합니다."
+
+#: ../../email.md:31
+msgid "Local test SMTP"
+msgstr "로컬 테스트 SMTP"
+
+#: ../../email.md:33
+msgid "For development, run a sink with no auth on 127.0.0.1:2525:"
+msgstr "개발용으로는 127.0.0.1:2525에서 인증 없이 싱크를 실행합니다:"
+
+#: ../../email.md:39
+msgid "Configure `enabled=true`, `smtp_host=127.0.0.1`, `smtp_port=2525` and you can inspect every outgoing message in the terminal without delivering anything to the real internet."
+msgstr "`enabled=true`, `smtp_host=127.0.0.1`, `smtp_port=2525`를 구성하면 실제 인터넷에 아무것도 전달하지 않고 터미널에서 모든 발신 메시지를 검사할 수 있습니다."
+
+#: ../../email.md:43
+msgid "API for SMTP config"
+msgstr "SMTP 구성용 API"
+
+#: ../../email.md:51
+msgid "`/api/email/test` renders the welcome template and tries to send it; the response is `{\"ok\": true}` on success, otherwise `{\"ok\": false}` with the error in the server log."
+msgstr "`/api/email/test`는 환영 템플릿을 렌더링하고 전송을 시도합니다. 성공하면 응답은 `{\"ok\": true}`이고, 그렇지 않으면 `{\"ok\": false}`이며 오류는 서버 로그에 있습니다."
+
+#: ../../email.md:55
+msgid "Verification flow (registration)"
+msgstr "인증 흐름 (등록)"
+
+#: ../../email.md:57
+msgid "`/register` is a 4-step wizard:"
+msgstr "`/register`는 4단계 마법사입니다:"
+
+#: ../../email.md:59
+msgid "Username, password, email."
+msgstr "사용자명, 비밀번호, 이메일."
+
+#: ../../email.md:60
+msgid "Verification code (6 digits, sent by email)."
+msgstr "인증 코드 (6자리, 이메일로 전송)."
+
+#: ../../email.md:61
+msgid "Pick interest categories."
+msgstr "관심 카테고리 선택."
+
+#: ../../email.md:62
+msgid "Pick digest frequency (daily / weekly / monthly)."
+msgstr "다이제스트 빈도 선택 (daily / weekly / monthly)."
+
+#: ../../email.md:64
+msgid "The flow uses two endpoints:"
+msgstr "흐름은 두 개의 엔드포인트를 사용합니다:"
+
+#: ../../email.md:66
+msgid "`POST /api/auth/send-code`"
+msgstr "`POST /api/auth/send-code`"
+
+#: ../../email.md:68
+#: ../../email.md:94
+msgid "Body:"
+msgstr "본문:"
+
+#: ../../email.md:80
+msgid "The server validates the username, password length (≥ 8 chars), and email, generates a random 6-digit code, stashes it in an in-memory `_pending_verifications` dict keyed by email, and emails the code via `mailer.verification_email()`. The pending record expires after 600 seconds (10 minutes)."
+msgstr "서버는 사용자명, 비밀번호 길이 (≥ 8자), 이메일을 검증하고, 무작위 6자리 코드를 생성한 후, 이메일을 키로 한 인메모리 `_pending_verifications` 딕셔너리에 저장하고, `mailer.verification_email()`을 통해 코드를 이메일로 전송합니다. 대기 레코드는 600초 (10분) 후 만료됩니다."
+
+#: ../../email.md:86
+msgid "Response: `{\"ok\": true, \"message\": \"Verification code sent\"}`."
+msgstr "응답: `{\"ok\": true, \"message\": \"Verification code sent\"}`."
+
+#: ../../email.md:88
+msgid "The frontend enforces a **30-second cooldown** before allowing the user to request another code. There is no server-side cooldown enforcement; the limit is purely UI."
+msgstr "프론트엔드는 사용자가 다른 코드를 요청하기 전에 **30초 쿨다운**을 적용합니다. 서버 측 쿨다운 강제는 없으며, 제한은 순전히 UI에 있습니다."
+
+#: ../../email.md:92
+msgid "`POST /api/auth/register`"
+msgstr "`POST /api/auth/register`"
+
+#: ../../email.md:103
+msgid "The server looks up the pending record by email, checks that:"
+msgstr "서버는 이메일로 대기 레코드를 조회하고 다음을 확인합니다:"
+
+#: ../../email.md:105
+msgid "A record exists (else \"No pending verification. Request a new code.\")."
+msgstr "레코드가 존재합니다 (그렇지 않으면 \"No pending verification. Request a new code.\")."
+
+#: ../../email.md:106
+msgid "It has not expired (else \"Code expired. Request a new one.\")."
+msgstr "만료되지 않았습니다 (그렇지 않으면 \"Code expired. Request a new one.\")."
+
+#: ../../email.md:107
+msgid "The code matches (else \"Invalid code\")."
+msgstr "코드가 일치합니다 (그렇지 않으면 \"Invalid code\")."
+
+#: ../../email.md:109
+msgid "If all three pass, the account is created (`user_mgmt.create_user`), a session cookie is issued, the profile is saved (`save_profile(email, interests, email_freq)`), and the pending record is removed. Response includes `Set-Cookie: session=...; Max-Age=604800` (7 days)."
+msgstr "세 가지 모두 통과하면 계정이 생성되고 (`user_mgmt.create_user`), 세션 쿠키가 발급되며, 프로필이 저장되고 (`save_profile(email, interests, email_freq)`), 대기 레코드가 제거됩니다. 응답에는 `Set-Cookie: session=...; Max-Age=604800` (7일)이 포함됩니다."
+
+#: ../../email.md:114
+msgid "Welcome email"
+msgstr "환영 이메일"
+
+#: ../../email.md:116
+msgid "Triggered the first time the user saves a profile with non-empty interests (`POST /api/profile`). The template (`mailer.welcome_email()`) renders the selected interests as colored pills:"
+msgstr "사용자가 비어 있지 않은 관심사로 프로필을 처음 저장할 때 트리거됩니다 (`POST /api/profile`). 템플릿 (`mailer.welcome_email()`)은 선택된 관심사를 색상이 있는 알약 모양으로 렌더링합니다:"
+
+#: ../../email.md:126
+msgid "The send happens in a daemon thread so the API response does not block on SMTP."
+msgstr "전송은 데몬 스레드에서 발생하므로 API 응답이 SMTP에서 차단되지 않습니다."
+
+#: ../../email.md:128
+msgid "Digest emails"
+msgstr "다이제스트 이메일"
+
+#: ../../email.md:130
+msgid "A second background thread (`mailer.email_worker()`) wakes once an hour:"
+msgstr "두 번째 백그라운드 스레드 (`mailer.email_worker()`)는 매 시간 한 번 깨어납니다:"
+
+#: ../../email.md:145
+msgid "`get_users_due_for_email` returns users whose `last_email` timestamp is older than their selected frequency:"
+msgstr "`get_users_due_for_email`은 `last_email` 타임스탬프가 선택된 빈도보다 오래된 사용자를 반환합니다:"
+
+#: ../../email.md:0
+msgid "Frequency"
+msgstr "빈도"
+
+#: ../../email.md:0
+msgid "Interval"
+msgstr "간격"
+
+#: ../../email.md:0
+msgid "`daily`"
+msgstr "`daily`"
+
+#: ../../email.md:0
+msgid "86 400 s"
+msgstr "86,400초"
+
+#: ../../email.md:0
+msgid "`weekly`"
+msgstr "`weekly`"
+
+#: ../../email.md:0
+msgid "604 800 s"
+msgstr "604,800초"
+
+#: ../../email.md:0
+msgid "`monthly`"
+msgstr "`monthly`"
+
+#: ../../email.md:0
+msgid "2 592 000 s"
+msgstr "2,592,000초"
+
+#: ../../email.md:154
+msgid "Users with empty `interests` or empty `email` are skipped."
+msgstr "비어 있는 `interests` 또는 비어 있는 `email`을 가진 사용자는 건너뜁니다."
+
+#: ../../email.md:156
+msgid "The digest body (`mailer.update_email`) lists up to 20 new sites that match the user's interests. Each row shows a 3-letter abbreviation, title, hostname, and top-3 categories. If more than 20 match, the trailer reads \"and N more...\"."
+msgstr "다이제스트 본문 (`mailer.update_email`)은 사용자의 관심사와 일치하는 최대 20개의 새 사이트를 나열합니다. 각 행은 3글자 약어, 제목, 호스트명, 상위 3개 카테고리를 표시합니다. 20개 초과 일치하는 경우, 트레일러는 \"and N more...\"로 표시됩니다."
+
+#: ../../email.md:160
+msgid "If no sites match this period, the digest still goes out with a \"no new sites were found\" body --- this confirms the digest pipeline is alive."
+msgstr "이 기간에 일치하는 사이트가 없는 경우에도 다이제스트는 \"no new sites were found\" 본문과 함께 발송됩니다 --- 이는 다이제스트 파이프라인이 살아 있음을 확인합니다."
+
+#: ../../email.md:163
+msgid "Templates"
+msgstr "템플릿"
+
+#: ../../email.md:165
+msgid "All three templates share a wrapper (`mailer._base_template`) with:"
+msgstr "세 가지 템플릿 모두 다음을 가진 래퍼 (`mailer._base_template`)를 공유합니다:"
+
+#: ../../email.md:167
+msgid "Black header bar (`#171717`) carrying the `.condo` wordmark."
+msgstr "`.condo` 워드마크가 있는 검은색 헤더 바 (`#171717`)."
+
+#: ../../email.md:168
+msgid "White rounded card body."
+msgstr "둥근 모서리의 흰색 카드 본문."
+
+#: ../../email.md:169
+msgid "Footer \"The Internet's Business Directory\"."
+msgstr "푸터 \"The Internet's Business Directory\"."
+
+#: ../../email.md:171
+msgid "Verification card: large monospace 6-digit code on a soft gray background."
+msgstr "인증 카드: 부드러운 회색 배경에 큰 모노스페이스 6자리 코드."
+
+#: ../../email.md:173
+msgid "Welcome card: greeting + colored interest pills + \"update from your profile\" hint."
+msgstr "환영 카드: 인사말 + 색상이 있는 관심사 알약 + \"프로필에서 업데이트\" 힌트."
+
+#: ../../email.md:175
+msgid "Digest card: numbered list of new-site rows, colored chip per row, optional \"and N more\" trailer."
+msgstr "다이제스트 카드: 새 사이트 행의 번호 매김 목록, 행별 색상 칩, 선택적 \"and N more\" 트레일러."
+
+#: ../../email.md:178
+msgid "Files"
+msgstr "파일"
+
+#: ../../email.md:0
+msgid "File"
+msgstr "파일"
+
+#: ../../email.md:0
+msgid "Purpose"
+msgstr "목적"
+
+#: ../../email.md:0
+msgid "`mailer.py`"
+msgstr "`mailer.py`"
+
+#: ../../email.md:0
+msgid "Templates + `send_email` + `email_worker`"
+msgstr "템플릿 + `send_email` + `email_worker`"
+
+#: ../../email.md:0
+msgid "`users.py`"
+msgstr "`users.py`"
+
+#: ../../email.md:0
+msgid "`email_config` table + `get_users_due_for_email` + `save_profile` + `update_last_email`"
+msgstr "`email_config` 테이블 + `get_users_due_for_email` + `save_profile` + `update_last_email`"
+
+#: ../../email.md:0
+msgid "`server.py` (verification routes)"
+msgstr "`server.py` (인증 라우트)"
+
+#: ../../email.md:0
+msgid "`/api/auth/send-code` + `/api/auth/register`"
+msgstr "`/api/auth/send-code` + `/api/auth/register`"
+
+#: ../../email.md:186
+msgid "Endpoints"
+msgstr "엔드포인트"
+
+#: ../../email.md:0
+msgid "Endpoint"
+msgstr "엔드포인트"
+
+#: ../../email.md:0
+msgid "Method"
+msgstr "메서드"
+
+#: ../../email.md:0
+msgid "Auth"
+msgstr "인증"
+
+#: ../../email.md:0
+msgid "`/api/auth/send-code`"
+msgstr "`/api/auth/send-code`"
+
+#: ../../email.md:0
+msgid "POST"
+msgstr "POST"
+
+#: ../../email.md:0
+msgid "none"
+msgstr "없음"
+
+#: ../../email.md:0
+msgid "Step 1: stash registration + email code"
+msgstr "1단계: 등록 + 이메일 코드 저장"
+
+#: ../../email.md:0
+msgid "`/api/auth/register`"
+msgstr "`/api/auth/register`"
+
+#: ../../email.md:0
+msgid "Step 2: verify code + create account + session"
+msgstr "2단계: 코드 인증 + 계정 생성 + 세션"
+
+#: ../../email.md:0
+msgid "`/api/email/config`"
+msgstr "`/api/email/config`"
+
+#: ../../email.md:0
+msgid "GET / POST"
+msgstr "GET / POST"
+
+#: ../../email.md:0
+msgid "admin"
+msgstr "admin"
+
+#: ../../email.md:0
+msgid "Read or update SMTP settings"
+msgstr "SMTP 설정 읽기 또는 업데이트"
+
+#: ../../email.md:0
+msgid "`/api/email/test`"
+msgstr "`/api/email/test`"
+
+#: ../../email.md:0
+msgid "Render + send the welcome template"
+msgstr "환영 템플릿 렌더링 + 전송"
+
+#: ../../email.md:195
+msgid "See [API reference](api.md) for the full schemas."
+msgstr "전체 스키마는 [API 참조](api.md)를 참조하세요."

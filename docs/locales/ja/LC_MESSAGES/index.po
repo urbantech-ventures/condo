@@ -1,0 +1,466 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 12:15+0900\n"
+"PO-Revision-Date: 2026-03-30 15:49+0900\n"
+"Last-Translator: \n"
+"Language-Team: ja\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../index.md:151
+msgid "Guide"
+msgstr "ガイド"
+
+#: ../../index.md:171
+msgid "Reference"
+msgstr "リファレンス"
+
+#: ../../index.md:5
+msgid ".condo"
+msgstr ".condo"
+
+#: ../../index.md:7
+msgid ""
+".condo is a local-first business directory, search engine, and finance "
+"terminal. It runs entirely on your own machine: a Python admin/API server on "
+"port 8787 and a YaCy P2P search node on port 8090. Nothing is shipped with "
+"API keys, user accounts, or test data --- the source tree includes only "
+"three Wikipedia seed sites and twelve seed categories, just enough to "
+"exercise the pipeline."
+msgstr ""
+".condo は、ローカル優先のビジネスディレクトリ、検索エンジン、金融ターミナル"
+"です。すべてが自分のマシン上で動作します。ポート 8787 で動作する Python の "
+"管理 / API サーバーと、ポート 8090 で動作する YaCy P2P 検索ノードで構成され"
+"ます。API キー、ユーザーアカウント、テストデータは同梱されていません。ソース"
+"ツリーには、パイプラインを動作確認するのに十分な、3 件の Wikipedia シード"
+"サイトと 12 個のシードカテゴリのみが含まれています。"
+
+#: ../../index.md:13
+msgid ""
+"Out of the box you get domain-level grouping with quadratic scoring, "
+"category and keyword filters, a Bloomberg-style finance terminal backed by "
+"Yahoo Finance (no key needed), an automatic discovery worker that pulls "
+"hostnames from the YaCy P2P network and categorizes them with batched AI "
+"calls, optional email digests for new sites in your interest categories, "
+"trilingual UI (EN/JA/ZH), and native clients for Android, Apple platforms, "
+"and the Windows/macOS/Linux desktop. Every external service (Groq, Alpaca, J-"
+"Quants, gBizINFO, EDINET, WorkOS, SMTP) is optional; missing keys disable "
+"the related feature instead of crashing the server."
+msgstr ""
+"標準で次の機能を利用できます。二次関数スコアリングによるドメイン単位のグルー"
+"プ化、カテゴリとキーワードのフィルタ、Yahoo Finance をバックエンドとする "
+"Bloomberg 風の金融ターミナル (キー不要)、YaCy P2P ネットワークからホスト名を"
+"取得しバッチ AI 呼び出しでカテゴリ化する自動ディスカバリーワーカー、関心"
+"カテゴリの新しいサイトに関する任意のメールダイジェスト、3 言語 UI (EN/JA/ZH)、"
+"Android / Apple プラットフォーム / Windows・macOS・Linux デスクトップ向けの"
+"ネイティブクライアントです。すべての外部サービス (Groq、Alpaca、J-Quants、"
+"gBizINFO、EDINET、WorkOS、SMTP) は任意で、キーがなければ関連機能が無効化される"
+"だけで、サーバーがクラッシュすることはありません。"
+
+#: ../../index.md:23
+msgid "Architecture"
+msgstr "アーキテクチャ"
+
+#: ../../index.md:53
+msgid "Two background workers run inside `server.py`:"
+msgstr "`server.py` の内部では 2 つのバックグラウンドワーカーが動作します:"
+
+#: ../../index.md:55
+msgid ""
+"**Discovery worker** (`discovery.py`) --- every 10 min pulls new hostnames "
+"out of YaCy's Solr index, runs local TF-IDF for keywords, every 1 hr batches "
+"up to 50 sites per Groq call for category + JA/ZH translation, every 2 hr "
+"refreshes keywords for existing sites and \"wakes\" dormant sites whose "
+"extracted keywords match their assigned category."
+msgstr ""
+"**ディスカバリーワーカー** (`discovery.py`) --- 10 分ごとに YaCy の Solr "
+"インデックスから新しいホスト名を取り出し、ローカルで TF-IDF によるキーワード"
+"抽出を行います。1 時間ごとに最大 50 サイトを Groq の 1 回の呼び出しでバッチ"
+"処理し、カテゴリと JA/ZH の翻訳を取得します。2 時間ごとに既存サイトのキー"
+"ワードを再抽出し、抽出したキーワードが割り当てカテゴリと一致する休眠サイトを"
+"「起こし」ます。"
+
+#: ../../index.md:60
+msgid ""
+"**Email worker** (`mailer.py`) --- once an hour checks `user_profiles` for "
+"users due a digest by their selected frequency (daily / weekly / monthly) "
+"and sends an HTML email of new sites in their interests."
+msgstr ""
+"**メールワーカー** (`mailer.py`) --- 1 時間ごとに `user_profiles` を確認し、"
+"選択した頻度 (daily / weekly / monthly) でダイジェスト送信時刻に達したユーザー"
+"に対し、関心領域の新しいサイトを HTML メールで送信します。"
+
+#: ../../index.md:64
+msgid ""
+"A UDP discovery responder on port 8788 lets native clients on the same LAN "
+"auto-detect the server: they broadcast `CONDO_DISCOVER` and the server "
+"replies `CONDO_SERVER:http://<lan-ip>:8787`."
+msgstr ""
+"ポート 8788 の UDP ディスカバリーレスポンダーにより、同じ LAN 上のネイティブ"
+"クライアントがサーバーを自動検出できます。クライアントは `CONDO_DISCOVER` を"
+"ブロードキャストし、サーバーは `CONDO_SERVER:http://<lan-ip>:8787` を返します。"
+
+#: ../../index.md:68
+msgid "Pages"
+msgstr "ページ"
+
+#: ../../index.md:0
+msgid "Route"
+msgstr "ルート"
+
+#: ../../index.md:0
+msgid "Purpose"
+msgstr "用途"
+
+#: ../../index.md:0
+msgid "`/`"
+msgstr "`/`"
+
+#: ../../index.md:0
+msgid "Animated landing page (`landing.html`)"
+msgstr "アニメーション付きのランディングページ (`landing.html`)"
+
+#: ../../index.md:0
+msgid "`/login`"
+msgstr "`/login`"
+
+#: ../../index.md:0
+msgid "User sign-in"
+msgstr "ユーザーサインイン"
+
+#: ../../index.md:0
+msgid "`/admin/login`"
+msgstr "`/admin/login`"
+
+#: ../../index.md:0
+msgid "Separate admin sign-in (red banner)"
+msgstr "別の管理者サインイン (赤いバナー)"
+
+#: ../../index.md:0
+msgid "`/admin`"
+msgstr "`/admin`"
+
+#: ../../index.md:0
+msgid "Admin panel: Sites, Categories, Discover, Users tabs"
+msgstr "管理パネル: Sites、Categories、Discover、Users タブ"
+
+#: ../../index.md:0
+msgid "`/register`"
+msgstr "`/register`"
+
+#: ../../index.md:0
+msgid "4-step wizard: account → verify email code → interests → frequency"
+msgstr "4 ステップのウィザード: アカウント → メールコード認証 → 関心 → 頻度"
+
+#: ../../index.md:0
+msgid "`/profile`"
+msgstr "`/profile`"
+
+#: ../../index.md:0
+msgid ""
+"Searchable interests, frequency, top-5 recs per interest, finance insights"
+msgstr ""
+"検索可能な関心、頻度、関心ごとの上位 5 件のおすすめ、財務情報"
+
+#: ../../index.md:0
+msgid "`/terminal`"
+msgstr "`/terminal`"
+
+#: ../../index.md:0
+msgid ""
+"Bloomberg-style finance terminal (search, quote, chart, watchlist, related)"
+msgstr ""
+"Bloomberg 風の金融ターミナル (検索、気配値、チャート、ウォッチリスト、関連)"
+
+#: ../../index.md:0
+msgid "`/results?hosts=h1,h2`"
+msgstr "`/results?hosts=h1,h2`"
+
+#: ../../index.md:0
+msgid "Clean rendered list of specific directory hostnames"
+msgstr "特定のディレクトリホスト名をシンプルにレンダリングしたリスト"
+
+#: ../../index.md:0
+msgid ""
+"`/news`, `/heatmap`, `/compare`, `/orbit`, `/xray`, `/watcher`, `/dossier`, "
+"`/dispatch`, `/mesh`, `/topology`"
+msgstr ""
+"`/news`、`/heatmap`、`/compare`、`/orbit`、`/xray`、`/watcher`、`/dossier`、"
+"`/dispatch`、`/mesh`、`/topology`"
+
+#: ../../index.md:0
+msgid "Terminal sub-modules"
+msgstr "ターミナルのサブモジュール"
+
+#: ../../index.md:0
+msgid "`/api/*`"
+msgstr "`/api/*`"
+
+#: ../../index.md:0
+msgid "JSON API (see [API reference](api.md))"
+msgstr "JSON API ([API リファレンス](api.md) を参照)"
+
+#: ../../index.md:0
+msgid "`/docs/{en,ja,zh,...}/...`"
+msgstr "`/docs/{en,ja,zh,...}/...`"
+
+#: ../../index.md:0
+msgid "This documentation"
+msgstr "このドキュメント"
+
+#: ../../index.md:84
+msgid "Components"
+msgstr "コンポーネント"
+
+#: ../../index.md:86
+msgid ""
+"**YaCy** (port 8090, Java) --- Solr-based crawler/index, DHT enabled "
+"(`crawlOrder=on`, `indexReceiveBlockBlacklist=false`) so peer index updates "
+"flow into the local Solr automatically. See [YaCy Configuration](yacy-"
+"config.md)."
+msgstr ""
+"**YaCy** (ポート 8090、Java) --- Solr ベースのクローラー / インデックス。DHT "
+"有効 (`crawlOrder=on`、`indexReceiveBlockBlacklist=false`) のため、ピアの"
+"インデックス更新が自動的にローカルの Solr に流入します。[YaCy 設定]"
+"(yacy-config.md) を参照してください。"
+
+#: ../../index.md:90
+msgid ""
+"**.condo server** (port 8787, Python `server.py`) --- HTTP server, admin "
+"panel, API, all HTML, scoring logic, finance proxy, discovery & email "
+"workers."
+msgstr ""
+"**.condo サーバー** (ポート 8787、Python `server.py`) --- HTTP サーバー、"
+"管理パネル、API、すべての HTML、スコアリングロジック、金融プロキシ、"
+"ディスカバリーワーカーとメールワーカー。"
+
+#: ../../index.md:94
+msgid ""
+"**Discovery worker** (`discovery.py`) --- TF-IDF keyword extraction, batched "
+"AI categorization, peer index sync, dormant-site activation. See [Discovery "
+"Pipeline](discover.md)."
+msgstr ""
+"**ディスカバリーワーカー** (`discovery.py`) --- TF-IDF によるキーワード抽出、"
+"バッチ AI カテゴリ化、ピアインデックスの同期、休眠サイトの有効化。"
+"[ディスカバリーパイプライン](discover.md) を参照してください。"
+
+#: ../../index.md:98
+msgid ""
+"**Mailer** (`mailer.py`) --- verification codes, welcome email, periodic "
+"digests. See [Email & Notifications](email.md)."
+msgstr ""
+"**メーラー** (`mailer.py`) --- 認証コード、ウェルカムメール、定期ダイジェスト"
+"を扱います。[メールと通知](email.md) を参照してください。"
+
+#: ../../index.md:101
+msgid ""
+"**Finance** (`finance.py`) --- Yahoo Finance quote/chart/search; optional J-"
+"Quants, gBizINFO, Corporate Number, EDINET adapters."
+msgstr ""
+"**金融** (`finance.py`) --- Yahoo Finance の気配値・チャート・検索。任意で "
+"J-Quants、gBizINFO、法人番号、EDINET のアダプターを利用できます。"
+
+#: ../../index.md:104
+msgid ""
+"**User management** (`users.py`) --- SQLite-backed auth, sessions, profiles, "
+"saved comparisons, invite codes, feature gates, notifications."
+msgstr ""
+"**ユーザー管理** (`users.py`) --- SQLite ベースの認証、セッション、プロフィー"
+"ル、保存済み比較、招待コード、機能ゲート、通知を提供します。"
+
+#: ../../index.md:107
+msgid ""
+"**Native clients** (`android/`, `apple/`, `desktop/`) --- Kotlin+Compose, "
+"Swift Package, Electron. UDP auto-discovery on first launch. See [Native "
+"Clients](clients.md)."
+msgstr ""
+"**ネイティブクライアント** (`android/`、`apple/`、`desktop/`) --- Kotlin + "
+"Compose、Swift Package、Electron。初回起動時に UDP 自動検出を行います。"
+"[ネイティブクライアント](clients.md) を参照してください。"
+
+#: ../../index.md:111
+msgid ""
+"**i18n** (`locales.json`) --- EN/JA/ZH UI strings; `dictionary.db` provides "
+"JMdict + CC-CEDICT for query expansion. See [Internationalization](i18n.md)."
+msgstr ""
+"**国際化** (`locales.json`) --- EN/JA/ZH の UI 文字列を提供します。"
+"`dictionary.db` は JMdict と CC-CEDICT によるクエリ展開を提供します。"
+"[国際化](i18n.md) を参照してください。"
+
+#: ../../index.md:114
+msgid "Key Files"
+msgstr "主要ファイル"
+
+#: ../../index.md:0
+msgid "File"
+msgstr "ファイル"
+
+#: ../../index.md:0
+msgid "`server.py`"
+msgstr "`server.py`"
+
+#: ../../index.md:0
+msgid "Main HTTP server, admin/API/HTML, scoring, all page routes"
+msgstr "メイン HTTP サーバー、管理 / API / HTML、スコアリング、すべてのページルート"
+
+#: ../../index.md:0
+msgid "`discovery.py`"
+msgstr "`discovery.py`"
+
+#: ../../index.md:0
+msgid "TF-IDF keyword extraction, batched AI categorization, P2P sync"
+msgstr "TF-IDF によるキーワード抽出、バッチ AI カテゴリ化、P2P 同期"
+
+#: ../../index.md:0
+msgid "`finance.py`"
+msgstr "`finance.py`"
+
+#: ../../index.md:0
+msgid "Yahoo Finance + J-Quants/gBiz/CorpNum/EDINET adapters"
+msgstr "Yahoo Finance と J-Quants / gBiz / CorpNum / EDINET アダプター"
+
+#: ../../index.md:0
+msgid "`mailer.py`"
+msgstr "`mailer.py`"
+
+#: ../../index.md:0
+msgid "SMTP sender, verification/welcome/digest templates, email worker"
+msgstr "SMTP 送信、認証 / ウェルカム / ダイジェストのテンプレート、メールワーカー"
+
+#: ../../index.md:0
+msgid "`users.py`"
+msgstr "`users.py`"
+
+#: ../../index.md:0
+msgid "Auth, sessions, profiles, comparisons, invites, features, notifications"
+msgstr "認証、セッション、プロフィール、比較、招待、機能、通知"
+
+#: ../../index.md:0
+msgid "`trading.py`"
+msgstr "`trading.py`"
+
+#: ../../index.md:0
+msgid "Optional Alpaca trading (paper or live)"
+msgstr "任意の Alpaca トレード (ペーパーまたはライブ)"
+
+#: ../../index.md:0
+msgid "`landing.html`"
+msgstr "`landing.html`"
+
+#: ../../index.md:0
+msgid "Animated landing page"
+msgstr "アニメーション付きのランディングページ"
+
+#: ../../index.md:0
+msgid "`sites.json`"
+msgstr "`sites.json`"
+
+#: ../../index.md:0
+msgid "Seed registry (3 Wikipedia entry points + 12 categories)"
+msgstr "シードレジストリ (Wikipedia の起点 3 件 + 12 カテゴリ)"
+
+#: ../../index.md:0
+msgid "`locales.json`"
+msgstr "`locales.json`"
+
+#: ../../index.md:0
+msgid "EN / JA / ZH UI strings"
+msgstr "EN / JA / ZH の UI 文字列"
+
+#: ../../index.md:0
+msgid "`build_dict.py`"
+msgstr "`build_dict.py`"
+
+#: ../../index.md:0
+msgid "Builds `dictionary.db` from JMdict + CC-CEDICT (one-time, ~5 min)"
+msgstr "JMdict と CC-CEDICT から `dictionary.db` をビルドします (1 回のみ、約 5 分)"
+
+#: ../../index.md:0
+msgid "`dictionary.db`"
+msgstr "`dictionary.db`"
+
+#: ../../index.md:0
+msgid "EN↔JA / EN↔ZH translation dictionary (built locally)"
+msgstr "EN↔JA / EN↔ZH の翻訳辞書 (ローカルでビルド)"
+
+#: ../../index.md:0
+msgid "`users.db`"
+msgstr "`users.db`"
+
+#: ../../index.md:0
+msgid "SQLite: users, sessions, profiles, comparisons, invites, etc."
+msgstr "SQLite: ユーザー、セッション、プロフィール、比較、招待など。"
+
+#: ../../index.md:0
+msgid "`start.sh`"
+msgstr "`start.sh`"
+
+#: ../../index.md:0
+msgid "Launcher: starts both .condo and YaCy; `./start.sh --stop` to halt"
+msgstr "ランチャー: .condo と YaCy の両方を起動します。停止には `./start.sh --stop` を使用します。"
+
+#: ../../index.md:0
+msgid "`.env.example`"
+msgstr "`.env.example`"
+
+#: ../../index.md:0
+msgid "All optional API key slots, with notes on what each enables"
+msgstr "任意の API キーの全スロットと、それぞれの有効化対象の説明"
+
+#: ../../index.md:0
+msgid "`android/`"
+msgstr "`android/`"
+
+#: ../../index.md:0
+msgid "Kotlin + Jetpack Compose Android client"
+msgstr "Kotlin + Jetpack Compose の Android クライアント"
+
+#: ../../index.md:0
+msgid "`apple/`"
+msgstr "`apple/`"
+
+#: ../../index.md:0
+msgid "iOS / macOS / tvOS Swift Package"
+msgstr "iOS / macOS / tvOS 用の Swift Package"
+
+#: ../../index.md:0
+msgid "`desktop/`"
+msgstr "`desktop/`"
+
+#: ../../index.md:0
+msgid "Electron desktop wrapper"
+msgstr "Electron のデスクトップラッパー"
+
+#: ../../index.md:0
+msgid "`docs/`"
+msgstr "`docs/`"
+
+#: ../../index.md:0
+msgid "Sphinx documentation source"
+msgstr "Sphinx ドキュメントのソース"
+
+#: ../../index.md:137
+msgid "Quick Start"
+msgstr "クイックスタート"
+
+#: ../../index.md:146
+msgid ""
+"First admin account is auto-seeded as `admin / admin` the moment `users.db` "
+"is touched. Change it immediately from `/admin → Users`."
+msgstr ""
+"`users.db` が初めて参照されたタイミングで、最初の管理者アカウントが "
+"`admin / admin` として自動シードされます。`/admin → Users` からただちに変更"
+"してください。"
+
+#: ../../index.md:149
+msgid ""
+"See [Setup](setup.md) for full installation, configuration, and "
+"troubleshooting."
+msgstr ""
+"インストール、設定、トラブルシューティングの全手順については [セットアップ]"
+"(setup.md) を参照してください。"

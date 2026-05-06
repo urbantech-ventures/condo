@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>.condo</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Mono:wght@400;700;900&family=Inter:wght@400;500;600;700&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --bg:#fafafa;
+  --fg:#171717;
+  --muted:#888;
+  --accent:#ef4444;
+  --card:rgba(255,255,255,0.7);
+}
+
+body{
+  font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;
+  background:var(--bg);
+  color:var(--fg);
+  overflow-x:hidden;
+  min-height:100vh;
+}
+
+/* ── Animated background ── */
+.bg-canvas{
+  position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden;
+}
+.bg-shape{
+  position:absolute;
+  border-radius:50%;
+  opacity:0.08;
+  animation:float linear infinite;
+}
+.bg-shape:nth-child(1){width:600px;height:600px;background:#ef4444;top:-200px;left:-100px;animation-duration:25s;}
+.bg-shape:nth-child(2){width:400px;height:400px;background:#3b82f6;top:50%;right:-100px;animation-duration:30s;animation-delay:-5s;}
+.bg-shape:nth-child(3){width:300px;height:300px;background:#22c55e;bottom:-100px;left:30%;animation-duration:20s;animation-delay:-10s;}
+.bg-shape:nth-child(4){width:500px;height:500px;background:#f59e0b;top:20%;left:50%;animation-duration:35s;animation-delay:-15s;}
+.bg-shape:nth-child(5){width:250px;height:250px;background:#8b5cf6;bottom:10%;right:20%;animation-duration:22s;animation-delay:-8s;}
+.bg-shape:nth-child(6){width:350px;height:350px;background:#ec4899;top:60%;left:10%;animation-duration:28s;animation-delay:-3s;}
+
+@keyframes float{
+  0%{transform:translate(0,0) rotate(0deg) scale(1);}
+  25%{transform:translate(80px,-60px) rotate(90deg) scale(1.1);}
+  50%{transform:translate(-40px,80px) rotate(180deg) scale(0.9);}
+  75%{transform:translate(60px,40px) rotate(270deg) scale(1.05);}
+  100%{transform:translate(0,0) rotate(360deg) scale(1);}
+}
+
+/* ── Grid pattern overlay ── */
+.bg-grid{
+  position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;
+  background-image:radial-gradient(circle,#d0d0d0 1px,transparent 1px);
+  background-size:40px 40px;
+  opacity:0.4;
+}
+
+/* ── Content ── */
+.content{position:relative;z-index:1;}
+
+/* ── Nav ── */
+nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 40px;
+  animation:fadeDown 0.8s ease-out;
+}
+nav .logo{
+  font-family:'Noto Sans Mono',monospace;font-size:28px;font-weight:900;letter-spacing:-0.04em;color:#171717;
+}
+nav .nav-right{display:flex;align-items:center;gap:12px;}
+nav select{
+  background:#fff;border:1px solid #d0d0d0;border-radius:8px;padding:8px 14px;
+  font-size:13px;color:#333;cursor:pointer;appearance:auto;
+}
+nav .cta-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  background:#171717;color:#fff;padding:10px 24px;border-radius:10px;
+  text-decoration:none;font-size:14px;font-weight:600;
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+nav .cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.15);}
+
+nav .nav-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  color:var(--c);background:var(--bg);
+  padding:9px 20px;border-radius:20px;
+  text-decoration:none;font-size:13px;font-weight:600;
+  transition:transform 0.2s,box-shadow 0.2s;
+  border:none;
+}
+nav .nav-pill:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 6px 20px rgba(0,0,0,0.1);}
+
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── Hero ── */
+.hero{
+  text-align:center;padding:100px 20px 60px;
+  animation:fadeUp 1s ease-out 0.2s both;
+}
+.hero h1{
+  font-family:'Noto Sans Mono',monospace;
+  font-size:clamp(64px,10vw,120px);
+  font-weight:900;
+  letter-spacing:-0.06em;
+  line-height:1;
+  margin-bottom:20px;
+  background:linear-gradient(135deg,#171717 0%,#555 50%,#171717 100%);
+  background-size:200% 200%;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  animation:shimmer 4s ease-in-out infinite;
+}
+.hero .dot{
+  display:inline-block;
+  color:#ef4444;
+  -webkit-text-fill-color:#ef4444;
+  animation:pulse 2s ease-in-out infinite;
+}
+.hero .tagline{
+  font-size:clamp(18px,3vw,24px);color:#888;font-weight:400;
+  max-width:500px;margin:0 auto 40px;line-height:1.5;
+}
+.hero .search-demo{
+  display:inline-flex;align-items:center;gap:12px;
+  background:#fff;border:1px solid #e0e0e0;border-radius:14px;
+  padding:14px 28px;font-size:16px;color:#aaa;
+  box-shadow:0 4px 20px rgba(0,0,0,0.05);
+  animation:breathe 3s ease-in-out infinite;
+  max-width:500px;width:90%;
+}
+.hero .search-demo .cursor{
+  display:inline-block;width:2px;height:20px;background:#171717;
+  animation:blink 1s step-end infinite;
+  margin-left:-4px;
+}
+.hero .search-typed{color:#171717;font-weight:500;}
+
+@keyframes shimmer{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.15);}}
+@keyframes breathe{0%,100%{box-shadow:0 4px 20px rgba(0,0,0,0.05);}50%{box-shadow:0 8px 40px rgba(0,0,0,0.1);}}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+
+
+/* ── Marquee ── */
+.marquee-wrap{
+  overflow:hidden;padding:30px 0;
+  margin-bottom:60px;
+}
+.marquee{
+  display:flex;gap:40px;white-space:nowrap;align-items:center;
+  animation:scroll 45s linear infinite;
+  width:max-content;
+}
+.marquee span{
+  font-family:'Noto Sans Mono',monospace;font-size:42px;font-weight:900;
+  color:#d0d0d0;letter-spacing:-0.04em;display:inline-flex;align-items:center;
+}
+.marquee span.dot{color:#e0e0e0;font-size:32px;line-height:1;}
+@keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ── Features Grid ── */
+.features{padding:0 40px 80px;max-width:1200px;margin:0 auto;}
+.features h2{
+  font-family:'Noto Sans Mono',monospace;font-size:28px;font-weight:900;letter-spacing:-0.04em;
+  text-align:center;margin-bottom:12px;
+}
+.features .sub{text-align:center;color:#888;font-size:15px;margin-bottom:48px;max-width:500px;margin-left:auto;margin-right:auto;}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;}
+.feat-card{
+  background:var(--card);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(0,0,0,0.06);border-radius:16px;padding:28px;
+  transition:transform 0.25s,box-shadow 0.25s;cursor:pointer;text-decoration:none;color:var(--fg);display:block;
+}
+.feat-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,0.08);}
+.feat-icon{
+  height:36px;border-radius:20px;display:inline-flex;align-items:center;justify-content:center;
+  font-family:'Noto Sans Mono',monospace;font-size:12px;font-weight:900;color:#fff;margin-bottom:16px;
+  padding:0 14px;letter-spacing:-0.02em;
+}
+.feat-card h3{font-size:16px;font-weight:700;margin-bottom:6px;letter-spacing:-0.01em;}
+.feat-card p{font-size:13px;color:#888;line-height:1.5;}
+.feat-tag{display:inline-block;font-size:10px;font-weight:600;padding:3px 8px;border-radius:6px;margin-top:10px;text-transform:uppercase;letter-spacing:0.04em;}
+
+/* ── Clients ── */
+.clients{padding:0 40px 80px;max-width:1200px;margin:0 auto;text-align:center;}
+.clients h2{font-family:'Noto Sans Mono',monospace;font-size:22px;font-weight:900;letter-spacing:-0.04em;margin-bottom:32px;}
+.client-row{display:flex;justify-content:center;gap:14px;flex-wrap:nowrap;}
+@media(max-width:768px){.client-row{flex-wrap:wrap;}}
+.client-badge{
+  display:flex;align-items:center;gap:8px;padding:10px 16px;
+  background:var(--card);border:1px solid rgba(0,0,0,0.06);border-radius:12px;
+  font-size:12px;font-weight:600;color:#555;white-space:nowrap;
+}
+.client-badge .ci{
+  width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-family:'Noto Sans Mono',monospace;font-size:11px;font-weight:900;color:#fff;
+}
+
+/* ── Footer ── */
+footer{
+  text-align:center;padding:40px 20px 60px;
+  animation:fadeUp 1s ease-out 1s both;
+}
+footer .big-cta{
+  display:inline-flex;align-items:center;gap:8px;
+  background:#171717;color:#fff;padding:16px 40px;border-radius:14px;
+  text-decoration:none;font-size:18px;font-weight:700;
+  transition:transform 0.2s,box-shadow 0.2s;
+  margin-bottom:24px;
+}
+footer .big-cta:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,0.2);}
+footer .big-cta .arrow{transition:transform 0.2s;}
+footer .big-cta:hover .arrow{transform:translateX(4px);}
+footer p{color:#aaa;font-size:13px;margin-top:16px;}
+</style>
+</head>
+<body>
+
+<div class="bg-canvas">
+  <div class="bg-shape"></div>
+  <div class="bg-shape"></div>
+  <div class="bg-shape"></div>
+  <div class="bg-shape"></div>
+  <div class="bg-shape"></div>
+  <div class="bg-shape"></div>
+</div>
+<div class="bg-grid"></div>
+
+<div class="content">
+
+<nav>
+  <div class="logo">.condo</div>
+  <div class="nav-right">
+    <select id="lang-sel" onchange="setLang(this.value)" style="background:#f3f3f3;border:none;border-radius:16px;color:#555;cursor:pointer;font-size:13px;padding:8px 12px;appearance:auto;font-weight:500;">
+      <option value="en">EN</option>
+      <option value="ja">JA</option>
+      <option value="zh">ZH</option>
+      <option value="fr">FR</option>
+      <option value="it">IT</option>
+      <option value="de">DE</option>
+      <option value="ko">KO</option>
+      <option value="es">ES</option>
+    </select>
+    <span id="nav-logged-out">
+      <a href="/login" class="nav-pill" id="nav-signin" style="--c:#555;--bg:#f3f3f3;">Sign In</a>
+      <a href="/register" class="nav-pill" id="nav-register" style="--c:#fff;--bg:#171717;">Create Account</a>
+    </span>
+    <span id="nav-logged-in" style="display:none;">
+      <a href="/search" class="nav-pill" id="nav-search" style="--c:#2563eb;--bg:#dbeafe;">Search</a>
+      <a href="/terminal" class="nav-pill" id="nav-terminal" style="--c:#ff8c00;--bg:#fff7ed;">Terminal</a>
+      <a href="/news" class="nav-pill" id="nav-news" style="--c:#059669;--bg:#ecfdf5;">News</a>
+      <a href="/profile" class="nav-pill" id="nav-profile" style="--c:#7c3aed;--bg:#ede9fe;">Profile</a>
+      <a href="#" onclick="fetch('/api/auth/logout',{method:'POST',credentials:'include'}).then(function(){location.reload();});return false;" class="nav-pill" id="nav-signout" style="--c:#ef4444;--bg:#fef2f2;">Sign Out</a>
+    </span>
+  </div>
+</nav>
+
+<section class="hero">
+  <h1><span class="dot">.</span><span id="hero-title">condo</span></h1>
+  <p class="tagline" id="hero-tagline">Find similar businesses, compare companies, and discover opportunities across the web.</p>
+  <div class="search-demo">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <span class="hero-search-typed" id="typed-text"></span><span class="cursor"></span>
+  </div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee" id="marquee">
+    <span>find competitors</span><span class="dot">&bull;</span><span>compare businesses</span><span class="dot">&bull;</span><span>track trends</span><span class="dot">&bull;</span><span>discover startups</span><span class="dot">&bull;</span><span>match industries</span><span class="dot">&bull;</span><span>analyze markets</span><span class="dot">&bull;</span><span>spot opportunities</span><span class="dot">&bull;</span><span>rank companies</span><span class="dot">&bull;</span><span>find competitors</span><span class="dot">&bull;</span><span>compare businesses</span><span class="dot">&bull;</span><span>track trends</span><span class="dot">&bull;</span><span>discover startups</span><span class="dot">&bull;</span><span>match industries</span><span class="dot">&bull;</span><span>analyze markets</span><span class="dot">&bull;</span><span>spot opportunities</span><span class="dot">&bull;</span><span>rank companies</span><span class="dot">&bull;</span>
+  </div>
+</div>
+
+
+<!-- ── Features ── -->
+<section class="features" style="animation:fadeUp 1s ease-out 0.6s both;">
+  <h2 id="feat-title">Everything you need</h2>
+  <p class="sub" id="feat-sub">A complete platform for web directory research, financial analysis, and business intelligence.</p>
+  <div class="feat-grid">
+    <a href="/search" class="feat-card">
+      <div class="feat-icon" style="background:#2563eb;">.search</div>
+      <h3 id="ft-search-t">Search Engine</h3>
+      <p id="ft-search-d">Full-text search powered by YaCy with category scoring, keyword matching, and pin-and-compare workflows.</p>
+      <span class="feat-tag" style="color:#2563eb;background:#dbeafe;" id="ft-tag-core">Core</span>
+    </a>
+    <a href="/terminal" class="feat-card">
+      <div class="feat-icon" style="background:#ff8c00;">.terminal</div>
+      <h3 id="ft-terminal-t">Terminal</h3>
+      <p id="ft-terminal-d">Bloomberg-style financial terminal. Real-time quotes, charts, watchlists, and company data across global markets.</p>
+      <span class="feat-tag" style="color:#ff8c00;background:#fff7ed;" id="ft-tag-finance">Finance</span>
+    </a>
+    <a href="/news" class="feat-card">
+      <div class="feat-icon" style="background:#059669;">.news</div>
+      <h3 id="ft-news-t">News Reader</h3>
+      <p id="ft-news-d">AI-powered market briefings. Daily portfolio summaries, company insights, and sector trends from your watchlist.</p>
+      <span class="feat-tag" style="color:#059669;background:#ecfdf5;" id="ft-tag-ai1">AI</span>
+    </a>
+    <a href="/heatmap" class="feat-card">
+      <div class="feat-icon" style="background:#ef4444;">.heatmap</div>
+      <h3 id="ft-heatmap-t">Heat Map</h3>
+      <p id="ft-heatmap-d">Thermal visualization of the directory landscape. See which categories are hottest at a glance.</p>
+      <span class="feat-tag" style="color:#ef4444;background:#fef2f2;" id="ft-tag-visual">Visual</span>
+    </a>
+    <a href="/compare" class="feat-card">
+      <div class="feat-icon" style="background:#7c3aed;">.compare</div>
+      <h3 id="ft-compare-t">Compare</h3>
+      <p id="ft-compare-d">Side-by-side site analysis with radar charts, keyword Venn diagrams, and similarity scoring.</p>
+      <span class="feat-tag" style="color:#7c3aed;background:#ede9fe;" id="ft-tag-analysis">Analysis</span>
+    </a>
+    <a href="/orbit" class="feat-card">
+      <div class="feat-icon" style="background:#171717;">.orbit</div>
+      <h3 id="ft-orbit-t">Orbit</h3>
+      <p id="ft-orbit-d">Retro pixel-art gravity simulation. Sites orbit as planets, clustering by category. Launch URLs and watch them settle.</p>
+      <span class="feat-tag" style="color:#555;background:#f3f3f3;" id="ft-tag-explore">Explore</span>
+    </a>
+    <a href="/xray" class="feat-card">
+      <div class="feat-icon" style="background:#0891b2;">.xray</div>
+      <h3 id="ft-xray-t">X-Ray</h3>
+      <p id="ft-xray-d">Deep technical site analysis. SSL health, SEO audit, tech stack detection, and performance grading.</p>
+      <span class="feat-tag" style="color:#0891b2;background:#ecfeff;" id="ft-tag-diagnostic">Diagnostic</span>
+    </a>
+    <a href="/watchdog" class="feat-card">
+      <div class="feat-icon" style="background:#ea580c;">.watcher</div>
+      <h3 id="ft-watchdog-t">Watcher</h3>
+      <p id="ft-watchdog-d">Site monitoring with change detection. Track uptime, content shifts, and score changes on a visual timeline.</p>
+      <span class="feat-tag" style="color:#ea580c;background:#fff7ed;" id="ft-tag-monitor">Monitor</span>
+    </a>
+    <a href="/dossier" class="feat-card">
+      <div class="feat-icon" style="background:#6366f1;">.dossier</div>
+      <h3 id="ft-dossier-t">Dossier</h3>
+      <p id="ft-dossier-d">AI-powered deep research reports. SWOT analysis, competitive landscape, keyword DNA, and network mapping.</p>
+      <span class="feat-tag" style="color:#6366f1;background:#eef2ff;" id="ft-tag-ai2">AI</span>
+    </a>
+    <a href="/dispatch" class="feat-card">
+      <div class="feat-icon" style="background:#db2777;">.dispatch</div>
+      <h3 id="ft-dispatch-t">Dispatch</h3>
+      <p id="ft-dispatch-d">Newsletter composer. AI writes polished market digests from your directory data, trends, and portfolio.</p>
+      <span class="feat-tag" style="color:#db2777;background:#fce7f3;" id="ft-tag-ai3">AI</span>
+    </a>
+    <a href="/mesh" class="feat-card">
+      <div class="feat-icon" style="background:#0d9488;">.mesh</div>
+      <h3 id="ft-mesh-t">Mesh</h3>
+      <p id="ft-mesh-d">Infinite canvas workspace. Pin sites, draw connections, add notes, and organize research visually.</p>
+      <span class="feat-tag" style="color:#0d9488;background:#ccfbf1;" id="ft-tag-canvas">Canvas</span>
+    </a>
+    <a href="/docs/en/" class="feat-card">
+      <div class="feat-icon" style="background:#6366f1;">.docs</div>
+      <h3 id="ft-docs-t">Documentation</h3>
+      <p id="ft-docs-d">Full platform docs in 8 languages. API reference, scoring algorithms, category system, and architecture.</p>
+      <span class="feat-tag" style="color:#6366f1;background:#eef2ff;" id="ft-tag-langs">8 Languages</span>
+    </a>
+  </div>
+</section>
+
+<!-- ── Available On ── -->
+<section class="clients" style="animation:fadeUp 1s ease-out 0.8s both;">
+  <h2 id="feat-avail">Available everywhere</h2>
+  <div class="client-row">
+    <div class="client-badge"><div class="ci" style="background:#171717;">W</div> Web</div>
+    <div class="client-badge"><div class="ci" style="background:#3ddc84;">A</div> Android</div>
+    <div class="client-badge"><div class="ci" style="background:#007aff;">i</div> iOS / iPadOS</div>
+    <div class="client-badge"><div class="ci" style="background:#555;">M</div> macOS</div>
+    <div class="client-badge"><div class="ci" style="background:#333;">T</div> Apple TV</div>
+    <div class="client-badge"><div class="ci" style="background:#0078d4;">W</div> Windows</div>
+    <div class="client-badge"><div class="ci" style="background:#e95420;">L</div> Linux</div>
+  </div>
+</section>
+
+<footer>
+  <a href="/search" class="big-cta" id="footer-cta">
+    <span id="footer-cta-text">Start Searching</span>
+    <span class="arrow">&rarr;</span>
+  </a>
+  <p id="footer-note">Powered by YaCy &middot; Private &middot; Open Source</p>
+</footer>
+
+</div>
+
+<script>
+function _gc(){var m=document.cookie.match(/(?:^|; )condo-lang=([^;]*)/);return m?m[1]:null;}
+function _sc(l){document.cookie='condo-lang='+l+';path=/;max-age=31536000;SameSite=Lax';}
+var _ck = _gc();
+var LANG = _ck || localStorage.getItem('condo-lang') || (navigator.language.startsWith('ja')?'ja':navigator.language.startsWith('zh')?'zh':navigator.language.startsWith('fr')?'fr':navigator.language.startsWith('it')?'it':navigator.language.startsWith('de')?'de':navigator.language.startsWith('ko')?'ko':navigator.language.startsWith('es')?'es':'en');
+if(_ck) localStorage.setItem('condo-lang', _ck);
+var LOCALES = null;
+
+// Load locales.json (shared i18n source)
+fetch('/api/locales').then(function(r){return r.json();}).then(function(data){
+  LOCALES = data;
+  applyLang();
+}).catch(function(){
+  // Fallback: apply with defaults already in HTML
+});
+
+// Check login status
+(async function(){
+  try{
+    var r=await fetch('/api/auth/me',{credentials:'include'});
+    var d=await r.json();
+    if(d.id){
+      document.getElementById('nav-logged-in').style.display='';
+      document.getElementById('nav-logged-out').style.display='none';
+    }
+  }catch(e){}
+})();
+
+function t(key) {
+  if (!LOCALES) return '';
+  var loc = LOCALES[LANG] || LOCALES['en'] || {};
+  var fallback = LOCALES['en'] || {};
+  return loc[key] || fallback[key] || '';
+}
+
+function applyLang() {
+  if (!LOCALES) return;
+  document.getElementById('hero-tagline').textContent = t('landing_tagline');
+  document.getElementById('footer-cta-text').textContent = t('landing_start');
+  document.getElementById('footer-note').textContent = t('landing_powered');
+  document.getElementById('lang-sel').value = LANG;
+
+  // Nav buttons
+  var el;
+  el = document.getElementById('nav-signin'); if(el) el.textContent = t('landing_signin');
+  el = document.getElementById('nav-register'); if(el) el.textContent = t('landing_create');
+  el = document.getElementById('nav-search'); if(el) el.textContent = t('landing_search');
+  el = document.getElementById('nav-terminal'); if(el) el.textContent = t('landing_terminal');
+  el = document.getElementById('nav-news'); if(el) el.textContent = t('landing_news');
+  el = document.getElementById('nav-profile'); if(el) el.textContent = t('landing_profile');
+  el = document.getElementById('nav-signout'); if(el) el.textContent = t('landing_signout');
+
+  // Marquee
+  var phrases = [];
+  for (var i = 1; i <= 8; i++) {
+    var v = t('landing_marquee_' + i);
+    if (v) phrases.push(v);
+  }
+  if (phrases.length > 0) {
+    var marquee = document.getElementById('marquee');
+    var html = '';
+    // Repeat twice for seamless scroll
+    for (var r = 0; r < 2; r++) {
+      phrases.forEach(function(p) {
+        html += '<span>' + p + '</span><span class="dot">&bull;</span>';
+      });
+    }
+    marquee.innerHTML = html;
+  }
+
+  // Feature cards
+  var fm = {
+    'feat-title':'feat_title','feat-sub':'feat_sub','feat-avail':'feat_available',
+    'ft-search-t':'feat_search_title','ft-search-d':'feat_search_desc',
+    'ft-terminal-t':'feat_terminal_title','ft-terminal-d':'feat_terminal_desc',
+    'ft-news-t':'feat_news_title','ft-news-d':'feat_news_desc',
+    'ft-heatmap-t':'feat_heatmap_title','ft-heatmap-d':'feat_heatmap_desc',
+    'ft-compare-t':'feat_compare_title','ft-compare-d':'feat_compare_desc',
+    'ft-orbit-t':'feat_orbit_title','ft-orbit-d':'feat_orbit_desc',
+    'ft-xray-t':'feat_xray_title','ft-xray-d':'feat_xray_desc',
+    'ft-watchdog-t':'feat_watchdog_title','ft-watchdog-d':'feat_watchdog_desc',
+    'ft-dossier-t':'feat_dossier_title','ft-dossier-d':'feat_dossier_desc',
+    'ft-dispatch-t':'feat_dispatch_title','ft-dispatch-d':'feat_dispatch_desc',
+    'ft-mesh-t':'feat_mesh_title','ft-mesh-d':'feat_mesh_desc',
+    'ft-docs-t':'feat_docs_title','ft-docs-d':'feat_docs_desc',
+    'ft-tag-core':'feat_tag_core','ft-tag-finance':'feat_tag_finance',
+    'ft-tag-ai1':'feat_tag_ai','ft-tag-ai2':'feat_tag_ai','ft-tag-ai3':'feat_tag_ai',
+    'ft-tag-visual':'feat_tag_visual','ft-tag-analysis':'feat_tag_analysis',
+    'ft-tag-explore':'feat_tag_explore','ft-tag-diagnostic':'feat_tag_diagnostic',
+    'ft-tag-monitor':'feat_tag_monitor','ft-tag-canvas':'feat_tag_canvas',
+    'ft-tag-langs':'feat_tag_langs'
+  };
+  for (var fid in fm) {
+    var fel = document.getElementById(fid);
+    var fv = t(fm[fid]);
+    if (fel && fv) fel.textContent = fv;
+  }
+
+  // Typed words
+  var typed = [];
+  for (var j = 1; j <= 6; j++) {
+    var w = t('landing_typed_' + j);
+    if (w) typed.push(w);
+  }
+  if (typed.length > 0) startTyping(typed);
+}
+
+function setLang(l) {
+  LANG = l;
+  localStorage.setItem('condo-lang', LANG);
+  _sc(LANG);
+  applyLang();
+}
+
+/* ── Typing animation ── */
+var typeTimer = null;
+function startTyping(words) {
+  if (typeTimer) clearTimeout(typeTimer);
+  var el = document.getElementById('typed-text');
+  var wi = 0, ci = 0, deleting = false;
+  function tick() {
+    var word = words[wi % words.length];
+    if (!deleting) {
+      ci++;
+      el.textContent = word.substring(0, ci);
+      if (ci >= word.length) { deleting = true; typeTimer = setTimeout(tick, 2000); return; }
+      typeTimer = setTimeout(tick, 80 + Math.random() * 40);
+    } else {
+      ci--;
+      el.textContent = word.substring(0, ci);
+      if (ci <= 0) { deleting = false; wi++; typeTimer = setTimeout(tick, 400); return; }
+      typeTimer = setTimeout(tick, 40);
+    }
+  }
+  el.textContent = '';
+  tick();
+}
+</script>
+</body>
+</html>

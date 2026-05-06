@@ -1,0 +1,423 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C)
+# This file is distributed under the same license as the .condo package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 12:15+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <noreply@example.invalid>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../setup.md:2
+msgid "Setup"
+msgstr "安装"
+
+#: ../../setup.md:4
+msgid "This page walks through a clean install on a fresh machine: dependencies, configuration, dictionary build, first run, login, and common problems."
+msgstr ""
+"本页面将引导您在新机器上进行全新安装：依赖项、配置、字典构建、首次运行、登"
+"录以及常见问题。"
+
+#: ../../setup.md:7
+msgid "Requirements"
+msgstr "要求"
+
+#: ../../setup.md:9
+msgid "Python 3.10+"
+msgstr "Python 3.10+"
+
+#: ../../setup.md:10
+msgid "YaCy (Java search engine; `pacman -S yacy` on Arch, otherwise download from yacy.net)"
+msgstr ""
+"YaCy（Java 搜索引擎；在 Arch 上使用 `pacman -S yacy`，否则从 yacy.net 下载）"
+
+#: ../../setup.md:12
+msgid "About 1 GB of free disk for the dictionary, Solr index, and logs"
+msgstr "约 1 GB 的可用磁盘空间，用于字典、Solr 索引和日志"
+
+#: ../../setup.md:13
+msgid "A network connection for the optional API providers and YaCy P2P (the local parts work offline)"
+msgstr "用于可选 API 提供商和 YaCy P2P 的网络连接（本地部分可离线工作）"
+
+#: ../../setup.md:16
+msgid "Install"
+msgstr "安装"
+
+#: ../../setup.md:18
+msgid "Arch Linux (preferred)"
+msgstr "Arch Linux（首选）"
+
+#: ../../setup.md:25
+msgid "`pacman` covers every Python module .condo needs out of the box. No `pip install` is required."
+msgstr ""
+"`pacman` 开箱即用地涵盖了 .condo 所需的所有 Python 模块。无需 `pip install`。"
+
+#: ../../setup.md:28
+msgid "Other distros (pip)"
+msgstr "其他发行版（pip）"
+
+#: ../../setup.md:34
+msgid "`requirements.txt` lists the same packages."
+msgstr "`requirements.txt` 列出了相同的软件包。"
+
+#: ../../setup.md:36
+msgid "Layout"
+msgstr "布局"
+
+#: ../../setup.md:55
+msgid "Configure"
+msgstr "配置"
+
+#: ../../setup.md:57
+msgid "Copy the example file and edit it:"
+msgstr "复制示例文件并进行编辑："
+
+#: ../../setup.md:65
+msgid "Every key is optional. Missing keys disable just that feature; the server still starts and serves the rest."
+msgstr ""
+"每个密钥都是可选的。缺失的密钥仅会禁用对应的功能；服务器仍会启动并继续提供"
+"其他功能。"
+
+#: ../../setup.md:0
+msgid "Variable"
+msgstr "变量"
+
+#: ../../setup.md:0
+msgid "Used by"
+msgstr "使用方"
+
+#: ../../setup.md:0
+msgid "Effect if missing"
+msgstr "缺失时的影响"
+
+#: ../../setup.md:0
+msgid "`GROQ_KEY`"
+msgstr "`GROQ_KEY`"
+
+#: ../../setup.md:0
+msgid "AI keyword expansion, batched site categorization, news briefings, dispatch"
+msgstr "AI 关键词扩展、批量站点分类、新闻简报、dispatch"
+
+#: ../../setup.md:0
+msgid "Categorization stays manual; AI buttons return errors"
+msgstr "分类保持手动；AI 按钮返回错误"
+
+#: ../../setup.md:0
+msgid "`ALPACA_API_KEY` / `ALPACA_SECRET_KEY` / `ALPACA_BASE_URL`"
+msgstr "`ALPACA_API_KEY` / `ALPACA_SECRET_KEY` / `ALPACA_BASE_URL`"
+
+#: ../../setup.md:0
+msgid "Alpaca paper or live trading"
+msgstr "Alpaca 模拟或实盘交易"
+
+#: ../../setup.md:0
+msgid "Trading panel disabled"
+msgstr "交易面板被禁用"
+
+#: ../../setup.md:0
+msgid "`JQUANTS_EMAIL` / `JQUANTS_PASSWORD`"
+msgstr "`JQUANTS_EMAIL` / `JQUANTS_PASSWORD`"
+
+#: ../../setup.md:0
+msgid "JPX listed-stock data (12-week delay on free tier)"
+msgstr "JPX 上市股票数据（免费版有 12 周延迟）"
+
+#: ../../setup.md:0
+msgid "`/api/finance/jquants/*` returns \"not configured\""
+msgstr "`/api/finance/jquants/*` 返回 \"not configured\""
+
+#: ../../setup.md:0
+msgid "`GBIZ_API_TOKEN`"
+msgstr "`GBIZ_API_TOKEN`"
+
+#: ../../setup.md:0
+msgid "METI gBizINFO (~4-5 M Japanese SMBs)"
+msgstr "METI gBizINFO（约 400-500 万家日本中小企业）"
+
+#: ../../setup.md:0
+msgid "`/api/finance/gbiz/*` disabled"
+msgstr "`/api/finance/gbiz/*` 被禁用"
+
+#: ../../setup.md:0
+msgid "`CORPNUM_APP_ID`"
+msgstr "`CORPNUM_APP_ID`"
+
+#: ../../setup.md:0
+msgid "NTA Corporate Number lookups"
+msgstr "NTA 法人编号查询"
+
+#: ../../setup.md:0
+msgid "`/api/finance/corpnum/*` disabled"
+msgstr "`/api/finance/corpnum/*` 被禁用"
+
+#: ../../setup.md:0
+msgid "`EDINET_API_KEY`"
+msgstr "`EDINET_API_KEY`"
+
+#: ../../setup.md:0
+msgid "EDINET financial filings (~5 000 listed filers)"
+msgstr "EDINET 财务申报（约 5 000 家上市申报方）"
+
+#: ../../setup.md:0
+msgid "`/api/finance/edinet/*` disabled"
+msgstr "`/api/finance/edinet/*` 被禁用"
+
+#: ../../setup.md:0
+msgid "`WORKOS_API_KEY` / `WORKOS_CLIENT_ID`"
+msgstr "`WORKOS_API_KEY` / `WORKOS_CLIENT_ID`"
+
+#: ../../setup.md:0
+msgid "Optional enterprise SSO"
+msgstr "可选的企业 SSO"
+
+#: ../../setup.md:0
+msgid "Falls back to password auth"
+msgstr "回退到密码认证"
+
+#: ../../setup.md:0
+msgid "`CONDO_ALLOWED_ORIGINS`"
+msgstr "`CONDO_ALLOWED_ORIGINS`"
+
+#: ../../setup.md:0
+msgid "Extra CORS origins (comma-separated)"
+msgstr "额外的 CORS 来源（逗号分隔）"
+
+#: ../../setup.md:0
+msgid "localhost + RFC1918 LAN ranges accepted by default"
+msgstr "默认接受 localhost + RFC1918 局域网范围"
+
+#: ../../setup.md:79
+msgid "Get a free Groq key at <https://console.groq.com>. Yahoo Finance is used for US/global quotes and charts and **does not require any key**."
+msgstr ""
+"在 <https://console.groq.com> 获取免费的 Groq 密钥。Yahoo Finance 用于美国/"
+"全球报价和图表，**无需任何密钥**。"
+
+#: ../../setup.md:83
+msgid "SMTP is configured at runtime through the admin UI, not `.env`. With no SMTP configured, the server defaults to a local test address `127.0.0.1:2525` --- if you run `python -m aiosmtpd -n -l 127.0.0.1:2525` on the same machine you can inspect outgoing mail without ever sending it for real."
+msgstr ""
+"SMTP 在运行时通过管理 UI 进行配置，而不是 `.env`。未配置 SMTP 时，服务器默认"
+"使用本地测试地址 `127.0.0.1:2525` —— 如果您在同一台机器上运行 `python -m "
+"aiosmtpd -n -l 127.0.0.1:2525`，您就可以检查传出邮件而不会实际发送它们。"
+
+#: ../../setup.md:89
+msgid "Extra CORS origins"
+msgstr "额外的 CORS 来源"
+
+#: ../../setup.md:91
+msgid "By default the server accepts `Origin` headers from any `localhost` port and any RFC1918 LAN IP (`10.x.x.x`, `172.16-31.x.x`, `192.168.x.x`). To allow another origin (e.g. a frontend served from `https://example.com`), set:"
+msgstr ""
+"默认情况下，服务器接受来自任何 `localhost` 端口和任何 RFC1918 局域网 IP "
+"（`10.x.x.x`、`172.16-31.x.x`、`192.168.x.x`）的 `Origin` 标头。要允许其他来"
+"源（例如从 `https://example.com` 提供的前端），请设置："
+
+#: ../../setup.md:99
+msgid "The server reads this on every response, so you can change it without restarting."
+msgstr "服务器在每次响应时都会读取此值，因此您无需重启即可更改。"
+
+#: ../../setup.md:102
+msgid "Build the translation dictionary (optional, one-time)"
+msgstr "构建翻译字典（可选，一次性）"
+
+#: ../../setup.md:108
+msgid "This downloads JMdict (EN↔JA, ~10 MB) and CC-CEDICT (EN↔ZH) and produces `dictionary.db` (~50 MB). Takes about 5 minutes on a fast connection. Skip it if you don't need bilingual query expansion --- the server runs without `dictionary.db`, it just won't translate keywords on the fly."
+msgstr ""
+"这会下载 JMdict（EN↔JA，约 10 MB）和 CC-CEDICT（EN↔ZH），并生成 "
+"`dictionary.db`（约 50 MB）。在快速连接下大约需要 5 分钟。如果您不需要双语查"
+"询扩展，可以跳过此步骤 —— 服务器在没有 `dictionary.db` 的情况下也能运行，只"
+"是不会即时翻译关键词。"
+
+#: ../../setup.md:113
+msgid "Start everything"
+msgstr "启动所有服务"
+
+#: ../../setup.md:120
+msgid "The launcher waits for both services to come up and prints the URLs. Logs go to `/tmp/condo-admin.log` and `/tmp/condo-yacy.log`."
+msgstr ""
+"启动器会等待两个服务启动，然后打印 URL。日志保存在 `/tmp/condo-admin.log` 和 "
+"`/tmp/condo-yacy.log` 中。"
+
+#: ../../setup.md:123
+msgid "First login"
+msgstr "首次登录"
+
+#: ../../setup.md:125
+msgid "The very first time `users.db` is touched, `init_db()` seeds an admin account:"
+msgstr "首次访问 `users.db` 时，`init_db()` 会创建一个管理员账号："
+
+#: ../../setup.md:127
+msgid "Username: `admin`"
+msgstr "用户名：`admin`"
+
+#: ../../setup.md:128
+msgid "Password: `admin`"
+msgstr "密码：`admin`"
+
+#: ../../setup.md:131
+msgid "Change the default password immediately. Visit <http://localhost:8787/admin/login>, sign in, open the Users tab, and update the admin user's password."
+msgstr ""
+"立即更改默认密码。访问 <http://localhost:8787/admin/login>，登录，打开 Users "
+"选项卡，并更新管理员用户的密码。"
+
+#: ../../setup.md:136
+msgid "The user-side login is at <http://localhost:8787/login>. Self-registration (email-verified, 4-step wizard) is at <http://localhost:8787/register>."
+msgstr ""
+"用户侧登录位于 <http://localhost:8787/login>。自助注册（邮箱验证，4 步向"
+"导）位于 <http://localhost:8787/register>。"
+
+#: ../../setup.md:139
+msgid "What runs where"
+msgstr "各组件运行位置"
+
+#: ../../setup.md:130
+msgid "Process"
+msgstr "进程"
+
+#: ../../setup.md:130
+msgid "Port"
+msgstr "端口"
+
+#: ../../setup.md:130
+msgid "Notes"
+msgstr "备注"
+
+#: ../../setup.md:130
+msgid "`python3 server.py`"
+msgstr "`python3 server.py`"
+
+#: ../../setup.md:130
+msgid "8787 (HTTP)"
+msgstr "8787（HTTP）"
+
+#: ../../setup.md:130
+msgid "Admin, API, all HTML, docs, finance proxy"
+msgstr "管理、API、所有 HTML、文档、财务代理"
+
+#: ../../setup.md:130
+msgid "(same process)"
+msgstr "（同一进程）"
+
+#: ../../setup.md:130
+msgid "8788 (UDP)"
+msgstr "8788（UDP）"
+
+#: ../../setup.md:130
+msgid "Auto-discovery responder for native clients"
+msgstr "原生客户端的自动发现响应器"
+
+#: ../../setup.md:130
+msgid "YaCy (`net.yacy.yacy`)"
+msgstr "YaCy（`net.yacy.yacy`）"
+
+#: ../../setup.md:130
+msgid "8090 (HTTP)"
+msgstr "8090（HTTP）"
+
+#: ../../setup.md:130
+msgid "Crawler, Solr index, search UI"
+msgstr "爬虫、Solr 索引、搜索 UI"
+
+#: ../../setup.md:130
+msgid "Local SMTP (optional)"
+msgstr "本地 SMTP（可选）"
+
+#: ../../setup.md:130
+msgid "127.0.0.1:2525"
+msgstr "127.0.0.1:2525"
+
+#: ../../setup.md:130
+msgid "Default fallback if `enabled != true`"
+msgstr "如果 `enabled != true` 则使用此默认回退"
+
+#: ../../setup.md:148
+msgid "Troubleshooting"
+msgstr "故障排除"
+
+#: ../../setup.md:150
+msgid "Port conflict (8787 or 8090 already in use)"
+msgstr "端口冲突（8787 或 8090 已被占用）"
+
+#: ../../setup.md:157
+msgid "Kill whichever process is squatting, or change the port:"
+msgstr "杀死占用端口的进程，或更改端口："
+
+#: ../../setup.md:159
+msgid "**YaCy**: edit `/usr/share/yacy/DATA/SETTINGS/yacy.conf`, set `port=8090` to another value, restart."
+msgstr ""
+"**YaCy**：编辑 `/usr/share/yacy/DATA/SETTINGS/yacy.conf`，将 `port=8090` 改"
+"为其他值，重启。"
+
+#: ../../setup.md:161
+msgid "**.condo**: pass `--port` when launching `server.py`, then update the search page JS references to point to the new port."
+msgstr ""
+"**.condo**：启动 `server.py` 时传递 `--port`，然后更新搜索页面 JS 中的引用以"
+"指向新端口。"
+
+#: ../../setup.md:164
+msgid "`dictionary.db` missing"
+msgstr "`dictionary.db` 缺失"
+
+#: ../../setup.md:166
+msgid "Translation API endpoints (`/api/translate`, query expansion) silently return empty results. If you want them, run `python3 build_dict.py`. It is fully optional."
+msgstr ""
+"翻译 API 端点（`/api/translate`、查询扩展）会静默返回空结果。如果您需要它"
+"们，请运行 `python3 build_dict.py`。它完全是可选的。"
+
+#: ../../setup.md:170
+msgid "YaCy dies silently"
+msgstr "YaCy 静默崩溃"
+
+#: ../../setup.md:172
+msgid "YaCy occasionally exits without a visible error. Check:"
+msgstr "YaCy 偶尔会无可见错误地退出。请检查："
+
+#: ../../setup.md:179
+msgid "Common causes: out-of-memory (raise `-Xmx` in `start.sh`), full disk (Solr index can grow), or another process took port 8090. See [YaCy Configuration → Troubleshooting](yacy-config.md) for the full diagnostic flow."
+msgstr ""
+"常见原因：内存不足（在 `start.sh` 中提高 `-Xmx`）、磁盘已满（Solr 索引可能"
+"增长）、或另一进程占用了 8090 端口。完整的诊断流程请参阅 "
+"[YaCy 配置 → 故障排除](yacy-config.md)。"
+
+#: ../../setup.md:184
+msgid "`admin / admin` is rejected"
+msgstr "`admin / admin` 被拒绝"
+
+#: ../../setup.md:186
+msgid "`users.db` was created earlier with a different password. Either remember the old password, or stop the server, delete `users.db`, and restart --- the default admin will be re-seeded:"
+msgstr ""
+"`users.db` 之前已使用其他密码创建。请要么记住旧密码，要么停止服务器，删除 "
+"`users.db`，然后重启 —— 默认管理员将被重新创建："
+
+#: ../../setup.md:196
+msgid "This wipes all users and data --- only do it on a fresh install."
+msgstr "这会擦除所有用户和数据 —— 仅在全新安装时执行。"
+
+#: ../../setup.md:198
+msgid "CORS errors in the browser console"
+msgstr "浏览器控制台中的 CORS 错误"
+
+#: ../../setup.md:200
+msgid "The fetch is coming from an origin that is not localhost, RFC1918, or in `CONDO_ALLOWED_ORIGINS`. Add it to the env var and restart, or proxy the request through `localhost:8787`."
+msgstr ""
+"该请求来自一个不是 localhost、RFC1918 也不在 `CONDO_ALLOWED_ORIGINS` 中的来"
+"源。将其添加到环境变量并重启，或通过 `localhost:8787` 代理该请求。"
+
+#: ../../setup.md:204
+msgid "Native client cannot find the server"
+msgstr "原生客户端找不到服务器"
+
+#: ../../setup.md:206
+msgid "The phone or laptop must be on the same LAN as the .condo server, with broadcast UDP allowed. Verify:"
+msgstr ""
+"手机或笔记本必须与 .condo 服务器在同一局域网中，且允许 UDP 广播。请验证："
+
+#: ../../setup.md:216
+msgid "Failing that, type the URL `http://<your-server-ip>:8787` manually on the client's setup screen."
+msgstr ""
+"如果不行，请在客户端的设置界面手动输入 URL `http://<your-server-ip>:8787`。"

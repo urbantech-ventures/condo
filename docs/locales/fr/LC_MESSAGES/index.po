@@ -1,0 +1,604 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 12:15+0900\n"
+"PO-Revision-Date: 2026-04-14 12:00+0900\n"
+"Last-Translator: \n"
+"Language-Team: fr\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../index.md:151
+msgid "Guide"
+msgstr "Guide"
+
+#: ../../index.md:171
+msgid "Reference"
+msgstr "Référence"
+
+#: ../../index.md:5
+msgid ".condo"
+msgstr ".condo"
+
+#: ../../index.md:7
+msgid ""
+".condo is a local-first business directory, search engine, and finance "
+"terminal. It runs entirely on your own machine: a Python admin/API server on "
+"port 8787 and a YaCy P2P search node on port 8090. Nothing is shipped with "
+"API keys, user accounts, or test data --- the source tree includes only "
+"three Wikipedia seed sites and twelve seed categories, just enough to "
+"exercise the pipeline."
+msgstr ""
+".condo est un répertoire d'entreprises, un moteur de recherche et un "
+"terminal financier local-first. Il s'exécute entièrement sur votre propre "
+"machine : un serveur d'administration/API Python sur le port 8787 et un "
+"nœud de recherche P2P YaCy sur le port 8090. Rien n'est livré avec des clés "
+"API, des comptes utilisateurs ou des données de test --- l'arborescence "
+"source ne contient que trois sites Wikipédia d'amorçage et douze catégories "
+"d'amorçage, juste assez pour exercer le pipeline."
+
+#: ../../index.md:13
+msgid ""
+"Out of the box you get domain-level grouping with quadratic scoring, "
+"category and keyword filters, a Bloomberg-style finance terminal backed by "
+"Yahoo Finance (no key needed), an automatic discovery worker that pulls "
+"hostnames from the YaCy P2P network and categorizes them with batched AI "
+"calls, optional email digests for new sites in your interest categories, "
+"trilingual UI (EN/JA/ZH), and native clients for Android, Apple platforms, "
+"and the Windows/macOS/Linux desktop. Every external service (Groq, Alpaca, J-"
+"Quants, gBizINFO, EDINET, WorkOS, SMTP) is optional; missing keys disable "
+"the related feature instead of crashing the server."
+msgstr ""
+"Vous obtenez d'emblée le regroupement au niveau du domaine avec scoring "
+"quadratique, des filtres par catégorie et mot-clé, un terminal financier "
+"style Bloomberg alimenté par Yahoo Finance (aucune clé nécessaire), un "
+"worker de découverte automatique qui récupère les noms d'hôtes du réseau "
+"P2P YaCy et les catégorise par appels IA en lots, des résumés e-mail "
+"optionnels pour les nouveaux sites dans vos catégories d'intérêt, une "
+"interface trilingue (EN/JA/ZH), et des clients natifs pour Android, les "
+"plateformes Apple et le bureau Windows/macOS/Linux. Chaque service externe "
+"(Groq, Alpaca, J-Quants, gBizINFO, EDINET, WorkOS, SMTP) est optionnel ; "
+"les clés manquantes désactivent la fonctionnalité concernée au lieu de "
+"faire planter le serveur."
+
+#: ../../index.md:23
+msgid "Architecture"
+msgstr "Architecture"
+
+#: ../../index.md:53
+msgid "Two background workers run inside `server.py`:"
+msgstr "Deux workers d'arrière-plan s'exécutent dans `server.py` :"
+
+#: ../../index.md:55
+msgid ""
+"**Discovery worker** (`discovery.py`) --- every 10 min pulls new hostnames "
+"out of YaCy's Solr index, runs local TF-IDF for keywords, every 1 hr batches "
+"up to 50 sites per Groq call for category + JA/ZH translation, every 2 hr "
+"refreshes keywords for existing sites and \"wakes\" dormant sites whose "
+"extracted keywords match their assigned category."
+msgstr ""
+"**Worker de découverte** (`discovery.py`) --- toutes les 10 min, extrait "
+"les nouveaux noms d'hôtes de l'index Solr de YaCy, exécute TF-IDF "
+"localement pour les mots-clés ; toutes les heures, regroupe jusqu'à 50 "
+"sites par appel Groq pour la catégorisation + traduction JA/ZH ; toutes "
+"les 2 heures, rafraîchit les mots-clés des sites existants et « réveille » "
+"les sites dormants dont les mots-clés extraits correspondent à leur "
+"catégorie assignée."
+
+#: ../../index.md:60
+msgid ""
+"**Email worker** (`mailer.py`) --- once an hour checks `user_profiles` for "
+"users due a digest by their selected frequency (daily / weekly / monthly) "
+"and sends an HTML email of new sites in their interests."
+msgstr ""
+"**Worker e-mail** (`mailer.py`) --- une fois par heure, vérifie "
+"`user_profiles` pour repérer les utilisateurs devant recevoir un résumé "
+"selon leur fréquence sélectionnée (quotidien / hebdomadaire / mensuel) et "
+"envoie un e-mail HTML des nouveaux sites correspondant à leurs centres "
+"d'intérêt."
+
+#: ../../index.md:64
+msgid ""
+"A UDP discovery responder on port 8788 lets native clients on the same LAN "
+"auto-detect the server: they broadcast `CONDO_DISCOVER` and the server "
+"replies `CONDO_SERVER:http://<lan-ip>:8787`."
+msgstr ""
+"Un répondeur de découverte UDP sur le port 8788 permet aux clients natifs "
+"sur le même LAN de détecter automatiquement le serveur : ils diffusent "
+"`CONDO_DISCOVER` et le serveur répond `CONDO_SERVER:http://<lan-ip>:8787`."
+
+#: ../../index.md:68
+msgid "Pages"
+msgstr "Pages"
+
+#: ../../index.md:0
+msgid "Route"
+msgstr "Route"
+
+#: ../../index.md:0
+msgid "Purpose"
+msgstr "Rôle"
+
+#: ../../index.md:0
+msgid "`/`"
+msgstr "`/`"
+
+#: ../../index.md:0
+msgid "Animated landing page (`landing.html`)"
+msgstr "Page d'accueil animée (`landing.html`)"
+
+#: ../../index.md:0
+msgid "`/login`"
+msgstr "`/login`"
+
+#: ../../index.md:0
+msgid "User sign-in"
+msgstr "Connexion utilisateur"
+
+#: ../../index.md:0
+msgid "`/admin/login`"
+msgstr "`/admin/login`"
+
+#: ../../index.md:0
+msgid "Separate admin sign-in (red banner)"
+msgstr "Connexion admin séparée (bannière rouge)"
+
+#: ../../index.md:0
+msgid "`/admin`"
+msgstr "`/admin`"
+
+#: ../../index.md:0
+msgid "Admin panel: Sites, Categories, Discover, Users tabs"
+msgstr "Panneau d'administration : onglets Sites, Categories, Discover, Users"
+
+#: ../../index.md:0
+msgid "`/register`"
+msgstr "`/register`"
+
+#: ../../index.md:0
+msgid "4-step wizard: account → verify email code → interests → frequency"
+msgstr "Assistant en 4 étapes : compte → vérification du code e-mail → centres d'intérêt → fréquence"
+
+#: ../../index.md:0
+msgid "`/profile`"
+msgstr "`/profile`"
+
+#: ../../index.md:0
+msgid ""
+"Searchable interests, frequency, top-5 recs per interest, finance insights"
+msgstr ""
+"Centres d'intérêt recherchables, fréquence, top-5 des recommandations par "
+"intérêt, informations financières"
+
+#: ../../index.md:0
+msgid "`/terminal`"
+msgstr "`/terminal`"
+
+#: ../../index.md:0
+msgid ""
+"Bloomberg-style finance terminal (search, quote, chart, watchlist, related)"
+msgstr ""
+"Terminal financier style Bloomberg (recherche, cotation, graphique, liste de "
+"suivi, liés)"
+
+#: ../../index.md:0
+msgid "`/results?hosts=h1,h2`"
+msgstr "`/results?hosts=h1,h2`"
+
+#: ../../index.md:0
+msgid "Clean rendered list of specific directory hostnames"
+msgstr "Liste rendue proprement de noms d'hôtes spécifiques du répertoire"
+
+#: ../../index.md:0
+msgid ""
+"`/news`, `/heatmap`, `/compare`, `/orbit`, `/xray`, `/watcher`, `/dossier`, "
+"`/dispatch`, `/mesh`, `/topology`"
+msgstr ""
+"`/news`, `/heatmap`, `/compare`, `/orbit`, `/xray`, `/watcher`, `/dossier`, "
+"`/dispatch`, `/mesh`, `/topology`"
+
+#: ../../index.md:0
+msgid "Terminal sub-modules"
+msgstr "Sous-modules du terminal"
+
+#: ../../index.md:0
+msgid "`/api/*`"
+msgstr "`/api/*`"
+
+#: ../../index.md:0
+msgid "JSON API (see [API reference](api.md))"
+msgstr "API JSON (voir [Référence API](api.md))"
+
+#: ../../index.md:0
+msgid "`/docs/{en,ja,zh,...}/...`"
+msgstr "`/docs/{en,ja,zh,...}/...`"
+
+#: ../../index.md:0
+msgid "This documentation"
+msgstr "Cette documentation"
+
+#: ../../index.md:84
+msgid "Components"
+msgstr "Composants"
+
+#: ../../index.md:86
+msgid ""
+"**YaCy** (port 8090, Java) --- Solr-based crawler/index, DHT enabled "
+"(`crawlOrder=on`, `indexReceiveBlockBlacklist=false`) so peer index updates "
+"flow into the local Solr automatically. See [YaCy Configuration](yacy-"
+"config.md)."
+msgstr ""
+"**YaCy** (port 8090, Java) --- crawler/index basé sur Solr, DHT activé "
+"(`crawlOrder=on`, `indexReceiveBlockBlacklist=false`) afin que les mises à "
+"jour d'index des pairs entrent automatiquement dans le Solr local. Voir "
+"[Configuration YaCy](yacy-config.md)."
+
+#: ../../index.md:90
+msgid ""
+"**.condo server** (port 8787, Python `server.py`) --- HTTP server, admin "
+"panel, API, all HTML, scoring logic, finance proxy, discovery & email "
+"workers."
+msgstr ""
+"**Serveur .condo** (port 8787, Python `server.py`) --- serveur HTTP, "
+"panneau d'administration, API, tout le HTML, logique de scoring, proxy "
+"finance, workers de découverte et e-mail."
+
+#: ../../index.md:94
+msgid ""
+"**Discovery worker** (`discovery.py`) --- TF-IDF keyword extraction, batched "
+"AI categorization, peer index sync, dormant-site activation. See [Discovery "
+"Pipeline](discover.md)."
+msgstr ""
+"**Worker de découverte** (`discovery.py`) --- extraction de mots-clés "
+"TF-IDF, catégorisation IA en lots, synchronisation d'index des pairs, "
+"activation des sites dormants. Voir [Pipeline de découverte](discover.md)."
+
+#: ../../index.md:98
+msgid ""
+"**Mailer** (`mailer.py`) --- verification codes, welcome email, periodic "
+"digests. See [Email & Notifications](email.md)."
+msgstr ""
+"**Mailer** (`mailer.py`) --- codes de vérification, e-mail de bienvenue, "
+"résumés périodiques. Voir [E-mail et notifications](email.md)."
+
+#: ../../index.md:101
+msgid ""
+"**Finance** (`finance.py`) --- Yahoo Finance quote/chart/search; optional J-"
+"Quants, gBizINFO, Corporate Number, EDINET adapters."
+msgstr ""
+"**Finance** (`finance.py`) --- cotation/graphique/recherche Yahoo Finance ; "
+"adaptateurs optionnels J-Quants, gBizINFO, Corporate Number, EDINET."
+
+#: ../../index.md:104
+msgid ""
+"**User management** (`users.py`) --- SQLite-backed auth, sessions, profiles, "
+"saved comparisons, invite codes, feature gates, notifications."
+msgstr ""
+"**Gestion des utilisateurs** (`users.py`) --- authentification basée sur "
+"SQLite, sessions, profils, comparaisons enregistrées, codes d'invitation, "
+"feature gates, notifications."
+
+#: ../../index.md:107
+msgid ""
+"**Native clients** (`android/`, `apple/`, `desktop/`) --- Kotlin+Compose, "
+"Swift Package, Electron. UDP auto-discovery on first launch. See [Native "
+"Clients](clients.md)."
+msgstr ""
+"**Clients natifs** (`android/`, `apple/`, `desktop/`) --- Kotlin+Compose, "
+"Swift Package, Electron. Détection automatique UDP au premier lancement. "
+"Voir [Clients natifs](clients.md)."
+
+#: ../../index.md:111
+msgid ""
+"**i18n** (`locales.json`) --- EN/JA/ZH UI strings; `dictionary.db` provides "
+"JMdict + CC-CEDICT for query expansion. See [Internationalization](i18n.md)."
+msgstr ""
+"**i18n** (`locales.json`) --- chaînes UI en EN/JA/ZH ; `dictionary.db` "
+"fournit JMdict + CC-CEDICT pour l'expansion de requêtes. Voir "
+"[Internationalisation](i18n.md)."
+
+#: ../../index.md:114
+msgid "Key Files"
+msgstr "Fichiers clés"
+
+#: ../../index.md:0
+msgid "File"
+msgstr "Fichier"
+
+#: ../../index.md:0
+msgid "`server.py`"
+msgstr "`server.py`"
+
+#: ../../index.md:0
+msgid "Main HTTP server, admin/API/HTML, scoring, all page routes"
+msgstr "Serveur HTTP principal, admin/API/HTML, scoring, toutes les routes de page"
+
+#: ../../index.md:0
+msgid "`discovery.py`"
+msgstr "`discovery.py`"
+
+#: ../../index.md:0
+msgid "TF-IDF keyword extraction, batched AI categorization, P2P sync"
+msgstr "Extraction de mots-clés TF-IDF, catégorisation IA en lots, synchronisation P2P"
+
+#: ../../index.md:0
+msgid "`finance.py`"
+msgstr "`finance.py`"
+
+#: ../../index.md:0
+msgid "Yahoo Finance + J-Quants/gBiz/CorpNum/EDINET adapters"
+msgstr "Yahoo Finance + adaptateurs J-Quants/gBiz/CorpNum/EDINET"
+
+#: ../../index.md:0
+msgid "`mailer.py`"
+msgstr "`mailer.py`"
+
+#: ../../index.md:0
+msgid "SMTP sender, verification/welcome/digest templates, email worker"
+msgstr "Émetteur SMTP, templates de vérification/bienvenue/résumé, worker e-mail"
+
+#: ../../index.md:0
+msgid "`users.py`"
+msgstr "`users.py`"
+
+#: ../../index.md:0
+msgid "Auth, sessions, profiles, comparisons, invites, features, notifications"
+msgstr "Authentification, sessions, profils, comparaisons, invitations, features, notifications"
+
+#: ../../index.md:0
+msgid "`trading.py`"
+msgstr "`trading.py`"
+
+#: ../../index.md:0
+msgid "Optional Alpaca trading (paper or live)"
+msgstr "Trading Alpaca optionnel (papier ou en direct)"
+
+#: ../../index.md:0
+msgid "`landing.html`"
+msgstr "`landing.html`"
+
+#: ../../index.md:0
+msgid "Animated landing page"
+msgstr "Page d'accueil animée"
+
+#: ../../index.md:0
+msgid "`sites.json`"
+msgstr "`sites.json`"
+
+#: ../../index.md:0
+msgid "Seed registry (3 Wikipedia entry points + 12 categories)"
+msgstr "Registre d'amorçage (3 points d'entrée Wikipédia + 12 catégories)"
+
+#: ../../index.md:0
+msgid "`locales.json`"
+msgstr "`locales.json`"
+
+#: ../../index.md:0
+msgid "EN / JA / ZH UI strings"
+msgstr "Chaînes UI en EN / JA / ZH"
+
+#: ../../index.md:0
+msgid "`build_dict.py`"
+msgstr "`build_dict.py`"
+
+#: ../../index.md:0
+msgid "Builds `dictionary.db` from JMdict + CC-CEDICT (one-time, ~5 min)"
+msgstr "Construit `dictionary.db` à partir de JMdict + CC-CEDICT (une fois, ~5 min)"
+
+#: ../../index.md:0
+msgid "`dictionary.db`"
+msgstr "`dictionary.db`"
+
+#: ../../index.md:0
+msgid "EN↔JA / EN↔ZH translation dictionary (built locally)"
+msgstr "Dictionnaire de traduction EN↔JA / EN↔ZH (construit localement)"
+
+#: ../../index.md:0
+msgid "`users.db`"
+msgstr "`users.db`"
+
+#: ../../index.md:0
+msgid "SQLite: users, sessions, profiles, comparisons, invites, etc."
+msgstr "SQLite : utilisateurs, sessions, profils, comparaisons, invitations, etc."
+
+#: ../../index.md:0
+msgid "`start.sh`"
+msgstr "`start.sh`"
+
+#: ../../index.md:0
+msgid "Launcher: starts both .condo and YaCy; `./start.sh --stop` to halt"
+msgstr "Lanceur : démarre à la fois .condo et YaCy ; `./start.sh --stop` pour arrêter"
+
+#: ../../index.md:0
+msgid "`.env.example`"
+msgstr "`.env.example`"
+
+#: ../../index.md:0
+msgid "All optional API key slots, with notes on what each enables"
+msgstr "Tous les emplacements de clés API optionnels, avec des notes sur ce que chacune active"
+
+#: ../../index.md:0
+msgid "`android/`"
+msgstr "`android/`"
+
+#: ../../index.md:0
+msgid "Kotlin + Jetpack Compose Android client"
+msgstr "Client Android Kotlin + Jetpack Compose"
+
+#: ../../index.md:0
+msgid "`apple/`"
+msgstr "`apple/`"
+
+#: ../../index.md:0
+msgid "iOS / macOS / tvOS Swift Package"
+msgstr "Swift Package iOS / macOS / tvOS"
+
+#: ../../index.md:0
+msgid "`desktop/`"
+msgstr "`desktop/`"
+
+#: ../../index.md:0
+msgid "Electron desktop wrapper"
+msgstr "Encapsulation bureau Electron"
+
+#: ../../index.md:0
+msgid "`docs/`"
+msgstr "`docs/`"
+
+#: ../../index.md:0
+msgid "Sphinx documentation source"
+msgstr "Source de la documentation Sphinx"
+
+#: ../../index.md:137
+msgid "Quick Start"
+msgstr "Démarrage rapide"
+
+#: ../../index.md:146
+msgid ""
+"First admin account is auto-seeded as `admin / admin` the moment `users.db` "
+"is touched. Change it immediately from `/admin → Users`."
+msgstr ""
+"Le premier compte administrateur est automatiquement initialisé sous "
+"`admin / admin` dès que `users.db` est touché. Changez-le immédiatement "
+"depuis `/admin → Users`."
+
+#: ../../index.md:149
+msgid ""
+"See [Setup](setup.md) for full installation, configuration, and "
+"troubleshooting."
+msgstr ""
+"Voir [Installation](setup.md) pour l'installation, la configuration et le "
+"dépannage complets."
+
+#~ msgid ""
+#~ ".condo is a personal web directory built on top of the YaCy search "
+#~ "engine.  It adds domain-level grouping, quadratic keyword scoring, "
+#~ "category filtering, a pin-and-compare workflow, user authentication, "
+#~ "trilingual i18n (EN/JA/ZH), and saved comparisons to YaCy's full-text "
+#~ "search."
+#~ msgstr ""
+#~ ".condo est un répertoire web personnel construit sur le moteur de "
+#~ "recherche YaCy. Il ajoute le regroupement par domaine, un scoring "
+#~ "quadratique des mots-clés, le filtrage par catégorie, un flux de travail "
+#~ "épingler-et-comparer, l'authentification des utilisateurs, l'i18n "
+#~ "trilingue (EN/JA/ZH), et les comparaisons sauvegardées à la recherche "
+#~ "plein texte de YaCy."
+
+#~ msgid ""
+#~ "Users log in and manage sites, categories, and other users through an "
+#~ "admin panel.  The search interface is YaCy's own web UI, extended with "
+#~ "injected JavaScript that fetches directory data from the admin API.  All "
+#~ "UI strings are available in English, Japanese, and Chinese via a locale "
+#~ "toggle that cycles through the three languages.  Adding a new language "
+#~ "requires only editing `locales.json` and three JavaScript files --- see "
+#~ "the [i18n page](i18n.md)."
+#~ msgstr ""
+#~ "Les utilisateurs se connectent et gèrent les sites, catégories et autres "
+#~ "utilisateurs via un panneau d'administration. L'interface de recherche "
+#~ "est l'UI web native de YaCy, étendue par du JavaScript injecté qui "
+#~ "récupère les données du répertoire depuis l'API d'administration. Toutes "
+#~ "les chaînes de l'UI sont disponibles en anglais, japonais et chinois via "
+#~ "un sélecteur de langue qui parcourt les trois langues. Ajouter une "
+#~ "nouvelle langue ne nécessite que la modification de `locales.json` et de "
+#~ "trois fichiers JavaScript --- voir la [page i18n](i18n.md)."
+
+#~ msgid ""
+#~ "**YaCy** (port 8090) --- the Java-based search engine.  Runs in local-"
+#~ "only mode with P2P/DHT disabled.  Provides crawling, Solr-based full-text "
+#~ "indexing, and the web search interface."
+#~ msgstr ""
+#~ "**YaCy** (port 8090) --- le moteur de recherche basé sur Java. Fonctionne "
+#~ "en mode local uniquement avec P2P/DHT désactivé. Fournit l'exploration, "
+#~ "l'indexation plein texte basée sur Solr et l'interface de recherche web."
+
+#~ msgid ""
+#~ "**.condo Console** (port 8787) --- a Python HTTP server (`server.py`). "
+#~ "Manages the site registry (`sites.json`), computes the domain directory "
+#~ "with quadratic scores, handles user authentication and sessions "
+#~ "(`users.py` / `users.db`), provides bilingual UI via `locales.json`, and "
+#~ "serves the API that the search page JavaScript calls."
+#~ msgstr ""
+#~ "**.condo Console** (port 8787) --- un serveur HTTP Python (`server.py`). "
+#~ "Gère le registre de sites (`sites.json`), calcule le répertoire de "
+#~ "domaines avec des scores quadratiques, gère l'authentification et les "
+#~ "sessions utilisateur (`users.py` / `users.db`), fournit une UI bilingue "
+#~ "via `locales.json`, et sert l'API appelée par le JavaScript de la page de "
+#~ "recherche."
+
+#~ msgid ""
+#~ "**Injected JavaScript** --- custom `<script>` blocks appended to YaCy's "
+#~ "`yacysearch.html`, `yacysearchtrailer.html`, and `index.html`.  These "
+#~ "fetch from the admin API and render domain cards, category chips, and the "
+#~ "pin/compare UI."
+#~ msgstr ""
+#~ "**JavaScript injecté** --- blocs `<script>` personnalisés ajoutés aux "
+#~ "fichiers `yacysearch.html`, `yacysearchtrailer.html` et `index.html` de "
+#~ "YaCy. Ceux-ci récupèrent les données de l'API d'administration et "
+#~ "affichent les cartes de domaine, les badges de catégorie et l'interface "
+#~ "épingler/comparer."
+
+#~ msgid ""
+#~ "**i18n** (`locales.json`) --- all UI strings in English, Japanese, and "
+#~ "Chinese, cycled via a language toggle button.  Search queries are also "
+#~ "expanded with EN/JA translations from a JMdict-based dictionary "
+#~ "(`dictionary.db`).  The system is designed to make adding new languages "
+#~ "trivial --- see the [i18n page](i18n.md)."
+#~ msgstr ""
+#~ "**i18n** (`locales.json`) --- toutes les chaînes UI en anglais, japonais "
+#~ "et chinois, parcourues via un bouton de sélection de langue. Les requêtes "
+#~ "de recherche sont également étendues avec des traductions EN/JA provenant "
+#~ "d'un dictionnaire basé sur JMdict (`dictionary.db`). Le système est conçu "
+#~ "pour rendre l'ajout de nouvelles langues trivial --- voir la [page i18n]"
+#~ "(i18n.md)."
+
+#~ msgid ".condo console --- HTTP server, API, HTML, scoring logic"
+#~ msgstr ".condo console --- serveur HTTP, API, HTML, logique de scoring"
+
+#~ msgid "Site registry --- URLs, titles, categories, keywords, priorities"
+#~ msgstr ""
+#~ "Registre de sites --- URLs, titres, catégories, mots-clés, priorités"
+
+#~ msgid "User management --- auth, sessions, saved comparisons"
+#~ msgstr ""
+#~ "Gestion des utilisateurs --- authentification, sessions, comparaisons "
+#~ "sauvegardées"
+
+#~ msgid "UI strings in English and Japanese"
+#~ msgstr "Chaînes UI en anglais et japonais"
+
+#~ msgid "JMdict-based EN/JA translation dictionary"
+#~ msgstr "Dictionnaire de traduction EN/JA basé sur JMdict"
+
+#~ msgid "Script to rebuild `dictionary.db` from JMdict"
+#~ msgstr "Script pour reconstruire `dictionary.db` à partir de JMdict"
+
+#~ msgid "Modified search results page"
+#~ msgstr "Page de résultats de recherche modifiée"
+
+#~ msgid "Sidebar with category/keyword filters"
+#~ msgstr "Barre latérale avec filtres de catégorie/mot-clé"
+
+#~ msgid "Modified home page with directory"
+#~ msgstr "Page d'accueil modifiée avec répertoire"
+
+#~ msgid "YaCy configuration (P2P disabled, greeting cleared)"
+#~ msgstr "Configuration YaCy (P2P désactivé, message d'accueil supprimé)"
+
+#~ msgid "Starting the System"
+#~ msgstr "Démarrage du système"
+
+#~ msgid "Both services must be running:"
+#~ msgstr "Les deux services doivent être en cours d'exécution :"
+
+#~ msgid ""
+#~ "YaCy's built-in launcher script (`/opt/yacy/yacy`) has a quoting bug that "
+#~ "passes `\"-\"` as a Java argument.  Always start YaCy with the explicit "
+#~ "`java` command above."
+#~ msgstr ""
+#~ "Le script de lancement intégré de YaCy (`/opt/yacy/yacy`) contient un bug "
+#~ "de guillemets qui passe `\"-\"` comme argument Java. Démarrez toujours "
+#~ "YaCy avec la commande `java` explicite ci-dessus."

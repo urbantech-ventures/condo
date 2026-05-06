@@ -1,0 +1,416 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 12:15+0900\n"
+"PO-Revision-Date: 2026-03-30 15:49+0900\n"
+"Last-Translator: \n"
+"Language-Team: ja\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../categories.md:2
+msgid "Categories & Keywords"
+msgstr "カテゴリとキーワード"
+
+#: ../../categories.md:4
+msgid ""
+"The .condo admin panel at `http://localhost:8787` manages two things: "
+"**categories** (high-level groups) and **sites** (individual URLs with "
+"keywords)."
+msgstr ""
+"`http://localhost:8787` の .condo 管理パネルでは、次の 2 つを管理します。"
+"**カテゴリ** (上位レベルのグループ) と **サイト** (キーワード付きの個別 URL) "
+"です。"
+
+#: ../../categories.md:7 ../../categories.md:41
+msgid "Categories"
+msgstr "カテゴリ"
+
+#: ../../categories.md:9
+msgid "Each category has:"
+msgstr "各カテゴリは次の項目を持ちます:"
+
+#: ../../categories.md:11
+msgid ""
+"**Slug** --- URL-friendly identifier (e.g. `documentation`, `tools`). Auto-"
+"generated from the name: lowercased, spaces replaced with hyphens."
+msgstr ""
+"**Slug** --- URL に適した識別子 (例: `documentation`, `tools`)。名前から自動"
+"生成されます。小文字に変換され、スペースはハイフンに置換されます。"
+
+#: ../../categories.md:13
+msgid "**Description** --- free text explaining what the category covers."
+msgstr ""
+"**Description** --- そのカテゴリがカバーする内容を説明する自由記述のテキスト"
+"です。"
+
+#: ../../categories.md:14
+msgid ""
+"**Keywords** --- terms associated with this category.  These are matched "
+"against site keywords to compute per-category scores."
+msgstr ""
+"**Keywords** --- このカテゴリに関連付けられた用語です。サイトのキーワードと"
+"突き合わせて、カテゴリごとのスコアを計算するために使用されます。"
+
+#: ../../categories.md:17
+msgid ""
+"Categories appear in the sidebar of the search page.  Clicking one or more "
+"filters the directory to show only matching sites (AND logic)."
+msgstr ""
+"カテゴリは検索ページのサイドバーに表示されます。1 つ以上をクリックすると、"
+"該当するサイトのみを表示するようディレクトリがフィルタリングされます (AND "
+"ロジック)。"
+
+#: ../../categories.md:20
+msgid "Sites"
+msgstr "サイト"
+
+#: ../../categories.md:22
+msgid "Each site has:"
+msgstr "各サイトは次の項目を持ちます:"
+
+#: ../../categories.md:24
+msgid ""
+"**URL** --- the root URL.  The hostname is extracted for domain grouping."
+msgstr ""
+"**URL** --- ルート URL。ドメインのグループ化のためにホスト名が抽出されます。"
+
+#: ../../categories.md:25
+msgid "**Title** --- display name shown in the directory card."
+msgstr "**Title** --- ディレクトリカードに表示される表示名です。"
+
+#: ../../categories.md:26
+msgid "**Priority** --- 1--10, used as a tiebreaker when scores are equal."
+msgstr ""
+"**Priority** --- 1〜10 の値で、スコアが同点のときのタイブレーカーとして使用"
+"されます。"
+
+#: ../../categories.md:27
+msgid "**Categories** --- which categories this site belongs to (checkboxes)."
+msgstr ""
+"**Categories** --- このサイトが属するカテゴリ (チェックボックス)。"
+
+#: ../../categories.md:28
+msgid "**Keywords** --- free-form tags describing the site's content."
+msgstr ""
+"**Keywords** --- サイトの内容を表現する自由形式のタグです。"
+
+#: ../../categories.md:30
+msgid "How They Interact"
+msgstr "相互作用の仕組み"
+
+#: ../../categories.md:32
+msgid "A site's score in a given category depends on three factors:"
+msgstr "あるカテゴリにおけるサイトのスコアは次の 3 つの要素で決まります:"
+
+#: ../../categories.md:34
+msgid ""
+"**Keyword overlap** --- how many of the site's keywords match the category's "
+"keywords, weighted by the quadratic formula."
+msgstr ""
+"**キーワードの重なり** --- サイトのキーワードのうち、カテゴリのキーワードと"
+"一致する数。二次関数で重み付けされます。"
+
+#: ../../categories.md:36
+msgid ""
+"**Explicit membership** --- whether the site is directly assigned to the "
+"category (adds a bonus)."
+msgstr ""
+"**明示的な所属** --- サイトがそのカテゴリに直接割り当てられているかどうか "
+"(ボーナスが加算されます)。"
+
+#: ../../categories.md:38
+msgid ""
+"**Keyword rarity** --- keywords shared by many sites contribute less "
+"(quadratic diminishing returns)."
+msgstr ""
+"**キーワードの希少性** --- 多くのサイトで共有されるキーワードは寄与が小さく"
+"なります (二次関数による逓減効果)。"
+
+#: ../../categories.md:42
+msgid ""
+"For best results, give each site 3--8 specific keywords.  Generic keywords "
+"like \"website\" add noise.  Specific keywords like \"billing\", \"crm\", or "
+"\"kanban\" produce sharper category distinctions."
+msgstr ""
+"最良の結果を得るには、各サイトに 3〜8 個の具体的なキーワードを設定してくださ"
+"い。「website」のような一般的なキーワードはノイズになります。「billing」、"
+"「crm」、「kanban」といった具体的なキーワードは、カテゴリの区別をより明確に"
+"します。"
+
+#: ../../categories.md:47
+msgid "Managing via the .condo Admin Panel"
+msgstr ".condo 管理パネルでの管理"
+
+#: ../../categories.md:49
+msgid "Adding a site"
+msgstr "サイトの追加"
+
+#: ../../categories.md:51
+msgid "Open `http://localhost:8787`"
+msgstr "`http://localhost:8787` を開きます"
+
+#: ../../categories.md:52
+msgid "Fill in URL, Title, and Priority"
+msgstr "URL、Title、Priority を入力します"
+
+#: ../../categories.md:53
+msgid "Check the relevant categories"
+msgstr "該当するカテゴリにチェックを入れます"
+
+#: ../../categories.md:54
+msgid "Type keywords one at a time, pressing Enter after each"
+msgstr "キーワードを 1 つずつ入力し、それぞれ入力後に Enter を押します"
+
+#: ../../categories.md:55
+msgid "Click \"Save Site\""
+msgstr "「Save Site」をクリックします"
+
+#: ../../categories.md:57
+msgid "The site is automatically submitted to YaCy for crawling."
+msgstr "サイトは自動的に YaCy に送信され、クロールが開始されます。"
+
+#: ../../categories.md:59
+msgid "Adding a category"
+msgstr "カテゴリの追加"
+
+#: ../../categories.md:61
+msgid "Switch to the \"Categories\" tab"
+msgstr "「Categories」タブに切り替えます"
+
+#: ../../categories.md:62
+msgid "Enter a slug (e.g. `infrastructure`) and description"
+msgstr "スラッグ (例: `infrastructure`) と説明を入力します"
+
+#: ../../categories.md:63
+msgid "Add keywords that define this category"
+msgstr "このカテゴリを定義するキーワードを追加します"
+
+#: ../../categories.md:64
+msgid "Click \"Add Category\""
+msgstr "「Add Category」をクリックします"
+
+#: ../../categories.md:66
+msgid "Crawling"
+msgstr "クロール"
+
+#: ../../categories.md:68
+msgid ""
+"Click \"Crawl All Sites in YaCy\" on the Sites tab to resubmit all "
+"registered sites to YaCy's crawler.  For individual crawls, use YaCy's built-"
+"in crawler at `http://localhost:8090/Crawler_p.html`."
+msgstr ""
+"Sites タブの「Crawl All Sites in YaCy」をクリックすると、登録済みの全サイトを"
+"再度 YaCy のクローラーへ送信できます。個別のクロールには、`http://"
+"localhost:8090/Crawler_p.html` にある YaCy 組み込みのクローラーを使用してくだ"
+"さい。"
+
+#: ../../categories.md:72
+msgid "Data Storage"
+msgstr "データの保存"
+
+#: ../../categories.md:74
+msgid ""
+"All site and category data is stored in `sites.json` in the project "
+"directory. The file is plain JSON and can be edited directly if needed.  "
+"The .condo console reads and writes it on every request --- no caching, no "
+"database."
+msgstr ""
+"すべてのサイトとカテゴリのデータは、プロジェクトディレクトリの `sites.json` "
+"に保存されます。このファイルは平文の JSON で、必要に応じて直接編集できます。"
+".condo コンソールはリクエストごとにこのファイルを読み書きします。キャッシュも"
+"データベースもありません。"
+
+#: ../../categories.md:78
+msgid ""
+"Sites added by the [discovery pipeline](discover.md) carry an extra "
+"`_dormant: true` flag until their TF-IDF keywords confirm a category match; "
+"the search/home page hides dormant sites. Discovered entries also carry "
+"`_discovered: true` and `_source: 'wikidata' | 'realestate' | 'yacy'`."
+msgstr ""
+"[ディスカバリーパイプライン](discover.md) によって追加されたサイトは、TF-IDF "
+"キーワードがカテゴリへの一致を確認するまで、追加で `_dormant: true` フラグを"
+"持ちます。検索ページとホームページでは、休眠 (dormant) サイトは非表示になりま"
+"す。発見されたエントリには `_discovered: true` と `_source: 'wikidata' | "
+"'realestate' | 'yacy'` も付与されます。"
+
+#: ../../categories.md:107
+msgid "Auto-Translation Fields"
+msgstr "自動翻訳フィールド"
+
+#: ../../categories.md:109
+msgid ""
+"When a site or category is created through the admin panel API, several "
+"additional fields are automatically populated using the JMdict dictionary:"
+msgstr ""
+"管理パネル API を通じてサイトまたはカテゴリが作成されると、JMdict 辞書を使用"
+"していくつかの追加フィールドが自動的に設定されます:"
+
+#: ../../categories.md:41
+msgid "Field"
+msgstr "フィールド"
+
+#: ../../categories.md:41
+msgid "Stored On"
+msgstr "保存先"
+
+#: ../../categories.md:41
+msgid "Description"
+msgstr "説明"
+
+#: ../../categories.md:41
+msgid "`keywords_ja`"
+msgstr "`keywords_ja`"
+
+#: ../../categories.md:41
+msgid "Sites and categories"
+msgstr "サイトとカテゴリ"
+
+#: ../../categories.md:41
+msgid "Map of English keyword to its best Japanese translation"
+msgstr "英語のキーワードから、その最適な日本語訳へのマップ"
+
+#: ../../categories.md:41
+msgid "`slug_ja`"
+msgstr "`slug_ja`"
+
+#: ../../categories.md:41
+msgid "Japanese translation of the category slug"
+msgstr "カテゴリスラッグの日本語訳"
+
+#: ../../categories.md:41
+msgid "`description_ja`"
+msgstr "`description_ja`"
+
+#: ../../categories.md:41
+msgid "Japanese translation of the category description"
+msgstr "カテゴリ説明の日本語訳"
+
+#: ../../categories.md:118
+msgid ""
+"These translations are returned in the `/api/directory` response and used by "
+"the search page JavaScript to display Japanese labels when the language is "
+"set to JA.  See [Internationalization](i18n.md) for details on how "
+"translations are used at render time."
+msgstr ""
+"これらの翻訳は `/api/directory` のレスポンスで返され、言語が JA に設定されて"
+"いるときに、検索ページの JavaScript が日本語ラベルを表示するために使用されま"
+"す。レンダリング時の翻訳の利用方法については、[国際化](i18n.md) を参照してく"
+"ださい。"
+
+#: ../../categories.md:123
+msgid "Best Practices"
+msgstr "ベストプラクティス"
+
+#: ../../categories.md:125
+msgid "Keyword Selection"
+msgstr "キーワードの選択"
+
+#: ../../categories.md:127
+msgid ""
+"Use 3--8 specific keywords per site.  Too few means the site scores poorly; "
+"too many dilutes each keyword's contribution via the per-site quadratic "
+"penalty."
+msgstr ""
+"サイトごとに 3〜8 個の具体的なキーワードを使用してください。少なすぎるとサイ"
+"トのスコアが伸びず、多すぎるとサイトごとの二次関数ペナルティによって各キー"
+"ワードの寄与が薄まります。"
+
+#: ../../categories.md:130
+msgid ""
+"Avoid generic keywords like \"website\" or \"page\" --- they match too "
+"broadly and add noise."
+msgstr ""
+"「website」や「page」のような一般的なキーワードは避けてください。広範に一致"
+"しすぎてノイズの原因になります。"
+
+#: ../../categories.md:132
+msgid ""
+"Use domain-specific terms like \"billing\", \"crm\", \"kanban\", \"dns\" "
+"that sharply distinguish what a site is about."
+msgstr ""
+"「billing」「crm」「kanban」「dns」のような、サイトの内容を明確に区別できる"
+"ドメイン固有の用語を使用してください。"
+
+#: ../../categories.md:135
+msgid "Category Design"
+msgstr "カテゴリ設計"
+
+#: ../../categories.md:137
+msgid ""
+"Define categories around broad functional areas (e.g., \"tools\", "
+"\"documentation\", \"infrastructure\") rather than individual technologies."
+msgstr ""
+"カテゴリは個別の技術ではなく、広い機能領域 (例:「tools」「documentation」"
+"「infrastructure」) を中心に定義してください。"
+
+#: ../../categories.md:139
+msgid "Give each category 4--8 keywords that capture the essence of the group."
+msgstr ""
+"各カテゴリには、そのグループの本質を捉える 4〜8 個のキーワードを設定してくだ"
+"さい。"
+
+#: ../../categories.md:140
+msgid ""
+"A site can belong to multiple categories.  This is useful for tools that "
+"span domains (e.g., a CI system that is both \"development\" and "
+"\"infrastructure\")."
+msgstr ""
+"1 つのサイトは複数のカテゴリに属することができます。これは、複数の領域に"
+"またがるツール (例:「development」と「infrastructure」の両方に該当する CI "
+"システム) に便利です。"
+
+#: ../../categories.md:144
+msgid "Priority Guidance"
+msgstr "優先度のガイダンス"
+
+#: ../../categories.md:146
+msgid ""
+"Priority (1--10) is used as a tiebreaker when two sites have equal scores."
+msgstr ""
+"Priority (1〜10) は、2 つのサイトが同じスコアになったときのタイブレーカーと"
+"して使用されます。"
+
+#: ../../categories.md:41
+msgid "Priority Range"
+msgstr "優先度の範囲"
+
+#: ../../categories.md:41
+msgid "Guidance"
+msgstr "ガイダンス"
+
+#: ../../categories.md:41
+msgid "9--10"
+msgstr "9〜10"
+
+#: ../../categories.md:41
+msgid "Core tools used daily (main portal, documentation)"
+msgstr "毎日利用する中核ツール (メインポータル、ドキュメントなど)"
+
+#: ../../categories.md:41
+msgid "6--8"
+msgstr "6〜8"
+
+#: ../../categories.md:41
+msgid "Important but not primary (task boards, monitoring)"
+msgstr "重要だが主要ではないもの (タスクボード、モニタリングなど)"
+
+#: ../../categories.md:41
+msgid "3--5"
+msgstr "3〜5"
+
+#: ../../categories.md:41
+msgid "Supplementary or rarely used tools"
+msgstr "補助的、またはあまり使われないツール"
+
+#: ../../categories.md:41
+msgid "1--2"
+msgstr "1〜2"
+
+#: ../../categories.md:41
+msgid "Archived or deprecated sites kept for reference"
+msgstr "参照用に残されたアーカイブ済みまたは非推奨のサイト"

@@ -1,0 +1,104 @@
+<div style="padding:6px 16px 10px;text-align:center;">
+  <select id="condo-sidebar-lang" onchange="condoSetLang(this.value)"
+    style="background:transparent;border:1px solid #ccc;border-radius:4px;padding:6px 10px;cursor:pointer;font-size:14px;color:#333;width:100%;appearance:auto;">
+    <option value="en" {% if language == 'en' %}selected{% endif %} style="color:#000">English</option>
+    <option value="ja" {% if language == 'ja' %}selected{% endif %} style="color:#000">日本語</option>
+    <option value="zh" {% if language == 'zh' %}selected{% endif %} style="color:#000">中文</option>
+    <option value="fr" {% if language == 'fr' %}selected{% endif %} style="color:#000">Français</option>
+    <option value="it" {% if language == 'it' %}selected{% endif %} style="color:#000">Italiano</option>
+    <option value="de" {% if language == 'de' %}selected{% endif %} style="color:#000">Deutsch</option>
+    <option value="ko" {% if language == 'ko' %}selected{% endif %} style="color:#000">한국어</option>
+    <option value="es" {% if language == 'es' %}selected{% endif %} style="color:#000">Español</option>
+  </select>
+</div>
+<script>
+(function(){
+  function getPageSlug(){
+    var path=window.location.pathname;
+    var page=path.replace(/\/docs\/(en|ja|zh|fr|it|de|ko|es)\//, '').replace('.html','').replace(/^\//,'');
+    return page||'index';
+  }
+
+  function getCurrentLang(){
+    var m=window.location.pathname.match(/\/docs\/(en|ja|zh|fr|it|de|ko|es)\//);
+    return m?m[1]:'en';
+  }
+
+  window.condoSetLang=function(l){
+    var cur=getCurrentLang();
+    if(l===cur)return;
+    localStorage.setItem('condo-lang',l);
+    var page=getPageSlug();
+    var target='/docs/'+l+'/'+page;
+
+    // Fade out, fetch, swap, fade in
+    var pageEl=document.querySelector('.page');
+    if(pageEl) pageEl.style.opacity='0.3';
+
+    fetch(target).then(function(r){
+      if(!r.ok) throw new Error(r.status);
+      return r.text();
+    }).then(function(html){
+      var parser=new DOMParser();
+      var doc=parser.parseFromString(html,'text/html');
+
+      // Swap sidebar navigation + lang selector
+      var newSticky=doc.querySelector('.sidebar-sticky');
+      var oldSticky=document.querySelector('.sidebar-sticky');
+      if(newSticky&&oldSticky) oldSticky.innerHTML=newSticky.innerHTML;
+
+      // Swap main article content
+      var newContent=doc.querySelector('.content');
+      var oldContent=document.querySelector('.content');
+      if(newContent&&oldContent) oldContent.innerHTML=newContent.innerHTML;
+
+      // Swap right-side TOC
+      var newToc=doc.querySelector('.toc-drawer');
+      var oldToc=document.querySelector('.toc-drawer');
+      if(newToc&&oldToc) oldToc.innerHTML=newToc.innerHTML;
+
+      // Swap mobile header brand
+      var newBrand=doc.querySelector('.mobile-header .brand');
+      var oldBrand=document.querySelector('.mobile-header .brand');
+      if(newBrand&&oldBrand) oldBrand.textContent=newBrand.textContent;
+
+      // Update page title
+      var newTitle=doc.querySelector('title');
+      if(newTitle) document.title=newTitle.textContent;
+
+      // Update html lang attribute
+      document.documentElement.lang=l;
+
+      // Update URL without reload
+      history.pushState({lang:l,page:page},'',target);
+
+      // Re-bind the new lang selector
+      var sel=document.getElementById('condo-sidebar-lang');
+      if(sel){
+        sel.value=l;
+        sel.onchange=function(){condoSetLang(this.value);};
+      }
+
+      // Fade back in
+      var pageEl2=document.querySelector('.page');
+      if(pageEl2) pageEl2.style.opacity='1';
+
+      // Scroll to top
+      window.scrollTo(0,0);
+    }).catch(function(){
+      // Fallback: hard navigate
+      window.location.href=target;
+    });
+  };
+
+  // Handle browser back/forward
+  window.addEventListener('popstate',function(e){
+    if(e.state&&e.state.lang){
+      var sel=document.getElementById('condo-sidebar-lang');
+      if(sel) sel.value=e.state.lang;
+      // Reload to get correct content for back/forward
+      window.location.reload();
+    }
+  });
+})();
+</script>

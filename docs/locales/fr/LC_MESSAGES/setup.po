@@ -1,0 +1,385 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C)
+# This file is distributed under the same license as the .condo package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 12:15+0900\n"
+"PO-Revision-Date: 2026-05-06 12:15+0900\n"
+"Last-Translator: \n"
+"Language-Team: fr\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../setup.md:2
+msgid "Setup"
+msgstr "Installation"
+
+#: ../../setup.md:4
+msgid "This page walks through a clean install on a fresh machine: dependencies, configuration, dictionary build, first run, login, and common problems."
+msgstr "Cette page décrit une installation propre sur une machine vierge : dépendances, configuration, génération du dictionnaire, premier lancement, connexion et problèmes courants."
+
+#: ../../setup.md:7
+msgid "Requirements"
+msgstr "Prérequis"
+
+#: ../../setup.md:9
+msgid "Python 3.10+"
+msgstr "Python 3.10+"
+
+#: ../../setup.md:10
+msgid "YaCy (Java search engine; `pacman -S yacy` on Arch, otherwise download from yacy.net)"
+msgstr "YaCy (moteur de recherche Java ; `pacman -S yacy` sur Arch, sinon télécharger depuis yacy.net)"
+
+#: ../../setup.md:12
+msgid "About 1 GB of free disk for the dictionary, Solr index, and logs"
+msgstr "Environ 1 Go d'espace disque libre pour le dictionnaire, l'index Solr et les journaux"
+
+#: ../../setup.md:13
+msgid "A network connection for the optional API providers and YaCy P2P (the local parts work offline)"
+msgstr "Une connexion réseau pour les fournisseurs d'API optionnels et YaCy P2P (les parties locales fonctionnent hors-ligne)"
+
+#: ../../setup.md:16
+msgid "Install"
+msgstr "Installer"
+
+#: ../../setup.md:18
+msgid "Arch Linux (preferred)"
+msgstr "Arch Linux (préféré)"
+
+#: ../../setup.md:25
+msgid "`pacman` covers every Python module .condo needs out of the box. No `pip install` is required."
+msgstr "`pacman` couvre tous les modules Python dont .condo a besoin par défaut. Aucun `pip install` n'est requis."
+
+#: ../../setup.md:28
+msgid "Other distros (pip)"
+msgstr "Autres distributions (pip)"
+
+#: ../../setup.md:34
+msgid "`requirements.txt` lists the same packages."
+msgstr "`requirements.txt` liste les mêmes paquets."
+
+#: ../../setup.md:36
+msgid "Layout"
+msgstr "Organisation"
+
+#: ../../setup.md:55
+msgid "Configure"
+msgstr "Configurer"
+
+#: ../../setup.md:57
+msgid "Copy the example file and edit it:"
+msgstr "Copiez le fichier d'exemple et modifiez-le :"
+
+#: ../../setup.md:65
+msgid "Every key is optional. Missing keys disable just that feature; the server still starts and serves the rest."
+msgstr "Chaque clé est optionnelle. Les clés manquantes désactivent uniquement la fonctionnalité concernée ; le serveur démarre et sert quand même le reste."
+
+#: ../../setup.md:0
+msgid "Variable"
+msgstr "Variable"
+
+#: ../../setup.md:0
+msgid "Used by"
+msgstr "Utilisée par"
+
+#: ../../setup.md:0
+msgid "Effect if missing"
+msgstr "Effet si absente"
+
+#: ../../setup.md:0
+msgid "`GROQ_KEY`"
+msgstr "`GROQ_KEY`"
+
+#: ../../setup.md:0
+msgid "AI keyword expansion, batched site categorization, news briefings, dispatch"
+msgstr "Extension de mots-clés par IA, catégorisation de sites en lots, briefings d'actualités, dispatch"
+
+#: ../../setup.md:0
+msgid "Categorization stays manual; AI buttons return errors"
+msgstr "La catégorisation reste manuelle ; les boutons IA renvoient des erreurs"
+
+#: ../../setup.md:0
+msgid "`ALPACA_API_KEY` / `ALPACA_SECRET_KEY` / `ALPACA_BASE_URL`"
+msgstr "`ALPACA_API_KEY` / `ALPACA_SECRET_KEY` / `ALPACA_BASE_URL`"
+
+#: ../../setup.md:0
+msgid "Alpaca paper or live trading"
+msgstr "Trading Alpaca papier ou en réel"
+
+#: ../../setup.md:0
+msgid "Trading panel disabled"
+msgstr "Panneau de trading désactivé"
+
+#: ../../setup.md:0
+msgid "`JQUANTS_EMAIL` / `JQUANTS_PASSWORD`"
+msgstr "`JQUANTS_EMAIL` / `JQUANTS_PASSWORD`"
+
+#: ../../setup.md:0
+msgid "JPX listed-stock data (12-week delay on free tier)"
+msgstr "Données d'actions cotées JPX (délai de 12 semaines sur l'offre gratuite)"
+
+#: ../../setup.md:0
+msgid "`/api/finance/jquants/*` returns \"not configured\""
+msgstr "`/api/finance/jquants/*` renvoie « not configured »"
+
+#: ../../setup.md:0
+msgid "`GBIZ_API_TOKEN`"
+msgstr "`GBIZ_API_TOKEN`"
+
+#: ../../setup.md:0
+msgid "METI gBizINFO (~4-5 M Japanese SMBs)"
+msgstr "METI gBizINFO (~4-5 M de PME japonaises)"
+
+#: ../../setup.md:0
+msgid "`/api/finance/gbiz/*` disabled"
+msgstr "`/api/finance/gbiz/*` désactivé"
+
+#: ../../setup.md:0
+msgid "`CORPNUM_APP_ID`"
+msgstr "`CORPNUM_APP_ID`"
+
+#: ../../setup.md:0
+msgid "NTA Corporate Number lookups"
+msgstr "Recherches du numéro d'entreprise NTA"
+
+#: ../../setup.md:0
+msgid "`/api/finance/corpnum/*` disabled"
+msgstr "`/api/finance/corpnum/*` désactivé"
+
+#: ../../setup.md:0
+msgid "`EDINET_API_KEY`"
+msgstr "`EDINET_API_KEY`"
+
+#: ../../setup.md:0
+msgid "EDINET financial filings (~5 000 listed filers)"
+msgstr "Dépôts financiers EDINET (~5 000 déclarants cotés)"
+
+#: ../../setup.md:0
+msgid "`/api/finance/edinet/*` disabled"
+msgstr "`/api/finance/edinet/*` désactivé"
+
+#: ../../setup.md:0
+msgid "`WORKOS_API_KEY` / `WORKOS_CLIENT_ID`"
+msgstr "`WORKOS_API_KEY` / `WORKOS_CLIENT_ID`"
+
+#: ../../setup.md:0
+msgid "Optional enterprise SSO"
+msgstr "SSO d'entreprise optionnel"
+
+#: ../../setup.md:0
+msgid "Falls back to password auth"
+msgstr "Bascule sur l'authentification par mot de passe"
+
+#: ../../setup.md:0
+msgid "`CONDO_ALLOWED_ORIGINS`"
+msgstr "`CONDO_ALLOWED_ORIGINS`"
+
+#: ../../setup.md:0
+msgid "Extra CORS origins (comma-separated)"
+msgstr "Origines CORS supplémentaires (séparées par des virgules)"
+
+#: ../../setup.md:0
+msgid "localhost + RFC1918 LAN ranges accepted by default"
+msgstr "localhost + plages LAN RFC1918 acceptées par défaut"
+
+#: ../../setup.md:79
+msgid "Get a free Groq key at <https://console.groq.com>. Yahoo Finance is used for US/global quotes and charts and **does not require any key**."
+msgstr "Obtenez une clé Groq gratuite sur <https://console.groq.com>. Yahoo Finance est utilisé pour les cotations et graphiques US/monde et **ne nécessite aucune clé**."
+
+#: ../../setup.md:83
+msgid "SMTP is configured at runtime through the admin UI, not `.env`. With no SMTP configured, the server defaults to a local test address `127.0.0.1:2525` --- if you run `python -m aiosmtpd -n -l 127.0.0.1:2525` on the same machine you can inspect outgoing mail without ever sending it for real."
+msgstr "SMTP se configure à l'exécution via l'interface admin, pas via `.env`. Sans SMTP configuré, le serveur bascule par défaut sur l'adresse de test locale `127.0.0.1:2525` --- si vous exécutez `python -m aiosmtpd -n -l 127.0.0.1:2525` sur la même machine, vous pouvez inspecter le courrier sortant sans jamais l'envoyer réellement."
+
+#: ../../setup.md:89
+msgid "Extra CORS origins"
+msgstr "Origines CORS supplémentaires"
+
+#: ../../setup.md:91
+msgid "By default the server accepts `Origin` headers from any `localhost` port and any RFC1918 LAN IP (`10.x.x.x`, `172.16-31.x.x`, `192.168.x.x`). To allow another origin (e.g. a frontend served from `https://example.com`), set:"
+msgstr "Par défaut, le serveur accepte les en-têtes `Origin` provenant de n'importe quel port `localhost` et de toute IP LAN RFC1918 (`10.x.x.x`, `172.16-31.x.x`, `192.168.x.x`). Pour autoriser une autre origine (par exemple un frontend servi depuis `https://example.com`), définissez :"
+
+#: ../../setup.md:99
+msgid "The server reads this on every response, so you can change it without restarting."
+msgstr "Le serveur lit ceci à chaque réponse, vous pouvez donc le modifier sans redémarrer."
+
+#: ../../setup.md:102
+msgid "Build the translation dictionary (optional, one-time)"
+msgstr "Génération du dictionnaire de traduction (optionnel, une seule fois)"
+
+#: ../../setup.md:108
+msgid "This downloads JMdict (EN↔JA, ~10 MB) and CC-CEDICT (EN↔ZH) and produces `dictionary.db` (~50 MB). Takes about 5 minutes on a fast connection. Skip it if you don't need bilingual query expansion --- the server runs without `dictionary.db`, it just won't translate keywords on the fly."
+msgstr "Cela télécharge JMdict (EN↔JA, ~10 Mo) et CC-CEDICT (EN↔ZH) et produit `dictionary.db` (~50 Mo). Prend environ 5 minutes sur une connexion rapide. Passez cette étape si vous n'avez pas besoin d'expansion bilingue de requêtes --- le serveur fonctionne sans `dictionary.db`, il ne traduira simplement pas les mots-clés à la volée."
+
+#: ../../setup.md:113
+msgid "Start everything"
+msgstr "Tout démarrer"
+
+#: ../../setup.md:120
+msgid "The launcher waits for both services to come up and prints the URLs. Logs go to `/tmp/condo-admin.log` and `/tmp/condo-yacy.log`."
+msgstr "Le lanceur attend que les deux services soient opérationnels et affiche les URL. Les journaux vont dans `/tmp/condo-admin.log` et `/tmp/condo-yacy.log`."
+
+#: ../../setup.md:123
+msgid "First login"
+msgstr "Première connexion"
+
+#: ../../setup.md:125
+msgid "The very first time `users.db` is touched, `init_db()` seeds an admin account:"
+msgstr "La toute première fois que `users.db` est touché, `init_db()` initialise un compte administrateur :"
+
+#: ../../setup.md:127
+msgid "Username: `admin`"
+msgstr "Nom d'utilisateur : `admin`"
+
+#: ../../setup.md:128
+msgid "Password: `admin`"
+msgstr "Mot de passe : `admin`"
+
+#: ../../setup.md:131
+msgid "Change the default password immediately. Visit <http://localhost:8787/admin/login>, sign in, open the Users tab, and update the admin user's password."
+msgstr "Changez immédiatement le mot de passe par défaut. Rendez-vous sur <http://localhost:8787/admin/login>, connectez-vous, ouvrez l'onglet Users et mettez à jour le mot de passe de l'utilisateur admin."
+
+#: ../../setup.md:136
+msgid "The user-side login is at <http://localhost:8787/login>. Self-registration (email-verified, 4-step wizard) is at <http://localhost:8787/register>."
+msgstr "La connexion côté utilisateur est sur <http://localhost:8787/login>. L'inscription autonome (vérifiée par e-mail, assistant en 4 étapes) est sur <http://localhost:8787/register>."
+
+#: ../../setup.md:139
+msgid "What runs where"
+msgstr "Ce qui s'exécute où"
+
+#: ../../setup.md:130
+msgid "Process"
+msgstr "Processus"
+
+#: ../../setup.md:130
+msgid "Port"
+msgstr "Port"
+
+#: ../../setup.md:130
+msgid "Notes"
+msgstr "Notes"
+
+#: ../../setup.md:130
+msgid "`python3 server.py`"
+msgstr "`python3 server.py`"
+
+#: ../../setup.md:130
+msgid "8787 (HTTP)"
+msgstr "8787 (HTTP)"
+
+#: ../../setup.md:130
+msgid "Admin, API, all HTML, docs, finance proxy"
+msgstr "Admin, API, tout le HTML, docs, proxy finance"
+
+#: ../../setup.md:130
+msgid "(same process)"
+msgstr "(même processus)"
+
+#: ../../setup.md:130
+msgid "8788 (UDP)"
+msgstr "8788 (UDP)"
+
+#: ../../setup.md:130
+msgid "Auto-discovery responder for native clients"
+msgstr "Répondeur de détection automatique pour les clients natifs"
+
+#: ../../setup.md:130
+msgid "YaCy (`net.yacy.yacy`)"
+msgstr "YaCy (`net.yacy.yacy`)"
+
+#: ../../setup.md:130
+msgid "8090 (HTTP)"
+msgstr "8090 (HTTP)"
+
+#: ../../setup.md:130
+msgid "Crawler, Solr index, search UI"
+msgstr "Crawler, index Solr, interface de recherche"
+
+#: ../../setup.md:130
+msgid "Local SMTP (optional)"
+msgstr "SMTP local (optionnel)"
+
+#: ../../setup.md:130
+msgid "127.0.0.1:2525"
+msgstr "127.0.0.1:2525"
+
+#: ../../setup.md:130
+msgid "Default fallback if `enabled != true`"
+msgstr "Repli par défaut si `enabled != true`"
+
+#: ../../setup.md:148
+msgid "Troubleshooting"
+msgstr "Dépannage"
+
+#: ../../setup.md:150
+msgid "Port conflict (8787 or 8090 already in use)"
+msgstr "Conflit de port (8787 ou 8090 déjà utilisé)"
+
+#: ../../setup.md:157
+msgid "Kill whichever process is squatting, or change the port:"
+msgstr "Tuez le processus qui occupe le port, ou changez le port :"
+
+#: ../../setup.md:159
+msgid "**YaCy**: edit `/usr/share/yacy/DATA/SETTINGS/yacy.conf`, set `port=8090` to another value, restart."
+msgstr "**YaCy** : modifiez `/usr/share/yacy/DATA/SETTINGS/yacy.conf`, donnez à `port=8090` une autre valeur, redémarrez."
+
+#: ../../setup.md:161
+msgid "**.condo**: pass `--port` when launching `server.py`, then update the search page JS references to point to the new port."
+msgstr "**.condo** : passez `--port` au lancement de `server.py`, puis mettez à jour les références JS de la page de recherche pour pointer vers le nouveau port."
+
+#: ../../setup.md:164
+msgid "`dictionary.db` missing"
+msgstr "`dictionary.db` manquant"
+
+#: ../../setup.md:166
+msgid "Translation API endpoints (`/api/translate`, query expansion) silently return empty results. If you want them, run `python3 build_dict.py`. It is fully optional."
+msgstr "Les endpoints d'API de traduction (`/api/translate`, expansion de requête) renvoient silencieusement des résultats vides. Si vous les voulez, exécutez `python3 build_dict.py`. C'est entièrement optionnel."
+
+#: ../../setup.md:170
+msgid "YaCy dies silently"
+msgstr "YaCy meurt silencieusement"
+
+#: ../../setup.md:172
+msgid "YaCy occasionally exits without a visible error. Check:"
+msgstr "YaCy se termine occasionnellement sans erreur visible. Vérifiez :"
+
+#: ../../setup.md:179
+msgid "Common causes: out-of-memory (raise `-Xmx` in `start.sh`), full disk (Solr index can grow), or another process took port 8090. See [YaCy Configuration → Troubleshooting](yacy-config.md) for the full diagnostic flow."
+msgstr "Causes courantes : mémoire insuffisante (augmentez `-Xmx` dans `start.sh`), disque plein (l'index Solr peut grossir), ou un autre processus a pris le port 8090. Voir [Configuration YaCy → Dépannage](yacy-config.md) pour le flux de diagnostic complet."
+
+#: ../../setup.md:184
+msgid "`admin / admin` is rejected"
+msgstr "`admin / admin` est rejeté"
+
+#: ../../setup.md:186
+msgid "`users.db` was created earlier with a different password. Either remember the old password, or stop the server, delete `users.db`, and restart --- the default admin will be re-seeded:"
+msgstr "`users.db` a été créé plus tôt avec un mot de passe différent. Soit vous vous souvenez de l'ancien mot de passe, soit vous arrêtez le serveur, supprimez `users.db`, et redémarrez --- l'admin par défaut sera réinitialisé :"
+
+#: ../../setup.md:196
+msgid "This wipes all users and data --- only do it on a fresh install."
+msgstr "Ceci efface tous les utilisateurs et données --- ne le faites que sur une installation neuve."
+
+#: ../../setup.md:198
+msgid "CORS errors in the browser console"
+msgstr "Erreurs CORS dans la console du navigateur"
+
+#: ../../setup.md:200
+msgid "The fetch is coming from an origin that is not localhost, RFC1918, or in `CONDO_ALLOWED_ORIGINS`. Add it to the env var and restart, or proxy the request through `localhost:8787`."
+msgstr "La requête fetch provient d'une origine qui n'est ni localhost, ni RFC1918, ni dans `CONDO_ALLOWED_ORIGINS`. Ajoutez-la à la variable d'environnement et redémarrez, ou faites passer la requête par un proxy via `localhost:8787`."
+
+#: ../../setup.md:204
+msgid "Native client cannot find the server"
+msgstr "Le client natif ne trouve pas le serveur"
+
+#: ../../setup.md:206
+msgid "The phone or laptop must be on the same LAN as the .condo server, with broadcast UDP allowed. Verify:"
+msgstr "Le téléphone ou l'ordinateur portable doit être sur le même LAN que le serveur .condo, avec la diffusion UDP autorisée. Vérifiez :"
+
+#: ../../setup.md:216
+msgid "Failing that, type the URL `http://<your-server-ip>:8787` manually on the client's setup screen."
+msgstr "À défaut, saisissez manuellement l'URL `http://<votre-ip-serveur>:8787` sur l'écran de configuration du client."

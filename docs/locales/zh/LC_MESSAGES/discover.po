@@ -1,0 +1,334 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C)
+# This file is distributed under the same license as the .condo package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 12:15+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <noreply@example.invalid>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../discover.md:2
+msgid "Discovery Pipeline"
+msgstr "发现流水线"
+
+#: ../../discover.md:4
+msgid "The discovery pipeline grows the directory automatically. Admins seed a category with a few keywords; the pipeline searches the YaCy P2P network for matching sites, imports them as dormant entries, lets YaCy peers crawl them in the background, then runs local TF-IDF and batched AI categorization to fill in keywords, categories, and translations."
+msgstr ""
+"发现流水线会自动扩充目录。管理员为某个类别添加几个种子关键词；流水线会在 "
+"YaCy P2P 网络中搜索匹配的站点，将其作为休眠条目导入，让 YaCy 节点在后台对其进"
+"行爬取，然后运行本地 TF-IDF 和批量 AI 分类，以填充关键词、类别和翻译。"
+
+#: ../../discover.md:10
+msgid "The whole flow runs as a background worker (`discovery.py`) inside `server.py`. You can also drive it manually from the admin UI or the JSON API."
+msgstr ""
+"整个流程作为 `server.py` 内的后台工作线程（`discovery.py`）运行。您也可以"
+"通过管理 UI 或 JSON API 手动触发它。"
+
+#: ../../discover.md:13
+msgid "Stages"
+msgstr "阶段"
+
+#: ../../discover.md:15
+msgid "**Pick a category and seed keywords** in `/admin → Discover`. The category may already exist or be brand new."
+msgstr ""
+"在 `/admin → Discover` 中**选择类别并设置种子关键词**。类别可以是已存在的，也"
+"可以是全新的。"
+
+#: ../../discover.md:18
+msgid "**AI keyword expansion** *(optional, requires `GROQ_KEY`)*. Click \"Expand with AI\" and Groq returns ~20 single-word lowercase keywords related to your seeds. They are merged into the category."
+msgstr ""
+"**AI 关键词扩展** *（可选，需要 `GROQ_KEY`）*。点击 \"Expand with AI\"，"
+"Groq 会返回约 20 个与种子相关的小写单词关键词。它们会被合并到类别中。"
+
+#: ../../discover.md:22
+msgid "**Pick a target site count**: 100 / 500 / 1 000 / 2 000 / 5 000."
+msgstr "**选择目标站点数量**：100 / 500 / 1 000 / 2 000 / 5 000。"
+
+#: ../../discover.md:24
+msgid "**Source selection**. Any combination of:"
+msgstr "**数据源选择**。可任意组合："
+
+#: ../../discover.md:25
+msgid "**YaCy P2P** --- live search of the YaCy peer network."
+msgstr "**YaCy P2P** —— 实时搜索 YaCy 节点网络。"
+
+#: ../../discover.md:26
+msgid "**Wikidata** --- SPARQL + Wikidata entity API for verified companies."
+msgstr "**Wikidata** —— 用于已认证公司的 SPARQL + Wikidata 实体 API。"
+
+#: ../../discover.md:27
+msgid "**Real-estate DB** --- a local curated list of ~5 500 property/REIT/ capital-firm sites (`real_estate_db.json`)."
+msgstr ""
+"**Real-estate DB** —— 本地精选的约 5 500 个房产 / REIT / 资本公司站点列表"
+"（`real_estate_db.json`）。"
+
+#: ../../discover.md:30
+msgid "**Import as dormant**. Matching hosts are appended to `sites.json` with `_dormant: true` and `_discovered: true`. Dormant sites do not appear on the search/home page."
+msgstr ""
+"**作为休眠条目导入**。匹配的主机被追加到 `sites.json`，并标记 `_dormant: "
+"true` 和 `_discovered: true`。休眠站点不会在搜索/主页中显示。"
+
+#: ../../discover.md:34
+msgid "**YaCy crawls them** in the background. Because `crawlOrder=on` is set in `yacy.conf`, peers also help index the URLs and push the resulting Solr docs back via DHT receive."
+msgstr ""
+"**YaCy 在后台爬取它们**。由于 `yacy.conf` 中设置了 `crawlOrder=on`，节点也会"
+"协助索引这些 URL，并通过 DHT 接收将生成的 Solr 文档推送回来。"
+
+#: ../../discover.md:38
+msgid "**Local TF-IDF keyword extraction**. Every 10 minutes the discovery worker pulls all hostnames out of YaCy's Solr index, finds new ones, and runs TF-IDF over their indexed content (`extract_keywords_tfidf`) to produce up to 30 keywords per site. No AI calls per site --- this step is free."
+msgstr ""
+"**本地 TF-IDF 关键词提取**。每 10 分钟，发现工作线程会从 YaCy 的 Solr 索引中"
+"拉取所有主机名，找出新的主机，并对其索引内容运行 TF-IDF "
+"（`extract_keywords_tfidf`），为每个站点生成最多 30 个关键词。无需为每个站点"
+"调用 AI —— 此步骤是免费的。"
+
+#: ../../discover.md:43
+msgid "**Batched AI categorization**. Every 1 hour, up to 50 queued sites are sent to Groq in a single call (`batch_categorize`) which returns categories, `keywords_ja`, `keywords_zh`, plus FR/IT/DE/KO/ES translations. This is ~50× cheaper than per-site calls."
+msgstr ""
+"**批量 AI 分类**。每 1 小时，最多 50 个排队的站点会通过单次调用发送到 Groq "
+"（`batch_categorize`），返回类别、`keywords_ja`、`keywords_zh` 以及 "
+"FR/IT/DE/KO/ES 翻译。这比逐站点调用便宜约 50 倍。"
+
+#: ../../discover.md:48
+msgid "**Keyword refresh + dormant wake**. Every 2 hours the worker:"
+msgstr "**关键词刷新 + 唤醒休眠站点**。每 2 小时，工作线程会执行："
+
+#: ../../discover.md:49
+msgid "Re-extracts TF-IDF keywords for existing sites whose Solr content has changed (peer index pushes update the local Solr automatically)."
+msgstr ""
+"重新提取 Solr 内容已更改的现有站点的 TF-IDF 关键词（节点索引推送会自动更新本"
+"地 Solr）。"
+
+#: ../../discover.md:51
+msgid "Looks at every site marked `_dormant`. If its extracted keywords overlap with its assigned category's keywords, the dormant flag is removed and the site joins the live directory."
+msgstr ""
+"检查每个标记为 `_dormant` 的站点。如果提取的关键词与其指定类别的关键词重"
+"叠，则移除休眠标志，站点加入活动目录。"
+
+#: ../../discover.md:55
+msgid "**Site cap**. Discovery stops once `sites.json` reaches **20 000 sites** (`SITE_CAP` in `discovery.py`). The worker logs a \"site cap reached\" message and skips further imports until you delete sites or raise the cap."
+msgstr ""
+"**站点上限**。一旦 `sites.json` 达到 **20 000 个站点**（`discovery.py` 中的 "
+"`SITE_CAP`），发现就会停止。工作线程会记录 \"site cap reached\" 消息，并跳过"
+"后续导入，直到您删除站点或提高上限。"
+
+#: ../../discover.md:59
+msgid "Worker timing"
+msgstr "工作线程定时"
+
+#: ../../discover.md:0
+msgid "Constant"
+msgstr "常量"
+
+#: ../../discover.md:0
+msgid "Value"
+msgstr "值"
+
+#: ../../discover.md:0
+msgid "What runs"
+msgstr "执行内容"
+
+#: ../../discover.md:0
+msgid "`P2P_INTERVAL`"
+msgstr "`P2P_INTERVAL`"
+
+#: ../../discover.md:0
+msgid "1800 s (30 min)"
+msgstr "1800 秒（30 分钟）"
+
+#: ../../discover.md:0
+msgid "`run_p2p_discovery()` --- search peers using category keywords, submit found URLs for local crawl"
+msgstr "`run_p2p_discovery()` —— 使用类别关键词搜索节点，提交找到的 URL 进行本地爬取"
+
+#: ../../discover.md:0
+msgid "`DISCOVERY_INTERVAL`"
+msgstr "`DISCOVERY_INTERVAL`"
+
+#: ../../discover.md:0
+msgid "600 s (10 min)"
+msgstr "600 秒（10 分钟）"
+
+#: ../../discover.md:0
+msgid "`run_discovery_cycle()` --- pull new hosts from Solr, TF-IDF, queue for AI"
+msgstr "`run_discovery_cycle()` —— 从 Solr 拉取新主机，进行 TF-IDF，排队等待 AI"
+
+#: ../../discover.md:0
+msgid "`BATCH_INTERVAL`"
+msgstr "`BATCH_INTERVAL`"
+
+#: ../../discover.md:0
+msgid "3600 s (1 hr)"
+msgstr "3600 秒（1 小时）"
+
+#: ../../discover.md:0
+msgid "`run_batch_cycle()` --- send up to `BATCH_SIZE = 50` queued sites to Groq"
+msgstr "`run_batch_cycle()` —— 将最多 `BATCH_SIZE = 50` 个排队的站点发送到 Groq"
+
+#: ../../discover.md:0
+msgid "`REFRESH_INTERVAL`"
+msgstr "`REFRESH_INTERVAL`"
+
+#: ../../discover.md:0
+msgid "7200 s (2 hr)"
+msgstr "7200 秒（2 小时）"
+
+#: ../../discover.md:0
+msgid "`refresh_keywords_from_solr()` + `wake_dormant_sites()`"
+msgstr "`refresh_keywords_from_solr()` + `wake_dormant_sites()`"
+
+#: ../../discover.md:68
+msgid "These run inside a single daemon thread started by `discovery.start_worker()` when `server.py` boots."
+msgstr ""
+"这些任务在 `server.py` 启动时由 `discovery.start_worker()` 启动的单个守护线程"
+"中运行。"
+
+#: ../../discover.md:71
+msgid "Manual seed crawl"
+msgstr "手动种子爬取"
+
+#: ../../discover.md:73
+msgid "Skip the P2P step and submit a specific URL for a deep crawl:"
+msgstr "跳过 P2P 步骤，提交特定的 URL 进行深度爬取："
+
+#: ../../discover.md:81
+msgid "Or from the CLI:"
+msgstr "或从 CLI："
+
+#: ../../discover.md:87
+msgid "`depth` is 1-5. The crawl follows external links (`crawlingQ=true`) but stays local-only (`crawlOrder=off` for seeds)."
+msgstr ""
+"`depth` 取值范围是 1-5。爬取会跟踪外部链接（`crawlingQ=true`），但仅限本地"
+"（种子使用 `crawlOrder=off`）。"
+
+#: ../../discover.md:90
+msgid "Manual cycles"
+msgstr "手动循环"
+
+#: ../../discover.md:105
+msgid "Status dashboard"
+msgstr "状态仪表盘"
+
+#: ../../discover.md:107
+msgid "`GET /api/discovery/status` (admin-only) returns:"
+msgstr "`GET /api/discovery/status`（仅管理员）返回："
+
+#: ../../discover.md:120
+msgid "The admin Discover tab polls this every few seconds and renders progress."
+msgstr "管理员 Discover 选项卡每几秒轮询一次，并渲染进度。"
+
+#: ../../discover.md:122
+msgid "Queue file"
+msgstr "队列文件"
+
+#: ../../discover.md:124
+msgid "The categorization queue is persisted to `discovery_queue.json` in the project directory. Each entry looks like:"
+msgstr "分类队列被持久化到项目目录中的 `discovery_queue.json`。每个条目格式如下："
+
+#: ../../discover.md:136
+msgid "Discovery workers append; batch workers consume. You can edit or empty the file between cycles --- the worker reloads it each pass."
+msgstr ""
+"发现工作线程追加条目；批量工作线程消费条目。您可以在循环之间编辑或清空该文"
+"件 —— 工作线程每次都会重新加载它。"
+
+#: ../../discover.md:139
+msgid "How matches are accepted"
+msgstr "如何接受匹配项"
+
+#: ../../discover.md:141
+msgid "Not every site that turns up in P2P or Wikidata gets imported. The `/api/discover/auto` endpoint (the \"Run Discovery\" button) applies a relevance gate per site:"
+msgstr ""
+"并非 P2P 或 Wikidata 中找到的每个站点都会被导入。`/api/discover/auto` 端点"
+"（\"Run Discovery\" 按钮）会对每个站点应用相关性筛选："
+
+#: ../../discover.md:145
+msgid "**Wikidata / real-estate sources** pass if any of these holds:"
+msgstr "**Wikidata / 房产数据源**满足以下任一条件即可通过："
+
+#: ../../discover.md:146
+msgid "The site already carries a category tag matching your category, or"
+msgstr "站点已携带与您类别匹配的类别标签，或"
+
+#: ../../discover.md:147
+msgid "2+ category keywords appear in its TF-IDF top words, or"
+msgstr "TF-IDF 高频词中出现 2 个以上类别关键词，或"
+
+#: ../../discover.md:148
+msgid "2+ category keywords (length ≥ 5) appear in its title, or"
+msgstr "标题中出现 2 个以上类别关键词（长度 ≥ 5），或"
+
+#: ../../discover.md:149
+msgid "1 title hit + 1 description hit, or"
+msgstr "1 个标题命中 + 1 个描述命中，或"
+
+#: ../../discover.md:150
+msgid "1 title hit + 1 keyword overlap."
+msgstr "1 个标题命中 + 1 个关键词重叠。"
+
+#: ../../discover.md:152
+msgid "**Raw YaCy P2P** is stricter --- it needs 2+ TF-IDF keyword overlap **or** 2+ title word hits."
+msgstr ""
+"**原始 YaCy P2P** 更严格 —— 需要 2 个以上 TF-IDF 关键词重叠**或** 2 个以上标"
+"题词命中。"
+
+#: ../../discover.md:155
+msgid "Sites that fail the gate are dropped silently; nothing pollutes `sites.json`."
+msgstr "未通过筛选的站点会被静默丢弃；不会污染 `sites.json`。"
+
+#: ../../discover.md:157
+msgid "P2P discovery details"
+msgstr "P2P 发现细节"
+
+#: ../../discover.md:159
+msgid "`run_p2p_discovery()` builds a search-term set from every category's slug and top 5 keywords, queries YaCy with `resource=global&maximumRecords=20`, and collects new hostnames. Up to 50 URLs per cycle are submitted back to local YaCy for indexing (`crawlingDepth=0`, `directDocByURL=true`, `crawlOrder=off`) so the indexing happens on your node, not a peer's."
+msgstr ""
+"`run_p2p_discovery()` 从每个类别的 slug 和前 5 个关键词构建搜索词集，使用 "
+"`resource=global&maximumRecords=20` 查询 YaCy，并收集新主机名。每个循环最多 "
+"50 个 URL 被提交回本地 YaCy 进行索引（`crawlingDepth=0`、"
+"`directDocByURL=true`、`crawlOrder=off`），以便索引在您的节点而非节点的对等节"
+"点上发生。"
+
+#: ../../discover.md:165
+msgid "Peer index pushes also flow in passively because YaCy is configured with `indexReceiveBlockBlacklist=false` --- see [YaCy Configuration](yacy-config.md)."
+msgstr ""
+"由于 YaCy 配置了 `indexReceiveBlockBlacklist=false`，对等节点的索引推送也会被"
+"动流入 —— 请参阅 [YaCy 配置](yacy-config.md)。"
+
+#: ../../discover.md:168
+msgid "Translations"
+msgstr "翻译"
+
+#: ../../discover.md:170
+msgid "When the batch worker (`batch_categorize`) hands a site batch to Groq, the prompt asks for translations in JA / ZH / FR / IT / DE / KO / ES, all in a single call. Results are merged into each site as `keywords_ja`, `keywords_zh`, etc., and into newly-suggested categories under their `slug_ja`, `slug_zh`, ... fields."
+msgstr ""
+"当批量工作线程（`batch_categorize`）将一批站点交给 Groq 时，提示会在单次调用"
+"中请求 JA / ZH / FR / IT / DE / KO / ES 翻译。结果会作为 `keywords_ja`、"
+"`keywords_zh` 等合并到每个站点中，并以 `slug_ja`、`slug_zh`... 字段合并到新建"
+"议的类别中。"
+
+#: ../../discover.md:176
+msgid "Categories can also be re-translated by themselves:"
+msgstr "类别也可以单独重新翻译："
+
+#: ../../discover.md:184
+msgid "CLI reference"
+msgstr "CLI 参考"
+
+#: ../../discover.md:194
+msgid "Tuning"
+msgstr "调优"
+
+#: ../../discover.md:196
+msgid "Edit `discovery.py` at the top of the file:"
+msgstr "在 `discovery.py` 文件顶部进行编辑："
+
+#: ../../discover.md:207
+msgid "Restart `server.py` to pick up changes."
+msgstr "重启 `server.py` 以应用更改。"

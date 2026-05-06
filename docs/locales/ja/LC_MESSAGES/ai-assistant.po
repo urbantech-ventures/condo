@@ -1,0 +1,325 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: .condo\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-03-30 15:49+0900\n"
+"PO-Revision-Date: 2026-03-30 15:49+0900\n"
+"Last-Translator: \n"
+"Language-Team: ja\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../ai-assistant.md:2
+msgid "AI Assistant"
+msgstr "AI アシスタント"
+
+#: ../../ai-assistant.md:4
+msgid ""
+"The search page includes a floating AI assistant that helps users find sites"
+" using natural language.  It appears as a dark circular button in the "
+"bottom-right corner of the search page."
+msgstr ""
+"検索ページには、自然言語でサイトを探すためのフローティング AI アシスタントが"
+"あります。検索ページの右下隅に、暗い円形のボタンとして表示されます。"
+
+#: ../../ai-assistant.md:8
+msgid "How It Works"
+msgstr "仕組み"
+
+#: ../../ai-assistant.md:10
+msgid ""
+"The assistant is **not** a large language model.  It is a rule-based pattern"
+" matcher that parses user questions and queries the local `.condo` directory"
+" API to find relevant results."
+msgstr ""
+"このアシスタントは **大規模言語モデルではありません**。ユーザーの質問を解析"
+"し、ローカルの `.condo` ディレクトリ API に問い合わせて関連する結果を返す、"
+"ルールベースのパターンマッチャーです。"
+
+#: ../../ai-assistant.md:18
+msgid "The assistant understands these query types:"
+msgstr "このアシスタントは次のクエリタイプを理解します:"
+
+#: ../../ai-assistant.md:0
+msgid "Pattern"
+msgstr "パターン"
+
+#: ../../ai-assistant.md:0
+msgid "Example"
+msgstr "例"
+
+#: ../../ai-assistant.md:0
+msgid "What it does"
+msgstr "動作内容"
+
+#: ../../ai-assistant.md:0
+msgid "\"similar to X\""
+msgstr "\"similar to X\""
+
+#: ../../ai-assistant.md:0
+msgid "\"similar to guide\""
+msgstr "\"similar to guide\""
+
+#: ../../ai-assistant.md:0
+msgid "Pins the named site and returns top matches"
+msgstr "指定されたサイトをピン留めし、上位のマッチを返します"
+
+#: ../../ai-assistant.md:0
+msgid "\"sites in category X\""
+msgstr "\"sites in category X\""
+
+#: ../../ai-assistant.md:0
+msgid "\"sites in tools\""
+msgstr "\"sites in tools\""
+
+#: ../../ai-assistant.md:0
+msgid "Filters by category"
+msgstr "カテゴリでフィルタリングします"
+
+#: ../../ai-assistant.md:0
+msgid "\"sites with keyword X\""
+msgstr "\"sites with keyword X\""
+
+#: ../../ai-assistant.md:0
+msgid "\"sites with billing\""
+msgstr "\"sites with billing\""
+
+#: ../../ai-assistant.md:0
+msgid "Searches by keyword"
+msgstr "キーワードで検索します"
+
+#: ../../ai-assistant.md:0
+msgid "\"what categories\""
+msgstr "\"what categories\""
+
+#: ../../ai-assistant.md:0
+msgid "\"what categories exist?\""
+msgstr "\"what categories exist?\""
+
+#: ../../ai-assistant.md:0
+msgid "Lists all categories"
+msgstr "すべてのカテゴリを一覧表示します"
+
+#: ../../ai-assistant.md:0
+msgid "\"what keywords\""
+msgstr "\"what keywords\""
+
+#: ../../ai-assistant.md:0
+msgid "\"what keywords are there?\""
+msgstr "\"what keywords are there?\""
+
+#: ../../ai-assistant.md:0
+msgid "Lists top keywords"
+msgstr "上位のキーワードを一覧表示します"
+
+#: ../../ai-assistant.md:0
+msgid "free text"
+msgstr "フリーテキスト"
+
+#: ../../ai-assistant.md:0
+msgid "\"documentation\""
+msgstr "\"documentation\""
+
+#: ../../ai-assistant.md:0
+msgid "Keyword search"
+msgstr "キーワード検索"
+
+#: ../../ai-assistant.md:29
+msgid "Implementation"
+msgstr "実装"
+
+#: ../../ai-assistant.md:31
+msgid ""
+"The assistant is implemented entirely in client-side JavaScript, appended to"
+" `yacysearch.html`.  It consists of:"
+msgstr ""
+"アシスタントは完全にクライアントサイドの JavaScript で実装されており、"
+"`yacysearch.html` に追加されます。次の要素で構成されます:"
+
+#: ../../ai-assistant.md:34
+msgid ""
+"**Floating action button** (`#ai-fab`) — fixed position, bottom-right, "
+"`.condo` black (`#171717`)"
+msgstr ""
+"**フローティングアクションボタン** (`#ai-fab`) — 固定位置、右下、`.condo` "
+"ブラック (`#171717`)"
+
+#: ../../ai-assistant.md:36
+msgid ""
+"**Chat popup** (`#ai-popup`) — 380px wide modal with header, message area, "
+"and input"
+msgstr ""
+"**チャットポップアップ** (`#ai-popup`) — ヘッダー、メッセージ領域、入力欄"
+"を持つ 380px 幅のモーダル"
+
+#: ../../ai-assistant.md:38
+msgid "**Message parsing** — regex-based extraction of intents and parameters"
+msgstr "**メッセージ解析** — 正規表現ベースのインテントとパラメータの抽出"
+
+#: ../../ai-assistant.md:39
+msgid ""
+"**API calls** — fetches from `http://localhost:8787/api/directory` and "
+"`/api/sites` with appropriate filters"
+msgstr ""
+"**API 呼び出し** — `http://localhost:8787/api/directory` と `/api/sites` "
+"から適切なフィルタを使用してデータを取得します"
+
+#: ../../ai-assistant.md:41
+msgid ""
+"**Response formatting** — renders site cards with category chips and scores"
+msgstr ""
+"**レスポンスのフォーマット** — カテゴリチップとスコア付きのサイトカードを"
+"レンダリングします"
+
+#: ../../ai-assistant.md:43
+msgid "i18n"
+msgstr "国際化 (i18n)"
+
+#: ../../ai-assistant.md:45
+msgid "The assistant UI supports all three languages (EN/JA/ZH):"
+msgstr "アシスタントの UI は 3 言語 (EN/JA/ZH) すべてに対応しています:"
+
+#: ../../ai-assistant.md:0
+msgid "Element"
+msgstr "要素"
+
+#: ../../ai-assistant.md:0
+msgid "EN"
+msgstr "EN"
+
+#: ../../ai-assistant.md:0
+msgid "JA"
+msgstr "JA"
+
+#: ../../ai-assistant.md:0
+msgid "ZH"
+msgstr "ZH"
+
+#: ../../ai-assistant.md:0
+msgid "Title"
+msgstr "タイトル"
+
+#: ../../ai-assistant.md:0
+msgid ".condo Assistant"
+msgstr ".condo Assistant"
+
+#: ../../ai-assistant.md:0
+msgid ".コンド アシスタント"
+msgstr ".コンド アシスタント"
+
+#: ../../ai-assistant.md:0
+msgid ".condo 助手"
+msgstr ".condo 助手"
+
+#: ../../ai-assistant.md:0
+msgid "Placeholder"
+msgstr "プレースホルダー"
+
+#: ../../ai-assistant.md:0
+msgid "Ask about sites..."
+msgstr "Ask about sites..."
+
+#: ../../ai-assistant.md:0
+msgid "サイトについて質問..."
+msgstr "サイトについて質問..."
+
+#: ../../ai-assistant.md:0
+msgid "询问站点..."
+msgstr "询问站点..."
+
+#: ../../ai-assistant.md:0
+msgid "Send"
+msgstr "Send"
+
+#: ../../ai-assistant.md:0
+msgid "送信"
+msgstr "送信"
+
+#: ../../ai-assistant.md:0
+msgid "发送"
+msgstr "发送"
+
+#: ../../ai-assistant.md:53
+msgid "The language follows the global `condo-lang` setting in localStorage."
+msgstr "言語は localStorage 内のグローバル設定 `condo-lang` に従います。"
+
+#: ../../ai-assistant.md:55
+msgid "Styling"
+msgstr "スタイル"
+
+#: ../../ai-assistant.md:57
+msgid "The assistant uses `.condo`'s monochrome palette:"
+msgstr "アシスタントは `.condo` のモノクロパレットを使用します:"
+
+#: ../../ai-assistant.md:59
+msgid "Header: `#171717` (near-black)"
+msgstr "ヘッダー: `#171717` (ほぼ黒)"
+
+#: ../../ai-assistant.md:60
+msgid "User messages: `#171717` background, white text"
+msgstr "ユーザーメッセージ: 背景 `#171717`、テキストは白"
+
+#: ../../ai-assistant.md:61
+msgid "Bot messages: `#f0f0f0` background, dark text"
+msgstr "ボットメッセージ: 背景 `#f0f0f0`、テキストは暗色"
+
+#: ../../ai-assistant.md:62
+msgid "Category chips: same HSL color mapping as domain cards"
+msgstr "カテゴリチップ: ドメインカードと同じ HSL カラーマッピング"
+
+#: ../../ai-assistant.md:63
+msgid "Border radius: 10px on popup, 16px on messages"
+msgstr "ボーダー半径: ポップアップは 10px、メッセージは 16px"
+
+#: ../../ai-assistant.md:65
+msgid "Files"
+msgstr "ファイル"
+
+#: ../../ai-assistant.md:0
+msgid "File"
+msgstr "ファイル"
+
+#: ../../ai-assistant.md:0
+msgid "Lines"
+msgstr "行数"
+
+#: ../../ai-assistant.md:0
+msgid "What"
+msgstr "内容"
+
+#: ../../ai-assistant.md:0
+msgid "`yacysearch.html`"
+msgstr "`yacysearch.html`"
+
+#: ../../ai-assistant.md:0
+msgid "~600-1065"
+msgstr "~600-1065"
+
+#: ../../ai-assistant.md:0
+msgid "CSS and JS for the popup, appended after the directory script"
+msgstr ""
+"ポップアップ用の CSS および JS。ディレクトリスクリプトの後に追加されます。"
+
+#: ../../ai-assistant.md:71
+msgid "Adding New Intents"
+msgstr "新しいインテントの追加"
+
+#: ../../ai-assistant.md:73
+msgid ""
+"To add a new query pattern, edit the `parseIntent()` function in the AI "
+"script block of `yacysearch.html`.  Each intent returns an object with:"
+msgstr ""
+"新しいクエリパターンを追加するには、`yacysearch.html` の AI スクリプトブロッ"
+"ク内の `parseIntent()` 関数を編集します。各インテントは次のオブジェクトを"
+"返します:"
+
+#: ../../ai-assistant.md:84
+msgid ""
+"The `handleIntent()` function then calls the appropriate API endpoint and "
+"formats the response as a chat message."
+msgstr ""
+"その後 `handleIntent()` 関数が適切な API エンドポイントを呼び出し、レスポンス"
+"をチャットメッセージとしてフォーマットします。"
