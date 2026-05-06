@@ -131,5 +131,4 @@ exercise the directory pipeline without leaking any private data.
 
 ## License
 
-Code: MIT (or your choice — drop a `LICENSE` file alongside this README).
-YaCy itself is GPLv2.
+GPLv2.
