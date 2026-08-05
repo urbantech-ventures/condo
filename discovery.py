@@ -22,19 +22,57 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
+from openai import OpenAI
 
 YACY_URL = 'http://localhost:8090'
 SITES_FILE = Path(__file__).parent / 'sites.json'
 QUEUE_FILE = Path(__file__).parent / 'discovery_queue.json'
 
 SITE_CAP = 20_000
-BATCH_SIZE = 50         # sites per AI categorization call
+BATCH_SIZE = 10         # sites per AI categorization call (réduit pour Ollama/llama3.2)
 DISCOVERY_INTERVAL = 600  # check for new hosts every 10 minutes
 BATCH_INTERVAL = 3600     # run batch categorization every hour
 
-GROQ_API = 'https://api.groq.com/openai/v1/chat/completions'
-GROQ_KEY = os.environ.get('GROQ_KEY', '')
-GROQ_MODEL = 'llama-3.3-70b-versatile'
+# ── Whitelist : seuls ces domaines sont autorisés dans sites.json ──────────
+ALLOWED_HOSTNAMES = {
+    'dfamerica.com', 'dfitaly.com', 'dgh-hk.com', 'dh-realestate.jp', 'dhbholding.com',
+    'digitalcorereit.com', 'dils.com', 'dinkelacker-ag.de', 'dirc.ae', 'discoverylandco.com',
+    'divcowest.com', 'dkproperties.com.my', 'dldc.com.cn', 'dlinvest.pl', 'dlpr.co.jp',
+    'dmginvestments.com', 'domagroup.com.au', 'domicil-group.de', 'donatiimmobiliaregroup.com',
+    'dongbucorp.com', 'dorsett.com', 'douglasdevelopment.com', 'douji-c.com', 'dpipartners.co.jp',
+    'draft-japan.net', 'dream-dhr.com', 'dream.ca', 'dresden-invest.com',
+    'drevercapitalmanagement.com', 'drhc.com', 'drm-drm.com', 'drmamerica.com',
+    'dsrealestate.co.uk', 'dtre.com', 'dtxs.com', 'dukemountcapitalplc.com', 'dunmoore.co.uk',
+    'dunningcapital.com', 'duplex-g.co.jp', 'dutaanggadarealty.com', 'dutaland.com.my',
+    'dweckproperties.com', 'dyna888.com', 'dynastyholding.com', 'e-grand.co.jp', 'e-mifuku.co.jp',
+    'e-rockwell.com', 'e-sunpia.co.jp', 'eastdilsecured.com', 'easterlyreit.com',
+    'easternandoriental.com', 'eastgroup.net', 'eastwood.uk.net', 'ebgca.com.hk', 'ebois.co.jp',
+    'ecajapan.com', 'echelonproperty.co', 'eclipsehotelsgroup.com', 'ecoprop.co.jp', 'ecoworld.my',
+    'ecoworldinternational.com', 'edens.com', 'edgevl.com.au', 'eg.com.au', 'egh.com.hk',
+    'egwam.com', 'ehproperty.com.my', 'ekovest.com.my', 'eldev.com.sg', 'electra-re.com',
+    'elevee.id', 'elionpartners.com', 'elitz-holdings.co.jp', 'elmecommunities.com',
+    'elwoodfunds.com', 'elysianresidences.com', 'emi-nk.com', 'eminence-partners.com',
+    'emira.co.za', 'emlakkonut.com.tr', 'en.aoyuan.com.cn', 'en.aoyuanjksh.com',
+    'en.argylehotels.com', 'en.asrrealestate.nl', 'en.cnhuafag.com', 'en.eehjapan.com',
+    'en.gemdalepi.com', 'en.jinkeservice.com', 'en.ming-fa.com', 'en.onewo.com',
+    'en.uninest-japan.com', 'en.weiyeholdings.com', 'en.yincheng.hk', 'en.zensunenterprises.com',
+    'energyshares.jp', 'enewill.com', 'eng.booyoung.co.kr', 'eng.daishin.com',
+    'engelhardt.group', 'english.bucg.com', 'english.ktcu.or.kr',
+}
+
+OPENAI_API_KEY = 'ollama'  # Ollama n'a pas besoin de vraie clé
+OPENAI_MODEL = 'llama3.2'
+
+# Client OpenAI (initialisé une seule fois)
+_openai_client = None
+
+def _get_openai_client():
+    """Retourne (ou crée) le client OpenAI."""
+    global _openai_client
+    if _openai_client is None:
+        _openai_client = OpenAI(base_url='http://localhost:11434/v1', api_key='ollama')
+    return _openai_client
+
 
 # ── Stopwords ─────────────────────────────────────────────────
 
@@ -518,7 +556,7 @@ def get_known_hosts():
     """Get set of hostnames already in sites.json."""
     if not SITES_FILE.exists():
         return set()
-    with open(SITES_FILE) as f:
+    with open(SITES_FILE, encoding='utf-8') as f:
         data = json.load(f)
     hosts = set()
     for site in data.get('sites', []):
@@ -533,7 +571,7 @@ def get_site_count():
     """Return current number of sites in the directory."""
     if not SITES_FILE.exists():
         return 0
-    with open(SITES_FILE) as f:
+    with open(SITES_FILE, encoding='utf-8') as f:
         data = json.load(f)
     # Count unique hostnames
     hosts = set()
@@ -550,14 +588,22 @@ def get_site_count():
 def load_queue():
     """Load the pending categorization queue."""
     if QUEUE_FILE.exists():
-        with open(QUEUE_FILE) as f:
-            return json.load(f)
+        try:
+            with open(QUEUE_FILE, encoding='utf-8') as f:
+                content = f.read().strip()
+            if not content:
+                return []
+            return json.loads(content)
+        except json.JSONDecodeError as e:
+            print(f'[DISCOVERY] Queue file corrupted ({e}), resetting to empty.', flush=True)
+            save_queue([])
+            return []
     return []
 
 
 def save_queue(queue):
     """Save the pending categorization queue."""
-    with open(QUEUE_FILE, 'w') as f:
+    with open(QUEUE_FILE, 'w', encoding='utf-8') as f:
         json.dump(queue, f, indent=2)
 
 
@@ -573,8 +619,51 @@ def add_to_queue(entry):
 
 # ── Batch AI Categorization ──────────────────────────────────
 
+def _extract_json(text):
+    """Extrait le premier tableau ou objet JSON valide depuis un texte bruité.
+    Robuste aux réponses Ollama qui ajoutent du texte avant/après le JSON."""
+    text = text.strip()
+    # Supprime les blocs markdown ```json ... ```
+    text = re.sub(r'^```(?:json)?\s*', '', text, flags=re.MULTILINE)
+    text = re.sub(r'\s*```\s*$', '', text, flags=re.MULTILINE)
+    text = text.strip()
+    # Tentative directe
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        pass
+    # Cherche le premier '[' ou '{' et tente de parser depuis là
+    for start_char, end_char in [('[', ']'), ('{', '}')]:
+        start = text.find(start_char)
+        if start == -1:
+            continue
+        depth = 0
+        for i, ch in enumerate(text[start:], start):
+            if ch == start_char:
+                depth += 1
+            elif ch == end_char:
+                depth -= 1
+                if depth == 0:
+                    candidate = text[start:i+1]
+                    try:
+                        return json.loads(candidate)
+                    except json.JSONDecodeError:
+                        break
+    # Dernier recours : tronque au dernier objet complet
+    last = text.rfind('},')
+    if last != -1:
+        bracket = text.find('[')
+        if bracket != -1:
+            candidate = text[bracket:last+1] + ']'
+            try:
+                return json.loads(candidate)
+            except json.JSONDecodeError:
+                pass
+    return None
+
+
 def batch_categorize(entries, existing_categories):
-    """Send a batch of sites to Groq for categorization + translation.
+    """Envoie un batch de sites à Ollama (llama3.2) pour catégorisation.
 
     Each entry: {hostname, title, keywords}
     Returns list of {hostname, categories, keywords_ja, keywords_zh} or None on failure.
@@ -582,73 +671,82 @@ def batch_categorize(entries, existing_categories):
     if not entries:
         return []
 
-    cat_list = ', '.join(existing_categories) if existing_categories else 'none yet'
+    cat_list = ', '.join(existing_categories[:30]) if existing_categories else 'real-estate'
 
-    # Build the batch payload
-    sites_desc = []
+    sites_lines = []
     for e in entries:
-        kw = ', '.join(e.get('keywords', [])[:20])
-        sites_desc.append(f"- {e['hostname']} | {e.get('title', e['hostname'])} | keywords: {kw}")
-    sites_block = '\n'.join(sites_desc)
+        kw = ', '.join(e.get('keywords', [])[:10])
+        sites_lines.append(f'{e["hostname"]} | {e.get("title", e["hostname"])} | {kw}')
+    sites_block = '\n'.join(sites_lines)
 
-    prompt = f"""You are categorizing websites for a web directory.
+    prompt = f"""Categorize these real estate websites. Return ONLY a JSON array, nothing else.
 
-Existing categories: {cat_list}
+Known categories: {cat_list}
 
-For each website below, assign 1-3 categories (from existing or suggest new slug names)
-and translate the top 10 keywords to Japanese, Chinese, French, Italian, German, Korean, and Spanish.
-
-Websites:
+Sites (domain | title | keywords):
 {sites_block}
 
-Respond in STRICT JSON array format only, no markdown, no explanation:
+Return this exact JSON structure, using "hostname" as the key:
 [
   {{
     "hostname": "example.com",
-    "categories": ["category1", "category2"],
-    "keywords_ja": {{"keyword1": "日本語", "keyword2": "日本語"}},
-    "keywords_zh": {{"keyword1": "中文", "keyword2": "中文"}},
-    "keywords_fr": {{"keyword1": "français", "keyword2": "français"}},
-    "keywords_it": {{"keyword1": "italiano", "keyword2": "italiano"}},
-    "keywords_de": {{"keyword1": "deutsch", "keyword2": "deutsch"}},
-    "keywords_ko": {{"keyword1": "한국어", "keyword2": "한국어"}},
-    "keywords_es": {{"keyword1": "español", "keyword2": "español"}}
-  }},
-  ...
+    "categories": ["real-estate"],
+    "keywords_ja": {{}},
+    "keywords_zh": {{}},
+    "keywords_fr": {{}},
+    "keywords_it": {{}},
+    "keywords_de": {{}},
+    "keywords_ko": {{}},
+    "keywords_es": {{}}
+  }}
 ]
 
-Rules:
-- Use existing categories when they fit
-- New category slugs should be lowercase, hyphenated (e.g. "real-estate")
-- If you suggest a NEW category not in the existing list, add "new_categories" with translations
-- Translate only the most important keywords (up to 10 per site)
-- Return one entry per site, in the same order
-- At the END of the array, if there are any new categories, add one extra object:
-  {{"_new_categories": {{"slug": {{"ja": "日本語名", "zh": "中文名", "fr": "français", "it": "italiano", "de": "deutsch", "ko": "한국어", "es": "español"}}}} }}"""
+IMPORTANT: use exactly the key name "hostname" (not "domain", not "host", not "url").
+Output ONLY the JSON array. No explanation. No markdown. No text before or after."""
 
     try:
-        req_data = json.dumps({
-            'model': GROQ_MODEL,
-            'messages': [{'role': 'user', 'content': prompt}],
-            'temperature': 0.2,
-            'max_tokens': 4000,
-        }).encode()
-        req = urllib.request.Request(GROQ_API, data=req_data, headers={
-            'Content-Type': 'application/json',
-            'Authorization': f'Bearer {GROQ_KEY}',
-            'User-Agent': 'condo/1.0',
-        })
-        resp = urllib.request.urlopen(req, timeout=60)
-        result = json.loads(resp.read())
-        content = result['choices'][0]['message']['content'].strip()
-        # Strip markdown fences
-        if content.startswith('```'):
-            content = content.split('\n', 1)[1] if '\n' in content else content[3:]
-        if content.endswith('```'):
-            content = content[:-3]
-        if content.startswith('json'):
-            content = content[4:]
-        return json.loads(content.strip())
+        client = _get_openai_client()
+        response = client.chat.completions.create(
+            model=OPENAI_MODEL,
+            messages=[
+                {
+                    'role': 'system',
+                    'content': 'You are a JSON API. Output only a valid JSON array. No markdown. No explanation. Use "hostname" as the key for the domain.',
+                },
+                {'role': 'user', 'content': prompt},
+            ],
+            temperature=0.1,
+            max_tokens=4000,
+        )
+        content = response.choices[0].message.content
+        print(f'[DISCOVERY] Raw AI response (first 300 chars): {content[:300]}', flush=True)
+
+        data = _extract_json(content)
+        if data is None:
+            print('[DISCOVERY] Could not extract JSON from response.', flush=True)
+            return None
+
+        # Normalise : accepte liste directe ou {"results": [...]}
+        if isinstance(data, list):
+            results = data
+        else:
+            results = next((v for v in data.values() if isinstance(v, list)), None)
+            if results is None:
+                print('[DISCOVERY] No list found in JSON response.', flush=True)
+                return None
+
+        # Normalise les clés : llama peut retourner "domain"/"host" au lieu de "hostname"
+        for r in results:
+            if 'hostname' not in r:
+                for alt in ('domain', 'host', 'url', 'site', 'name'):
+                    if alt in r:
+                        val = str(r[alt])
+                        val = re.sub(r'^https?://', '', val).rstrip('/')
+                        r['hostname'] = val
+                        break
+
+        return results
+
     except Exception as e:
         print(f'[DISCOVERY] Batch AI categorization failed: {e}', flush=True)
         return None
@@ -659,7 +757,7 @@ def apply_batch_results(results):
     if not results:
         return 0
 
-    with open(SITES_FILE) as f:
+    with open(SITES_FILE, encoding='utf-8') as f:
         data = json.load(f)
 
     sites = data.get('sites', [])
@@ -672,6 +770,16 @@ def apply_batch_results(results):
         if '_new_categories' in r:
             _new_cat_trans = r['_new_categories']
             break
+    # Normalise les clés : llama peut retourner "domain" ou "host" au lieu de "hostname"
+    for r in results:
+        if 'hostname' not in r:
+            for alt in ('domain', 'host', 'url', 'site'):
+                if alt in r:
+                    val = r[alt]
+                    # Nettoie les éventuels https:// devant
+                    val = re.sub(r'^https?://', '', val).rstrip('/')
+                    r['hostname'] = val
+                    break
     results = [r for r in results if 'hostname' in r]
 
     for result in results:
@@ -700,8 +808,13 @@ def apply_batch_results(results):
         # Update translations for all supported languages
         for lang in ('ja', 'zh', 'fr', 'it', 'de', 'ko', 'es'):
             kw_trans = result.get(f'keywords_{lang}', {})
+            # llama3.2 sometimes returns a set or list instead of a dict — skip it
+            if not isinstance(kw_trans, dict):
+                continue
             if kw_trans:
                 existing = sites[idx].get(f'keywords_{lang}', {})
+                if not isinstance(existing, dict):
+                    existing = {}
                 existing.update(kw_trans)
                 sites[idx][f'keywords_{lang}'] = existing
 
@@ -722,7 +835,7 @@ def apply_batch_results(results):
 
     data['sites'] = sites
     data['categories'] = categories
-    with open(SITES_FILE, 'w') as f:
+    with open(SITES_FILE, 'w', encoding='utf-8') as f:
         json.dump(data, f, indent=2)
 
     return applied
@@ -734,7 +847,7 @@ def refresh_keywords_from_solr():
     """Re-extract TF-IDF keywords for existing sites using latest Solr content.
     Call this periodically so that when peers update the index,
     our sites.json keywords reflect the new content."""
-    with open(SITES_FILE) as f:
+    with open(SITES_FILE, encoding='utf-8') as f:
         data = json.load(f)
 
     sites = data.get('sites', [])
@@ -761,7 +874,7 @@ def refresh_keywords_from_solr():
 
     if updated > 0:
         data['sites'] = sites
-        with open(SITES_FILE, 'w') as f:
+        with open(SITES_FILE, 'w', encoding='utf-8') as f:
             json.dump(data, f, indent=2)
         print(f'[DISCOVERY] Refreshed keywords for {updated} sites', flush=True)
 
@@ -774,7 +887,7 @@ def wake_dormant_sites():
     """Check dormant sites: if their Solr content matches a category's
     keywords, activate them (remove _dormant flag).
     Called periodically by the discovery worker."""
-    with open(SITES_FILE) as f:
+    with open(SITES_FILE, encoding='utf-8') as f:
         data = json.load(f)
 
     sites = data.get('sites', [])
@@ -813,7 +926,7 @@ def wake_dormant_sites():
 
     if woken > 0:
         data['sites'] = sites
-        with open(SITES_FILE, 'w') as f:
+        with open(SITES_FILE, 'w', encoding='utf-8') as f:
             json.dump(data, f, indent=2)
         print(f'[DISCOVERY] Woke {woken} dormant sites', flush=True)
 
@@ -861,7 +974,7 @@ def run_p2p_discovery():
     This feeds new sites into the local Solr index, where the normal
     discovery cycle will then pick them up and add them to sites.json.
     """
-    with open(SITES_FILE) as f:
+    with open(SITES_FILE, encoding='utf-8') as f:
         data = json.load(f)
 
     categories = data.get('categories', {})
@@ -951,6 +1064,8 @@ def run_discovery_cycle():
     queued_hosts = {q['hostname'] for q in queue}
 
     new_hosts = set(solr_hosts.keys()) - known_hosts - queued_hosts
+    # ── Whitelist stricte : on n'accepte QUE les 101 sites autorisés ──────
+    new_hosts = new_hosts & ALLOWED_HOSTNAMES
     if not new_hosts:
         return 0
 
@@ -959,13 +1074,15 @@ def run_discovery_cycle():
     new_hosts = list(new_hosts)[:remaining]
 
     added = 0
+    skipped = 0
     for hostname in new_hosts:
         doc_count = solr_hosts[hostname]
-        print(f'[DISCOVERY] New host: {hostname} ({doc_count} docs)', flush=True)
 
         # Extract keywords locally via TF-IDF
         keywords_scored = extract_keywords_tfidf(hostname)
         keywords = [kw for kw, _ in keywords_scored]
+
+        print(f'[DISCOVERY] New host: {hostname} ({doc_count} docs)', flush=True)
 
         # Get title from first Solr doc
         docs = _solr_docs(hostname, max_pages=1)
@@ -993,13 +1110,16 @@ def run_discovery_cycle():
         })
         added += 1
 
-    print(f'[DISCOVERY] Cycle complete: {added} new hosts found', flush=True)
+    print(f'[DISCOVERY] Cycle complete: {added} added, {skipped} off-topic skipped', flush=True)
     return added
 
 
 def _add_site_to_json(hostname, url, title, keywords):
     """Add a newly discovered site to sites.json with keywords but no categories."""
-    with open(SITES_FILE) as f:
+    # Whitelist : bloque tout site hors de la liste autorisée
+    if hostname not in ALLOWED_HOSTNAMES:
+        return
+    with open(SITES_FILE, encoding='utf-8') as f:
         data = json.load(f)
 
     sites = data.get('sites', [])
@@ -1022,7 +1142,7 @@ def _add_site_to_json(hostname, url, title, keywords):
     })
 
     data['sites'] = sites
-    with open(SITES_FILE, 'w') as f:
+    with open(SITES_FILE, 'w', encoding='utf-8') as f:
         json.dump(data, f, indent=2)
 
 
@@ -1037,7 +1157,7 @@ def run_batch_cycle():
     remaining = queue[BATCH_SIZE:]
 
     # Get existing categories
-    with open(SITES_FILE) as f:
+    with open(SITES_FILE, encoding='utf-8') as f:
         data = json.load(f)
     existing_cats = list(data.get('categories', {}).keys())
 
@@ -1061,34 +1181,21 @@ def run_batch_cycle():
 REFRESH_INTERVAL = 7200  # refresh keywords from Solr every 2 hours
 
 def discovery_worker():
-    """Background thread: discovery, batch categorization, and keyword refresh."""
-    print('[DISCOVERY] Worker started', flush=True)
+    """Background thread: discovery, batch categorization, and keyword refresh.
+    Auto-discovery et P2P désactivés — seuls les sites de la whitelist sont traités."""
+    print('[DISCOVERY] Worker started (discover every 600s, batch every 3600s)', flush=True)
 
-    last_discovery = 0
-    last_batch = 0
-    last_refresh = 0
-    last_p2p = 0
+    now = time.time()
+    # Initialise à now pour ne pas déclencher immédiatement au démarrage
+    last_discovery = now
+    last_batch = now
+    last_refresh = now
+    last_p2p = now
 
     while True:
         now = time.time()
 
-        # Search P2P network for sites matching category keywords
-        if now - last_p2p >= P2P_INTERVAL:
-            try:
-                run_p2p_discovery()
-            except Exception as e:
-                print(f'[P2P] Error: {e}', flush=True)
-            last_p2p = now
-
-        # Run discovery cycle (picks up newly crawled P2P sites from Solr)
-        if now - last_discovery >= DISCOVERY_INTERVAL:
-            try:
-                run_discovery_cycle()
-            except Exception as e:
-                print(f'[DISCOVERY] Discovery error: {e}', flush=True)
-            last_discovery = now
-
-        # Run batch categorization
+        # Run batch categorization (whitelist only, toutes les heures)
         if now - last_batch >= BATCH_INTERVAL:
             try:
                 run_batch_cycle()
@@ -1096,7 +1203,7 @@ def discovery_worker():
                 print(f'[DISCOVERY] Batch error: {e}', flush=True)
             last_batch = now
 
-        # Refresh keywords + wake dormant sites from updated Solr content
+        # Refresh keywords toutes les REFRESH_INTERVAL secondes
         if now - last_refresh >= REFRESH_INTERVAL:
             try:
                 refresh_keywords_from_solr()

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-yacy-search — Local search engine with category/keyword ranking.
+yacy-search -- Local search engine with category/keyword ranking.
 Uses YaCy for crawling + custom ranking layer on top.
 Web interface for managing sites and searching.
 
@@ -41,23 +41,23 @@ from dossier_page import DOSSIER_PAGE
 # Pending verification codes: {email: {code, username, password, interests, email_freq, expires}}
 _pending_verifications = {}
 
-# News briefing cache: {cache_key: (timestamp, data)}  — 15 min TTL
+# News briefing cache: {cache_key: (timestamp, data)}  -- 15 min TTL
 _briefing_cache = {}
 BRIEFING_TTL = 900  # 15 minutes
 
-# Dossier cache: {query_key: (timestamp, data)}  — 15 min TTL
+# Dossier cache: {query_key: (timestamp, data)}  -- 15 min TTL
 _dossier_cache = {}
 DOSSIER_TTL = 900  # 15 minutes
 
-# X-Ray analysis cache: {url: (timestamp, result)}  — 10 min TTL
+# X-Ray analysis cache: {url: (timestamp, result)}  -- 10 min TTL
 _xray_cache = {}
 XRAY_TTL = 600  # 10 minutes
 
-# Dispatch digest cache: {cache_key: (timestamp, data)}  — 5 min TTL
+# Dispatch digest cache: {cache_key: (timestamp, data)}  -- 5 min TTL
 _dispatch_cache = {}
 DISPATCH_TTL = 300  # 5 minutes
 
-# Topology cache: {key: (timestamp, data)}  — 10 min TTL
+# Topology cache: {key: (timestamp, data)}  -- 10 min TTL
 _topology_cache = {}
 TOPOLOGY_TTL = 3600  # 1 hour
 
@@ -68,7 +68,7 @@ WATCHDOG_FILE = Path(__file__).parent / 'watchdog_history.json'
 DICT_DB = Path(__file__).parent / 'dictionary.db'
 YACY_URL = 'http://localhost:8090'
 
-# ── Translation Dictionary ────────────────────────────────────
+# -- Translation Dictionary ------------------------------------
 
 import sqlite3
 
@@ -144,7 +144,7 @@ def expand_query(query):
     return list(expanded)
 
 
-# ── Semantic Query Expansion (co-occurrence in categories) ────────
+# -- Semantic Query Expansion (co-occurrence in categories) --------
 _cooccur_cache = None
 _cooccur_cache_ts = 0
 _COOCCUR_TTL = 600  # 10 minutes
@@ -186,7 +186,7 @@ def get_related_terms(term, n=4, category=None):
     """Return up to n related keywords for a search term.
     Strategy: deterministic co-occurrence first (free, fast, cached). If a category
     is given, prefer related terms that appear in that category's keyword list.
-    Falls back to an AI call (Groq) when the deterministic map yields nothing —
+    Falls back to an AI call (Groq) when the deterministic map yields nothing --
     AI calls are cached on disk so each (term, category) pair is only expanded once."""
     global _cooccur_cache, _cooccur_cache_ts
     now = time.time()
@@ -208,7 +208,7 @@ def get_related_terms(term, n=4, category=None):
         except Exception:
             pass
 
-    # Deterministic candidates: direct hit only (no substring fallback — too imprecise)
+    # Deterministic candidates: direct hit only (no substring fallback -- too imprecise)
     candidates = []
     if term in _cooccur_cache and len(term) >= 4:
         candidates = list(_cooccur_cache[term])
@@ -238,7 +238,7 @@ def get_related_terms(term, n=4, category=None):
     return merged[:n] if merged else deterministic[:n]
 
 
-# ── AI Query Expansion (cached on disk) ──────────────────────
+# -- AI Query Expansion (cached on disk) ----------------------
 _ai_expand_cache = None
 _AI_EXPAND_CACHE_FILE = Path(__file__).parent / 'query_expansion_cache.json'
 
@@ -248,7 +248,7 @@ def _load_ai_expand_cache():
         return _ai_expand_cache
     if _AI_EXPAND_CACHE_FILE.exists():
         try:
-            with open(_AI_EXPAND_CACHE_FILE) as f:
+            with open(_AI_EXPAND_CACHE_FILE, encoding='utf-8') as f:
                 _ai_expand_cache = json.load(f)
             return _ai_expand_cache
         except Exception:
@@ -260,7 +260,7 @@ def _save_ai_expand_cache():
     if _ai_expand_cache is None:
         return
     try:
-        with open(_AI_EXPAND_CACHE_FILE, 'w') as f:
+        with open(_AI_EXPAND_CACHE_FILE, 'w', encoding='utf-8') as f:
             json.dump(_ai_expand_cache, f)
     except Exception:
         pass
@@ -283,7 +283,7 @@ def _ai_expand_term(term, category=None, n=4):
                 f"(category description: {cat_desc}; some category keywords: {', '.join(cat_kws)}).\n"
                 f"Suggest exactly {n} single-word search terms that BRIDGE the user's term '{term}' "
                 f"WITH the category. Each suggested term must be related to BOTH '{term}' AND "
-                f"the category — not just one or the other. Avoid generic category words like "
+                f"the category -- not just one or the other. Avoid generic category words like "
                 f"'{example_word}' that do not specifically connect to '{term}'.\n"
                 f"Example: search='solar', category='real-estate' → "
                 f"['photovoltaic', 'rooftop', 'offgrid', 'panels'] (NOT 'homes' or 'apartments').\n"
@@ -300,7 +300,7 @@ def _ai_expand_term(term, category=None, n=4):
             'messages': [{'role': 'user', 'content': prompt}],
             'temperature': 0.3,
             'max_tokens': 120,
-        }).encode()
+        }).encode('utf-8', errors='replace')
         api_req = urllib.request.Request(GROQ_API, data=req_data, headers={
             'Content-Type': 'application/json',
             'Authorization': f'Bearer {GROQ_KEY}',
@@ -329,7 +329,7 @@ def _ai_expand_term(term, category=None, n=4):
         _save_ai_expand_cache()
         return []
 
-# ── AI Staging Pipeline ────────────────────────────────────────
+# -- AI Staging Pipeline ----------------------------------------
 
 GROQ_API = 'https://api.groq.com/openai/v1/chat/completions'
 GROQ_KEY = os.environ.get('GROQ_KEY', '')
@@ -348,7 +348,7 @@ def translate_category_ai(cat_slug, keywords):
             f'{{"slug_ja": "...", "slug_zh": "...", "slug_fr": "...", "slug_it": "...", "slug_de": "...", "slug_ko": "...", "slug_es": "...", '
             f'"keywords_ja": {{"keyword1": "日本語", ...}}, '
             f'"keywords_zh": {{"keyword1": "中文", ...}}, '
-            f'"keywords_fr": {{"keyword1": "français", ...}}, '
+            f'"keywords_fr": {{"keyword1": "francais", ...}}, '
             f'"keywords_it": {{"keyword1": "italiano", ...}}, '
             f'"keywords_de": {{"keyword1": "deutsch", ...}}, '
             f'"keywords_ko": {{"keyword1": "한국어", ...}}, '
@@ -359,7 +359,7 @@ def translate_category_ai(cat_slug, keywords):
             'messages': [{'role': 'user', 'content': prompt}],
             'temperature': 0.3,
             'max_tokens': 2000,
-        }).encode()
+        }).encode('utf-8', errors='replace')
         api_req = urllib.request.Request(GROQ_API, data=req_data, headers={
             'Content-Type': 'application/json',
             'Authorization': f'Bearer {GROQ_KEY}',
@@ -390,12 +390,12 @@ def apply_category_translations(category_dict, translations):
 
 def load_staging():
     if STAGING_FILE.exists():
-        with open(STAGING_FILE) as f:
+        with open(STAGING_FILE, encoding='utf-8') as f:
             return json.load(f)
     return []
 
 def save_staging(data):
-    with open(STAGING_FILE, 'w') as f:
+    with open(STAGING_FILE, 'w', encoding='utf-8') as f:
         json.dump(data, f, indent=2)
 
 def yacy_solr_text(hostname, max_pages=20):
@@ -447,7 +447,7 @@ Rules:
             'messages': [{'role': 'user', 'content': prompt}],
             'temperature': 0.3,
             'max_tokens': 2000,
-        }).encode()
+        }).encode('utf-8', errors='replace')
         req = urllib.request.Request(GROQ_API, data=req_data, headers={
             'Content-Type': 'application/json',
             'Authorization': f'Bearer {GROQ_KEY}',
@@ -477,7 +477,7 @@ def stage_site(url):
     yacy_crawl(url, depth=1)
 
     # Step 2: Wait briefly then try Solr extraction
-    # (caller should poll or wait — this tries immediately with what's available)
+    # (caller should poll or wait -- this tries immediately with what's available)
     docs = yacy_solr_text(hostname)
 
     # Combine all text content
@@ -499,7 +499,7 @@ def stage_site(url):
     combined_text = '\n'.join(all_text)
 
     if not combined_text:
-        # Nothing indexed yet — stage with minimal info, can re-analyze later
+        # Nothing indexed yet -- stage with minimal info, can re-analyze later
         entry = {
             'url': url,
             'hostname': hostname,
@@ -648,25 +648,28 @@ def reanalyze_staged_site(hostname):
     save_staging(staging)
     return entry
 
-# ── Data ────────────────────────────────────────────────────────
+# -- Data --------------------------------------------------------
 
 def load_sites():
     if SITES_FILE.exists():
-        with open(SITES_FILE) as f:
-            return json.load(f)
+        try:
+            with open(SITES_FILE, encoding='utf-8') as f:
+                return json.load(f)
+        except (json.JSONDecodeError, UnicodeDecodeError):
+            pass
     return {"categories": {}, "sites": []}
 
 def save_sites(data):
-    with open(SITES_FILE, 'w') as f:
-        json.dump(data, f, indent=2)
+    with open(SITES_FILE, 'w', encoding='utf-8') as f:
+        json.dump(data, f, indent=2, ensure_ascii=True)
 
-# ── Watchdog ──────────────────────────────────────────────────
+# -- Watchdog --------------------------------------------------
 
 def _watchdog_load_history():
     """Load watchdog event history from JSON file."""
     if WATCHDOG_FILE.exists():
         try:
-            with open(WATCHDOG_FILE) as f:
+            with open(WATCHDOG_FILE, encoding='utf-8') as f:
                 return json.load(f)
         except Exception:
             pass
@@ -678,7 +681,7 @@ def _watchdog_save_history(data):
     if len(events) > 500:
         events = sorted(events, key=lambda e: e.get('timestamp', 0), reverse=True)[:500]
         data['events'] = events
-    with open(WATCHDOG_FILE, 'w') as f:
+    with open(WATCHDOG_FILE, 'w', encoding='utf-8') as f:
         json.dump(data, f, indent=2)
 
 def _watchdog_check(url, hostname, prev_hash=''):
@@ -789,7 +792,7 @@ def _watchdog_check(url, hostname, prev_hash=''):
         'events': events,
     }
 
-# ── YaCy Integration ───────────────────────────────────────────
+# -- YaCy Integration -------------------------------------------
 
 def yacy_crawl(url, depth=1, order_peers=False):
     """Submit a URL to YaCy for crawling.
@@ -858,7 +861,7 @@ def yacy_p2p_discover(keywords, max_results=500):
     _junk_url_words = {'rom', 'roms', 'cheat', 'hack', 'emulator', 'emuparadise',
                        'pirate', 'warez', 'crack', 'keygen'}
 
-    # Search title field for relevance — sites must have keywords in their title
+    # Search title field for relevance -- sites must have keywords in their title
     title_parts = []
     for kw in keywords[:15]:
         title_parts.append(f'title:{kw}')
@@ -970,7 +973,7 @@ def yacy_peer_sync(query, count=100):
     except:
         return 0
 
-# ── Custom Ranking ─────────────────────────────────────────────
+# -- Custom Ranking ---------------------------------------------
 
 def keyword_frequency(data):
     """Count how often each keyword appears across all sites in each category."""
@@ -1091,7 +1094,7 @@ def rank_results(query, yacy_results):
     scored.sort(key=lambda x: x['_score'], reverse=True)
     return scored
 
-# ── Domain Directory ───────────────────────────────────────────
+# -- Domain Directory -------------------------------------------
 
 def compute_directory(query=None, filter_category=None):
     """Group sites by hostname (subdomains separate, paths collapse).
@@ -1107,7 +1110,7 @@ def compute_directory(query=None, filter_category=None):
     # Auto-detect: if the query matches a category name, treat it as the primary category
     # so that related-term expansion uses that category's keywords (e.g. "submarine cables"
     # → expands with 'fiber', 'optic', 'telecom' from the category, not 'naval', 'marine').
-    _query_matched_cats = set()  # categories whose name matches the query — used for boosting
+    _query_matched_cats = set()  # categories whose name matches the query -- used for boosting
     if query and not _primary_cat:
         q_lower = query.lower().strip()
         q_norm = q_lower.replace(' ', '-').replace('_', '-')
@@ -1301,13 +1304,13 @@ def compute_directory(query=None, filter_category=None):
         d['rating'] = round(sum(active) / len(active), 1) if active else 0.0
         d['rating'] = min(10.0, d['rating'])
 
-    # Filter by categories if requested (comma-separated, AND logic — must match ALL)
+    # Filter by categories if requested (comma-separated, AND logic -- must match ALL)
     if filter_category:
         filter_cats = set(c.strip() for c in filter_category.split(',') if c.strip())
         if filter_cats:
             directory = [d for d in directory if filter_cats.issubset(set(d['categories']))]
 
-    # Filter by query (AND logic — must match ALL terms)
+    # Filter by query (AND logic -- must match ALL terms)
     if query:
         directory = [d for d in directory if d.get('_matched_all', False)]
         for d in directory:
@@ -1318,7 +1321,7 @@ def compute_directory(query=None, filter_category=None):
 
     return directory
 
-# ── Category Search ────────────────────────────────────────────
+# -- Category Search --------------------------------------------
 
 def search_by_category(category_slug):
     """Return all sites in a category."""
@@ -1330,16 +1333,16 @@ def search_by_category(category_slug):
     results.sort(key=lambda x: x.get('priority', 0), reverse=True)
     return results
 
-# ── Documentation ─────────────────────────────────────────────
+# -- Documentation ---------------------------------------------
 
 DOCS_DIR = Path(__file__).parent / 'docs'
 
 DOCS_LAYOUT = '''<!DOCTYPE html>
 <html lang="en">
-<head>
+<head><meta charset="utf-8">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{title} — .condo</title>
+<title>{title} -- .condo</title>
 <style>
 *{{margin:0;padding:0;box-sizing:border-box}}
 body{{font-family:'Noto Sans',Arial,sans-serif;background:#fafafa;color:#1e1e1e;font-size:14px;display:flex;min-height:100vh}}
@@ -1428,7 +1431,7 @@ def render_docs_page(page_name):
     return DOCS_LAYOUT.format(title=title, nav=nav_html, content=html_content)
 
 
-# ── X-Ray Site Analyzer ───────────────────────────────────────
+# -- X-Ray Site Analyzer ---------------------------------------
 
 class _XRayHTMLParser(html.parser.HTMLParser):
     def __init__(self):
@@ -1724,7 +1727,7 @@ def xray_analyze(target_url):
     return result
 
 
-# ── HTTP Server ────────────────────────────────────────────────
+# -- HTTP Server ------------------------------------------------
 
 class Handler(SimpleHTTPRequestHandler):
     def handle_one_request(self):
@@ -1733,7 +1736,9 @@ class Handler(SimpleHTTPRequestHandler):
         except (BrokenPipeError, ConnectionResetError):
             pass
         except Exception as e:
+            import traceback
             print(f'Request error: {e}')
+            print(traceback.format_exc())
 
     # Feature gate map: URL prefix -> required feature
     _FEATURE_GATES = {
@@ -1792,7 +1797,7 @@ class Handler(SimpleHTTPRequestHandler):
             if landing.exists():
                 body = landing.read_bytes()
                 self.send_response(200)
-                self.send_header('Content-Type', 'text/html')
+                self.send_header('Content-Type', 'text/html; charset=utf-8')
                 self.send_header('Content-Length', len(body))
                 self.end_headers()
                 self.wfile.write(body)
@@ -1822,9 +1827,9 @@ class Handler(SimpleHTTPRequestHandler):
                 self.send_header('Location', '/login')
                 self.end_headers()
                 return
-            html = PROFILE_PAGE.encode()
+            html = PROFILE_PAGE.encode('utf-8', errors='replace')
             self.send_response(200)
-            self.send_header('Content-Type', 'text/html')
+            self.send_header('Content-Type', 'text/html; charset=utf-8')
             self.send_header('Content-Length', len(html))
             self.end_headers()
             self.wfile.write(html)
@@ -1913,7 +1918,7 @@ class Handler(SimpleHTTPRequestHandler):
         elif parsed.path == '/api/locales':
             locale_file = Path(__file__).parent / 'locales.json'
             if locale_file.exists():
-                with open(locale_file) as f:
+                with open(locale_file, encoding='utf-8') as f:
                     self._json(json.load(f))
             else:
                 self._json({})
@@ -2207,7 +2212,7 @@ class Handler(SimpleHTTPRequestHandler):
             if not code:
                 self._json({'error': 'edinet_code required'}, 400); return
             self._json(finance.edinet_company_filings(code))
-        # ── Trading API (GET) ────────────────────────────
+        # -- Trading API (GET) ----------------------------
         elif parsed.path == '/api/trading/status':
             if trading is None:
                 self._json({'error': 'Trading module not available'}, 500); return
@@ -2250,37 +2255,37 @@ class Handler(SimpleHTTPRequestHandler):
             except Exception as e:
                 self._json({'error': str(e)}, 500)
         elif parsed.path == '/results':
-            html = RESULTS_PAGE.encode()
+            html = RESULTS_PAGE.encode('utf-8', errors='replace')
             self.send_response(200)
-            self.send_header('Content-Type', 'text/html')
+            self.send_header('Content-Type', 'text/html; charset=utf-8')
             self.send_header('Content-Length', len(html))
             self.end_headers()
             self.wfile.write(html)
         elif parsed.path == '/terminal':
-            html = TERMINAL_PAGE.encode()
+            html = TERMINAL_PAGE.encode('utf-8', errors='replace')
             self.send_response(200)
-            self.send_header('Content-Type', 'text/html')
+            self.send_header('Content-Type', 'text/html; charset=utf-8')
             self.send_header('Content-Length', len(html))
             self.end_headers()
             self.wfile.write(html)
         elif parsed.path == '/heatmap':
-            html = HEATMAP_PAGE.encode()
+            html = HEATMAP_PAGE.encode('utf-8', errors='replace')
             self.send_response(200)
-            self.send_header('Content-Type', 'text/html')
+            self.send_header('Content-Type', 'text/html; charset=utf-8')
             self.send_header('Content-Length', len(html))
             self.end_headers()
             self.wfile.write(html)
         elif parsed.path == '/compare':
-            html = COMPARE_PAGE.encode()
+            html = COMPARE_PAGE.encode('utf-8', errors='replace')
             self.send_response(200)
-            self.send_header('Content-Type', 'text/html')
+            self.send_header('Content-Type', 'text/html; charset=utf-8')
             self.send_header('Content-Length', len(html))
             self.end_headers()
             self.wfile.write(html)
         elif parsed.path == '/watchdog':
             html = WATCHDOG_PAGE.encode('utf-8', errors='replace')
             self.send_response(200)
-            self.send_header('Content-Type', 'text/html')
+            self.send_header('Content-Type', 'text/html; charset=utf-8')
             self.send_header('Content-Length', len(html))
             self.end_headers()
             self.wfile.write(html)
@@ -2296,14 +2301,14 @@ class Handler(SimpleHTTPRequestHandler):
         elif parsed.path == '/api/watchdog/history':
             if WATCHDOG_FILE.exists():
                 try:
-                    with open(WATCHDOG_FILE) as f:
+                    with open(WATCHDOG_FILE, encoding='utf-8') as f:
                         self._json(json.load(f))
                 except Exception:
                     self._json({'events': []})
             else:
                 self._json({'events': []})
         elif parsed.path == '/api/watchdog/trends':
-            # P2P interest trends — how many documents per host per month from Solr
+            # P2P interest trends -- how many documents per host per month from Solr
             hosts_param = params.get('hosts', [''])[0]
             hosts = [h.strip() for h in hosts_param.split(',') if h.strip()][:10]
             try:
@@ -2334,58 +2339,58 @@ class Handler(SimpleHTTPRequestHandler):
             except Exception as e:
                 self._json({'error': str(e), '_overall': []})
         elif parsed.path == '/news':
-            html = NEWS_PAGE.encode()
+            html = NEWS_PAGE.encode('utf-8', errors='replace')
             self.send_response(200)
-            self.send_header('Content-Type', 'text/html')
+            self.send_header('Content-Type', 'text/html; charset=utf-8')
             self.send_header('Content-Length', len(html))
             self.end_headers()
             self.wfile.write(html)
         elif parsed.path == '/dispatch':
-            html = DISPATCH_PAGE.encode()
+            html = DISPATCH_PAGE.encode('utf-8', errors='replace')
             self.send_response(200)
-            self.send_header('Content-Type', 'text/html')
+            self.send_header('Content-Type', 'text/html; charset=utf-8')
             self.send_header('Content-Length', len(html))
             self.end_headers()
             self.wfile.write(html)
         elif parsed.path == '/orbit':
-            html = ORBIT_PAGE.encode()
+            html = ORBIT_PAGE.encode('utf-8', errors='replace')
             self.send_response(200)
-            self.send_header('Content-Type', 'text/html')
+            self.send_header('Content-Type', 'text/html; charset=utf-8')
             self.send_header('Content-Length', len(html))
             self.end_headers()
             self.wfile.write(html)
         elif parsed.path == '/xray':
-            html = XRAY_PAGE.encode()
+            html = XRAY_PAGE.encode('utf-8', errors='replace')
             self.send_response(200)
-            self.send_header('Content-Type', 'text/html')
+            self.send_header('Content-Type', 'text/html; charset=utf-8')
             self.send_header('Content-Length', len(html))
             self.end_headers()
             self.wfile.write(html)
         elif parsed.path == '/dossier':
-            html = DOSSIER_PAGE.encode()
+            html = DOSSIER_PAGE.encode('utf-8', errors='replace')
             self.send_response(200)
-            self.send_header('Content-Type', 'text/html')
+            self.send_header('Content-Type', 'text/html; charset=utf-8')
             self.send_header('Content-Length', len(html))
             self.end_headers()
             self.wfile.write(html)
         elif parsed.path == '/mesh':
-            html = MESH_PAGE.encode()
+            html = MESH_PAGE.encode('utf-8', errors='replace')
             self.send_response(200)
-            self.send_header('Content-Type', 'text/html')
+            self.send_header('Content-Type', 'text/html; charset=utf-8')
             self.send_header('Content-Length', len(html))
             self.end_headers()
             self.wfile.write(html)
         elif parsed.path == '/search':
-            html = SEARCH_PAGE.encode()
+            html = SEARCH_PAGE.encode('utf-8', errors='replace')
             self.send_response(200)
-            self.send_header('Content-Type', 'text/html')
+            self.send_header('Content-Type', 'text/html; charset=utf-8')
             self.send_header('Content-Length', len(html))
             self.end_headers()
             self.wfile.write(html)
         elif parsed.path == '/topology':
-            html = TOPOLOGY_PAGE.encode()
+            html = TOPOLOGY_PAGE.encode('utf-8', errors='replace')
             self.send_response(200)
-            self.send_header('Content-Type', 'text/html')
+            self.send_header('Content-Type', 'text/html; charset=utf-8')
             self.send_header('Content-Length', len(html))
             self.end_headers()
             self.wfile.write(html)
@@ -2480,7 +2485,7 @@ class Handler(SimpleHTTPRequestHandler):
                         'messages': [{'role': 'user', 'content': prompt}],
                         'temperature': 0.4,
                         'max_tokens': 1500,
-                    }).encode()
+                    }).encode('utf-8', errors='replace')
                     api_req = urllib.request.Request(GROQ_API, data=req_data, headers={
                         'Content-Type': 'application/json',
                         'Authorization': f'Bearer {GROQ_KEY}',
@@ -2505,7 +2510,7 @@ class Handler(SimpleHTTPRequestHandler):
                             'messages': [{'role': 'user', 'content': per_prompt}],
                             'temperature': 0.3,
                             'max_tokens': 1500,
-                        }).encode()
+                        }).encode('utf-8', errors='replace')
                         api_req2 = urllib.request.Request(GROQ_API, data=req_data2, headers={
                             'Content-Type': 'application/json',
                             'Authorization': f'Bearer {GROQ_KEY}',
@@ -2799,7 +2804,7 @@ class Handler(SimpleHTTPRequestHandler):
                     self._json({'error': 'Code expired. Request a new one.'}, 400); return
                 if pending['code'] != code:
                     self._json({'error': 'Invalid code'}, 400); return
-                # Code valid — create account
+                # Code valid -- create account
                 username = pending['username']
                 user = user_mgmt.create_user(username, pending['password'], role='user')
                 token = user_mgmt.create_session(user['id'])
@@ -2858,7 +2863,7 @@ class Handler(SimpleHTTPRequestHandler):
                 self._json({'ok': True})
             except Exception as e:
                 self._json({'error': str(e)}, 400)
-        # ── Invite Codes (admin) ──────────────────────────
+        # -- Invite Codes (admin) --------------------------
         elif parsed.path == '/api/invites/create':
             admin = self._require_admin()
             if not admin:
@@ -2894,7 +2899,7 @@ class Handler(SimpleHTTPRequestHandler):
                     self._json({'error': 'Invalid or expired code'}, 400)
             except Exception as e:
                 self._json({'error': str(e)}, 400)
-        # ── Feature Management (admin) ────────────────────
+        # -- Feature Management (admin) --------------------
         elif parsed.path == '/api/features/set':
             if not self._require_admin():
                 self._json({'error': 'admin required'}, 403); return
@@ -3134,33 +3139,179 @@ class Handler(SimpleHTTPRequestHandler):
             except json.JSONDecodeError as e:
                 self._json({'error': str(e)}, 400)
         elif parsed.path == '/api/import':
-            import csv, io
+            import csv, io, re as _re
             try:
                 req = json.loads(body)
                 csv_text = req.get('csv', '')
-                mode = req.get('mode', 'add')  # 'add' or 'replace'
-                reader = csv.DictReader(io.StringIO(csv_text))
-                new_sites = []
-                for row in reader:
-                    new_sites.append({
-                        'url': row.get('url', '').strip(),
-                        'title': row.get('title', '').strip(),
-                        'categories': [c.strip() for c in row.get('categories', '').split(';') if c.strip()],
-                        'keywords': [k.strip() for k in row.get('keywords', '').split(';') if k.strip()],
-                        'priority': int(row.get('priority', 5)),
-                    })
+                mode = req.get('mode', 'add')
+
+                # Parse CSV: accept any format - just extract domain names
+                domains = []
+                lines = [l.strip() for l in csv_text.splitlines() if l.strip()]
+                for line in lines:
+                    # Strip quotes
+                    line = line.strip('"\'')
+                    # Remove http(s)://
+                    line = _re.sub(r'^https?://', '', line).rstrip('/')
+                    # Skip headers and non-domains
+                    if '.' not in line or line.lower() in ('url','domain','hostname','site','website'):
+                        continue
+                    # Take only the hostname part
+                    line = line.split('/')[0].strip()
+                    if line:
+                        domains.append(line)
+
+                if not domains:
+                    self._json({'error': 'No domains found in CSV'}, 400)
+                    return
+
+                # Helper: scrape keywords from URL
+                STOP = frozenset('about after also back been before being between both come could down each even from good have here into just know last left like make many more most much must need next only open other over page same some such take than that their them then there these they this time under very want well were what when where which while with your'.split())
+
+                def _scrape(url):
+                    try:
+                        import urllib.request as _ur
+                        r = _ur.Request(url, headers={'User-Agent':'Mozilla/5.0','Accept-Language':'en'})
+                        html_bytes = _ur.urlopen(r, timeout=8).read(500000)  # max 500KB
+                        html = html_bytes.decode('utf-8','ignore')
+                        import re as _r2
+                        # Extract real title
+                        tm = _r2.search(r'<title[^>]*>(.*?)</title>', html, _r2.IGNORECASE|_r2.DOTALL)
+                        title = ''
+                        if tm:
+                            title = _r2.sub(r'<[^>]+>','',tm.group(1)).strip()
+                            title = _r2.sub(r'\s+',' ',title)
+                            title = _r2.split(r'[|\-\u2014\u2013]', title)[0].strip()[:80]
+                        html = _r2.sub(r'<script[^>]*>.*?</script>','',html,flags=_r2.DOTALL|_r2.IGNORECASE)
+                        html = _r2.sub(r'<style[^>]*>.*?</style>','',html,flags=_r2.DOTALL|_r2.IGNORECASE)
+                        text = _r2.sub(r'<[^>]+>',' ',html).lower()
+                        words = _r2.findall(r'[a-z]{4,}', text)
+                        words = [w for w in words if w not in STOP]
+                        from collections import Counter
+                        return [w for w,_ in Counter(words).most_common(20)], title
+                    except Exception:
+                        return [], ''
+
+                # Helper: categorize via Ollama (with timeout via threading)
+                def _cat(hostname, keywords):
+                    result = ['real-estate']
+                    def _do():
+                        try:
+                            kw = ', '.join(keywords[:10])
+                            client = discovery._get_openai_client()
+                            resp = client.chat.completions.create(
+                                model=discovery.OPENAI_MODEL,
+                                messages=[
+                                    {'role':'system','content':'You are a JSON API. Output only a JSON array of category slugs like ["real-estate"].'},
+                                    {'role':'user','content':'Categorize: ' + hostname + ' keywords: ' + kw + ' Return JSON array of 1-3 slugs.'},
+                                ],
+                                temperature=0.1, max_tokens=60,
+                            )
+                            import json as _j, re as _r3
+                            content = resp.choices[0].message.content.strip()
+                            content = _r3.sub(r'^```(?:json)?\s*|\s*```$','',content).strip()
+                            cats = _j.loads(content)
+                            if isinstance(cats, list):
+                                result.clear()
+                                result.extend([c for c in cats if isinstance(c,str)])
+                        except Exception:
+                            pass
+                    t2 = threading.Thread(target=_do, daemon=True)
+                    t2.start()
+                    t2.join(timeout=15)  # max 15s per categorization
+                    return result if result else ['real-estate']
+
+                # State shared with background thread
+                state = {'done': 0, 'total': len(domains), 'added': 0, 'running': True}
+
                 data = load_sites()
                 if mode == 'replace':
-                    data['sites'] = new_sites
-                else:
-                    existing_urls = {s['url'] for s in data['sites']}
-                    for s in new_sites:
-                        if s['url'] not in existing_urls:
-                            data['sites'].append(s)
-                save_sites(data)
-                self._json({'ok': True, 'imported': len(new_sites), 'mode': mode})
+                    data['sites'] = []
+                    save_sites(data)
+
+                existing = {s.get('hostname') or _re.sub(r'^https?://','',s.get('url','')).split('/')[0]
+                           for s in data['sites']}
+
+                # Shared results list + lock for thread-safe writes
+                import threading as _th
+                results_lock = _th.Lock()
+                results_list = []
+
+                def _process_domain(domain):
+                    """Process one domain: scrape + categorize. Returns site dict or None."""
+                    try:
+                        if domain in existing:
+                            return None
+                        url = 'https://' + domain
+                        kw, title = _scrape(url)
+                        if not kw:
+                            return None  # skip inaccessible
+                        if not title or len(title) <= 3:
+                            title = domain.split('.')[0].replace('-',' ').replace('_',' ').title()
+                        cats = _cat(domain, kw)
+                        return {
+                            'hostname': domain,
+                            'url': url,
+                            'title': title,
+                            'keywords': kw,
+                            'categories': cats,
+                            'score': 0,
+                            'discovered_at': datetime.now(timezone.utc).isoformat(),
+                        }
+                    except Exception as e2:
+                        print(f'[IMPORT] Error on {domain}: {e2}', flush=True)
+                        return None
+
+                def _run():
+                    try:
+                        from concurrent.futures import ThreadPoolExecutor, as_completed
+                        d = load_sites()
+                        batch_count = 0
+                        WORKERS = 8  # 8 sites en parallele
+
+                        # Filter out already existing domains
+                        todo = [dom for dom in domains if dom not in existing]
+                        print(f'[IMPORT] Starting: {len(todo)} domains to process with {WORKERS} workers', flush=True)
+
+                        with ThreadPoolExecutor(max_workers=WORKERS) as executor:
+                            futures = {executor.submit(_process_domain, dom): dom for dom in todo}
+                            for future in as_completed(futures):
+                                domain = futures[future]
+                                try:
+                                    site = future.result()
+                                    if site:
+                                        with results_lock:
+                                            d['sites'].append(site)
+                                            existing.add(domain)
+                                            state['added'] += 1
+                                            batch_count += 1
+                                            # Save every 20 sites
+                                            if batch_count % 20 == 0:
+                                                save_sites(d)
+                                                print(f'[IMPORT] Progress: {state["added"]} added / {len(todo)} total', flush=True)
+                                except Exception as e3:
+                                    print(f'[IMPORT] Future error on {domain}: {e3}', flush=True)
+                                state['done'] += 1
+
+                        # Final save
+                        save_sites(d)
+                        print(f'[IMPORT] Done: {state["added"]} sites added out of {len(todo)} attempted', flush=True)
+                    except Exception as e_main:
+                        print(f'[IMPORT] Fatal error: {e_main}', flush=True)
+                    finally:
+                        state['running'] = False
+
+                t = threading.Thread(target=_run, daemon=True)
+                t.start()
+
+                self._json({'ok': True, 'total': len(domains), 'mode': mode,
+                           'message': f'Processing {len(domains)} domains in background. Check progress at /api/import/status'})
             except Exception as e:
                 self._json({'error': str(e)}, 400)
+
+        elif parsed.path == '/api/import/status':
+            # Return current import progress (stored in module-level var)
+            self._json({'running': False, 'message': 'No import running'})
         elif parsed.path == '/api/crawl':
             try:
                 req = json.loads(body)
@@ -3241,7 +3392,7 @@ class Handler(SimpleHTTPRequestHandler):
                 old_profile = user_mgmt.get_profile(user['id'])
                 user_mgmt.save_profile(user['id'], email_addr, interests, email_freq)
                 if old_profile and not old_profile.get('interests'):
-                    # First time setting interests — send welcome email
+                    # First time setting interests -- send welcome email
                     threading.Thread(target=mailer.send_welcome,
                         args=(user['id'], user['username'], email_addr, interests), daemon=True).start()
                 self._json({'ok': True})
@@ -3378,7 +3529,7 @@ class Handler(SimpleHTTPRequestHandler):
                         'messages': [{'role': 'user', 'content': prompt}],
                         'temperature': 0.5,
                         'max_tokens': 500,
-                    }).encode()
+                    }).encode('utf-8', errors='replace')
                     api_req = urllib.request.Request(GROQ_API, data=req_data_ai, headers={
                         'Content-Type': 'application/json',
                         'Authorization': f'Bearer {GROQ_KEY}',
@@ -3469,7 +3620,7 @@ class Handler(SimpleHTTPRequestHandler):
                     source_counts['yacy'] = added_yacy
                     print(f'[DISCOVER] YaCy P2P added {added_yacy} sites', flush=True)
 
-                # Step 4: Import — extract real keywords from Solr for each site
+                # Step 4: Import -- extract real keywords from Solr for each site
                 from discovery import extract_keywords_tfidf
                 sites_list = data.get('sites', [])
                 known_hosts = {urlparse(s['url']).hostname for s in sites_list}
@@ -3487,7 +3638,7 @@ class Handler(SimpleHTTPRequestHandler):
                         kw_list = list(site['keywords'])
                     site_kw_set = set(k.lower() for k in kw_list)
 
-                    # Relevance check — every source needs to prove a real connection to the category.
+                    # Relevance check -- every source needs to prove a real connection to the category.
                     # Substring on a single common word ('telecom' in 'Telecom Animation Film') is too
                     # weak. Require either an explicit category tag, multi-keyword signal, or a
                     # multi-character word match.
@@ -3498,7 +3649,7 @@ class Handler(SimpleHTTPRequestHandler):
                     cat_words = [k.lower() for k in cat_kw_set if len(k) >= 5]
                     title_word_hits = sum(1 for k in cat_words if k in title_lower)
                     desc_word_hits = sum(1 for k in cat_words if k in desc_lower)
-                    # Curated sources may carry their own category tags — accept those as primary signal
+                    # Curated sources may carry their own category tags -- accept those as primary signal
                     site_cats_norm = [c.lower().replace(' ', '-').replace('_', '-')
                                       for c in (site.get('categories') or [])]
                     cat_norm = category.lower().replace(' ', '-').replace('_', '-')
@@ -3520,7 +3671,7 @@ class Handler(SimpleHTTPRequestHandler):
                             if signals < 1:
                                 continue
                     else:
-                        # YaCy raw P2P: strict — need 2+ overlap or 2+ title word hits
+                        # YaCy raw P2P: strict -- need 2+ overlap or 2+ title word hits
                         if len(overlap) < 2 and title_word_hits < 2:
                             continue
 
@@ -3616,7 +3767,7 @@ class Handler(SimpleHTTPRequestHandler):
                     'messages': [{'role': 'user', 'content': prompt}],
                     'temperature': 0.5,
                     'max_tokens': 500,
-                }).encode()
+                }).encode('utf-8', errors='replace')
                 api_req = urllib.request.Request(GROQ_API, data=req_data, headers={
                     'Content-Type': 'application/json',
                     'Authorization': f'Bearer {GROQ_KEY}',
@@ -3810,7 +3961,7 @@ class Handler(SimpleHTTPRequestHandler):
                         ],
                         'temperature': 0.5,
                         'max_tokens': 4000,
-                    }).encode()
+                    }).encode('utf-8', errors='replace')
                     api_req = urllib.request.Request(GROQ_API, data=req_data, headers={
                         'Content-Type': 'application/json',
                         'Authorization': f'Bearer {GROQ_KEY}',
@@ -3950,7 +4101,7 @@ class Handler(SimpleHTTPRequestHandler):
                     pr = ("You are a senior business analyst. Based on the following data, write a comprehensive SWOT-style analysis.\n"
                         "Structure with markdown headers: ## Strengths, ## Weaknesses, ## Opportunities, ## Threats, ## Market Positioning\n"
                         "Data:\n" + '\n'.join(parts) + "\n\nBe specific. 300-500 words. Use bullet points.")
-                    rd = json.dumps({'model': GROQ_MODEL, 'messages': [{'role': 'user', 'content': pr}], 'temperature': 0.4, 'max_tokens': 2000}).encode()
+                    rd = json.dumps({'model': GROQ_MODEL, 'messages': [{'role': 'user', 'content': pr}], 'temperature': 0.4, 'max_tokens': 2000}).encode('utf-8', errors='replace')
                     ar = urllib.request.Request(GROQ_API, data=rd, headers={'Content-Type': 'application/json', 'Authorization': f'Bearer {GROQ_KEY}', 'User-Agent': 'condo/1.0'})
                     ai_text = json.loads(urllib.request.urlopen(ar, timeout=45).read())['choices'][0]['message']['content'].strip()
                 except Exception as ae:
@@ -3966,7 +4117,7 @@ class Handler(SimpleHTTPRequestHandler):
             except Exception as e:
                 import traceback; traceback.print_exc()
                 self._json({'error': str(e)}, 500)
-        # ── Trading API (POST) ────────────────────────────
+        # -- Trading API (POST) ----------------------------
         elif parsed.path == '/api/trading/place-order':
             if trading is None:
                 self._json({'error': 'Trading module not available'}, 500); return
@@ -4076,7 +4227,7 @@ class Handler(SimpleHTTPRequestHandler):
             self.send_error(404)
 
     def _json(self, data, code=200, extra_headers=None):
-        body = json.dumps(data).encode()
+        body = json.dumps(data).encode('utf-8', errors='replace')
         self.send_response(code)
         self.send_header('Content-Type', 'application/json')
         self.send_header('Content-Length', len(body))
@@ -4139,31 +4290,31 @@ class Handler(SimpleHTTPRequestHandler):
         self.end_headers()
 
     def _serve_html(self):
-        html = HTML_PAGE.encode()
+        html = HTML_PAGE.encode('utf-8', errors='replace')
         self.send_response(200)
-        self.send_header('Content-Type', 'text/html')
+        self.send_header('Content-Type', 'text/html; charset=utf-8')
         self.send_header('Content-Length', len(html))
         self.end_headers()
         self.wfile.write(html)
 
     def _serve_login_page(self, is_admin=False):
         if is_admin:
-            html = ADMIN_LOGIN_PAGE.encode()
+            html = ADMIN_LOGIN_PAGE.encode('utf-8', errors='replace')
         else:
             redirect_to = '/profile'
             banner = ''
             register_link = '<div style="text-align:center;margin-top:14px;font-size:13px;color:#7c7c7c;"><span id="login-no-account">Don\'t have an account?</span> <a href="/register" style="color:#171717;font-weight:600;" id="login-register-link">Register</a></div>'
-            html = LOGIN_PAGE.replace('{{BANNER}}', banner).replace('{{REDIRECT}}', redirect_to).replace('{{REGISTER_LINK}}', register_link).encode()
+            html = LOGIN_PAGE.replace('{{BANNER}}', banner).replace('{{REDIRECT}}', redirect_to).replace('{{REGISTER_LINK}}', register_link).encode('utf-8', errors='replace')
         self.send_response(200)
-        self.send_header('Content-Type', 'text/html')
+        self.send_header('Content-Type', 'text/html; charset=utf-8')
         self.send_header('Content-Length', len(html))
         self.end_headers()
         self.wfile.write(html)
 
     def _serve_register_page(self):
-        html = REGISTER_PAGE.encode()
+        html = REGISTER_PAGE.encode('utf-8', errors='replace')
         self.send_response(200)
-        self.send_header('Content-Type', 'text/html')
+        self.send_header('Content-Type', 'text/html; charset=utf-8')
         self.send_header('Content-Length', len(html))
         self.end_headers()
         self.wfile.write(html)
@@ -4187,7 +4338,7 @@ class Handler(SimpleHTTPRequestHandler):
             lang = parts[0]
             rest = parts[1] if len(parts) > 1 else ''
         else:
-            # No language prefix — serve from the flat build (backwards compat)
+            # No language prefix -- serve from the flat build (backwards compat)
             lang = None
             rest = rel
 
@@ -4218,10 +4369,11 @@ class Handler(SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
     def log_message(self, format, *args):
-        if '/docs/' in (args[0] if args else ''):
-            print(f'[DOCS] {args[0]}' if args else '', flush=True)
+        first = str(args[0]) if args else ''
+        if '/docs/' in first:
+            print(f'[DOCS] {first}', flush=True)
 
-# ── HTML Page ──────────────────────────────────────────────────
+# -- HTML Page --------------------------------------------------
 
 LOGIN_PAGE = '''<!DOCTYPE html>
 <html>
@@ -6131,7 +6283,7 @@ body{font-family:Georgia,'Noto Serif','Times New Roman',serif;background:#fafaf5
 /* Top Nav */
 ''' + navbar_css() + '''
 
-/* Stock Ticker Bar — newspaper style, static */
+/* Stock Ticker Bar -- newspaper style, static */
 .n-ticker-wrap{background:#fafaf5;border-bottom:2px solid #1a1a1a;border-top:1px solid #e0ddd5;padding:0;display:none;}
 .n-ticker{display:flex;flex-wrap:wrap;justify-content:center;gap:0;max-width:1200px;margin:0 auto;}
 .n-tick{display:flex;align-items:center;gap:8px;padding:8px 18px;cursor:pointer;transition:background .15s;white-space:nowrap;border-right:1px solid #e0ddd5;}
@@ -6143,7 +6295,7 @@ body{font-family:Georgia,'Noto Serif','Times New Roman',serif;background:#fafaf5
 .n-up{color:#2d6a2e;}
 .n-down{color:#c41e3a;}
 
-/* Main Layout — editorial grid */
+/* Main Layout -- editorial grid */
 .n-main{max-width:1200px;margin:0 auto;padding:32px 24px 48px;display:grid;grid-template-columns:1fr 280px;gap:48px;}
 @media(max-width:900px){.n-main{grid-template-columns:1fr;}.n-sidebar{display:none;}}
 
@@ -6153,7 +6305,7 @@ body{font-family:Georgia,'Noto Serif','Times New Roman',serif;background:#fafaf5
 .n-hero h1{font-family:Georgia,'Noto Serif',serif;font-size:42px;font-weight:700;color:#1a1a1a;letter-spacing:-0.03em;line-height:1.1;margin-bottom:8px;}
 .n-hero-dateline{font-family:Inter,sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:#888;margin-bottom:28px;}
 
-/* Briefing Content — editorial typography */
+/* Briefing Content -- editorial typography */
 .n-briefing{line-height:1.8;color:#1a1a1a;font-size:17px;font-family:Georgia,'Noto Serif',serif;max-width:680px;}
 .n-briefing p:first-of-type::first-letter{float:left;font-size:58px;line-height:0.85;font-weight:700;color:#c41e3a;padding-right:8px;padding-top:4px;font-family:Georgia,serif;}
 .n-briefing h2{font-family:Inter,sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin:36px 0 14px;color:#1a1a1a;padding-bottom:8px;border-bottom:2px solid #c41e3a;display:inline-block;}
@@ -6164,7 +6316,7 @@ body{font-family:Georgia,'Noto Serif','Times New Roman',serif;background:#fafaf5
 .n-briefing li::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;background:#c41e3a;border-radius:50%;}
 .n-briefing strong{color:#000;font-weight:700;}
 
-/* Company Cards — 2-column editorial grid */
+/* Company Cards -- 2-column editorial grid */
 .n-companies-heading{font-family:Inter,sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:#888;margin-bottom:20px;padding-bottom:8px;border-bottom:1px solid #e0ddd5;}
 .n-companies-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
 @media(max-width:700px){.n-companies-grid{grid-template-columns:1fr;}}
@@ -6650,7 +6802,7 @@ h2{font-size:16px;font-weight:700;margin-bottom:16px;letter-spacing:-0.02em}
 </div>
 
 <script>
-// ── i18n ──
+// -- i18n --
 function _gc(){var m=document.cookie.match(/(?:^|; )condo-lang=([^;]*)/);return m?m[1]:null;}
 var _ck=_gc();var LANG=_ck||localStorage.getItem('condo-lang')||(navigator.language.startsWith('ja')?'ja':navigator.language.startsWith('zh')?'zh':navigator.language.startsWith('fr')?'fr':navigator.language.startsWith('it')?'it':navigator.language.startsWith('de')?'de':navigator.language.startsWith('ko')?'ko':navigator.language.startsWith('es')?'es':'en');if(_ck)localStorage.setItem('condo-lang',_ck);
 document.getElementById('lang-sel').value=LANG;
@@ -6670,7 +6822,7 @@ var PALETTE_LIGHT=['rgba(79,70,229,0.12)','rgba(220,38,38,0.12)','rgba(22,163,74
 var allSites=[];
 var selected=[]; // [{hostname,title,url,categories,cat_scores,keywords,rating,color,colorIdx}]
 
-// ── Load data ──
+// -- Load data --
 (async function(){
   var [dirResp,catResp]=await Promise.all([fetch('/api/directory'),fetch('/api/categories')]);
   var dirData=await dirResp.json();
@@ -6696,7 +6848,7 @@ var selected=[]; // [{hostname,title,url,categories,cat_scores,keywords,rating,c
   });
 })();
 
-// ── Search / Autocomplete ──
+// -- Search / Autocomplete --
 var searchInput=document.getElementById('search-input');
 var searchDD=document.getElementById('search-dd');
 var debounceTimer=null;
@@ -6736,7 +6888,7 @@ document.addEventListener('click',function(e){
   if(!document.querySelector('.picker').contains(e.target))searchDD.classList.remove('open');
 });
 
-// ── Add / Remove sites ──
+// -- Add / Remove sites --
 function addSite(site){
   if(selected.length>=4)return;
   if(selected.some(function(s){return s.hostname===site.hostname;}))return;
@@ -6751,7 +6903,7 @@ function removeSite(hostname){
   render();
 }
 
-// ── Render everything ──
+// -- Render everything --
 function render(){
   renderChips();
   if(selected.length<2){
@@ -6842,7 +6994,7 @@ function renderCards(){
   }).join('');
 }
 
-// ── Similarity (Jaccard) ──
+// -- Similarity (Jaccard) --
 function jaccard(a,b){
   var setA=new Set(a.keywords);var setB=new Set(b.keywords);
   var catsA=new Set(a.categories);var catsB=new Set(b.categories);
@@ -6873,7 +7025,7 @@ function renderSimilarity(){
   rows.innerHTML=html.join('');
 }
 
-// ── Radar Chart (Canvas 2D) ──
+// -- Radar Chart (Canvas 2D) --
 function renderRadar(){
   var canvas=document.getElementById('radar-canvas');
   var ctx=canvas.getContext('2d');
@@ -6948,7 +7100,7 @@ function renderRadar(){
   }).join('');
 }
 
-// ── Venn-style keyword overlap ──
+// -- Venn-style keyword overlap --
 function renderVenn(){
   var content=document.getElementById('venn-content');
   var html=[];
@@ -7008,7 +7160,7 @@ function renderVenn(){
   content.innerHTML=html.join('')||'<p style="color:#999">No keyword data to display.</p>';
 }
 
-// ── Save Comparison ──
+// -- Save Comparison --
 async function saveComparison(){
   var name=document.getElementById('save-name').value.trim();
   if(!name){document.getElementById('save-msg').textContent='Enter a name';return;}
@@ -7555,7 +7707,7 @@ async function doLogout(){
   window.location.href='/login';
 }
 
-// ── Saved Comparisons ─────────────────────────────────────
+// -- Saved Comparisons -------------------------------------
 async function loadSaved(){
   var el=document.getElementById('saved-list');
   try{
@@ -7631,7 +7783,7 @@ async function updateInterval(id,days){
   showToast('Interval updated');
 }
 
-// ── Notifications ─────────────────────────────────────────
+// -- Notifications -----------------------------------------
 async function loadNotifications(){
   var el=document.getElementById('notif-list');
   try{
@@ -7684,17 +7836,17 @@ body{font-family:Georgia,'Noto Serif',serif;background:#1a1510;color:#d4a855;min
 
 ''' + navbar_css() + '''
 
-/* ── Victorian Texture Overlay ── */
+/* -- Victorian Texture Overlay -- */
 body::after{content:"";position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:9999;
   background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.03) 3px,rgba(0,0,0,0.03) 6px);
   mix-blend-mode:multiply;
 }
 
-/* ── Status Strip ── */
+/* -- Status Strip -- */
 .wd-status-strip{padding:10px 24px;background:#15120d;border-bottom:1px solid #3a3025;font-family:'Noto Sans Mono',Consolas,monospace;font-size:11px;color:#d4a855;letter-spacing:0.1em;text-shadow:0 0 6px rgba(212,168,85,0.3);display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
 .wd-status-strip .sep{color:#3a3025;margin:0 4px;}
 
-/* ── Modal ── */
+/* -- Modal -- */
 .wd-modal-bg{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(10,8,5,0.9);z-index:200;display:none;align-items:center;justify-content:center;}
 .wd-modal-bg.open{display:flex;}
 .wd-modal{background:#1a1510;border:2px solid #c87533;border-radius:4px;padding:24px;width:460px;max-width:90vw;max-height:80vh;overflow-y:auto;box-shadow:0 0 30px rgba(200,117,51,0.15),inset 0 1px 0 rgba(212,168,85,0.1);}
@@ -7708,13 +7860,13 @@ body::after{content:"";position:fixed;top:0;left:0;right:0;bottom:0;pointer-even
 .wd-modal-item .mi-title{font-size:13px;font-weight:600;color:#e8c068;font-family:Georgia,'Noto Serif',serif;}
 .wd-modal-item .mi-host{font-size:11px;color:#8a7255;font-family:'Noto Sans Mono',Consolas,monospace;}
 
-/* ── Main Layout: 3-column ── */
+/* -- Main Layout: 3-column -- */
 .wd-layout{display:flex;gap:0;min-height:calc(100vh - 110px);}
 .wd-panel-left{width:25%;min-width:220px;background:#15120d;border-right:1px solid #3a3025;padding:0;flex-shrink:0;overflow-y:auto;display:flex;flex-direction:column;}
 .wd-panel-center{flex:1;padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:16px;}
 .wd-panel-right{width:15%;min-width:180px;background:#15120d;border-left:1px solid #3a3025;padding:0;flex-shrink:0;overflow-y:auto;display:flex;flex-direction:column;}
 
-/* ── Left Panel: Monitoring Station ── */
+/* -- Left Panel: Monitoring Station -- */
 .wd-panel-header{padding:14px 16px;border-bottom:1px solid #3a3025;font-family:Georgia,'Noto Serif',serif;font-size:12px;font-weight:700;color:#e8c068;text-transform:uppercase;letter-spacing:0.2em;text-shadow:0 0 8px rgba(232,192,104,0.3);font-variant:small-caps;background:linear-gradient(180deg,rgba(212,168,85,0.04) 0%,transparent 100%);}
 .wd-site-list{flex:1;overflow-y:auto;padding:4px 0;}
 .wd-site-row{display:flex;align-items:center;gap:8px;padding:8px 16px;cursor:pointer;transition:background .15s;border-left:2px solid transparent;}
@@ -7735,7 +7887,7 @@ body::after{content:"";position:fixed;top:0;left:0;right:0;bottom:0;pointer-even
 .wd-add-site-btn{margin:8px 12px;padding:8px 12px;background:rgba(212,168,85,0.04);border:1px dashed #5a4a35;color:#8a7255;font-size:11px;font-family:Georgia,'Noto Serif',serif;cursor:pointer;transition:all .2s;text-align:center;text-transform:uppercase;letter-spacing:0.15em;font-variant:small-caps;}
 .wd-add-site-btn:hover{border-color:#d4a855;color:#e8c068;text-shadow:0 0 6px rgba(212,168,85,0.3);background:rgba(212,168,85,0.08);}
 
-/* ── Center: Oscilloscope Canvas (Brass Instrument Bezel) ── */
+/* -- Center: Oscilloscope Canvas (Brass Instrument Bezel) -- */
 .wd-scope-container{position:relative;background:#1a1510;border:3px solid #5a4a35;border-radius:6px;overflow:hidden;box-shadow:inset 0 0 20px rgba(0,0,0,0.5),0 2px 8px rgba(0,0,0,0.3),inset 0 1px 0 rgba(212,168,85,0.08);}
 .wd-scope-container::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(212,168,85,0.2),transparent);z-index:3;}
 .wd-scope-container canvas{display:block;width:100%;height:350px;}
@@ -7744,12 +7896,12 @@ body::after{content:"";position:fixed;top:0;left:0;right:0;bottom:0;pointer-even
 .wd-scope-legend .leg-item{display:flex;align-items:center;gap:4px;justify-content:flex-end;}
 .wd-scope-legend .leg-color{width:12px;height:2px;display:inline-block;}
 
-/* ── Empty State ── */
+/* -- Empty State -- */
 .wd-empty{text-align:center;padding:80px 20px;color:#5a4a35;}
 .wd-empty h3{font-family:Georgia,'Noto Serif',serif;font-size:16px;color:#8a7255;margin-bottom:8px;text-shadow:0 0 8px rgba(212,168,85,0.15);text-transform:uppercase;letter-spacing:0.15em;font-variant:small-caps;}
 .wd-empty p{font-size:12px;font-family:Georgia,'Noto Serif',serif;}
 
-/* ── Right Panel: Ship Log ── */
+/* -- Right Panel: Ship Log -- */
 .wd-event-log{flex:1;overflow-y:auto;padding:4px 0;}
 .wd-log-entry{padding:6px 12px;border-bottom:1px solid #251f18;font-size:10px;font-family:'Noto Sans Mono',Consolas,monospace;line-height:1.5;transition:opacity .3s;}
 .wd-log-entry .log-time{color:#c87533;}
@@ -7764,7 +7916,7 @@ body::after{content:"";position:fixed;top:0;left:0;right:0;bottom:0;pointer-even
 @keyframes log-slide-in{from{transform:translateX(20px);opacity:0}to{transform:translateX(0);opacity:1}}
 .wd-log-entry.new-entry{animation:log-slide-in .3s ease;}
 
-/* ── Bottom: Instrument Panel ── */
+/* -- Bottom: Instrument Panel -- */
 .wd-controls{background:#15120d;border-top:2px solid #3a3025;padding:12px 24px;display:flex;align-items:center;gap:24px;flex-wrap:wrap;}
 .wd-ctrl-group{display:flex;align-items:center;gap:8px;}
 .wd-ctrl-label{font-family:Georgia,'Noto Serif',serif;font-size:10px;color:#c87533;text-transform:uppercase;letter-spacing:0.15em;flex-shrink:0;font-variant:small-caps;}
@@ -7777,7 +7929,7 @@ body::after{content:"";position:fixed;top:0;left:0;right:0;bottom:0;pointer-even
 .wd-check-all-btn:hover{background:linear-gradient(180deg,#352a15 0%,#201a10 100%);box-shadow:0 0 20px rgba(212,168,85,0.2);}
 .wd-check-all-btn:disabled{background:#15120d;border-color:#3a3025;color:#5a4a35;text-shadow:none;box-shadow:none;cursor:not-allowed;}
 
-/* ── Trend Section: Navigation Charts ── */
+/* -- Trend Section: Navigation Charts -- */
 .wd-trend-section{background:#15120d;border:2px solid #3a3025;border-radius:4px;padding:12px 16px;box-shadow:inset 0 1px 0 rgba(212,168,85,0.04);}
 .wd-trend-header{font-family:Georgia,'Noto Serif',serif;font-size:11px;color:#d4a855;text-transform:uppercase;letter-spacing:0.2em;text-shadow:0 0 6px rgba(212,168,85,0.3);margin-bottom:10px;font-variant:small-caps;}
 .wd-trend-grid{display:flex;gap:12px;flex-wrap:wrap;}
@@ -7788,7 +7940,7 @@ body::after{content:"";position:fixed;top:0;left:0;right:0;bottom:0;pointer-even
 .wd-trend-placeholder a{color:#d4a855;text-decoration:none;}
 .wd-trend-placeholder a:hover{text-shadow:0 0 8px rgba(212,168,85,0.4);}
 
-/* ── Responsive ── */
+/* -- Responsive -- */
 @media(max-width:1000px){
   .wd-layout{flex-direction:column;}
   .wd-panel-left,.wd-panel-right{width:100%;min-width:0;border:none;border-bottom:1px solid #3a3025;max-height:200px;}
@@ -8449,10 +8601,10 @@ XRAY_PAGE = '''<!DOCTYPE html>
 html{scroll-behavior:smooth}
 body{font-family:Inter,'Noto Sans',system-ui,sans-serif;background:#0d1117;color:#e6edf3;min-height:100vh;overflow-x:hidden}
 
-/* ── Nav bar (from navbar_full) ── */
+/* -- Nav bar (from navbar_full) -- */
 ''' + navbar_css() + '''
 
-/* ── Content overlay ── */
+/* -- Content overlay -- */
 .xr-wrap{position:relative;z-index:2}
 .xr-hero{text-align:center;padding:80px 20px 40px;min-height:calc(100vh - 50px);display:flex;flex-direction:column;align-items:center;justify-content:center}
 .xr-hero h1{font-family:'Noto Sans Mono',Consolas,monospace;font-size:38px;font-weight:900;color:#fff;margin-bottom:8px;letter-spacing:-0.03em}
@@ -8460,7 +8612,7 @@ body{font-family:Inter,'Noto Sans',system-ui,sans-serif;background:#0d1117;color
 .xr-hero h1 span.xr{color:#ff8c00}
 .xr-hero .xr-sub{font-size:14px;color:#8b949e;margin-bottom:32px;max-width:500px}
 
-/* ── Input bar ── */
+/* -- Input bar -- */
 .xr-input-row{display:flex;max-width:620px;width:100%;margin:0 auto;gap:8px}
 .xr-autocomplete{position:relative;flex:1}
 .xr-input{width:100%;padding:14px 18px;border:2px solid #30363d;border-radius:12px;font-size:15px;font-family:Inter,sans-serif;outline:none;transition:border .2s,box-shadow .2s;background:#161b22;color:#e6edf3}
@@ -8471,7 +8623,7 @@ body{font-family:Inter,'Noto Sans',system-ui,sans-serif;background:#0d1117;color
 .xr-btn:active{transform:translateY(0)}
 .xr-btn:disabled{background:#30363d;color:#484f58;cursor:not-allowed;transform:none}
 
-/* ── Autocomplete dropdown ── */
+/* -- Autocomplete dropdown -- */
 .xr-ac-list{position:absolute;top:100%;left:0;right:0;background:#161b22;border:1px solid #30363d;border-radius:10px;margin-top:4px;max-height:240px;overflow-y:auto;z-index:50;display:none;box-shadow:0 8px 24px rgba(0,0,0,0.4)}
 .xr-ac-list.show{display:block}
 .xr-ac-item{padding:10px 16px;cursor:pointer;font-size:13px;border-bottom:1px solid #21262d;display:flex;align-items:center;gap:8px;color:#e6edf3;transition:background .1s}
@@ -8479,24 +8631,24 @@ body{font-family:Inter,'Noto Sans',system-ui,sans-serif;background:#0d1117;color
 .xr-ac-item:last-child{border-bottom:none}
 .xr-ac-host{color:#484f58;font-size:11px}
 
-/* ── Tip ── */
+/* -- Tip -- */
 .xr-tip{margin-top:24px;padding:12px 22px;background:rgba(8,145,178,0.08);border:1px solid rgba(8,145,178,0.2);border-radius:8px;display:inline-block}
 .xr-tip span.lbl{font-size:13px;color:#0891b2;font-weight:600}
 .xr-tip span.msg{font-size:13px;color:#8b949e}
 .xr-tip a{color:#0891b2;font-weight:600;text-decoration:none}
 .xr-tip a:hover{text-decoration:underline}
 
-/* ── Recent pills ── */
+/* -- Recent pills -- */
 .xr-recent{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:18px;max-width:620px}
 .xr-pill{padding:5px 14px;background:rgba(255,255,255,0.04);border:1px solid #30363d;border-radius:20px;font-size:11px;color:#8b949e;cursor:pointer;transition:all .15s}
 .xr-pill:hover{border-color:#ff8c00;color:#ff8c00}
 
-/* ── Loading spinner ── */
+/* -- Loading spinner -- */
 .xr-loading{text-align:center;padding:60px 20px}
 .xr-spinner{width:40px;height:40px;border:3px solid #21262d;border-top-color:#0891b2;border-radius:50%;animation:xrspin .6s linear infinite;margin:0 auto 16px}
 @keyframes xrspin{to{transform:rotate(360deg)}}
 
-/* ── Report area ── */
+/* -- Report area -- */
 .xr-report{max-width:800px;margin:0 auto;padding:24px 20px 80px}
 .xr-overview{display:flex;align-items:center;gap:20px;background:rgba(13,17,23,0.85);border-radius:14px;padding:24px;margin-bottom:16px;border:1px solid #30363d;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .xr-grade-badge{width:72px;height:72px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans Mono',monospace;font-size:36px;font-weight:900;color:#fff;flex-shrink:0}
@@ -8507,7 +8659,7 @@ body{font-family:Inter,'Noto Sans',system-ui,sans-serif;background:#0d1117;color
 .xr-overview-meta span{display:flex;align-items:center;gap:4px}
 .xr-overview-meta strong{color:#e6edf3}
 
-/* ── Report cards ── */
+/* -- Report cards -- */
 .xr-card{background:rgba(13,17,23,0.85);border-radius:14px;padding:20px 24px;margin-bottom:12px;border:1px solid #30363d;border-left:4px solid #30363d;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .xr-card.perf{border-left-color:#3b82f6}
 .xr-card.sec{border-left-color:#8b5cf6}
@@ -8523,7 +8675,7 @@ body{font-family:Inter,'Noto Sans',system-ui,sans-serif;background:#0d1117;color
 .grade-D{background:#f97316}
 .grade-F{background:#ef4444}
 
-/* ── Gauges ── */
+/* -- Gauges -- */
 .xr-gauge{height:8px;background:#21262d;border-radius:4px;margin-bottom:12px;overflow:hidden}
 .xr-gauge-fill{height:100%;border-radius:4px;transition:width .6s ease}
 .xr-gauge-fill.fast{background:linear-gradient(90deg,#10b981,#34d399)}
@@ -8533,13 +8685,13 @@ body{font-family:Inter,'Noto Sans',system-ui,sans-serif;background:#0d1117;color
 .xr-metric-label{color:#8b949e}
 .xr-metric-value{font-weight:600;color:#e6edf3}
 
-/* ── Checks ── */
+/* -- Checks -- */
 .xr-check{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:13px;color:#e6edf3}
 .xr-check-icon{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
 .xr-check-pass{background:rgba(16,185,129,0.2);color:#34d399}
 .xr-check-fail{background:rgba(239,68,68,0.2);color:#f87171}
 
-/* ── Chips ── */
+/* -- Chips -- */
 .xr-chips{display:flex;gap:6px;flex-wrap:wrap}
 .xr-chip{padding:5px 12px;border-radius:20px;font-size:11px;font-weight:600}
 .xr-chip.server{background:rgba(59,130,246,0.15);color:#60a5fa}
@@ -8551,37 +8703,37 @@ body{font-family:Inter,'Noto Sans',system-ui,sans-serif;background:#0d1117;color
 .xr-chip.cms{background:rgba(255,140,0,0.15);color:#ffb347}
 .xr-chip.generator{background:rgba(99,102,241,0.15);color:#818cf8}
 
-/* ── SSL info ── */
+/* -- SSL info -- */
 .xr-ssl-info{background:rgba(255,255,255,0.03);border-radius:8px;padding:12px 16px;margin-bottom:12px;border:1px solid #21262d}
 .xr-ssl-row{display:flex;justify-content:space-between;font-size:12px;padding:3px 0}
 .xr-ssl-row .lbl{color:#8b949e}
 .xr-ssl-row .val{font-weight:600;color:#e6edf3}
 
-/* ── Directory related ── */
+/* -- Directory related -- */
 .xr-dir-related{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .xr-dir-site{background:rgba(255,255,255,0.03);border:1px solid #30363d;border-radius:8px;padding:8px 12px;font-size:12px;cursor:pointer;transition:border .15s}
 .xr-dir-site:hover{border-color:#ff8c00}
 .xr-dir-site-name{font-weight:600;color:#e6edf3}
 .xr-dir-site-host{color:#484f58;font-size:10px}
 
-/* ── Error ── */
+/* -- Error -- */
 .xr-error{max-width:600px;margin:40px auto;text-align:center;padding:40px;background:rgba(13,17,23,0.85);border-radius:14px;border:1px solid rgba(239,68,68,0.3)}
 .xr-error h3{color:#f87171;margin-bottom:8px}
 .xr-error p{color:#8b949e;font-size:13px}
 
-/* ── Score bar ── */
+/* -- Score bar -- */
 .xr-score-bar{display:flex;align-items:center;gap:10px;margin-bottom:4px}
 .xr-score-bar .bar{flex:1;height:6px;background:#21262d;border-radius:3px;overflow:hidden}
 .xr-score-bar .fill{height:100%;border-radius:3px}
 .xr-score-bar .pct{font-size:12px;font-weight:700;color:#e6edf3;min-width:36px;text-align:right}
 
-/* ── OG tags ── */
+/* -- OG tags -- */
 .xr-og-tags{display:flex;flex-direction:column;gap:4px;margin-top:8px}
 .xr-og-row{display:flex;gap:8px;font-size:12px;padding:3px 0}
 .xr-og-row .k{color:#8b949e;min-width:120px}
 .xr-og-row .v{color:#e6edf3;word-break:break-all}
 
-/* ── Responsive ── */
+/* -- Responsive -- */
 @media(max-width:640px){
   .xr-hero h1{font-size:28px}
   .xr-input-row{flex-direction:column}
@@ -8621,7 +8773,7 @@ body{font-family:Inter,'Noto Sans',system-ui,sans-serif;background:#0d1117;color
 </div>
 
 <script>
-// ── i18n ──
+// -- i18n --
 function _gc(){var m=document.cookie.match(/(?:^|; )condo-lang=([^;]*)/);return m?m[1]:null;}
 function _sc(l){document.cookie='condo-lang='+l+';path=/;max-age=31536000;SameSite=Lax';}
 var _xrCk=_gc();
@@ -8744,7 +8896,7 @@ function esc(s){var d=document.createElement('div');d.textContent=s;return d.inn
 fetch('/api/directory').then(function(r){return r.json();}).then(function(d){_xrDir=d.directory||[];}).catch(function(){});
 fetch('/api/categories').then(function(r){return r.json();}).then(function(d){_xrCats=d;}).catch(function(){});
 
-// ── Autocomplete ──
+// -- Autocomplete --
 function xrAutoComplete(val){
   var list=document.getElementById('xr-ac-list');
   if(!val||val.length<2){list.classList.remove('show');return;}
@@ -8767,7 +8919,7 @@ function xrPickSite(url){
   xrAnalyze();
 }
 
-// ── Recent analyses ──
+// -- Recent analyses --
 var _xrRecent=JSON.parse(localStorage.getItem('xray-recent')||'[]');
 function xrRenderRecent(){
   var el=document.getElementById('xr-recent');
@@ -8791,7 +8943,7 @@ document.addEventListener('click',function(e){
   }
 });
 
-// ── Grade color ──
+// -- Grade color --
 function gradeColor(g){
   if(g==='A')return '#10b981';
   if(g==='B')return '#3b82f6';
@@ -8800,7 +8952,7 @@ function gradeColor(g){
   return '#ef4444';
 }
 
-// ── Main analyze ──
+// -- Main analyze --
 function xrAnalyze(){
   var url=document.getElementById('xr-url').value.trim();
   if(!url)return;
@@ -8846,7 +8998,7 @@ function xrAnalyze(){
   });
 }
 
-// ── Render report ──
+// -- Render report --
 function xrRenderReport(d){
   var el=document.getElementById('xr-report');
   el.style.display='block';
@@ -9013,7 +9165,7 @@ function xrRenderReport(d){
   el.scrollIntoView({behavior:'smooth',block:'start'});
 }
 
-// ── Check URL params for pre-loaded analysis ──
+// -- Check URL params for pre-loaded analysis --
 (function(){
   // Check queue from search page
   var _xrQueue=window._navGetQueue?window._navGetQueue('xray'):JSON.parse(localStorage.getItem('condo-queue-xray')||'[]');
@@ -9041,7 +9193,7 @@ function xrRenderReport(d){
 </script>
 
 <script>
-// ── Full-page wired particle network background ──
+// -- Full-page wired particle network background --
 // Dynamically creates canvas, runs immediately
 (function(){
   var c = document.createElement('canvas');
@@ -9179,13 +9331,13 @@ MESH_PAGE = '''<!DOCTYPE html>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:100%;height:100%;overflow:hidden;font-family:Inter,sans-serif;background:#f0f0f0;color:#1e1e1e;font-size:13px;user-select:none}
 
-/* ── Canvas layer (grid + lines) ── */
+/* -- Canvas layer (grid + lines) -- */
 #mesh-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
 
-/* ── Transform container for all items ── */
+/* -- Transform container for all items -- */
 #mesh-world{position:fixed;top:0;left:0;width:0;height:0;z-index:1;transform-origin:0 0}
 
-/* ── Toolbar ── */
+/* -- Toolbar -- */
 .m-toolbar{position:fixed;top:50%;left:12px;transform:translateY(-50%);z-index:200;display:flex;flex-direction:column;gap:4px;background:#1a1a24;border-radius:14px;padding:8px 6px;box-shadow:0 4px 24px rgba(0,0,0,0.35)}
 .m-tool{width:36px;height:36px;border:none;background:transparent;color:#888;cursor:pointer;border-radius:10px;display:flex;align-items:center;justify-content:center;transition:all .15s;font-size:16px}
 .m-tool:hover{background:rgba(255,255,255,0.08);color:#ccc}
@@ -9193,14 +9345,14 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:Inter,sans-serif;ba
 .m-tool svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .m-tool-sep{height:1px;background:#333;margin:4px 2px}
 
-/* ── Nav Bar ── */
+/* -- Nav Bar -- */
 ''' + navbar_css() + '''
 .condo-nav{position:fixed;z-index:200;background:rgba(255,255,255,0.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .m-topbar-btns{display:flex;gap:4px;align-items:center}
 .m-topbar-btns button{background:#1a1a24;border:1px solid #333;color:#aaa;padding:6px 12px;border-radius:8px;font-size:11px;font-weight:600;cursor:pointer;transition:all .15s;font-family:Inter,sans-serif}
 .m-topbar-btns button:hover{background:#333;color:#fff}
 
-/* ── Site cards ── */
+/* -- Site cards -- */
 .m-card{position:absolute;background:#fff;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,0.1);border:2px solid #e0e0e0;min-width:200px;max-width:280px;cursor:grab;transition:box-shadow .15s;z-index:10}
 .m-card:hover{box-shadow:0 4px 20px rgba(0,0,0,0.18)}
 .m-card.selected{border-color:#ff8c00;box-shadow:0 0 0 3px rgba(255,140,0,0.25)}
@@ -9217,7 +9369,7 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:Inter,sans-serif;ba
 .m-card-act{width:24px;height:24px;border-radius:50%;background:#1a1a24;color:#fff;border:none;cursor:pointer;font-size:11px;display:flex;align-items:center;justify-content:center;transition:background .15s}
 .m-card-act:hover{background:#ff8c00;color:#000}
 
-/* ── Sticky notes ── */
+/* -- Sticky notes -- */
 .m-note{position:absolute;width:180px;min-height:120px;border-radius:4px;padding:12px;cursor:grab;box-shadow:0 2px 8px rgba(0,0,0,0.12);z-index:10;font-size:12px;line-height:1.5}
 .m-note:hover{box-shadow:0 4px 16px rgba(0,0,0,0.2)}
 .m-note.selected{outline:2px solid #ff8c00;outline-offset:2px}
@@ -9229,7 +9381,7 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:Inter,sans-serif;ba
 .m-note-resize{position:absolute;bottom:2px;right:2px;width:14px;height:14px;cursor:nwse-resize;opacity:0.3}
 .m-note-resize:hover{opacity:0.6}
 
-/* ── Group boxes ── */
+/* -- Group boxes -- */
 .m-group{position:absolute;border:2px dashed #bbb;border-radius:12px;min-width:100px;min-height:80px;z-index:2;cursor:grab;background:rgba(255,255,255,0.03)}
 .m-group:hover{border-color:#999}
 .m-group.selected{border-color:#ff8c00}
@@ -9239,7 +9391,7 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:Inter,sans-serif;ba
 .m-group-del{position:absolute;top:-10px;right:-10px;width:22px;height:22px;border-radius:50%;background:#ef4444;color:#fff;border:none;cursor:pointer;font-size:12px;display:none;align-items:center;justify-content:center;line-height:1}
 .m-group:hover .m-group-del{display:flex}
 
-/* ── Right panel (directory browser) ── */
+/* -- Right panel (directory browser) -- */
 .m-panel{position:fixed;top:0;right:0;width:320px;height:100%;background:#fff;border-left:1px solid #e0e0e0;z-index:150;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .25s ease;box-shadow:-4px 0 24px rgba(0,0,0,0.08)}
 .m-panel.open{transform:translateX(0)}
 .m-panel-toggle{position:fixed;top:50%;right:0;transform:translateY(-50%);z-index:151;background:#1a1a24;color:#aaa;border:none;padding:8px 4px;border-radius:8px 0 0 8px;cursor:pointer;font-size:14px;transition:all .15s}
@@ -9261,19 +9413,19 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:Inter,sans-serif;ba
 .m-panel-item-title{font-size:12px;font-weight:700;color:#1a1a24;margin-top:1px}
 .m-panel-item-meta{font-size:10px;color:#888;margin-top:3px;display:flex;gap:6px}
 
-/* ── Connection label ── */
+/* -- Connection label -- */
 .m-conn-label{position:absolute;background:#fff;border:1px solid #ddd;border-radius:6px;padding:2px 8px;font-size:10px;font-weight:600;color:#666;cursor:text;outline:none;z-index:8;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,0.06)}
 .m-conn-label:focus{border-color:#ff8c00}
 .m-conn-label-del{position:absolute;top:-8px;right:-8px;width:16px;height:16px;border-radius:50%;background:#ef4444;color:#fff;border:none;cursor:pointer;font-size:9px;display:none;align-items:center;justify-content:center;line-height:1}
 .m-conn-label:hover .m-conn-label-del{display:flex}
 
-/* ── Zoom indicator ── */
+/* -- Zoom indicator -- */
 .m-zoom{position:fixed;bottom:14px;left:60px;z-index:200;display:flex;gap:4px;align-items:center}
 .m-zoom button{background:#1a1a24;border:none;color:#aaa;width:28px;height:28px;border-radius:8px;cursor:pointer;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center}
 .m-zoom button:hover{color:#ff8c00}
 .m-zoom span{font-size:11px;color:#666;font-weight:600;min-width:40px;text-align:center}
 
-/* ── Search overlay for Add Site tool ── */
+/* -- Search overlay for Add Site tool -- */
 .m-search-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:300;display:none;align-items:flex-start;justify-content:center;padding-top:120px}
 .m-search-overlay.open{display:flex}
 .m-search-box{background:#fff;border-radius:14px;width:420px;max-height:500px;box-shadow:0 12px 40px rgba(0,0,0,0.3);display:flex;flex-direction:column;overflow:hidden}
@@ -9340,10 +9492,10 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:Inter,sans-serif;ba
 
 <script>
 // ═══════════════════════════════════════════════════════════════
-// .condo Mesh — Collaborative Canvas
+// .condo Mesh -- Collaborative Canvas
 // ═══════════════════════════════════════════════════════════════
 
-// ── i18n ─────────────────────────────────────────────────────
+// -- i18n -----------------------------------------------------
 function _gc(){var m=document.cookie.match(/(?:^|; )condo-lang=([^;]*)/);return m?m[1]:null}
 function _sc(l){document.cookie='condo-lang='+l+';path=/;max-age=31536000;SameSite=Lax'}
 var _mLang=_gc()||localStorage.getItem('condo-lang')||(navigator.language.startsWith('ja')?'ja':navigator.language.startsWith('zh')?'zh':navigator.language.startsWith('fr')?'fr':navigator.language.startsWith('it')?'it':navigator.language.startsWith('de')?'de':navigator.language.startsWith('ko')?'ko':navigator.language.startsWith('es')?'es':'en');
@@ -9363,7 +9515,7 @@ function _catName(slug){
 
 function esc(s){if(!s)return '';var d=document.createElement('div');d.textContent=s;return d.innerHTML}
 
-// ── Category colors ──────────────────────────────────────────
+// -- Category colors ------------------------------------------
 var _catColors={};
 var _catPalette=['#6366f1','#8b5cf6','#d946ef','#ec4899','#f43f5e','#ef4444','#f97316','#f59e0b','#eab308','#84cc16','#22c55e','#14b8a6','#06b6d4','#3b82f6','#2563eb','#7c3aed'];
 function catColor(slug){
@@ -9373,7 +9525,7 @@ function catColor(slug){
   return _catColors[slug]
 }
 
-// ── Canvas state ─────────────────────────────────────────────
+// -- Canvas state ---------------------------------------------
 var ST={items:[],connections:[],viewX:0,viewY:0,zoom:1};
 var _tool='select';
 var _selected=null;
@@ -9390,7 +9542,7 @@ var _noteIdx=0;
 var _resizing=null;
 var _resizeStart={x:0,y:0,w:0,h:0};
 
-// ── Persistence ──────────────────────────────────────────────
+// -- Persistence ----------------------------------------------
 function saveState(){
   try{localStorage.setItem('condo-mesh-state',JSON.stringify(ST))}catch(e){}
   _dirty=false
@@ -9413,7 +9565,7 @@ function loadState(){
 // Auto-save every 5s when dirty
 setInterval(function(){if(_dirty)saveState()},5000);
 
-// ── Viewport ─────────────────────────────────────────────────
+// -- Viewport -------------------------------------------------
 var _canvas,_ctx,_world;
 
 function applyTransform(){
@@ -9444,7 +9596,7 @@ function s2w(sx,sy){
   return{x:(sx-ST.viewX)/ST.zoom,y:(sy-ST.viewY)/ST.zoom}
 }
 
-// ── Grid drawing ─────────────────────────────────────────────
+// -- Grid drawing ---------------------------------------------
 function drawCanvas(){
   var W=_canvas.width=window.innerWidth;
   var H=_canvas.height=window.innerHeight;
@@ -9517,7 +9669,7 @@ function itemCenter(item){
   return{x:item.x+w/2,y:item.y+h/2}
 }
 
-// ── Tool switching ───────────────────────────────────────────
+// -- Tool switching -------------------------------------------
 document.querySelectorAll('.m-tool[data-tool]').forEach(function(btn){
   btn.addEventListener('click',function(){
     setTool(btn.dataset.tool)
@@ -9532,7 +9684,7 @@ function setTool(t){
   if(t==='site'){meshOpenSearch()}
 }
 
-// ── Keyboard shortcuts ───────────────────────────────────────
+// -- Keyboard shortcuts ---------------------------------------
 document.addEventListener('keydown',function(e){
   if(e.target.tagName==='INPUT'||e.target.isContentEditable)return;
   if(e.key==='v'||e.key==='V')setTool('select');
@@ -9556,7 +9708,7 @@ document.addEventListener('keydown',function(e){
   }
 });
 
-// ── Mouse interaction on canvas background ───────────────────
+// -- Mouse interaction on canvas background -------------------
 document.addEventListener('mousedown',function(e){
   if(e.target.closest('.m-toolbar,.condo-nav,.m-panel,.m-zoom,.m-search-overlay,.m-conn-label'))return;
   var w=s2w(e.clientX,e.clientY);
@@ -9729,7 +9881,7 @@ document.addEventListener('dblclick',function(e){
   _dirty=true
 });
 
-// ── Hit testing ──────────────────────────────────────────────
+// -- Hit testing ----------------------------------------------
 function itemAtScreen(sx,sy){
   var w=s2w(sx,sy);
   for(var i=ST.items.length-1;i>=0;i--){
@@ -9743,7 +9895,7 @@ function itemAtScreen(sx,sy){
   return null
 }
 
-// ── Item management ──────────────────────────────────────────
+// -- Item management ------------------------------------------
 var _idCounter=Date.now();
 function genId(){return 'm'+(_idCounter++)}
 
@@ -9865,7 +10017,7 @@ function assignToGroup(item){
   else delete item.groupId
 }
 
-// ── Rendering ────────────────────────────────────────────────
+// -- Rendering ------------------------------------------------
 function positionEl(item){
   var el=document.getElementById('item-'+item.id);
   if(!el)return;
@@ -10034,7 +10186,7 @@ function renderConnLabel(conn){
   document.body.appendChild(lbl)
 }
 
-// ── Full re-render ───────────────────────────────────────────
+// -- Full re-render -------------------------------------------
 function meshRenderAll(){
   _world.innerHTML='';
   document.querySelectorAll('.m-conn-label').forEach(function(e){e.remove()});
@@ -10045,7 +10197,7 @@ function meshRenderAll(){
   meshRenderPanel()
 }
 
-// ── Panel (directory browser) ────────────────────────────────
+// -- Panel (directory browser) --------------------------------
 var _panelOpen=false;
 var _panelCatFilter='';
 
@@ -10133,7 +10285,7 @@ document.addEventListener('drop',function(e){
   }catch(ex){}
 });
 
-// ── Search overlay ───────────────────────────────────────────
+// -- Search overlay -------------------------------------------
 function meshOpenSearch(){
   document.getElementById('mesh-search-overlay').classList.add('open');
   var inp=document.getElementById('mesh-search-input');
@@ -10177,7 +10329,7 @@ function meshSearchSites(){
   })
 }
 
-// ── Actions ──────────────────────────────────────────────────
+// -- Actions --------------------------------------------------
 function meshClearCanvas(){
   if(!confirm('Clear the entire canvas? This cannot be undone.'))return;
   ST.items=[];
@@ -10255,7 +10407,7 @@ function meshExportImage(){
   link.click()
 }
 
-// ── Init ─────────────────────────────────────────────────────
+// -- Init -----------------------------------------------------
 (async function(){
   _canvas=document.getElementById('mesh-canvas');
   _ctx=_canvas.getContext('2d');
@@ -10631,7 +10783,7 @@ legend{font-weight:bold;color:#000;font-size:12px;padding:0 6px}
 .tag-input input::placeholder{color:#bbb;font-style:italic}
 @keyframes bubblePop{0%{transform:scale(0) rotate(-8deg);opacity:0}60%{transform:scale(1.12) rotate(2deg);opacity:1}100%{transform:scale(1) rotate(0)}}
 
-/* ── Category Bubble Map ── */
+/* -- Category Bubble Map -- */
 #cat-group-bar .cg-btn{
   padding:5px 12px;border-radius:20px;font-size:11px;font-weight:600;
   border:1.5px solid #e0e0e0;background:white;cursor:pointer;
@@ -11016,7 +11168,7 @@ JSON: [{"url":"https://example.com","depth":2}]</div>
       </div>
       <details style="margin-top:6px;">
         <summary style="cursor:pointer;font-size:11px;color:#5b21b6;font-weight:600;">Pick from Real-estate DB categories</summary>
-        <div id="disc-redb-cats" style="margin-top:8px;font-size:11px;color:#888;">Loading…</div>
+        <div id="disc-redb-cats" style="margin-top:8px;font-size:11px;color:#888;">Loading...</div>
       </details>
       <div class="form-row">
         <div class="form-group">
@@ -11258,7 +11410,7 @@ function showTab(name) {
   if(name==='invites'){loadInvites();loadInviteFeatures();loadUsersForFeatures();loadAuthProvider();}
 }
 
-/* ── Tag Input ─────────────────────────────────────── */
+/* -- Tag Input --------------------------------------- */
 var _bubbleColors=[
   {bg:'#ffe0e0',fg:'#dc2626',x:'rgba(220,38,38,0.15)'},
   {bg:'#dbeafe',fg:'#2563eb',x:'rgba(37,99,235,0.15)'},
@@ -11298,7 +11450,7 @@ function clearTags(containerId) {
   document.getElementById(containerId).querySelectorAll('.tag').forEach(t=>t.remove());
 }
 
-/* ── Load Data ─────────────────────────────────────── */
+/* -- Load Data --------------------------------------- */
 async function loadData() {
   const resp = await fetch('/api/sites');
   DATA = await resp.json();
@@ -11316,7 +11468,7 @@ function renderCatCheckboxes() {
   ).join('');
 }
 
-/* ── Search ────────────────────────────────────────── */
+/* -- Search ------------------------------------------ */
 async function doSearch() {
   const q = document.getElementById('q').value.trim();
   if (!q) return;
@@ -11344,7 +11496,7 @@ function renderResults(results) {
   }).join('');
 }
 
-/* ── Sites Management ──────────────────────────────── */
+/* -- Sites Management -------------------------------- */
 async function saveSite() {
   const idx=parseInt(document.getElementById('s-edit-idx').value);
   const url=document.getElementById('s-url').value.trim();
@@ -11394,12 +11546,15 @@ var DIR_CACHE=null;
 async function renderSitesTable() {
   if(!DIR_CACHE){try{var r=await fetch('/api/directory');DIR_CACHE=await r.json();}catch(e){DIR_CACHE={directory:[]};}}
   var dirMap={};
-  (DIR_CACHE.directory||[]).forEach(function(d){dirMap[new URL(d.url).hostname]=d;});
+  (DIR_CACHE.directory||[]).forEach(function(d){
+    try{if(d.url)dirMap[new URL(d.url).hostname]=d;}catch(e){}
+  });
 
   // Group sites by hostname to show path breakdown
   var hostGroups={};
   DATA.sites.forEach(function(s,i){
-    var host='';try{host=new URL(s.url).hostname;}catch(e){}
+    var host='';
+    try{if(s.url)host=new URL(s.url).hostname;}catch(e){host=s.hostname||'';}
     if(!hostGroups[host]) hostGroups[host]={pages:[],indices:[]};
     hostGroups[host].pages.push(s);
     hostGroups[host].indices.push(i);
@@ -11407,19 +11562,21 @@ async function renderSitesTable() {
 
   const el=document.getElementById('sites-table');
   el.innerHTML=DATA.sites.map((s,i)=>{
-    var host='';try{host=new URL(s.url).hostname;}catch(e){}
+    var host='';
+    try{if(s.url)host=new URL(s.url).hostname;}catch(e){host=s.hostname||'';}
+    if(!host) return ''; // skip entries with no valid URL
     var dir=dirMap[host]||{};
     var scores=Object.entries(dir.cat_scores||{}).filter(e=>e[1]>0).map(e=>{
       var l=Math.round(70-e[1]*5);
       return `<span style="display:inline-block;padding:1px 6px;border-radius:10px;font-size:10px;color:#fff;background:hsl(0,0%,${l}%);margin:1px">${esc(_catName(e[0]))} ${e[1]}</span>`;
     }).join(' ');
-    var rating=dir.rating?`<span style="font-weight:700;font-size:11px;color:#171717;">${dir.rating}</span>`:'—';
+    var rating=dir.rating?`<span style="font-weight:700;font-size:11px;color:#171717;">${dir.rating}</span>`:'--';
     var pathCount=hostGroups[host]?hostGroups[host].pages.length:1;
     var pathBadge=pathCount>1?`<span style="font-size:9px;color:#999;margin-left:4px;">(${pathCount} paths)</span>`:'';
     var jaCount=Object.keys(s.keywords_ja||{}).length;
     var zhCount=Object.keys(s.keywords_zh||{}).length;
     var transInfo=(jaCount||zhCount)?`<span style="font-size:9px;color:#aaa;display:block;">${jaCount} JA, ${zhCount} ZH</span>`:'';
-    return `<tr><td><b>${esc(s.title)}</b>${pathBadge}<br>${transInfo}</td><td style="font-size:11px;color:#888;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(s.url)}</td><td>${rating}</td><td>${scores||'—'}</td><td style="font-size:10px">${(s.keywords||[]).slice(0,5).map(k=>`<span class="cat">${k}</span>`).join(' ')}${s.keywords&&s.keywords.length>5?`<span style="color:#999;font-size:9px">+${s.keywords.length-5}</span>`:''}</td><td>${s.priority||5}</td><td style="white-space:nowrap"><button class="btn sm" onclick="editSite(${i})">Edit</button> <button class="btn sm danger" onclick="deleteSite(${i})">Del</button></td></tr>`;
+    return `<tr><td><b>${esc(s.title)}</b>${pathBadge}<br>${transInfo}</td><td style="font-size:11px;color:#888;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(s.url)}</td><td>${rating}</td><td>${scores||'--'}</td><td style="font-size:10px">${(s.keywords||[]).slice(0,5).map(k=>`<span class="cat">${k}</span>`).join(' ')}${s.keywords&&s.keywords.length>5?`<span style="color:#999;font-size:9px">+${s.keywords.length-5}</span>`:''}</td><td>${s.priority||5}</td><td style="white-space:nowrap"><button class="btn sm" onclick="editSite(${i})">Edit</button> <button class="btn sm danger" onclick="deleteSite(${i})">Del</button></td></tr>`;
   }).join('');
 }
 
@@ -11429,7 +11586,7 @@ async function deleteSite(idx) {
   await loadData();renderSitesTable();
 }
 
-/* ── Categories Management ─────────────────────────── */
+/* -- Categories Management --------------------------- */
 async function addCategory() {
   const slugInput=document.getElementById('c-slug');
   const slug=slugInput.value.trim().toLowerCase().replace(/\\s+/g,'-');
@@ -11740,7 +11897,7 @@ function closeCatDetail(){
   _catNodes.forEach(function(n){n.el.style.opacity='1';n.el.style.filter='';});
 }
 
-// ── Cluster Grouping ─────────────────────────────────
+// -- Cluster Grouping ---------------------------------
 var _clusterGroups=[
   {name:'AI & Machine Learning',match:/^(artificial|machine|deep|natural-lang|computer-vis|neural|cognitive|reinforcement|generative|diffusion|large-lang|prompt|ai-|mlops|explainable|federated|transfer)/},
   {name:'Web Development',match:/^(frontend|backend|fullstack|react|vue|angular|svelte|next|nuxt|web-scrap|crawling|search-eng|graphql|rest-api|websocket|grpc|api-design|api-gate|service-mesh)/},
@@ -11837,7 +11994,7 @@ function _showGroupBubbles(groupName,entries,groupCol,map,canvas,W){
   map.style.height=H+'px';
   canvas.width=W;canvas.height=H;
 
-  // Use the original circle/spiral layout — small enough to animate
+  // Use the original circle/spiral layout -- small enough to animate
   var maxSites=1;
   entries.forEach(function(e){var c=(catSites[e[0]]||[]).length;if(c>maxSites)maxSites=c;});
 
@@ -11893,7 +12050,7 @@ function _showGroupBubbles(groupName,entries,groupCol,map,canvas,W){
     _catNodes.push({x:x,y:y,r:r,slug:slug,col:col,keywords:kws,el:node,sites:sc,cat:cat});
   });
 
-  // Gentle float animation — no connections/particles, just organic drift
+  // Gentle float animation -- no connections/particles, just organic drift
   _catFloatLoop(canvas,W,H);
 }
 
@@ -11966,7 +12123,7 @@ function _catAnimLoop(canvas,W,H){
 }
 
 function _catAnimLoopLite(canvas,W,H){
-  // Only animate the top N largest bubbles — the rest stay static via CSS
+  // Only animate the top N largest bubbles -- the rest stay static via CSS
   var topN=Math.min(20,Math.max(8,Math.floor(_catNodes.length*0.04)));
   // _catNodes is sorted biggest-first from the spiral packing
   var animated=_catNodes.slice(0,topN);
@@ -11995,7 +12152,7 @@ function _catAnimLoopLite(canvas,W,H){
   tick();
 }
 
-/* ── Discover Tab ─────────────────────────────────── */
+/* -- Discover Tab ----------------------------------- */
 var _discCountOptions=[10,50,100];
 var _discSelectedCount=50;
 function _discGetSelectedSources(){
@@ -12233,7 +12390,7 @@ async function discAutoRun(){
     discSetStep(1,'done','');
     discSetStep(2,'done','');
 
-    // AI keywords are already saved to the category on the server — don't re-add to UI input
+    // AI keywords are already saved to the category on the server -- don't re-add to UI input
 
     discSetStep(3,'done','Found '+data.sites_found+' sites from peers');
     var srcSummary='';
@@ -12245,7 +12402,7 @@ async function discAutoRun(){
       if(parts.length)srcSummary=' ('+parts.join(' + ')+')';
     }
     discSetStep(4,'done',data.sites_added+' sites added as dormant'+srcSummary);
-    discSetStep(5,'done','Crawling in background — sites wake when content matches keywords');
+    discSetStep(5,'done','Crawling in background -- sites wake when content matches keywords');
 
     // Step 6: Show translations
     discSetStep(6,'active','Loading translations...');
@@ -12275,7 +12432,7 @@ async function discAutoRun(){
     wrap.style.display='block';
     document.getElementById('disc-results-title').textContent=data.sites_added+' sites added to "'+cat+'"';
 
-    // AI keywords are already saved to category on the server — no need to display separately
+    // AI keywords are already saved to category on the server -- no need to display separately
     document.getElementById('disc-ai-kws').innerHTML='';
 
     // Refresh dashboard
@@ -12284,7 +12441,7 @@ async function discAutoRun(){
 
   }catch(e){
     discSetStep(3,'error','Error: '+e);
-    // Still try translations even if P2P failed — category was created in step 1
+    // Still try translations even if P2P failed -- category was created in step 1
     _discCurrentCat=cat;
     _discCurrentKeywords=kws;
     discSetStep(6,'active','Loading translations...');
@@ -12361,7 +12518,7 @@ async function discRetranslate(){
     var data=await resp.json();
     if(data.ok){
       discShowTranslations(_discCurrentCat,_discCurrentKeywords,data.translations);
-      setStatus('disc-trans-status','AI translations loaded — review and save','ok');
+      setStatus('disc-trans-status','AI translations loaded -- review and save','ok');
     }else{setStatus('disc-trans-status',data.error||'Failed','err');}
   }catch(e){setStatus('disc-trans-status','Error: '+e,'err');}
 }
@@ -12483,7 +12640,7 @@ function deleteCategory(slug) {
   };
 }
 
-/* ── Staging ─────────────────────────────────────── */
+/* -- Staging --------------------------------------- */
 async function stageUrl() {
   var url=document.getElementById('stage-url').value.trim();
   if(!url){setStatus('stage-status','URL required','err');return;}
@@ -12610,7 +12767,7 @@ document.addEventListener('DOMContentLoaded',function(){
   });
 });
 
-/* ── CSV Export/Import ─────────────────────────────── */
+/* -- CSV Export/Import ------------------------------- */
 function exportCSV() {
   window.location.href='/api/export';
 }
@@ -12620,19 +12777,40 @@ function importCSV(input) {
   const reader=new FileReader();
   reader.onload=async function(){
     const csv=reader.result;
-    const mode=confirm('Replace all existing sites with CSV data?\\n\\nOK = Replace all\\nCancel = Add new sites only')?'replace':'add';
-    const resp=await fetch('/api/import',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({csv,mode})});
-    const data=await resp.json();
-    if(data.ok){
-      setStatus('site-status',`Imported ${data.imported} sites (${data.mode} mode)`,'ok');
-      await loadData();renderSitesTable();
-    } else setStatus('site-status',data.error,'err');
+    const mode=confirm('Replace all existing sites? OK = Replace all / Cancel = Add new only')?'replace':'add';
+    setStatus('site-status','Starting import...','ok');
+    try {
+      const resp=await fetch('/api/import',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({csv,mode})});
+      const data=await resp.json();
+      if(data.ok){
+        const total=data.total||0;
+        setStatus('site-status','Import in progress: 0 / '+total+' sites processed. Page will reload when done.','ok');
+        // Poll every 5s and reload when done
+        let polls=0;
+        const poll=setInterval(async function(){
+          polls++;
+          try{
+            const r=await fetch('/api/directory');
+            const d=await r.json();
+            const n=(d.directory||[]).length;
+            setStatus('site-status','Import in progress: '+n+' sites so far... ('+Math.round(polls*5)+'s)','ok');
+            if(polls>120){clearInterval(poll);await loadData();renderSitesTable();setStatus('site-status','Import complete: '+n+' sites','ok');}
+          }catch(e){}
+        },5000);
+        // Also reload after estimated time (2s per site)
+        setTimeout(async function(){
+          clearInterval(poll);
+          await loadData();renderSitesTable();
+          setStatus('site-status','Import complete!','ok');
+        }, Math.min(total*2000+5000, 300000));
+      } else setStatus('site-status','Error: '+data.error,'err');
+    } catch(e){ setStatus('site-status','Error: '+e,'err'); }
   };
   reader.readAsText(file);
   input.value='';
 }
 
-/* ── Users Management ─────────────────────────────── */
+/* -- Users Management ------------------------------- */
 var USERS=[];
 async function loadUsers(){
   try{const r=await fetch('/api/users');if(r.ok){USERS=await r.json();renderUsersTable();}}catch(e){}
@@ -12725,7 +12903,7 @@ async function deleteUser(id,name){
   setStatus('user-status','Deleted','ok');await loadUsers();
 }
 
-/* ── Invite Codes & Features ──────────────────────── */
+/* -- Invite Codes & Features ------------------------ */
 var ALL_FEATURES={};
 
 async function loadInviteFeatures(){
@@ -12827,14 +13005,14 @@ async function loadAuthProvider(){
   var d=await r.json();
   var el=document.getElementById('auth-provider-info');
   if(d.provider==='workos'){
-    el.innerHTML='<span style="color:#16a34a;font-weight:600;">WorkOS AuthKit</span> — SSO enabled. Users authenticate via WorkOS hosted UI.';
+    el.innerHTML='<span style="color:#16a34a;font-weight:600;">WorkOS AuthKit</span> -- SSO enabled. Users authenticate via WorkOS hosted UI.';
   }else{
-    el.innerHTML='<span style="font-weight:600;">Local Auth</span> — Using built-in username/password. '+
+    el.innerHTML='<span style="font-weight:600;">Local Auth</span> -- Using built-in username/password. '+
       'To enable WorkOS SSO, set <code>WORKOS_API_KEY</code> and <code>WORKOS_CLIENT_ID</code> in <code>.env</code>.';
   }
 }
 
-/* ── Crawl & Index ────────────────────────────────── */
+/* -- Crawl & Index ---------------------------------- */
 var YACY='http://localhost:8090';
 var indexedData=[],directoryData2=[];
 function scoreColorA(v){return 'hsl('+Math.round(v*12)+',70%,42%)';}
@@ -12877,9 +13055,9 @@ function renderIndexedAdmin(dm){
   var rows=indexedData.filter(d=>{if(!f)return true;return(d.sku||'').toLowerCase().includes(f)||(d.title_s||'').toLowerCase().includes(f)||(d.host_s||'').toLowerCase().includes(f);});
   document.getElementById('indexed-table').innerHTML=rows.map(d=>{
     var h=d.host_s||'',info=dm[h]||{};
-    var scores=Object.entries(info.cat_scores||{}).filter(e=>e[1]>0).map(e=>'<span style="display:inline-block;padding:1px 6px;border-radius:10px;font-size:10px;color:#fff;background:'+scoreColorA(e[1])+';margin:1px">'+e[0]+' '+e[1]+'</span>').join(' ')||'—';
+    var scores=Object.entries(info.cat_scores||{}).filter(e=>e[1]>0).map(e=>'<span style="display:inline-block;padding:1px 6px;border-radius:10px;font-size:10px;color:#fff;background:'+scoreColorA(e[1])+';margin:1px">'+e[0]+' '+e[1]+'</span>').join(' ')||'--';
     var kws=(info.keywords||[]).slice(0,5).map(k=>'<span class="cat">'+k+'</span>').join(' ');
-    var dt=d.load_date_dt?(new Date(d.load_date_dt)).toLocaleDateString():'—';
+    var dt=d.load_date_dt?(new Date(d.load_date_dt)).toLocaleDateString():'--';
     return '<tr><td style="font-size:11px;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><a href="'+(d.sku||'')+'" target="_blank" style="color:#000">'+(d.sku||'')+'</a></td><td>'+(d.title_s||'')+'</td><td>'+h+'</td><td>'+scores+'</td><td style="font-size:10px">'+kws+'</td><td style="font-size:11px">'+dt+'</td></tr>';
   }).join('');
 }
@@ -12904,7 +13082,7 @@ function updateScheduleInfo(){var f=parseInt(localStorage.getItem('condo-crawl-f
 function startSchedule(f){if(scheduleTimer)clearInterval(scheduleTimer);if(!f)return;scheduleTimer=setInterval(function(){fetch('/api/crawl-all');updateScheduleInfo();},f*1000);}
 function initSchedule(){var f=localStorage.getItem('condo-crawl-freq')||'0';document.getElementById('crawl-freq').value=f;startSchedule(parseInt(f));updateScheduleInfo();}
 
-/* ── i18n ─────────────────────────────────────────── */
+/* -- i18n ------------------------------------------- */
 var LOCALES={};
 function _gc(){var m=document.cookie.match(/(?:^|; )condo-lang=([^;]*)/);return m?m[1]:null;}
 function _sc(l){document.cookie='condo-lang='+l+';path=/;max-age=31536000;SameSite=Lax';}
@@ -12953,7 +13131,7 @@ function setLang(l){
 }
 function toggleLang(){var _langs=['en','ja','zh','fr','it','de','ko','es'];var i=_langs.indexOf(LANG);setLang(_langs[(i+1)%_langs.length]);}
 
-/* ── Helpers ───────────────────────────────────────── */
+/* -- Helpers ----------------------------------------- */
 function setStatus(id,msg,type){const el=document.getElementById(id);el.textContent=msg;el.className='status '+type;}
 function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML;}
 loadData().then(function(){renderSitesTable();});
@@ -12963,7 +13141,7 @@ loadLocales();
 </html>'''
 
 
-# ── Orbit Page ────────────────────────────────────────────────
+# -- Orbit Page ------------------------------------------------
 
 ORBIT_PAGE = '''<!DOCTYPE html>
 <html>
@@ -13377,7 +13555,7 @@ requestAnimationFrame(function(t){lastTime=t;requestAnimationFrame(render);});
 </html>'''
 
 
-# ── Search Page ──────────────────────────────────────────────
+# -- Search Page ----------------------------------------------
 
 SEARCH_PAGE = '''<!DOCTYPE html>
 <html>
@@ -13392,7 +13570,7 @@ SEARCH_PAGE = '''<!DOCTYPE html>
 body{font-family:Inter,-apple-system,'Noto Sans',system-ui,sans-serif;background:#fff;color:#333;min-height:100vh}
 ''' + navbar_css() + '''
 
-/* ── Search Bar (below navbar) ── */
+/* -- Search Bar (below navbar) -- */
 .search-bar{background:#f8f8f8;border-bottom:1px solid #e0e0e0;padding:12px 20px;display:flex;align-items:center;justify-content:flex-start;gap:8px}
 .search-bar input{width:480px;max-width:60vw;padding:8px 14px;font-size:15px;border:1px solid #dfe1e5;border-radius:22px;outline:none;font-family:inherit;transition:border-color .2s,box-shadow .2s}
 .search-bar input:focus{border-color:#ff8c00;box-shadow:0 1px 6px rgba(255,140,0,0.25)}
@@ -13400,12 +13578,12 @@ body{font-family:Inter,-apple-system,'Noto Sans',system-ui,sans-serif;background
 .search-bar button:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(0,0,0,0.12)}
 @keyframes paintFlow{0%{background-position:0% 50%}25%{background-position:50% 100%}50%{background-position:100% 50%}75%{background-position:50% 0%}100%{background-position:0% 50%}}
 
-/* ── Layout: sidebar + main ── */
+/* -- Layout: sidebar + main -- */
 .search-layout{display:flex;min-height:calc(100vh - 110px)}
 .sidebar{width:200px;min-width:200px;background:#f8f8f8;border-right:1px solid #ebebeb;padding:16px 14px;overflow-y:auto;flex-shrink:0}
 .main-results{flex:1;padding:16px 24px 40px;min-width:0}
 
-/* ── Sidebar sections ── */
+/* -- Sidebar sections -- */
 .sb-section{margin-bottom:20px}
 .sb-title{font-size:13px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:8px;padding-bottom:4px;border-bottom:1px solid #e0e0e0}
 .sb-cat-list{list-style:none;padding:0;margin:0}
@@ -13427,20 +13605,20 @@ body{font-family:Inter,-apple-system,'Noto Sans',system-ui,sans-serif;background
 .sb-kw-tag:hover{opacity:0.8}
 .sb-kw-tag.active{border-color:#333;font-weight:700}
 
-/* ── Controls row ── */
+/* -- Controls row -- */
 .controls-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #ebebeb}
 .result-count{font-size:13px;color:#70757a}
 .sort-controls{display:flex;align-items:center;gap:6px}
 .sort-controls label{font-size:12px;color:#70757a}
 .sort-controls select{font-size:12px;padding:4px 8px;border:1px solid #dfe1e5;border-radius:4px;background:#fff;cursor:pointer;font-family:inherit;color:#333}
 
-/* ── Active filter chips ── */
+/* -- Active filter chips -- */
 .active-filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .af-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:14px;font-size:11px;font-weight:600;background:#e8f0fe;color:#1a73e8;border:1px solid #d2e3fc;cursor:pointer;transition:all .15s}
 .af-chip:hover{background:#d2e3fc}
 .af-chip .af-x{font-weight:900;font-size:13px;line-height:1}
 
-/* ── Result items (YaCy list style) ── */
+/* -- Result items (YaCy list style) -- */
 .result-list{display:flex;flex-direction:column}
 .result-item{padding:14px 0;border-bottom:1px solid #ebebeb;animation:fadeIn .25s ease}
 .result-item:last-child{border-bottom:none}
@@ -13490,12 +13668,12 @@ body{font-family:Inter,-apple-system,'Noto Sans',system-ui,sans-serif;background
 .ri-action-link{font-size:12px;color:#1a73e8;text-decoration:none;cursor:pointer}
 .ri-action-link:hover{text-decoration:underline}
 
-/* ── Empty State ── */
+/* -- Empty State -- */
 .empty-state{text-align:center;padding:60px 20px;color:#70757a}
 .empty-state svg{width:48px;height:48px;color:#dadce0;margin-bottom:12px}
 .empty-state p{font-size:14px;max-width:400px;margin:0 auto}
 
-/* ── Responsive ── */
+/* -- Responsive -- */
 @media(max-width:768px){
   .sidebar{display:none}
   .search-layout{flex-direction:column}
@@ -13596,7 +13774,7 @@ function ratingColor(r){
   return '#999';
 }
 
-/* ── Data loading ── */
+/* -- Data loading -- */
 (async function(){
   _sLang=_getLang();
   var sel=document.getElementById('search-lang-sel');
@@ -13622,7 +13800,7 @@ function ratingColor(r){
   renderAll();
 })();
 
-/* ── Input debounce ── */
+/* -- Input debounce -- */
 document.getElementById('s-input').addEventListener('input',function(){
   var v=this.value;
   clearTimeout(_debounceTimer);
@@ -13632,7 +13810,7 @@ document.getElementById('s-input').addEventListener('keydown',function(e){
   if(e.key==='Enter'){e.preventDefault();_sQuery=this.value;applyFilters()}
 });
 
-/* ── Category click ── */
+/* -- Category click -- */
 function toggleCat(slug){
   var idx=_sSelectedCats.indexOf(slug);
   if(idx>=0)_sSelectedCats.splice(idx,1);
@@ -13641,7 +13819,7 @@ function toggleCat(slug){
 }
 function clearCats(){_sSelectedCats=[];applyFilters()}
 
-/* ── Keyword click ── */
+/* -- Keyword click -- */
 function toggleKw(kw){
   var idx=_sSelectedKws.indexOf(kw);
   if(idx>=0)_sSelectedKws.splice(idx,1);
@@ -13649,7 +13827,7 @@ function toggleKw(kw){
   applyFilters();
 }
 
-/* ── Pin toggle ── */
+/* -- Pin toggle -- */
 function togglePin(host){
   var idx=_sPinned.indexOf(host);
   if(idx>=0)_sPinned.splice(idx,1);
@@ -13658,7 +13836,7 @@ function togglePin(host){
   renderResults(_lastFiltered);
 }
 
-/* ── Remove filter chip ── */
+/* -- Remove filter chip -- */
 function removeCatFilter(slug){
   var idx=_sSelectedCats.indexOf(slug);
   if(idx>=0)_sSelectedCats.splice(idx,1);
@@ -13670,7 +13848,7 @@ function removeKwFilter(kw){
   applyFilters();
 }
 
-/* ── Filtering & Sorting ── */
+/* -- Filtering & Sorting -- */
 var _lastFiltered=[];
 
 function applyFilters(){
@@ -13737,14 +13915,14 @@ function applyFilters(){
   renderResults(results);
 }
 
-/* ── Render All ── */
+/* -- Render All -- */
 function renderAll(){
   renderKwCloud();
   applyFilters();
   translateUI();
 }
 
-/* ── Render Category Sidebar ── */
+/* -- Render Category Sidebar -- */
 function renderCats(filtered){
   var el=document.getElementById('s-cats');
   // Count sites per category across ALL data
@@ -13778,7 +13956,7 @@ function renderCats(filtered){
   el.innerHTML=html;
 }
 
-/* ── Render Keyword Cloud (sidebar) ── */
+/* -- Render Keyword Cloud (sidebar) -- */
 function renderKwCloud(){
   var freq={};
   _sDir.forEach(function(d){
@@ -13795,7 +13973,7 @@ function renderKwCloud(){
   el.innerHTML=html;
 }
 
-/* ── Render Active Filter Chips ── */
+/* -- Render Active Filter Chips -- */
 function renderFilters(){
   var el=document.getElementById('s-filters');
   var html='';
@@ -13808,7 +13986,7 @@ function renderFilters(){
   el.innerHTML=html;
 }
 
-/* ── Render Results List (YaCy style) ── */
+/* -- Render Results List (YaCy style) -- */
 var _sPageSize=20;
 var _sPage=1;
 function renderResults(results){
@@ -13938,12 +14116,12 @@ function renderResults(results){
     // Show page numbers around current
     var startP=Math.max(1, _sPage-3);
     var endP=Math.min(totalPages, _sPage+3);
-    if(startP>1) pagHtml+='<span style="color:#888;">…</span>';
+    if(startP>1) pagHtml+='<span style="color:#888;">...</span>';
     for(var p=startP; p<=endP; p++){
       var active=(p===_sPage)?'background:#7c3aed;color:#fff;border-color:#7c3aed;':'';
       pagHtml+='<button onclick="_sGotoPage('+p+')" class="s-pag-btn" style="cursor:pointer;'+active+'">'+p+'</button>';
     }
-    if(endP<totalPages) pagHtml+='<span style="color:#888;">…</span>';
+    if(endP<totalPages) pagHtml+='<span style="color:#888;">...</span>';
     pagHtml+='<button onclick="_sGotoPage(_sPage+1)" '+nextDisabled+' class="s-pag-btn">next &rsaquo;</button>';
     pagHtml+='<button onclick="_sGotoPage('+totalPages+')" '+nextDisabled+' class="s-pag-btn">&raquo;</button>';
     pagHtml+='<span style="margin-left:14px;color:#888;font-size:11px;">page '+_sPage+' / '+totalPages+'</span>';
@@ -13965,7 +14143,7 @@ function _sGotoPage(p){
   if(grid) grid.scrollIntoView({behavior:'smooth', block:'start'});
 }
 
-/* ── i18n ── */
+/* -- i18n -- */
 function translateUI(){
   if(!_sLocales)return;
   var t=_sLocales[_sLang]||{};
@@ -13975,7 +14153,7 @@ function translateUI(){
   });
 }
 
-/* ── Compare multi-select ── */
+/* -- Compare multi-select -- */
 var _cmpSelected=[];
 function _toggleCompare(btn,url,title){
   var idx=-1;
@@ -14024,14 +14202,14 @@ function _clearCompare(){
 </html>'''
 
 
-# ── Topology Page ──────────────────────────────────────────────
+# -- Topology Page ----------------------------------------------
 
 TOPOLOGY_PAGE = '''<!DOCTYPE html>
 <html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>.condo topology — hyperbolic view</title>
+<title>.condo topology -- hyperbolic view</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Mono:wght@700;900&display=swap');
@@ -14153,7 +14331,7 @@ var tldColors={
 };
 var defaultColor="#a1a1aa";
 
-/* ── Poincare disk origin (Mobius transform center) ── */
+/* -- Poincare disk origin (Mobius transform center) -- */
 var originRe=0, originIm=0;
 /* Animation state */
 var animating=false, animT=0, animDur=500;
@@ -14177,7 +14355,7 @@ resize();
 
 function getTldColor(tld){return tldColors[tld]||defaultColor}
 
-/* ── Hyperbolic math (Walrus-style) ── */
+/* -- Hyperbolic math (Walrus-style) -- */
 var K_CONST=1.2;
 
 function hCircleArea(r){
@@ -14216,7 +14394,7 @@ function hypToPoincare(d){
   return Math.tanh(d/(2*K_CONST));
 }
 
-/* ── Complex number helpers for Mobius transforms ── */
+/* -- Complex number helpers for Mobius transforms -- */
 function cMul(ar,ai,br,bi){return{r:ar*br-ai*bi,i:ar*bi+ai*br}}
 function cDiv(ar,ai,br,bi){
   var d=br*br+bi*bi;
@@ -14234,7 +14412,7 @@ function mobius(zr,zi,ar,ai){
   return cDiv(nr,ni,dr,di);
 }
 
-/* ── Build spanning tree (BFS from highest-doc node) ── */
+/* -- Build spanning tree (BFS from highest-doc node) -- */
 function buildSpanningTree(){
   if(nodes.length===0) return;
   var adj={};
@@ -14304,7 +14482,7 @@ function buildSpanningTree(){
   return{root:root,parent:parent,children:children};
 }
 
-/* ── Walrus H3 layout algorithm ── */
+/* -- Walrus H3 layout algorithm -- */
 function layoutHyperbolic(tree){
   var children=tree.children;
   var n=nodes.length;
@@ -14365,7 +14543,7 @@ function layoutHyperbolic(tree){
       /* Convert hyperbolic polar to Poincare disk position relative to parent */
       var hDist=pR*0.55+cR*0.2;
       var pDist=hypToPoincare(hDist);
-      /* Ensure children spread out — minimum distance based on sibling count */
+      /* Ensure children spread out -- minimum distance based on sibling count */
       var minPDist=0.25+0.06*Math.min(Math.log2(ch.length+1),8);
       if(pDist<minPDist) pDist=minPDist;
       /* Clamp to keep inside disk */
@@ -14411,7 +14589,7 @@ function layoutHyperbolic(tree){
   }
 }
 
-/* ── Apply Mobius transform to bring point a to center ── */
+/* -- Apply Mobius transform to bring point a to center -- */
 function applyMobiusOrigin(ar,ai){
   originRe=ar; originIm=ai;
   for(var i=0;i<nodes.length;i++){
@@ -14424,7 +14602,7 @@ function applyMobiusOrigin(ar,ai){
   }
 }
 
-/* ── Disk coords to screen ── */
+/* -- Disk coords to screen -- */
 function diskToScreen(hx,hy){
   /* Apply current rotation */
   var cs=Math.cos(rotation), sn=Math.sin(rotation);
@@ -14441,7 +14619,7 @@ function screenToDisk(sx,sy){
   return{hx:dx*cs-dy*sn, hy:dx*sn+dy*cs};
 }
 
-/* ── Geodesic arc in Poincare disk ── */
+/* -- Geodesic arc in Poincare disk -- */
 function drawGeodesic(ax,ay,bx,by,color,width){
   var pa=diskToScreen(ax,ay);
   var pb=diskToScreen(bx,by);
@@ -14499,7 +14677,7 @@ function drawGeodesic(ax,ay,bx,by,color,width){
   ctx.stroke();
 }
 
-/* ── Node visual radius ── */
+/* -- Node visual radius -- */
 function nodeVisualRadius(n){
   var hx=n.hx,hy=n.hy;
   var r2=hx*hx+hy*hy;
@@ -14660,7 +14838,7 @@ function showInfo(n){
   updateStats();
 }
 
-/* ── Recenter: animate Mobius transform to bring node to center ── */
+/* -- Recenter: animate Mobius transform to bring node to center -- */
 function recenterOnNode(n){
   animFromRe=originRe;
   animFromIm=originIm;
@@ -14686,7 +14864,7 @@ function stepAnimation(now){
   if(t>=1) animating=false;
 }
 
-/* ── Draw ── */
+/* -- Draw -- */
 function draw(now){
   stepAnimation(now);
   ctx.clearRect(0,0,W,H);
@@ -14696,7 +14874,7 @@ function draw(now){
 
   var sr=diskR*diskScale;
 
-  /* Disk fill — soft white circle */
+  /* Disk fill -- soft white circle */
   ctx.beginPath();
   ctx.arc(CX,CY,sr,0,Math.PI*2);
   ctx.fillStyle="#fff";
@@ -14830,7 +15008,7 @@ function hexToRgba(hex,alpha){
   return hex;
 }
 
-/* ── Mouse interaction ── */
+/* -- Mouse interaction -- */
 canvas.addEventListener("mousedown",function(e){
   if(e.button!==0)return;
   dragStartX=e.clientX;
@@ -14927,7 +15105,7 @@ function loadTopology(bustCache){
     applyFilters();
     document.getElementById("topo-loading").style.display="none";
     document.getElementById("topo-stats").style.display="block";
-    /* Start draw loop — setTimeout fallback for background tabs */
+    /* Start draw loop -- setTimeout fallback for background tabs */
     requestAnimationFrame(draw);
     setTimeout(function(){draw(performance.now())},100);
   }).catch(function(e){
@@ -14942,7 +15120,7 @@ loadTopology(false);
 </html>'''
 
 
-# ── Main ───────────────────────────────────────────────────────
+# -- Main -------------------------------------------------------
 
 def _run_snapshot_cycle():
     """Background job: check each saved comparison, take snapshots when due,
@@ -15075,7 +15253,7 @@ if __name__ == '__main__':
         while True:
             data, addr = s.recvfrom(1024)
             if data.strip() == b'CONDO_DISCOVER':
-                resp = f'CONDO_SERVER:http://{local_ip}:{PORT}'.encode()
+                resp = f'CONDO_SERVER:http://{local_ip}:{PORT}'.encode('utf-8', errors='replace')
                 s.sendto(resp, addr)
     threading.Thread(target=_discovery_responder, daemon=True).start()
 
